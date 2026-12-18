@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-brack-weights-hint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brack's extra word",
+  "description": "FF-3: Brack owes the party one more thing than he should say.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-missing-plate-known",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "favour-missing-plate-known",
+  "description": "FF-3: a step of the favour for Prudence Eastley.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

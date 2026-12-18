@@ -1,0 +1,3027 @@
+title: Ask_Declarations
+---
+<<declare $opinion = "">>
+===
+
+// FF-3: Ask about, generated from Data/Topics and the favours (scratchpad ff3/gen.js). Draft text.
+
+title: Ask_ElinorThorne
+---
+<<set $opinion to opinion("person.elinor-thorne")>>
+<<if $opinion != "">>
+    Lady Elinor Thorne: {$opinion}
+<<endif>>
+<<jump Ask_ElinorThorne_Menu>>
+===
+
+title: Ask_ElinorThorne_More
+---
+-> Ask about something else.
+    <<jump Ask_ElinorThorne_Menu>>
+-> That's all.
+===
+
+title: Ask_ElinorThorne_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.thorne.blast")>>
+    <<topic_heard topic.thorne.blast>>
+    Lady Elinor Thorne: I sent you down with an order to stop the digging. A day late. I'll carry that; you needn't.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about the dead. <<if topic_open("topic.thorne.dead")>>
+    <<topic_heard topic.thorne.dead>>
+    Lady Elinor Thorne: Nine. I knew seven of them by name and two by their mothers. That's how small this place was, three years ago.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about the silver. <<if topic_open("topic.thorne.silver")>>
+    <<topic_heard topic.thorne.silver>>
+    Lady Elinor Thorne: It was supposed to pay for everything. It's going to cost me everything instead, unless someone is very clever or very lucky.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about the debts. <<if topic_open("topic.thorne.debts")>>
+    <<topic_heard topic.thorne.debts>>
+    Lady Elinor Thorne: Yes, I owe the bank. Yes, someone is buying the paper. No, I am not selling Silverdell to a raven. Is that all?
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about Blackwood. <<if topic_open("topic.thorne.blackwood")>>
+    <<topic_heard topic.thorne.blackwood>>
+    Lady Elinor Thorne: He'll be charming about it. That's the worst of him. He'll mean every kind word.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Charming men burn villages too. They just send someone else to hold the torch.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about Rook. <<if topic_open("topic.thorne.rook")>>
+    <<topic_heard topic.thorne.rook>>
+    Lady Elinor Thorne: The Ashen are the Archbishop of Stonehaven's dogs, and he is Blackwood's friend. Draw your own line between them; I have.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about Rowan. <<if topic_open("topic.thorne.rowan")>>
+    <<topic_heard topic.thorne.rowan>>
+    Lady Elinor Thorne: My son. The Ravensmoor campaign. Eighteen.
+    She says no more.
+    <<jump Ask_ElinorThorne_Menu>>
+-> Prudence is worried about the plate. She thinks there's a thief. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
+    Lady Elinor Thorne: Prudence. Of course she's counting. I'll sit down with her tonight. Thank you for coming to me and not the street.
+    <<remember person.elinor-thorne mem.elinor-thorne.missing-plate-kind>>
+    <<standing individual.elinor-thorne 3>>
+    <<remember person.prudence-eastley mem.prudence-eastley.missing-plate-kind>>
+    <<set_flag flag.favour-missing-plate-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-missing-plate>>
+    <<jump Ask_ElinorThorne_Menu>>
+-> Goodbye.
+===
+
+title: Ask_PrudenceEastley
+---
+<<set $opinion to opinion("person.prudence-eastley")>>
+<<if $opinion != "">>
+    Prudence Eastley: {$opinion}
+<<endif>>
+<<jump Ask_PrudenceEastley_Menu>>
+===
+
+title: Ask_PrudenceEastley_More
+---
+-> Ask about something else.
+    <<jump Ask_PrudenceEastley_Menu>>
+-> That's all.
+===
+
+title: Ask_PrudenceEastley_Menu
+---
+-> Ask about the Lady. <<if topic_open("topic.prudence.lady")>>
+    <<topic_heard topic.prudence.lady>>
+    Prudence Eastley: She eats when I stand over her. So I stand over her.
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Ask about the silver plate. <<if topic_open("topic.prudence.silver-plate")>>
+    <<topic_heard topic.prudence.silver-plate>>
+    Prudence Eastley: Three pieces gone from the dresser. Nobody comes into this house but family, the dogs and the girl, and the girl's honest.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Ask about Jago. <<if topic_open("topic.prudence.jago")>>
+    <<topic_heard topic.prudence.jago>>
+    Prudence Eastley: My sister's boy. Quick hands, quick temper. He'll be a sergeant if he learns to count to ten first.
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Ask about the Diggings. <<if topic_open("topic.prudence.diggings")>>
+    <<topic_heard topic.prudence.diggings>>
+    Prudence Eastley: Three years ago that hill had sheep on it. Now it has a tavern. I know which I'd rather.
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.prudence.town-talk")>>
+    <<topic_heard topic.prudence.town-talk>>
+    Prudence Eastley: {rumour(dice(1000))}
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Who could be taking the plate? <<if topic_open("topic.prudence.silver-plate") and quest_state("quest.favour-missing-plate") == "not_started">>
+    Prudence Eastley: If I knew I'd have their ears. The girl's honest. The dogs don't eat silver. Find out for me, quietly.
+    <<quest_start quest.favour-missing-plate>>
+    <<jump Ask_PrudenceEastley_Menu>>
+-> It's accounted for. Nobody's stealing. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
+    Prudence Eastley: Accounted for. Hm. Then I'll stop counting it. There's soup in the kitchen any day you want it.
+    <<standing individual.elinor-thorne 2>>
+    <<remember person.prudence-eastley mem.prudence-eastley.missing-plate-kind>>
+    <<set_flag flag.favour-missing-plate-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-missing-plate>>
+    <<jump Ask_PrudenceEastley_Menu>>
+-> (Loudly) It's the Lady. She's selling her husband's plate. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
+    The kitchen goes quiet. Prudence Eastley sets down her knife very carefully.
+    Prudence Eastley: Out. Out of my kitchen.
+    <<standing individual.elinor-thorne -5>>
+    <<remember person.elinor-thorne mem.elinor-thorne.missing-plate-selfish>>
+    <<remember person.prudence-eastley mem.prudence-eastley.missing-plate-selfish>>
+    <<set_flag flag.favour-missing-plate-done true>>
+    <<quest_complete quest.favour-missing-plate>>
+    <<stop>>
+-> Goodbye.
+===
+
+title: Ask_AdaMoss
+---
+<<set $opinion to opinion("person.ada-moss")>>
+<<if $opinion != "">>
+    Sergeant Ada Moss: {$opinion}
+<<endif>>
+<<jump Ask_AdaMoss_Menu>>
+===
+
+title: Ask_AdaMoss_More
+---
+-> Ask about something else.
+    <<jump Ask_AdaMoss_Menu>>
+-> That's all.
+===
+
+title: Ask_AdaMoss_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.ada.blast")>>
+    <<topic_heard topic.ada.blast>>
+    Sergeant Ada Moss: I carried four of them up myself. Don't ask me which four.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about the watch. <<if topic_open("topic.ada.watch")>>
+    <<topic_heard topic.ada.watch>>
+    Sergeant Ada Moss: Four guards. Gate, market, lane, night. Pick any two and I'll tell you which two we leave empty.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about Vane and his captain. <<if topic_open("topic.ada.vane-and-his-captain")>>
+    <<topic_heard topic.ada.vane-and-his-captain>>
+    Sergeant Ada Moss: They're polite, they pay for their drinks, and I'd like them both a long way from here. None of that's a crime.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Charming men burn villages too. They just send someone else to hold the torch.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about Rook. <<if topic_open("topic.ada.rook")>>
+    <<topic_heard topic.ada.rook>>
+    Sergeant Ada Moss: He has the right to question and hold. He doesn't have the right to try anyone here. I've read the law twice this week to make sure.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about the Grey Company. <<if topic_open("topic.ada.grey-company")>>
+    <<topic_heard topic.ada.grey-company>>
+    Sergeant Ada Moss: Hale's people keep the road. I'd hire the lot of them if the Lady had the coin. She doesn't.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about pay. <<if topic_open("topic.ada.pay")>>
+    <<topic_heard topic.ada.pay>>
+    Sergeant Ada Moss: The Lady's two weeks behind. I paid my lot one week from my own purse. Don't tell her, she'd be ashamed, and she's carrying enough.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.ada.town-talk")>>
+    <<topic_heard topic.ada.town-talk>>
+    Sergeant Ada Moss: {rumour(dice(1000))}
+    <<jump Ask_AdaMoss_Menu>>
+-> I caught three children opening the miller's sluice. <<if quest_state("quest.favour-mill-sluice") == "active" and flag("flag.favour-mill-sluice-found")>>
+    Sergeant Ada Moss: Children. Saints. Fine. They'll sweep the watch-house for a week. Their mothers won't thank you.
+    <<give_copper 10>>
+    <<remember person.pip-coombs mem.pip-coombs.mill-sluice-selfish>>
+    <<remember person.lark mem.lark.mill-sluice-selfish>>
+    <<remember person.nicolas-coldwell mem.nicolas-coldwell.mill-sluice-selfish>>
+    <<set_flag flag.favour-mill-sluice-done true>>
+    <<quest_complete quest.favour-mill-sluice>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Eat one of Sybil Yeadon's pies with me. On the Rows, where people see. <<if quest_state("quest.favour-sybil-pies") == "active">>
+    Sergeant Ada Moss: On duty? ...Oh, give it here. Mutton. Saints, that's good.
+    By Wendelsday there's a queue at the Yeadons' stall.
+    <<remember person.col-beckett mem.col-beckett.sybil-pies-kind>>
+    <<remember person.sybil-yeadon mem.sybil-yeadon.sybil-pies-kind>>
+    <<set_flag flag.favour-sybil-pies-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-sybil-pies>>
+    <<jump Ask_AdaMoss_Menu>>
+-> Goodbye.
+===
+
+title: Ask_JagoBrightwell
+---
+<<set $opinion to opinion("person.jago-brightwell")>>
+<<if $opinion != "">>
+    Jago Brightwell: {$opinion}
+<<endif>>
+<<jump Ask_JagoBrightwell_Menu>>
+===
+
+title: Ask_JagoBrightwell_More
+---
+-> Ask about something else.
+    <<jump Ask_JagoBrightwell_Menu>>
+-> That's all.
+===
+
+title: Ask_JagoBrightwell_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.jago.blast")>>
+    <<topic_heard topic.jago.blast>>
+    Jago Brightwell: I was on the gate. The ground jumped. Then the dust.
+    He looks away.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_JagoBrightwell_Menu>>
+-> Ask about Old Dell. <<if topic_open("topic.jago.old-dell")>>
+    <<topic_heard topic.jago.old-dell>>
+    Jago Brightwell: Born here. My gran was born here. The Diggings came in three summers and thinks it's the town.
+    <<jump Ask_JagoBrightwell_Menu>>
+-> Ask about Col Beckett. <<if topic_open("topic.jago.col-beckett")>>
+    <<topic_heard topic.jago.col-beckett>>
+    Jago Brightwell: Moor accent. Moor friends. I'm just saying someone ought to be watching.
+    <<jump Ask_JagoBrightwell_Menu>>
+-> Ask about the dust. <<if topic_open("topic.jago.dust")>>
+    <<topic_heard topic.jago.dust>>
+    Jago Brightwell: When it came out of the mouth I ran. Away. Two steps, then I turned. Two steps. You're the only one I've told.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_JagoBrightwell_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.jago.town-talk")>>
+    <<topic_heard topic.jago.town-talk>>
+    Jago Brightwell: {rumour(dice(1000))}
+    <<jump Ask_JagoBrightwell_Menu>>
+-> (Show him Col's letter.) <<if quest_state("quest.favour-col-letter") == "active">>
+    Jago Brightwell: Let's see, then. "Are you safe? Ma is well. I'm sorry about the war." ...That's all?
+    He hands it back and doesn't look at you.
+    <<remember person.jago-brightwell mem.jago-brightwell.col-letter-ashamed>>
+    <<remember person.col-beckett mem.col-beckett.col-letter-selfish>>
+    <<set_flag flag.favour-col-letter-done true>>
+    <<quest_complete quest.favour-col-letter>>
+    <<jump Ask_JagoBrightwell_Menu>>
+-> Goodbye.
+===
+
+title: Ask_UrselGill
+---
+<<set $opinion to opinion("person.ursel-gill")>>
+<<if $opinion != "">>
+    Ursel Gill: {$opinion}
+<<endif>>
+<<jump Ask_UrselGill_Menu>>
+===
+
+title: Ask_UrselGill_More
+---
+-> Ask about something else.
+    <<jump Ask_UrselGill_Menu>>
+-> That's all.
+===
+
+title: Ask_UrselGill_Menu
+---
+-> Ask about the Grey Company. <<if topic_open("topic.ursel.grey-company")>>
+    <<topic_heard topic.ursel.grey-company>>
+    Ursel Gill: Twelve years with Hale. Left for a roof and steady pay. Got the roof.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_UrselGill_Menu>>
+-> Ask about arm-wrestling. <<if topic_open("topic.ursel.arm-wrestling")>>
+    <<topic_heard topic.ursel.arm-wrestling>>
+    Ursel Gill: Lucky Strike, any evening. I'll go easy. I won't win easy.
+    <<jump Ask_UrselGill_Menu>>
+-> Ask about being a half-orc here. <<if topic_open("topic.ursel.being-a-half-orc-here")>>
+    <<topic_heard topic.ursel.being-a-half-orc-here>>
+    Ursel Gill: People step aside. Then they see the armband and they step back. I'll take it.
+    <<jump Ask_UrselGill_Menu>>
+-> Ask about the Eastmarch. <<if topic_open("topic.ursel.eastmarch")>>
+    <<topic_heard topic.ursel.eastmarch>>
+    Ursel Gill: My sister lives in the Mattock village, on the frontier. Old soldiers' families. I send what I can. This month I couldn't.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_UrselGill_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.ursel.town-talk")>>
+    <<topic_heard topic.ursel.town-talk>>
+    Ursel Gill: {rumour(dice(1000))}
+    <<jump Ask_UrselGill_Menu>>
+-> Your spear. Redeemed. <<if quest_state("quest.favour-ursel-spear") == "active" and flag("flag.favour-ursel-spear-have")>>
+    Ursel Gill: ...That's my spear. You paid Tarrow for my spear.
+    Ursel Gill: It goes on the watch-house wall. And I owe you. Don't make it awkward.
+    <<standing faction.grey-company 3>>
+    <<remember person.ursel-gill mem.ursel-gill.ursel-spear-kind>>
+    <<set_flag flag.favour-ursel-spear-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-ursel-spear>>
+    <<jump Ask_UrselGill_Menu>>
+-> Goodbye.
+===
+
+title: Ask_ColBeckett
+---
+<<set $opinion to opinion("person.col-beckett")>>
+<<if $opinion != "">>
+    Col Beckett: {$opinion}
+<<endif>>
+<<jump Ask_ColBeckett_Menu>>
+===
+
+title: Ask_ColBeckett_More
+---
+-> Ask about something else.
+    <<jump Ask_ColBeckett_Menu>>
+-> That's all.
+===
+
+title: Ask_ColBeckett_Menu
+---
+-> Ask about Ravensmoor. <<if topic_open("topic.col.ravensmoor")>>
+    <<topic_heard topic.col.ravensmoor>>
+    Col Beckett: Scarsby. Grey stone, wind, sheep. People here say 'moor' like it's a word for 'thief'.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Charming men burn villages too. They just send someone else to hold the torch.
+    <<endif>>
+    <<jump Ask_ColBeckett_Menu>>
+-> Ask about the night of the blast. <<if topic_open("topic.col.night-of-the-blast")>>
+    <<topic_heard topic.col.night-of-the-blast>>
+    Col Beckett: Every dog in the town howled at once. Then they all stopped at once. That's the part I can't forget.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_ColBeckett_Menu>>
+-> Ask about the Yeadons. <<if topic_open("topic.col.yeadons")>>
+    <<topic_heard topic.col.yeadons>>
+    Col Beckett: Sybil makes the best pies on the Rows and nobody buys them because of how she talks. That's the whole story.
+    <<jump Ask_ColBeckett_Menu>>
+-> Ask about his brother. <<if topic_open("topic.col.his-brother")>>
+    <<topic_heard topic.col.his-brother>>
+    Col Beckett: He's in the Duke's Own. He's a soldier, that's all. I haven't written to him since the blast. I don't know what I'd say.
+    <<jump Ask_ColBeckett_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.col.town-talk")>>
+    <<topic_heard topic.col.town-talk>>
+    Col Beckett: {rumour(dice(1000))}
+    <<jump Ask_ColBeckett_Menu>>
+-> Is there anything I can do for you? <<if topic_open("topic.col.his-brother") and topic_new("topic.col.his-brother") == false and quest_state("quest.favour-col-letter") == "not_started">>
+    Col Beckett: There's a letter. To my brother. If Jago saw me hand it to Felix he'd read it out on the Rows. Would you slip it in his bag?
+    <<quest_start quest.favour-col-letter>>
+    <<jump Ask_ColBeckett_Menu>>
+-> Goodbye.
+===
+
+title: Ask_FatherTobin
+---
+<<set $opinion to opinion("person.father-tobin")>>
+<<if $opinion != "">>
+    Father Tobin: {$opinion}
+<<endif>>
+<<jump Ask_FatherTobin_Menu>>
+===
+
+title: Ask_FatherTobin_More
+---
+-> Ask about something else.
+    <<jump Ask_FatherTobin_Menu>>
+-> That's all.
+===
+
+title: Ask_FatherTobin_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.tobin.blast")>>
+    <<topic_heard topic.tobin.blast>>
+    Father Tobin: I buried seven in four days. I've done it before, for other reasons. It doesn't get lighter; you get stronger, or you don't.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about the sleepers. <<if topic_open("topic.tobin.sleepers")>>
+    <<topic_heard topic.tobin.sleepers>>
+    Father Tobin: Cold to the touch, breathing slow, not waking. I've tried everything a priest is allowed to try.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
+    <<endif>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about St. Wendel. <<if topic_open("topic.tobin.st-wendel")>>
+    <<topic_heard topic.tobin.st-wendel>>
+    Father Tobin: He went into the earth and came up again. Miners pray to him for the second part.
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about Rook. <<if topic_open("topic.tobin.rook")>>
+    <<topic_heard topic.tobin.rook>>
+    Father Tobin: He's honest. That's what frightens me about him.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about St. Corvin's rites. <<if topic_open("topic.tobin.st-corvin-s-rites")>>
+    <<topic_heard topic.tobin.st-corvin-s-rites>>
+    Father Tobin: The old rites of the dead talk about doors kept and watches kept. I always read them as poetry. I'm reading them again.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about the unwritten king. <<if topic_open("topic.tobin.unwritten-king")>>
+    <<topic_heard topic.tobin.unwritten-king>>
+    Father Tobin: A scholar's phrase. A name struck so hard nobody remembers it. The rhyme the children sing is all most folk have. I'd rather they kept it that way.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.tobin.town-talk")>>
+    <<topic_heard topic.tobin.town-talk>>
+    Father Tobin: {rumour(dice(1000))}
+    <<jump Ask_FatherTobin_Menu>>
+-> Kell has written to the Ash House. I thought you should know. <<if quest_state("quest.favour-kell-letter") == "active">>
+    Father Tobin: Has he. ...Thank you. I'll talk to him tonight. Gently. He's not wrong to want to go towards the dark. Only to go alone.
+    <<set_flag flag.kell-letter-told true>>
+    <<remember person.father-tobin mem.father-tobin.kell-letter-kind>>
+    <<set_flag flag.favour-kell-letter-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-kell-letter>>
+    <<jump Ask_FatherTobin_Menu>>
+-> Goodbye.
+===
+
+title: Ask_BrotherKell
+---
+<<set $opinion to opinion("person.brother-kell")>>
+<<if $opinion != "">>
+    Brother Kell: {$opinion}
+<<endif>>
+<<jump Ask_BrotherKell_Menu>>
+===
+
+title: Ask_BrotherKell_More
+---
+-> Ask about something else.
+    <<jump Ask_BrotherKell_Menu>>
+-> That's all.
+===
+
+title: Ask_BrotherKell_Menu
+---
+-> Ask about the infirmary. <<if topic_open("topic.kell.infirmary")>>
+    <<topic_heard topic.kell.infirmary>>
+    Brother Kell: I hold the bowl and Father holds the hand. I'm learning the bowl.
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about Rook. <<if topic_open("topic.kell.rook")>>
+    <<topic_heard topic.kell.rook>>
+    Brother Kell: He knows what he believes. Do you know what that's like? I'd like to.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about Father Tobin. <<if topic_open("topic.kell.father-tobin")>>
+    <<topic_heard topic.kell.father-tobin>>
+    Brother Kell: He's the kindest man I know. He'd hate that I said so.
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about the Ashen. <<if topic_open("topic.kell.ashen")>>
+    <<topic_heard topic.kell.ashen>>
+    Brother Kell: I've written to them. Don't tell Father. I want to be the kind of person who goes towards the dark, not away.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.kell.town-talk")>>
+    <<topic_heard topic.kell.town-talk>>
+    Brother Kell: {rumour(dice(1000))}
+    <<jump Ask_BrotherKell_Menu>>
+-> Is there something you need? <<if topic_open("topic.kell.ashen") and topic_new("topic.kell.ashen") == false and quest_state("quest.favour-kell-letter") == "not_started">>
+    Brother Kell: A letter. To the Ash House. If I give it to Felix myself, Father will hear. Would you?
+    <<quest_start quest.favour-kell-letter>>
+    <<jump Ask_BrotherKell_Menu>>
+-> (Read his letter aloud, and laugh.) <<if quest_state("quest.favour-kell-letter") == "active">>
+    Brother Kell goes red to the ears, takes the letter back and says nothing at all.
+    <<remember person.brother-kell mem.brother-kell.kell-letter-selfish>>
+    <<set_flag flag.favour-kell-letter-done true>>
+    <<quest_complete quest.favour-kell-letter>>
+    <<stop>>
+-> Goodbye.
+===
+
+title: Ask_OldHamm
+---
+<<set $opinion to opinion("person.old-hamm")>>
+<<if $opinion != "">>
+    Old Hamm: {$opinion}
+<<endif>>
+<<jump Ask_OldHamm_Menu>>
+===
+
+title: Ask_OldHamm_More
+---
+-> Ask about something else.
+    <<jump Ask_OldHamm_Menu>>
+-> That's all.
+===
+
+title: Ask_OldHamm_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.hamm.blast")>>
+    <<topic_heard topic.hamm.blast>>
+    Old Hamm: The deep gallery was singing the week before. Nobody listens to a one-handed man.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about Hobb. <<if topic_open("topic.hamm.hobb")>>
+    <<topic_heard topic.hamm.hobb>>
+    Old Hamm: My sister's boy. First silver of the rush was his; his initials are on the beam at the Strike. Now they're on the chapel door too.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about the lamp room. <<if topic_open("topic.hamm.lamp-room")>>
+    <<topic_heard topic.hamm.lamp-room>>
+    Old Hamm: Every lamp out, every lamp back. That was the rule. Nine didn't come back. Their lamps stay on the hooks till their men do.
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about his hand. <<if topic_open("topic.hamm.his-hand")>>
+    <<topic_heard topic.hamm.his-hand>>
+    Old Hamm: Old lead workings up the hill, before the silver. Roof came down in seventy-two. I got a friend out. I didn't get the other one.
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about the ring-people. <<if topic_open("topic.hamm.ring-people")>>
+    <<topic_heard topic.hamm.ring-people>>
+    Old Hamm: My granddad said they put lamps under the hills to keep the dark from walking. He said a lot of things.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.hamm.town-talk")>>
+    <<topic_heard topic.hamm.town-talk>>
+    Old Hamm: {rumour(dice(1000))}
+    <<jump Ask_OldHamm_Menu>>
+-> Is there something I can do for the nine? <<if topic_new("topic.hamm.lamp-room") == false and quest_state("quest.favour-hamm-lamps") == "not_started">>
+    Old Hamm: Their lamps are on the hooks, cold. Somebody ought to clean them and light them, one night. Bodvar has the key. He won't do it himself. He can't.
+    <<quest_start quest.favour-hamm-lamps>>
+    <<jump Ask_OldHamm_Menu>>
+-> (At night) Clean and light the nine lamps. <<if quest_state("quest.favour-hamm-lamps") == "active" and flag("flag.favour-hamm-lamps-key")>>
+    <<pass_until_hour 21>>
+    Nine lamps, nine hooks, nine names scratched on the brass. One by one they catch.
+    By morning the whole town has seen them burning by the gate.
+    Old Hamm: There. Take this. It's the lamp-room tally. Every lamp out, every lamp back. Someone should keep it.
+    <<give_item item.curio-lamp-tally>>
+    <<standing faction.deepdelve-compact 3>>
+    <<set_flag flag.favour-hamm-lamps-lit true>>
+    <<remember person.old-hamm mem.old-hamm.hamm-lamps-kind>>
+    <<set_flag flag.favour-hamm-lamps-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-hamm-lamps>>
+    <<jump Ask_OldHamm_Menu>>
+-> Goodbye.
+===
+
+title: Ask_BrunnaIronvein
+---
+<<set $opinion to opinion("person.brunna-ironvein")>>
+<<if $opinion != "">>
+    Brunna Ironvein: {$opinion}
+<<endif>>
+<<jump Ask_BrunnaIronvein_Menu>>
+===
+
+title: Ask_BrunnaIronvein_More
+---
+-> Ask about something else.
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> That's all.
+===
+
+title: Ask_BrunnaIronvein_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.brunna.blast")>>
+    <<topic_heard topic.brunna.blast>>
+    Brunna Ironvein: Powder, and nine dead. It was not gas. A Compact mine doesn't have gas.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about the Compact. <<if topic_open("topic.brunna.compact")>>
+    <<topic_heard topic.brunna.compact>>
+    Brunna Ironvein: We dig, we keep the tunnels, we keep our own law under the hill. Above it, we pay the Lady and the Crown and we keep our tempers. Mostly.
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about reopening. <<if topic_open("topic.brunna.reopening")>>
+    <<topic_heard topic.brunna.reopening>>
+    Brunna Ironvein: When I know who did this. When I know nothing else is down there. Not before.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about Penn. <<if topic_open("topic.brunna.penn")>>
+    <<topic_heard topic.brunna.penn>>
+    Brunna Ironvein: The bank's man counts things that aren't his. I've told the Lady so. I'll tell him so, soon.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about the deep gallery. <<if topic_open("topic.brunna.deep-gallery")>>
+    <<topic_heard topic.brunna.deep-gallery>>
+    Brunna Ironvein: I have dug in stone for a hundred years and I never saw stone like it. I don't want to see it again.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about Gerta. <<if topic_open("topic.brunna.gerta")>>
+    <<topic_heard topic.brunna.gerta>>
+    Brunna Ironvein: She blames me a little. She's right a little. I gave the order to dig that seam.
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.brunna.town-talk")>>
+    <<topic_heard topic.brunna.town-talk>>
+    Brunna Ironvein: {rumour(dice(1000))}
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Gerta Stone wants to go home. Could the widows' fund carry her, as the Compact's custom? <<if quest_state("quest.favour-road-home") == "active" and !flag("flag.favour-road-home-fare")>> #check:diplomacy:16 #line:ask_check_1
+    <<if check_passed()>>
+        Brunna Ironvein: The Compact's custom. Yes. That's the way to put it; she'd throw it back at me any other way. Here's the fare. Tell her it's owed.
+        <<set_flag flag.favour-road-home-fare true>>
+    <<else>>
+        Brunna Ironvein: If Gerta wants something from me she can ask me. She knows where I am.
+    <<endif>>
+    <<jump Ask_BrunnaIronvein_Menu>>
+-> Goodbye.
+===
+
+title: Ask_DurganIronvein
+---
+<<set $opinion to opinion("person.durgan-ironvein")>>
+<<if $opinion != "">>
+    Durgan Ironvein: {$opinion}
+<<endif>>
+<<jump Ask_DurganIronvein_Menu>>
+===
+
+title: Ask_DurganIronvein_More
+---
+-> Ask about something else.
+    <<jump Ask_DurganIronvein_Menu>>
+-> That's all.
+===
+
+title: Ask_DurganIronvein_Menu
+---
+-> Ask about the forge. <<if topic_open("topic.durgan.forge")>>
+    <<topic_heard topic.durgan.forge>>
+    Durgan Ironvein: Steel for anyone with coin. Better steel for anyone the Compact likes.
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about the graves. <<if topic_open("topic.durgan.graves")>>
+    <<topic_heard topic.durgan.graves>>
+    Durgan Ironvein: I made the iron lamp-hooks for the new row. Seven. I'd rather have made seven ploughshares.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about Pratt. <<if topic_open("topic.durgan.pratt")>>
+    <<topic_heard topic.durgan.pratt>>
+    Durgan Ironvein: I told him a hundred times: no powder within a stone's throw of my fire. Turns out his powder had worse places to go.
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about an apprentice. <<if topic_open("topic.durgan.an-apprentice")>>
+    <<topic_heard topic.durgan.an-apprentice>>
+    Durgan Ironvein: Know any boy who wants to learn real smithing from a dwarf? No? That's the trouble.
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.durgan.town-talk")>>
+    <<topic_heard topic.durgan.town-talk>>
+    Durgan Ironvein: {rumour(dice(1000))}
+    <<jump Ask_DurganIronvein_Menu>>
+-> Lettice Ashworth's money, for the boys' stone. All of it. <<if quest_state("quest.favour-lettice-stones") == "active">>
+    Durgan Ironvein: (counting) All there. Good. The mason owes me. Will and Tam Ashworth, in good grey stone, by spring.
+    <<standing faction.deepdelve-compact 2>>
+    <<remember person.lettice-ashworth mem.lettice-ashworth.lettice-stones-kind>>
+    <<set_flag flag.favour-lettice-stones-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-lettice-stones>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> Lettice's money. (Keep some back.) <<if quest_state("quest.favour-lettice-stones") == "active">>
+    <<give_copper 20>>
+    Durgan Ironvein: (counting) Short. Two shillings short. A grieving woman doesn't miscount her sons' wages.
+    Durgan Ironvein: The names will be cut. I'll pay the rest. And the town will know why.
+    <<standing faction.deepdelve-compact -5>>
+    <<remember person.lettice-ashworth mem.lettice-ashworth.lettice-stones-selfish>>
+    <<set_flag flag.favour-lettice-stones-done true>>
+    <<quest_complete quest.favour-lettice-stones>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> I could find you an apprentice. <<if topic_new("topic.durgan.an-apprentice") == false and quest_state("quest.favour-durgan-apprentice") == "not_started">>
+    Durgan Ironvein: Find one that'll stay past the first burn. That's the trick.
+    <<quest_start quest.favour-durgan-apprentice>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> Lark wants the place. She's quick, and she'll stay. <<if quest_state("quest.favour-durgan-apprentice") == "active" and flag("flag.favour-durgan-apprentice-lark")>> #check:diplomacy:16 #line:ask_check_2
+    <<if check_passed()>>
+        Durgan Ironvein: The message girl. Hm. Quick hands. Fine. She sleeps in the loft and she wears a coat. You'll pay less here from now on.
+        <<remember person.lark mem.lark.durgan-apprentice-kind>>
+        <<remember person.durgan-ironvein mem.durgan-ironvein.durgan-apprentice-kind>>
+        <<set_flag flag.favour-durgan-apprentice-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-durgan-apprentice>>
+    <<else>>
+        Durgan Ironvein: A girl who sleeps in hedges. I don't know.
+    <<endif>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> No human will work for a dwarf. Give it up. <<if quest_state("quest.favour-durgan-apprentice") == "active">>
+    Durgan Ironvein: That's what I thought you'd say. Everyone does.
+    <<remember person.durgan-ironvein mem.durgan-ironvein.durgan-apprentice-selfish>>
+    <<set_flag flag.favour-durgan-apprentice-done true>>
+    <<quest_complete quest.favour-durgan-apprentice>>
+    <<jump Ask_DurganIronvein_Menu>>
+-> Goodbye.
+===
+
+title: Ask_GertaStone
+---
+<<set $opinion to opinion("person.gerta-stone")>>
+<<if $opinion != "">>
+    Gerta Stone: {$opinion}
+<<endif>>
+<<jump Ask_GertaStone_Menu>>
+===
+
+title: Ask_GertaStone_More
+---
+-> Ask about something else.
+    <<jump Ask_GertaStone_Menu>>
+-> That's all.
+===
+
+title: Ask_GertaStone_Menu
+---
+-> Ask about Brannoc. <<if topic_open("topic.gerta.brannoc")>>
+    <<topic_heard topic.gerta.brannoc>>
+    Gerta Stone: Sixty years we were married. He said, 'Next year we build in stone.' Every year.
+    <<jump Ask_GertaStone_Menu>>
+-> Ask about who's to blame. <<if topic_open("topic.gerta.who-s-to-blame")>>
+    <<topic_heard topic.gerta.who-s-to-blame>>
+    Gerta Stone: The humans who brought the powder. The bankers who wanted the Lady's paper. The Duke who wanted the bankers. In that order, and all of them.
+    <<jump Ask_GertaStone_Menu>>
+-> Ask about going home. <<if topic_open("topic.gerta.going-home")>>
+    <<topic_heard topic.gerta.going-home>>
+    Gerta Stone: Anvilcrag. My sister's there. It costs what I haven't got.
+    <<jump Ask_GertaStone_Menu>>
+-> Ask about the cairn. <<if topic_open("topic.gerta.cairn")>>
+    <<topic_heard topic.gerta.cairn>>
+    Gerta Stone: Dwarves aren't buried in wood boxes. Stone over stone, and his tag on top. Don't touch it.
+    <<jump Ask_GertaStone_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.gerta.town-talk")>>
+    <<topic_heard topic.gerta.town-talk>>
+    Gerta Stone: {rumour(dice(1000))}
+    <<jump Ask_GertaStone_Menu>>
+-> Does a carter go to Anvilcrag? <<if topic_new("topic.gerta.going-home") == false and quest_state("quest.favour-road-home") == "not_started">>
+    Gerta Stone: That's what I'm asking you. I won't go begging to Brunna. Find out if a carter goes that way, if you've legs.
+    <<quest_start quest.favour-road-home>>
+    <<jump Ask_GertaStone_Menu>>
+-> The Compact pays its widows' fares. It's custom, Brunna says. <<if quest_state("quest.favour-road-home") == "active" and flag("flag.favour-road-home-fare")>>
+    Gerta Stone: Custom. Hm. Brannoc would have laughed. Very well. I'll go when the frost's on the road.
+    Gerta Stone: Take his little pick. He'd want it used, not hung on a wall.
+    <<give_item item.curio-brannoc-pick>>
+    <<standing faction.deepdelve-compact 3>>
+    <<remember person.gerta-stone mem.gerta-stone.road-home-kind>>
+    <<set_flag flag.favour-road-home-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-road-home>>
+    <<jump Ask_GertaStone_Menu>>
+-> No carter goes that way. Sorry. <<if quest_state("quest.favour-road-home") == "active" and flag("flag.favour-road-home-fare")>>
+    You keep Brunna's coin.
+    <<give_copper 50>>
+    Gerta Stone: No. Well. I've waited this long.
+    <<standing faction.deepdelve-compact -3>>
+    <<remember person.gerta-stone mem.gerta-stone.road-home-selfish>>
+    <<set_flag flag.favour-road-home-done true>>
+    <<quest_complete quest.favour-road-home>>
+    <<jump Ask_GertaStone_Menu>>
+-> Goodbye.
+===
+
+title: Ask_BodvarFlintwell
+---
+<<set $opinion to opinion("person.bodvar-flintwell")>>
+<<if $opinion != "">>
+    Bodvar Flintwell: {$opinion}
+<<endif>>
+<<jump Ask_BodvarFlintwell_Menu>>
+===
+
+title: Ask_BodvarFlintwell_More
+---
+-> Ask about something else.
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> That's all.
+===
+
+title: Ask_BodvarFlintwell_Menu
+---
+-> Ask about the shut mine. <<if topic_open("topic.bodvar.shut-mine")>>
+    <<topic_heard topic.bodvar.shut-mine>>
+    Bodvar Flintwell: We check the gate every dawn. The stone's quiet. Too quiet, some say. I say it's stone.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about Old Hamm. <<if topic_open("topic.bodvar.old-hamm")>>
+    <<topic_heard topic.bodvar.old-hamm>>
+    Bodvar Flintwell: That old fool saved my life in seventy-two and won't let me thank him. So I buy his ale and say nothing.
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about Dace. <<if topic_open("topic.bodvar.dace")>>
+    <<topic_heard topic.bodvar.dace>>
+    Bodvar Flintwell: You brought the boy up. The Compact owes you a drink. I owe you more than that.
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about the cold. <<if topic_open("topic.bodvar.cold")>>
+    <<topic_heard topic.bodvar.cold>>
+    Bodvar Flintwell: That morning I put my hand on the gallery wall and it was cold. Cold like winter iron. I sent Coombs down instead of me. Saints keep him.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.bodvar.town-talk")>>
+    <<topic_heard topic.bodvar.town-talk>>
+    Bodvar Flintwell: {rumour(dice(1000))}
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Old Hamm wants the nine lamps lit. May I have the lamp-room key? <<if quest_state("quest.favour-hamm-lamps") == "active" and !flag("flag.favour-hamm-lamps-key")>>
+    Bodvar Flintwell: ...Here. Bring it back before dawn.
+    <<set_flag flag.favour-hamm-lamps-key true>>
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Goodbye.
+===
+
+title: Ask_DaceHollin
+---
+<<set $opinion to opinion("person.dace-hollin")>>
+<<if $opinion != "">>
+    Dace Hollin: {$opinion}
+<<endif>>
+<<jump Ask_DaceHollin_Menu>>
+===
+
+title: Ask_DaceHollin_More
+---
+-> Ask about something else.
+    <<jump Ask_DaceHollin_Menu>>
+-> That's all.
+===
+
+title: Ask_DaceHollin_Menu
+---
+-> Ask about the blast. <<if topic_open("topic.dace.blast")>>
+    <<topic_heard topic.dace.blast>>
+    Dace Hollin: I don't remember the noise. I remember the dark after, and your hand.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_DaceHollin_Menu>>
+-> Ask about the cold. <<if topic_open("topic.dace.cold")>>
+    <<topic_heard topic.dace.cold>>
+    Dace Hollin: It went past me. Like a door opening in winter. I haven't been warm since.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Write that down, would you? Exactly as they said it. I'll want it later.
+    <<endif>>
+    <<jump Ask_DaceHollin_Menu>>
+-> Ask about going back down. <<if topic_open("topic.dace.going-back-down")>>
+    <<topic_heard topic.dace.going-back-down>>
+    Dace Hollin: Bodvar says I'll be ready when I'm ready. I don't think he believes it either.
+    <<jump Ask_DaceHollin_Menu>>
+-> Ask about thanks. <<if topic_open("topic.dace.thanks")>>
+    <<topic_heard topic.dace.thanks>>
+    Dace Hollin: If you ever need a pick-man, or a man to stand somewhere and not run, ask me.
+    <<jump Ask_DaceHollin_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.dace.town-talk")>>
+    <<topic_heard topic.dace.town-talk>>
+    Dace Hollin: {rumour(dice(1000))}
+    <<jump Ask_DaceHollin_Menu>>
+-> Goodbye.
+===
+
+title: Ask_RafeCotterill
+---
+<<set $opinion to opinion("person.rafe-cotterill")>>
+<<if $opinion != "">>
+    Rafe Cotterill: {$opinion}
+<<endif>>
+<<jump Ask_RafeCotterill_Menu>>
+===
+
+title: Ask_RafeCotterill_More
+---
+-> Ask about something else.
+    <<jump Ask_RafeCotterill_Menu>>
+-> That's all.
+===
+
+title: Ask_RafeCotterill_Menu
+---
+-> Ask about the shut mine. <<if topic_open("topic.rafe.shut-mine")>>
+    <<topic_heard topic.rafe.shut-mine>>
+    Rafe Cotterill: No digging, no pay. The bank still wants its money at Leaffall. Explain that one.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_RafeCotterill_Menu>>
+-> Ask about the Yeadons. <<if topic_open("topic.rafe.yeadons")>>
+    <<topic_heard topic.rafe.yeadons>>
+    Rafe Cotterill: Moor folk taking our carting. Just saying.
+    <<jump Ask_RafeCotterill_Menu>>
+-> Ask about the loan. <<if topic_open("topic.rafe.loan")>>
+    <<topic_heard topic.rafe.loan>>
+    Rafe Cotterill: Two crowns for boots and tools. Two and four back. The four's a 'gift'. Some gift.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<jump Ask_RafeCotterill_Menu>>
+-> Ask about the Lucky Strike. <<if topic_open("topic.rafe.lucky-strike")>>
+    <<topic_heard topic.rafe.lucky-strike>>
+    Rafe Cotterill: Barnaby's ale is bad and his tab is good. That's all a man needs this month.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_RafeCotterill_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.rafe.town-talk")>>
+    <<topic_heard topic.rafe.town-talk>>
+    Rafe Cotterill: {rumour(dice(1000))}
+    <<jump Ask_RafeCotterill_Menu>>
+-> The loan. Can I help? <<if topic_new("topic.rafe.loan") == false and quest_state("quest.favour-rafe-loan") == "not_started">>
+    Rafe Cotterill: Talk to Penn. A month's delay, that's all. He won't hear it from a miner.
+    <<quest_start quest.favour-rafe-loan>>
+    <<jump Ask_RafeCotterill_Menu>>
+-> Goodbye.
+===
+
+title: Ask_JennetCarrow
+---
+<<set $opinion to opinion("person.jennet-carrow")>>
+<<if $opinion != "">>
+    Jennet Carrow: {$opinion}
+<<endif>>
+<<jump Ask_JennetCarrow_Menu>>
+===
+
+title: Ask_JennetCarrow_More
+---
+-> Ask about something else.
+    <<jump Ask_JennetCarrow_Menu>>
+-> That's all.
+===
+
+title: Ask_JennetCarrow_Menu
+---
+-> Ask about her son. <<if topic_open("topic.jennet.her-son")>>
+    <<topic_heard topic.jennet.her-son>>
+    Jennet Carrow: Seventeen. Asleep and cold, and nobody can wake him. You say you can help? Then help.
+    <<jump Ask_JennetCarrow_Menu>>
+-> Ask about Hettie Larch. <<if topic_open("topic.jennet.hettie-larch")>>
+    <<topic_heard topic.jennet.hettie-larch>>
+    Jennet Carrow: There's room for one at that washing stone, and I was there first.
+    <<jump Ask_JennetCarrow_Menu>>
+-> Ask about the chapel. <<if topic_open("topic.jennet.chapel")>>
+    <<topic_heard topic.jennet.chapel>>
+    Jennet Carrow: The lay sister sits with me. She doesn't talk. That's a kindness, and she knows it.
+    <<jump Ask_JennetCarrow_Menu>>
+-> Ask about after the cure. <<if topic_open("topic.jennet.after-the-cure")>>
+    <<topic_heard topic.jennet.after-the-cure>>
+    Jennet Carrow: He woke up and asked for me. For me. Anything you need washed, ever, it's free.
+    <<jump Ask_JennetCarrow_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.jennet.town-talk")>>
+    <<topic_heard topic.jennet.town-talk>>
+    Jennet Carrow: {rumour(dice(1000))}
+    <<jump Ask_JennetCarrow_Menu>>
+-> You and Hettie Larch and the washing stone. Can I help? <<if quest_state("quest.favour-washing-stone") == "not_started">>
+    Jennet Carrow: There's room for one at that stone, and I was there first. Tell her that.
+    <<quest_start quest.favour-washing-stone>>
+    <<jump Ask_JennetCarrow_Menu>>
+-> Mornings for you, afternoons for Hettie. Agreed? <<if quest_state("quest.favour-washing-stone") == "active">> #check:diplomacy:15 #line:ask_check_3
+    <<if check_passed()>>
+        Jennet Carrow: Mornings. Fine. Fine. She can have the afternoons, when the water's cold.
+        <<remember person.jennet-carrow mem.jennet-carrow.washing-stone-kind>>
+        <<remember person.hettie-larch mem.hettie-larch.washing-stone-kind>>
+        <<set_flag flag.favour-washing-stone-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-washing-stone>>
+    <<else>>
+        Jennet Carrow: Agreed? I was there first.
+    <<endif>>
+    <<jump Ask_JennetCarrow_Menu>>
+-> Goodbye.
+===
+
+title: Ask_HesterCoombs
+---
+<<set $opinion to opinion("person.hester-coombs")>>
+<<if $opinion != "">>
+    Hester Coombs: {$opinion}
+<<endif>>
+<<jump Ask_HesterCoombs_Menu>>
+===
+
+title: Ask_HesterCoombs_More
+---
+-> Ask about something else.
+    <<jump Ask_HesterCoombs_Menu>>
+-> That's all.
+===
+
+title: Ask_HesterCoombs_Menu
+---
+-> Ask about Jory. <<if topic_open("topic.hester.jory")>>
+    <<topic_heard topic.hester.jory>>
+    Hester Coombs: He was the foreman. He'd have gone down first and come up last. He did go down first.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_HesterCoombs_Menu>>
+-> Ask about who did it. <<if topic_open("topic.hester.who-did-it")>>
+    <<topic_heard topic.hester.who-did-it>>
+    Hester Coombs: Someone lit something. Someone paid for it. I want both names. I'll be civil till I have them.
+    <<jump Ask_HesterCoombs_Menu>>
+-> Ask about Pip. <<if topic_open("topic.hester.pip")>>
+    <<topic_heard topic.hester.pip>>
+    Hester Coombs: He doesn't laugh. He collects stones. Every stone on the hill, I think.
+    <<jump Ask_HesterCoombs_Menu>>
+-> Ask about the house. <<if topic_open("topic.hester.house")>>
+    <<topic_heard topic.hester.house>>
+    Hester Coombs: It's the Compact's house. Brunna says stay as long as I like. The next foreman won't like it as long as that.
+    <<jump Ask_HesterCoombs_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.hester.town-talk")>>
+    <<topic_heard topic.hester.town-talk>>
+    Hester Coombs: {rumour(dice(1000))}
+    <<jump Ask_HesterCoombs_Menu>>
+-> Goodbye.
+===
+
+title: Ask_LetticeAshworth
+---
+<<set $opinion to opinion("person.lettice-ashworth")>>
+<<if $opinion != "">>
+    Lettice Ashworth: {$opinion}
+<<endif>>
+<<jump Ask_LetticeAshworth_Menu>>
+===
+
+title: Ask_LetticeAshworth_More
+---
+-> Ask about something else.
+    <<jump Ask_LetticeAshworth_Menu>>
+-> That's all.
+===
+
+title: Ask_LetticeAshworth_Menu
+---
+-> Ask about Will and Tam. <<if topic_open("topic.lettice.will-and-tam")>>
+    <<topic_heard topic.lettice.will-and-tam>>
+    Lettice Ashworth: Will was the careful one. Tam made him laugh in church. They went down together; that's something.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about the stones. <<if topic_open("topic.lettice.stones")>>
+    <<topic_heard topic.lettice.stones>>
+    Lettice Ashworth: Wood rots. I want their names in stone, where Old Dell can read them in a hundred years.
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about Penn's man. <<if topic_open("topic.lettice.penn-s-man")>>
+    <<topic_heard topic.lettice.penn-s-man>>
+    Lettice Ashworth: He came to ask if the cottage was pledged. I told him it was pledged to God and closed the door.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about Faith Thatcher. <<if topic_open("topic.lettice.faith-thatcher")>>
+    <<topic_heard topic.lettice.faith-thatcher>>
+    Lettice Ashworth: She brings bread. I don't eat it. She brings more.
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.lettice.town-talk")>>
+    <<topic_heard topic.lettice.town-talk>>
+    Lettice Ashworth: {rumour(dice(1000))}
+    <<jump Ask_LetticeAshworth_Menu>>
+-> I could carry the wages to Durgan for you. <<if topic_new("topic.lettice.stones") == false and quest_state("quest.favour-lettice-stones") == "not_started">>
+    Lettice Ashworth: It's all in the pillow. Every penny they brought home that last month. Don't you open it.
+    <<quest_start quest.favour-lettice-stones>>
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Goodbye.
+===
+
+title: Ask_RabGrieve
+---
+<<set $opinion to opinion("person.rab-grieve")>>
+<<if $opinion != "">>
+    Rab Grieve: {$opinion}
+<<endif>>
+<<jump Ask_RabGrieve_Menu>>
+===
+
+title: Ask_RabGrieve_More
+---
+-> Ask about something else.
+    <<jump Ask_RabGrieve_Menu>>
+-> That's all.
+===
+
+title: Ask_RabGrieve_Menu
+---
+-> Ask about Sela. <<if topic_open("topic.rab.sela")>>
+    <<topic_heard topic.rab.sela>>
+    Rab Grieve: Best hewer on the shift. Better than me at everything but driving a cart.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<jump Ask_RabGrieve_Menu>>
+-> Ask about Nan. <<if topic_open("topic.rab.nan")>>
+    <<topic_heard topic.rab.nan>>
+    Rab Grieve: My girl's with her aunt in Merrow. She writes. I can't read it. Felix reads it to me.
+    <<jump Ask_RabGrieve_Menu>>
+-> Ask about cards. <<if topic_open("topic.rab.cards")>>
+    <<topic_heard topic.rab.cards>>
+    Rab Grieve: Humphrey plays fair till you're winning. Then he plays the fiddle.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_RabGrieve_Menu>>
+-> Ask about drink. <<if topic_open("topic.rab.drink")>>
+    <<topic_heard topic.rab.drink>>
+    Rab Grieve: I'm not drunk. I'm grieving at speed.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_RabGrieve_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.rab.town-talk")>>
+    <<topic_heard topic.rab.town-talk>>
+    Rab Grieve: {rumour(dice(1000))}
+    <<jump Ask_RabGrieve_Menu>>
+-> Want me to read Nan's letter? <<if topic_new("topic.rab.nan") == false and quest_state("quest.favour-rab-letter") == "not_started">>
+    <<quest_start quest.favour-rab-letter>>
+    He unfolds it as if it might break. The hand is round and careful.
+    "Aunt says I may come home when you are well. Are you well? I have learned to make butter."
+    Rab Grieve: Am I well. Ha. Write back. Tell her... tell her what I say.
+    -> Write what he says, and that he's well, and make it good. #check:society:15 #line:ask_check_4
+        <<if check_passed()>>
+            It comes out clean and kind, every word his.
+        <<else>>
+            The letters wander a little, but every word is his.
+        <<endif>>
+        Rab Grieve: Well. If I've told her I'm well I'd best be well. No ale this week. You'll see.
+        <<set_flag flag.nan-home true>>
+        <<remember person.rab-grieve mem.rab-grieve.rab-letter-kind>>
+        <<set_flag flag.favour-rab-letter-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-rab-letter>>
+    -> Write it, for a shilling.
+        <<give_copper 10>>
+        Rab Grieve: A shilling. Course it is.
+        <<remember person.rab-grieve mem.rab-grieve.rab-letter-selfish>>
+        <<set_flag flag.favour-rab-letter-done true>>
+        <<quest_complete quest.favour-rab-letter>>
+    <<stop>>
+-> Goodbye.
+===
+
+title: Ask_BarnabyCrook
+---
+<<set $opinion to opinion("person.barnaby-crook")>>
+<<if $opinion != "">>
+    Barnaby Crook: {$opinion}
+<<endif>>
+<<jump Ask_BarnabyCrook_Menu>>
+===
+
+title: Ask_BarnabyCrook_More
+---
+-> Ask about something else.
+    <<jump Ask_BarnabyCrook_Menu>>
+-> That's all.
+===
+
+title: Ask_BarnabyCrook_Menu
+---
+-> Ask about the Strike. <<if topic_open("topic.barnaby.strike")>>
+    <<topic_heard topic.barnaby.strike>>
+    Barnaby Crook: Stew, beds, ale and fiddle. Rules on the board. Rule four's the one that matters.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Ask about the town. <<if topic_open("topic.barnaby.town")>>
+    <<topic_heard topic.barnaby.town>>
+    Barnaby Crook: Ask me anything. Everything said in this town gets said in my house by midnight.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: If she knows the back ways, she knows mine. Wave nicely.
+    <<endif>>
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Ask about tabs. <<if topic_open("topic.barnaby.tabs")>>
+    <<topic_heard topic.barnaby.tabs>>
+    Barnaby Crook: I've got half the Diggings in my book. When the mine opens, I'm rich. If it doesn't, I'm a very well-liked man.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Ask about the raven men. <<if topic_open("topic.barnaby.raven-men")>>
+    <<topic_heard topic.barnaby.raven-men>>
+    Barnaby Crook: Sir Garrick tips well and talks less. His captain doesn't tip at all. Make of it what you like.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Charming men burn villages too. They just send someone else to hold the torch.
+    <<endif>>
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Ask about rumours. <<if topic_open("topic.barnaby.rumours")>>
+    <<topic_heard topic.barnaby.rumours>>
+    Barnaby Crook: {rumour(dice(1000))}
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Put one of Sybil Yeadon's pies on your counter, and eat it in front of everyone. <<if quest_state("quest.favour-sybil-pies") == "active">>
+    Barnaby Crook: In front of everyone. Ha! Go on, then. ...Mm. That's better than Dewberry's. Don't tell her.
+    By Wendelsday there's a queue at the Yeadons' stall.
+    <<remember person.col-beckett mem.col-beckett.sybil-pies-kind>>
+    <<remember person.sybil-yeadon mem.sybil-yeadon.sybil-pies-kind>>
+    <<set_flag flag.favour-sybil-pies-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-sybil-pies>>
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Your fiddler. Who is he? <<if quest_state("quest.favour-gorse-face") == "active">>
+    Barnaby Crook: He plays well and he's paid for. That's all I ask of a fiddler.
+    <<jump Ask_BarnabyCrook_Menu>>
+-> Goodbye.
+===
+
+title: Ask_HumphreyRaine
+---
+<<set $opinion to opinion("person.humphrey-raine")>>
+<<if $opinion != "">>
+    Humphrey Raine: {$opinion}
+<<endif>>
+<<jump Ask_HumphreyRaine_Menu>>
+===
+
+title: Ask_HumphreyRaine_More
+---
+-> Ask about something else.
+    <<jump Ask_HumphreyRaine_Menu>>
+-> That's all.
+===
+
+title: Ask_HumphreyRaine_Menu
+---
+-> Ask about music. <<if topic_open("topic.humphrey.music")>>
+    <<topic_heard topic.humphrey.music>>
+    Humphrey Raine: Requests are a penny. Silence is two.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Ask about cards. <<if topic_open("topic.humphrey.cards")>>
+    <<topic_heard topic.humphrey.cards>>
+    Humphrey Raine: I never cheat. I just remember better than other people.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Rule four. Never ask what rule four is. Just follow it.
+    <<endif>>
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Ask about where he's from. <<if topic_open("topic.humphrey.where-he-s-from")>>
+    <<topic_heard topic.humphrey.where-he-s-from>>
+    Humphrey Raine: Here and there. Mostly there.
+    He changes the subject.
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Ask about the Second Foot. <<if topic_open("topic.humphrey.second-foot")>>
+    <<topic_heard topic.humphrey.second-foot>>
+    Humphrey Raine: Drummer. Turned off with three quarters owed, like the rest. I play for my supper now. Sounds nicer.
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.humphrey.town-talk")>>
+    <<topic_heard topic.humphrey.town-talk>>
+    Humphrey Raine: {rumour(dice(1000))}
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Sergeant Gorse thinks he knows you. <<if quest_state("quest.favour-gorse-face") == "active" and topic_new("topic.humphrey.second-foot") == false>>
+    Humphrey Raine: Does he. Then he knows I was a drummer, and he knows which side. Tell him or don't. I'll play either way.
+    <<set_flag flag.favour-gorse-face-known true>>
+    <<jump Ask_HumphreyRaine_Menu>>
+-> Goodbye.
+===
+
+title: Ask_NellHesketh
+---
+<<set $opinion to opinion("person.nell-hesketh")>>
+<<if $opinion != "">>
+    Nell Hesketh: {$opinion}
+<<endif>>
+<<jump Ask_NellHesketh_Menu>>
+===
+
+title: Ask_NellHesketh_More
+---
+-> Ask about something else.
+    <<jump Ask_NellHesketh_Menu>>
+-> That's all.
+===
+
+title: Ask_NellHesketh_Menu
+---
+-> Ask about the shop. <<if topic_open("topic.nell.shop")>>
+    <<topic_heard topic.nell.shop>>
+    Nell Hesketh: Rope, lamps, gloves, everything you need and two things you don't.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<jump Ask_NellHesketh_Menu>>
+-> Ask about prices. <<if topic_open("topic.nell.prices")>>
+    <<topic_heard topic.nell.prices>>
+    Nell Hesketh: Bread's gone from one penny to two since the mine shut. Flour comes up from Merrow and the carters want paying.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<jump Ask_NellHesketh_Menu>>
+-> Ask about Barnaby. <<if topic_open("topic.nell.barnaby")>>
+    <<topic_heard topic.nell.barnaby>>
+    Nell Hesketh: Thirty years of friendship, and he still owes me for candles.
+    <<jump Ask_NellHesketh_Menu>>
+-> Ask about Penn. <<if topic_open("topic.nell.penn")>>
+    <<topic_heard topic.nell.penn>>
+    Nell Hesketh: I owe the bank for my stock. So does everyone. That's how banks make towns.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_NellHesketh_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.nell.town-talk")>>
+    <<topic_heard topic.nell.town-talk>>
+    Nell Hesketh: {rumour(dice(1000))}
+    <<jump Ask_NellHesketh_Menu>>
+-> A warm coat, child's size. (1 sp) <<if quest_state("quest.favour-lark-coat") == "active" and !flag("flag.favour-lark-coat-have") and copper() >= 10>>
+    <<pay_copper 10>>
+    Nell Hesketh: Good wool, that. For Lark? Don't tell her I said so, but about time.
+    <<set_flag flag.favour-lark-coat-have true>>
+    <<jump Ask_NellHesketh_Menu>>
+-> Goodbye.
+===
+
+title: Ask_LudoBrack
+---
+<<set $opinion to opinion("person.ludo-brack")>>
+<<if $opinion != "">>
+    Master Ludo Brack: {$opinion}
+<<endif>>
+<<jump Ask_LudoBrack_Menu>>
+===
+
+title: Ask_LudoBrack_More
+---
+-> Ask about something else.
+    <<jump Ask_LudoBrack_Menu>>
+-> That's all.
+===
+
+title: Ask_LudoBrack_Menu
+---
+-> Ask about the silver. <<if topic_open("topic.brack.silver")>>
+    <<topic_heard topic.brack.silver>>
+    Master Ludo Brack: It's a good vein. A very good vein. I shouldn't say how good.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_LudoBrack_Menu>>
+-> Ask about the scales. <<if topic_open("topic.brack.scales")>>
+    <<topic_heard topic.brack.scales>>
+    Master Ludo Brack: St. Isolde watches my scales. And Edda Orefast, every Wendelsday.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
+    <<endif>>
+    <<jump Ask_LudoBrack_Menu>>
+-> Ask about Penn. <<if topic_open("topic.brack.penn")>>
+    <<topic_heard topic.brack.penn>>
+    Master Ludo Brack: Somebody's buying up her debts. Cheap. I shouldn't have told you that.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_LudoBrack_Menu>>
+-> Ask about the shares. <<if topic_open("topic.brack.shares")>>
+    <<topic_heard topic.brack.shares>>
+    Master Ludo Brack: One for the Crown, four for the Compact, five for the Lady. The Church says one for them. The Lady says 'on grain'. I just weigh.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: Money is a spell most people cast badly.
+    <<endif>>
+    <<jump Ask_LudoBrack_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.brack.town-talk")>>
+    <<topic_heard topic.brack.town-talk>>
+    Master Ludo Brack: {rumour(dice(1000))}
+    <<jump Ask_LudoBrack_Menu>>
+-> You look like a man who can't leave his shop. <<if quest_state("quest.favour-brack-weights") == "not_started">>
+    Ludo Brack: Edda checks my weights every Wendelsday. I can't leave, not with certain people counting things. Would you carry them? Honestly, I mean.
+    <<quest_start quest.favour-brack-weights>>
+    <<jump Ask_LudoBrack_Menu>>
+-> Goodbye.
+===
+
+title: Ask_Fennick
+---
+<<set $opinion to opinion("person.fennick")>>
+<<if $opinion != "">>
+    Fennick: {$opinion}
+<<endif>>
+<<jump Ask_Fennick_Menu>>
+===
+
+title: Ask_Fennick_More
+---
+-> Ask about something else.
+    <<jump Ask_Fennick_Menu>>
+-> That's all.
+===
+
+title: Ask_Fennick_Menu
+---
+-> Ask about alchemy. <<if topic_open("topic.fennick.alchemy")>>
+    <<topic_heard topic.fennick.alchemy>>
+    Fennick: Elixirs, bombs, mutagens, honest prices, no refunds.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
+    <<endif>>
+    <<jump Ask_Fennick_Menu>>
+-> Ask about Fenwick Tully. <<if topic_open("topic.fennick.fenwick-tully")>>
+    <<topic_heard topic.fennick.fenwick-tully>>
+    Fennick: Fen-NICK. Alchemist. Not a charm-seller. People confuse us twice a day. I've started charging for it.
+    <<jump Ask_Fennick_Menu>>
+-> Ask about Pratt. <<if topic_open("topic.fennick.pratt")>>
+    <<topic_heard topic.fennick.pratt>>
+    Fennick: Pratt sells powder by licence. Mostly.
+    <<jump Ask_Fennick_Menu>>
+-> Ask about the Ashen. <<if topic_open("topic.fennick.ashen")>>
+    <<topic_heard topic.fennick.ashen>>
+    Fennick: He asked what a bomb was for. I said 'rats'. He wrote it down.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_Fennick_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.fennick.town-talk")>>
+    <<topic_heard topic.fennick.town-talk>>
+    Fennick: {rumour(dice(1000))}
+    <<jump Ask_Fennick_Menu>>
+-> Goodbye.
+===
+
+title: Ask_HettieLarch
+---
+<<set $opinion to opinion("person.hettie-larch")>>
+<<if $opinion != "">>
+    Hettie Larch: {$opinion}
+<<endif>>
+<<jump Ask_HettieLarch_Menu>>
+===
+
+title: Ask_HettieLarch_More
+---
+-> Ask about something else.
+    <<jump Ask_HettieLarch_Menu>>
+-> That's all.
+===
+
+title: Ask_HettieLarch_Menu
+---
+-> Ask about gossip. <<if topic_open("topic.hettie.gossip")>>
+    <<topic_heard topic.hettie.gossip>>
+    Hettie Larch: A penny a story. Two for a true one.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: If she knows the back ways, she knows mine. Wave nicely.
+    <<endif>>
+    <<jump Ask_HettieLarch_Menu>>
+-> Ask about Sir Garrick. <<if topic_open("topic.hettie.sir-garrick")>>
+    <<topic_heard topic.hettie.sir-garrick>>
+    Hettie Larch: Clean linen, lace on the cuffs. Washes the cuffs twice. A man who washes his cuffs twice has been somewhere.
+    <<jump Ask_HettieLarch_Menu>>
+-> Ask about Jennet Carrow. <<if topic_open("topic.hettie.jennet-carrow")>>
+    <<topic_heard topic.hettie.jennet-carrow>>
+    Hettie Larch: She can have the washing stone when she can lift a sheet that wet.
+    <<jump Ask_HettieLarch_Menu>>
+-> Ask about the town. <<if topic_open("topic.hettie.town")>>
+    <<topic_heard topic.hettie.town>>
+    Hettie Larch: Everything that happens here comes through my tubs in the end. Mud, wine, ink, blood. I don't ask.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: If she knows the back ways, she knows mine. Wave nicely.
+    <<endif>>
+    <<jump Ask_HettieLarch_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.hettie.town-talk")>>
+    <<topic_heard topic.hettie.town-talk>>
+    Hettie Larch: {rumour(dice(1000))}
+    <<jump Ask_HettieLarch_Menu>>
+-> You and Jennet Carrow and the washing stone. Can I help? <<if quest_state("quest.favour-washing-stone") == "not_started">>
+    Hettie Larch: You can tell her it's mine. Or find another stone that isn't a heap of silt. Either.
+    <<quest_start quest.favour-washing-stone>>
+    <<jump Ask_HettieLarch_Menu>>
+-> There's a second flat stone upstream. I'll dig it out of the silt. <<if quest_state("quest.favour-washing-stone") == "active">> #check:athletics:15 #line:ask_check_5
+    <<if check_passed()>>
+        You haul the stone clear and rinse it. Two stones now, side by side. Both women wash. Both grumble.
+        <<remember person.jennet-carrow mem.jennet-carrow.washing-stone-kind>>
+        <<remember person.hettie-larch mem.hettie-larch.washing-stone-kind>>
+        <<set_flag flag.favour-washing-stone-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-washing-stone>>
+    <<else>>
+        The silt sucks at your boots and the stone won't shift. Not today.
+    <<endif>>
+    <<jump Ask_HettieLarch_Menu>>
+-> A penny and I'll say the stone's yours. <<if quest_state("quest.favour-washing-stone") == "active">>
+    <<give_copper 1>>
+    Hettie Larch: A penny well spent. Off you go and tell her.
+    <<remember person.jennet-carrow mem.jennet-carrow.washing-stone-selfish>>
+    <<remember person.hettie-larch mem.hettie-larch.washing-stone-selfish>>
+    <<set_flag flag.favour-washing-stone-done true>>
+    <<quest_complete quest.favour-washing-stone>>
+    <<jump Ask_HettieLarch_Menu>>
+-> Goodbye.
+===
+
+title: Ask_SybilYeadon
+---
+<<set $opinion to opinion("person.sybil-yeadon")>>
+<<if $opinion != "">>
+    Sybil Yeadon: {$opinion}
+<<endif>>
+<<jump Ask_SybilYeadon_Menu>>
+===
+
+title: Ask_SybilYeadon_More
+---
+-> Ask about something else.
+    <<jump Ask_SybilYeadon_Menu>>
+-> That's all.
+===
+
+title: Ask_SybilYeadon_Menu
+---
+-> Ask about the market. <<if topic_open("topic.sybil.market")>>
+    <<topic_heard topic.sybil.market>>
+    Sybil Yeadon: Turnips, leeks, apples, mutton pies. The pies are the best on the Rows and nobody buys them because I'm from the moor.
+    <<jump Ask_SybilYeadon_Menu>>
+-> Ask about Ravensmoor. <<if topic_open("topic.sybil.ravensmoor")>>
+    <<topic_heard topic.sybil.ravensmoor>>
+    Sybil Yeadon: Wethercote. Sheep, rain, the chapel of St. Gerard. We came for work. We're still waiting for the work.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Charming men burn villages too. They just send someone else to hold the torch.
+    <<endif>>
+    <<jump Ask_SybilYeadon_Menu>>
+-> Ask about the blast. <<if topic_open("topic.sybil.blast")>>
+    <<topic_heard topic.sybil.blast>>
+    Sybil Yeadon: Folk look at me now like I lit it. I sell pies.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_SybilYeadon_Menu>>
+-> Ask about Col Beckett. <<if topic_open("topic.sybil.col-beckett")>>
+    <<topic_heard topic.sybil.col-beckett>>
+    Sybil Yeadon: A good lad. He eats our pies and pays for them. That makes him a hero in this town.
+    <<jump Ask_SybilYeadon_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.sybil.town-talk")>>
+    <<topic_heard topic.sybil.town-talk>>
+    Sybil Yeadon: {rumour(dice(1000))}
+    <<jump Ask_SybilYeadon_Menu>>
+-> Your pies smell good. Why is nobody buying? <<if quest_state("quest.favour-sybil-pies") == "not_started">>
+    Sybil Yeadon: Because I'm from the moor, and the moor blew up their mine. Apparently. Somebody they trust would have to be seen eating one.
+    <<quest_start quest.favour-sybil-pies>>
+    <<jump Ask_SybilYeadon_Menu>>
+-> (Loudly) I've heard those pies make people sick. <<if quest_state("quest.favour-sybil-pies") == "active">>
+    Heads turn along the Rows. Sybil Yeadon goes very still.
+    <<remember person.col-beckett mem.col-beckett.sybil-pies-selfish>>
+    <<remember person.sybil-yeadon mem.sybil-yeadon.sybil-pies-selfish>>
+    <<set_flag flag.favour-sybil-pies-done true>>
+    <<quest_complete quest.favour-sybil-pies>>
+    <<stop>>
+-> Goodbye.
+===
+
+title: Ask_Lark
+---
+<<set $opinion to opinion("person.lark")>>
+<<if $opinion != "">>
+    Lark: {$opinion}
+<<endif>>
+<<jump Ask_Lark_Menu>>
+===
+
+title: Ask_Lark_More
+---
+-> Ask about something else.
+    <<jump Ask_Lark_Menu>>
+-> That's all.
+===
+
+title: Ask_Lark_Menu
+---
+-> Ask about errands. <<if topic_open("topic.lark.errands")>>
+    <<topic_heard topic.lark.errands>>
+    Lark: A penny a message. Two if it's up the hill. Three if it's to the camp and it's raining.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: If she knows the back ways, she knows mine. Wave nicely.
+    <<endif>>
+    <<jump Ask_Lark_Menu>>
+-> Ask about the town. <<if topic_open("topic.lark.town")>>
+    <<topic_heard topic.lark.town>>
+    Lark: I know every back way in the Diggings. Every one. Want to know how many? A penny.
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: If she knows the back ways, she knows mine. Wave nicely.
+    <<endif>>
+    <<jump Ask_Lark_Menu>>
+-> Ask about the night of the blast. <<if topic_open("topic.lark.night-of-the-blast")>>
+    <<topic_heard topic.lark.night-of-the-blast>>
+    Lark: All the dogs. Then something cold went down the lane, and it wasn't anyone.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Nine. Say their names when you can. It's all we've got to give them.
+    <<endif>>
+    <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
+        Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
+    <<endif>>
+    <<jump Ask_Lark_Menu>>
+-> Ask about her den. <<if topic_open("topic.lark.her-den")>>
+    <<topic_heard topic.lark.her-den>>
+    Lark: I've got a place. In the wood. Nobody knows. You can see it if you swear on the Shield.
+    <<jump Ask_Lark_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.lark.town-talk")>>
+    <<topic_heard topic.lark.town-talk>>
+    Lark: {rumour(dice(1000))}
+    <<jump Ask_Lark_Menu>>
+-> Durgan Ironvein needs an apprentice. <<if quest_state("quest.favour-durgan-apprentice") == "active" and !flag("flag.favour-durgan-apprentice-lark")>>
+    Lark: No. ...How much does he pay?
+    Lark: And a bed? Does a bed come with it?
+    <<set_flag flag.favour-durgan-apprentice-lark true>>
+    <<jump Ask_Lark_Menu>>
+-> Here. It's a coat. Put it on. <<if quest_state("quest.favour-lark-coat") == "active" and flag("flag.favour-lark-coat-have")>>
+    Lark: I'm not cold. ...It's got pockets. It's got four pockets.
+    Lark: Messages are free for you now. Don't tell anyone. And... come and see my place, in the wood. You can't tell anyone that either.
+    <<set_flag flag.found-lark-den true>>
+    <<remember person.lark mem.lark.lark-coat-kind>>
+    <<set_flag flag.favour-lark-coat-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-lark-coat>>
+    <<jump Ask_Lark_Menu>>
+-> Goodbye.
+===
+
+title: Ask_AgnaPike
+---
+<<set $opinion to opinion("person.agna-pike")>>
+<<if $opinion != "">>
+    Goodwife Agna Pike: {$opinion}
+<<endif>>
+<<jump Ask_AgnaPike_Menu>>
+===
+
+title: Ask_AgnaPike_More
+---
+-> Ask about something else.
+    <<jump Ask_AgnaPike_Menu>>
+-> That's all.
+===
+
+title: Ask_AgnaPike_Menu
+---
+-> Ask about remedies. <<if topic_open("topic.pike.remedies")>>
+    <<topic_heard topic.pike.remedies>>
+    Goodwife Agna Pike: Willow for pain, feverfew for the head, honey for most things. Bring me what grows and I'll tell you what it's for.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
+    <<endif>>
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about the sleepers. <<if topic_open("topic.pike.sleepers")>>
+    <<topic_heard topic.pike.sleepers>>
+    Goodwife Agna Pike: The old folk of the woods know a cold sleep when they see one. That's all I'll say inside these walls.
+    <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
+        Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
+    <<endif>>
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about the Ashen. <<if topic_open("topic.pike.ashen")>>
+    <<topic_heard topic.pike.ashen>>
+    Goodwife Agna Pike: The inquisitor has been to look at my herbs. He found herbs.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
+    <<endif>>
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about Elsa Reed. <<if topic_open("topic.pike.elsa-reed")>>
+    <<topic_heard topic.pike.elsa-reed>>
+    Goodwife Agna Pike: If I knew where a frightened old woman was, would I tell a stranger?
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about elves. <<if topic_open("topic.pike.elves")>>
+    <<topic_heard topic.pike.elves>>
+    Goodwife Agna Pike: I came out of the deep woods a long time ago. The woods haven't forgiven me and the town hasn't noticed.
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.pike.town-talk")>>
+    <<topic_heard topic.pike.town-talk>>
+    Goodwife Agna Pike: {rumour(dice(1000))}
+    <<jump Ask_AgnaPike_Menu>>
+-> Goodbye.
+===
+
+title: Ask_WillThatcher
+---
+<<set $opinion to opinion("person.will-thatcher")>>
+<<if $opinion != "">>
+    Will Thatcher: {$opinion}
+<<endif>>
+<<jump Ask_WillThatcher_Menu>>
+===
+
+title: Ask_WillThatcher_More
+---
+-> Ask about something else.
+    <<jump Ask_WillThatcher_Menu>>
+-> That's all.
+===
+
+title: Ask_WillThatcher_Menu
+---
+-> Ask about the tithe barn. <<if topic_open("topic.will.tithe-barn")>>
+    <<topic_heard topic.will.tithe-barn>>
+    Will Thatcher: Our grandfathers built it. The Bishop says a paper from 604 makes it his. I say paper burns.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about the grey water. <<if topic_open("topic.will.grey-water")>>
+    <<topic_heard topic.will.grey-water>>
+    Will Thatcher: The bottom field floods grey every wet week. The barley comes up tasting of tin.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about the Diggings. <<if topic_open("topic.will.diggings")>>
+    <<topic_heard topic.will.diggings>>
+    Will Thatcher: They pay well for butter. They pay well for everything. Then they leave.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about Brother Osgood. <<if topic_open("topic.will.brother-osgood")>>
+    <<topic_heard topic.will.brother-osgood>>
+    Will Thatcher: Counts my sheaves like they're his. Smiles while he does it.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.will.town-talk")>>
+    <<topic_heard topic.will.town-talk>>
+    Will Thatcher: {rumour(dice(1000))}
+    <<jump Ask_WillThatcher_Menu>>
+-> Goodbye.
+===
+
+title: Ask_NicolasColdwell
+---
+<<set $opinion to opinion("person.nicolas-coldwell")>>
+<<if $opinion != "">>
+    Nicolas Coldwell: {$opinion}
+<<endif>>
+<<jump Ask_NicolasColdwell_Menu>>
+===
+
+title: Ask_NicolasColdwell_More
+---
+-> Ask about something else.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> That's all.
+===
+
+title: Ask_NicolasColdwell_Menu
+---
+-> Ask about the mill. <<if topic_open("topic.nicolas.mill")>>
+    <<topic_heard topic.nicolas.mill>>
+    Nicolas Coldwell: Grit in the race, grit in the stones, grit in the flour. Silver's made everyone rich but the miller.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about the tithe. <<if topic_open("topic.nicolas.tithe")>>
+    <<topic_heard topic.nicolas.tithe>>
+    Nicolas Coldwell: The Church takes a toll off every sack. I pay it. I don't have to like it.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about the old days. <<if topic_open("topic.nicolas.old-days")>>
+    <<topic_heard topic.nicolas.old-days>>
+    Nicolas Coldwell: Sixty geese on that green, and a fiddler on Mara's Wells. Now there's three fiddlers and no geese.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about the price of bread. <<if topic_open("topic.nicolas.price-of-bread")>>
+    <<topic_heard topic.nicolas.price-of-bread>>
+    Nicolas Coldwell: I mill what I'm brought. If the carts don't come up from Merrow, nobody eats. That's the whole of economics.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.nicolas.town-talk")>>
+    <<topic_heard topic.nicolas.town-talk>>
+    Nicolas Coldwell: {rumour(dice(1000))}
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Anything wrong at the mill? <<if quest_state("quest.favour-mill-sluice") == "not_started">>
+    Nicolas Coldwell: Someone opens my sluice at night. Every morning the race is dry and the wheel's sulking. Catch them for me.
+    <<quest_start quest.favour-mill-sluice>>
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Keep watch on the race tonight. <<if quest_state("quest.favour-mill-sluice") == "active" and !flag("flag.favour-mill-sluice-found")>> #check:perception:15 #line:ask_check_6
+    <<pass_until_hour 23>>
+    <<if check_passed()>>
+        Near midnight, three small shapes at the sluice. Pip Coombs, Poppy Hayward and Lark, floating bark boats down the empty race.
+        <<set_flag flag.favour-mill-sluice-found true>>
+    <<else>>
+        You doze against the wall. In the morning the race is dry again.
+    <<endif>>
+    <<jump Ask_NicolasColdwell_Menu>>
+-> A fox, I think. It won't trouble you again. (You sent the children home.) <<if quest_state("quest.favour-mill-sluice") == "active" and flag("flag.favour-mill-sluice-found")>>
+    Nicolas Coldwell: A fox that works a sluice. Well, I've seen stranger. Have a measure of flour.
+    <<give_copper 10>>
+    <<remember person.pip-coombs mem.pip-coombs.mill-sluice-kind>>
+    <<remember person.lark mem.lark.mill-sluice-kind>>
+    <<remember person.nicolas-coldwell mem.nicolas-coldwell.mill-sluice-kind>>
+    <<set_flag flag.favour-mill-sluice-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-mill-sluice>>
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Goodbye.
+===
+
+title: Ask_BessThatcher
+---
+<<set $opinion to opinion("person.bess-thatcher")>>
+<<if $opinion != "">>
+    Bess Thatcher: {$opinion}
+<<endif>>
+<<jump Ask_BessThatcher_Menu>>
+===
+
+title: Ask_BessThatcher_More
+---
+-> Ask about something else.
+    <<jump Ask_BessThatcher_Menu>>
+-> That's all.
+===
+
+title: Ask_BessThatcher_Menu
+---
+-> Ask about yourself. <<if topic_open("topic.bess-thatcher.yourself")>>
+    <<topic_heard topic.bess-thatcher.yourself>>
+    Bess Thatcher: I'm five. I'm nearly six. Ned says I'm not but I am.
+    <<jump Ask_BessThatcher_Menu>>
+-> Ask about Ned. <<if topic_open("topic.bess-thatcher.ned")>>
+    <<topic_heard topic.bess-thatcher.ned>>
+    Bess Thatcher: Ned's got a frog. He won't let me hold it.
+    <<jump Ask_BessThatcher_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.bess-thatcher.town-talk")>>
+    <<topic_heard topic.bess-thatcher.town-talk>>
+    Bess Thatcher: {rumour(dice(1000))}
+    <<jump Ask_BessThatcher_Menu>>
+-> Goodbye.
+===
+
+title: Ask_DewberryGoodbody
+---
+<<set $opinion to opinion("person.dewberry-goodbody")>>
+<<if $opinion != "">>
+    Dewberry Goodbody: {$opinion}
+<<endif>>
+<<jump Ask_DewberryGoodbody_Menu>>
+===
+
+title: Ask_DewberryGoodbody_More
+---
+-> Ask about something else.
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> That's all.
+===
+
+title: Ask_DewberryGoodbody_Menu
+---
+-> Ask about the kitchen. <<if topic_open("topic.dewberry-goodbody.kitchen")>>
+    <<topic_heard topic.dewberry-goodbody.kitchen>>
+    Dewberry Goodbody: Stew on, bread up, and Barnaby's thumb out of my pot. That's a good day.
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Ask about Lark. <<if topic_open("topic.dewberry-goodbody.lark")>>
+    <<topic_heard topic.dewberry-goodbody.lark>>
+    Dewberry Goodbody: Lark gets the scraps. Don't call them scraps in front of her; she calls them her wages.
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.dewberry-goodbody.town-talk")>>
+    <<topic_heard topic.dewberry-goodbody.town-talk>>
+    Dewberry Goodbody: {rumour(dice(1000))}
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Anything you need for the kitchen? <<if quest_state("quest.favour-dewberry-trout") == "not_started">>
+    Dewberry Goodbody: Trout. Three good ones. From above the mine, mind; what comes out of the grey water tastes of pennies.
+    <<quest_start quest.favour-dewberry-trout>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Go and fish the clean water above the mine. <<if quest_state("quest.favour-dewberry-trout") == "active" and !flag("flag.favour-dewberry-trout-caught")>> #check:survival:15 #line:ask_check_7
+    <<pass_time 60>>
+    <<if check_passed()>>
+        An hour on the bank above the workings, and three speckled trout in the creel.
+        <<set_flag flag.favour-dewberry-trout-caught true>>
+    <<else>>
+        An hour on the bank, and the trout keep to the deep water.
+    <<endif>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Fish the grey water below the mine instead. It's closer. <<if quest_state("quest.favour-dewberry-trout") == "active" and !flag("flag.favour-dewberry-trout-caught")>>
+    <<pass_time 30>>
+    Three dull fish from the grey stretch, quick and easy.
+    <<set_flag flag.favour-dewberry-trout-caught true>>
+    <<set_flag flag.favour-dewberry-trout-grey true>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Three trout for the pot. <<if quest_state("quest.favour-dewberry-trout") == "active" and flag("flag.favour-dewberry-trout-caught") and !flag("flag.favour-dewberry-trout-grey")>>
+    Dewberry Goodbody: Lovely. Look at the speckle on them. Trout's on the board tonight, and you eat free all week.
+    <<remember person.dewberry-goodbody mem.dewberry-goodbody.dewberry-trout-kind>>
+    <<set_flag flag.favour-dewberry-trout-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-dewberry-trout>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Three trout for the pot. (From the grey water.) <<if quest_state("quest.favour-dewberry-trout") == "active" and flag("flag.favour-dewberry-trout-grey")>>
+    Dewberry Goodbody: Lovely, lovely. Into the pan.
+    By the next morning half the Strike's customers are green. Dewberry knows exactly where those fish came from.
+    <<remember person.dewberry-goodbody mem.dewberry-goodbody.dewberry-trout-selfish>>
+    <<set_flag flag.favour-dewberry-trout-done true>>
+    <<quest_complete quest.favour-dewberry-trout>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> How is Lark getting on? <<if quest_state("quest.favour-lark-coat") == "not_started">>
+    Dewberry Goodbody: Bare arms in Leaffall and she says she's warm. That girl needs a coat before Frostfall, and she'll never ask for one.
+    <<quest_start quest.favour-lark-coat>>
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Goodbye.
+===
+
+title: Ask_DorcasHeron
+---
+<<set $opinion to opinion("person.dorcas-heron")>>
+<<if $opinion != "">>
+    Dorcas Heron: {$opinion}
+<<endif>>
+<<jump Ask_DorcasHeron_Menu>>
+===
+
+title: Ask_DorcasHeron_More
+---
+-> Ask about something else.
+    <<jump Ask_DorcasHeron_Menu>>
+-> That's all.
+===
+
+title: Ask_DorcasHeron_Menu
+---
+-> Ask about weaving. <<if topic_open("topic.dorcas-heron.weaving")>>
+    <<topic_heard topic.dorcas-heron.weaving>>
+    Dorcas Heron: Wool from the Haywards' ewes, dye from the hedge. Slow work. Honest work.
+    <<jump Ask_DorcasHeron_Menu>>
+-> Ask about Poppy Hayward. <<if topic_open("topic.dorcas-heron.poppy-hayward")>>
+    <<topic_heard topic.dorcas-heron.poppy-hayward>>
+    Dorcas Heron: Poppy's learning to spin. She talks the whole time. The thread's coming on, though.
+    <<jump Ask_DorcasHeron_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.dorcas-heron.town-talk")>>
+    <<topic_heard topic.dorcas-heron.town-talk>>
+    Dorcas Heron: {rumour(dice(1000))}
+    <<jump Ask_DorcasHeron_Menu>>
+-> Could you cut down an old coat for Lark? <<if quest_state("quest.favour-lark-coat") == "active" and !flag("flag.favour-lark-coat-have")>>
+    Dorcas Heron: For the cloth that's left over, gladly. Come back tomorrow. ...Here, I had one half done already.
+    <<set_flag flag.favour-lark-coat-have true>>
+    <<jump Ask_DorcasHeron_Menu>>
+-> Goodbye.
+===
+
+title: Ask_DunstanPole
+---
+<<set $opinion to opinion("person.dunstan-pole")>>
+<<if $opinion != "">>
+    Dunstan Pole: {$opinion}
+<<endif>>
+<<jump Ask_DunstanPole_Menu>>
+===
+
+title: Ask_DunstanPole_More
+---
+-> Ask about something else.
+    <<jump Ask_DunstanPole_Menu>>
+-> That's all.
+===
+
+title: Ask_DunstanPole_Menu
+---
+-> Ask about prospecting. <<if topic_open("topic.dunstan-pole.prospecting")>>
+    <<topic_heard topic.dunstan-pole.prospecting>>
+    Dunstan Pole: The vein runs east, I'd swear it. Soon as they open that gate, I'm digging.
+    <<jump Ask_DunstanPole_Menu>>
+-> Ask about Fenwick Tully. <<if topic_open("topic.dunstan-pole.fenwick-tully")>>
+    <<topic_heard topic.dunstan-pole.fenwick-tully>>
+    Dunstan Pole: Tully sold me a pick that bent on the first rock. I'll pay him when it straightens.
+    <<jump Ask_DunstanPole_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.dunstan-pole.town-talk")>>
+    <<topic_heard topic.dunstan-pole.town-talk>>
+    Dunstan Pole: {rumour(dice(1000))}
+    <<jump Ask_DunstanPole_Menu>>
+-> Goodbye.
+===
+
+title: Ask_EddaOrefast
+---
+<<set $opinion to opinion("person.edda-orefast")>>
+<<if $opinion != "">>
+    Edda Orefast: {$opinion}
+<<endif>>
+<<jump Ask_EddaOrefast_Menu>>
+===
+
+title: Ask_EddaOrefast_More
+---
+-> Ask about something else.
+    <<jump Ask_EddaOrefast_Menu>>
+-> That's all.
+===
+
+title: Ask_EddaOrefast_Menu
+---
+-> Ask about the Compact's books. <<if topic_open("topic.edda-orefast.compact-s-books")>>
+    <<topic_heard topic.edda-orefast.compact-s-books>>
+    Edda Orefast: Every shift, every share, every penny owed. The books don't grieve. Somebody has to keep them.
+    <<jump Ask_EddaOrefast_Menu>>
+-> Ask about Pip Coombs. <<if topic_open("topic.edda-orefast.pip-coombs")>>
+    <<topic_heard topic.edda-orefast.pip-coombs>>
+    Edda Orefast: Pip comes up to the loft and sorts my brass tags for me. His father's tag is in the box. He knows which.
+    <<jump Ask_EddaOrefast_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.edda-orefast.town-talk")>>
+    <<topic_heard topic.edda-orefast.town-talk>>
+    Edda Orefast: {rumour(dice(1000))}
+    <<jump Ask_EddaOrefast_Menu>>
+-> Does any Compact wagon go to Anvilcrag? <<if quest_state("quest.favour-road-home") == "active">>
+    Edda Orefast: The ore wagon, when the mine opens. When. If she wants to go sooner, the widows' fund could pay a carter. Brunna keeps it.
+    <<jump Ask_EddaOrefast_Menu>>
+-> Brack's weights, for checking. <<if quest_state("quest.favour-brack-weights") == "active">>
+    Edda Orefast: True to the grain, as ever. Tell him so. And tell him to stop sweating; it's bad for brass.
+    <<give_copper 2>>
+    <<set_flag flag.favour-brack-weights-hint true>>
+    <<remember person.ludo-brack mem.ludo-brack.brack-weights-kind>>
+    <<set_flag flag.favour-brack-weights-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-brack-weights>>
+    <<jump Ask_EddaOrefast_Menu>>
+-> Goodbye.
+===
+
+title: Ask_EzraCoyle
+---
+<<set $opinion to opinion("person.ezra-coyle")>>
+<<if $opinion != "">>
+    Ezra Coyle: {$opinion}
+<<endif>>
+<<jump Ask_EzraCoyle_Menu>>
+===
+
+title: Ask_EzraCoyle_More
+---
+-> Ask about something else.
+    <<jump Ask_EzraCoyle_Menu>>
+-> That's all.
+===
+
+title: Ask_EzraCoyle_Menu
+---
+-> Ask about no shift. <<if topic_open("topic.ezra-coyle.no-shift")>>
+    <<topic_heard topic.ezra-coyle.no-shift>>
+    Ezra Coyle: No shift, no pay, no drink. I sweep for Barnaby and carry for anyone.
+    <<jump Ask_EzraCoyle_Menu>>
+-> Ask about Dace Hollin. <<if topic_open("topic.ezra-coyle.dace-hollin")>>
+    <<topic_heard topic.ezra-coyle.dace-hollin>>
+    Ezra Coyle: Dace was on my shift. He doesn't come out much. I don't blame him.
+    <<jump Ask_EzraCoyle_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.ezra-coyle.town-talk")>>
+    <<topic_heard topic.ezra-coyle.town-talk>>
+    Ezra Coyle: {rumour(dice(1000))}
+    <<jump Ask_EzraCoyle_Menu>>
+-> Goodbye.
+===
+
+title: Ask_FaithThatcher
+---
+<<set $opinion to opinion("person.faith-thatcher")>>
+<<if $opinion != "">>
+    Faith Thatcher: {$opinion}
+<<endif>>
+<<jump Ask_FaithThatcher_Menu>>
+===
+
+title: Ask_FaithThatcher_More
+---
+-> Ask about something else.
+    <<jump Ask_FaithThatcher_Menu>>
+-> That's all.
+===
+
+title: Ask_FaithThatcher_Menu
+---
+-> Ask about the dairy. <<if topic_open("topic.faith-thatcher.dairy")>>
+    <<topic_heard topic.faith-thatcher.dairy>>
+    Faith Thatcher: Butter in the morning, cheese by Wendelsday, and the Diggings buys every crumb.
+    <<jump Ask_FaithThatcher_Menu>>
+-> Ask about Lettice Ashworth. <<if topic_open("topic.faith-thatcher.lettice-ashworth")>>
+    <<topic_heard topic.faith-thatcher.lettice-ashworth>>
+    Faith Thatcher: Lettice and I were girls together. I take her bread. One day she'll eat it.
+    <<jump Ask_FaithThatcher_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.faith-thatcher.town-talk")>>
+    <<topic_heard topic.faith-thatcher.town-talk>>
+    Faith Thatcher: {rumour(dice(1000))}
+    <<jump Ask_FaithThatcher_Menu>>
+-> Goodbye.
+===
+
+title: Ask_FelixBrindle
+---
+<<set $opinion to opinion("person.felix-brindle")>>
+<<if $opinion != "">>
+    Felix Brindle: {$opinion}
+<<endif>>
+<<jump Ask_FelixBrindle_Menu>>
+===
+
+title: Ask_FelixBrindle_More
+---
+-> Ask about something else.
+    <<jump Ask_FelixBrindle_Menu>>
+-> That's all.
+===
+
+title: Ask_FelixBrindle_Menu
+---
+-> Ask about the road. <<if topic_open("topic.felix-brindle.road")>>
+    <<topic_heard topic.felix-brindle.road>>
+    Felix Brindle: Merrow and back in two days, with the post and anything else that pays. Don't ask what's in the parcels.
+    <<jump Ask_FelixBrindle_Menu>>
+-> Ask about Orrin Shaw. <<if topic_open("topic.felix-brindle.orrin-shaw")>>
+    <<topic_heard topic.felix-brindle.orrin-shaw>>
+    Felix Brindle: Orrin thinks he's faster than me. He's faster to the first turn.
+    <<jump Ask_FelixBrindle_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.felix-brindle.town-talk")>>
+    <<topic_heard topic.felix-brindle.town-talk>>
+    Felix Brindle: {rumour(dice(1000))}
+    <<jump Ask_FelixBrindle_Menu>>
+-> You carry parcels from the manor. What's in them? <<if quest_state("quest.favour-missing-plate") == "active" and !flag("flag.favour-missing-plate-known")>> #check:diplomacy:15 #line:ask_check_8
+    <<if check_passed()>>
+        Felix Brindle: The Lady's parcels. To a silversmith in Merrow. She asked me not to say, and I've said. Don't make me sorry.
+        <<set_flag flag.favour-missing-plate-known true>>
+    <<else>>
+        Felix Brindle: Letters. Parcels. Things people pay me not to open. Good day.
+    <<endif>>
+    <<jump Ask_FelixBrindle_Menu>>
+-> (Slip Col's letter into the bag.) <<if quest_state("quest.favour-col-letter") == "active">> #check:stealth:15 #line:ask_check_9
+    <<if check_passed()>>
+        The letter is in among the others before Felix turns round. Nobody saw.
+        <<standing faction.free-lords 1>>
+        <<remember person.col-beckett mem.col-beckett.col-letter-kind>>
+        <<set_flag flag.favour-col-letter-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-col-letter>>
+    <<else>>
+        Felix Brindle: Oi. If you want something carried, you pay for it like everyone else. ...Oh. Fine. Give it here, I didn't see a thing.
+        <<remember person.col-beckett mem.col-beckett.col-letter-kind>>
+        <<set_flag flag.favour-col-letter-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-col-letter>>
+    <<endif>>
+    <<jump Ask_FelixBrindle_Menu>>
+-> (Post Kell's letter.) <<if quest_state("quest.favour-kell-letter") == "active">>
+    Felix Brindle: The Ash House? ...None of my business. It goes Thursday.
+    <<set_flag flag.kell-letter-posted true>>
+    <<remember person.brother-kell mem.brother-kell.kell-letter-kind>>
+    <<set_flag flag.favour-kell-letter-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-kell-letter>>
+    <<jump Ask_FelixBrindle_Menu>>
+-> Goodbye.
+===
+
+title: Ask_FenwickTully
+---
+<<set $opinion to opinion("person.fenwick-tully")>>
+<<if $opinion != "">>
+    Fenwick Tully: {$opinion}
+<<endif>>
+<<jump Ask_FenwickTully_Menu>>
+===
+
+title: Ask_FenwickTully_More
+---
+-> Ask about something else.
+    <<jump Ask_FenwickTully_Menu>>
+-> That's all.
+===
+
+title: Ask_FenwickTully_Menu
+---
+-> Ask about yourself. <<if topic_open("topic.fenwick-tully.yourself")>>
+    <<topic_heard topic.fenwick-tully.yourself>>
+    Fenwick Tully: lucky silver charms
+    <<jump Ask_FenwickTully_Menu>>
+-> Ask about your cart. <<if topic_open("topic.fenwick-tully.your-cart")>>
+    <<topic_heard topic.fenwick-tully.your-cart>>
+    Fenwick Tully: Charms, ribbons, pots that mostly don't leak. Everything a body needs and nothing it should.
+    <<jump Ask_FenwickTully_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.fenwick-tully.town-talk")>>
+    <<topic_heard topic.fenwick-tully.town-talk>>
+    Fenwick Tully: {rumour(dice(1000))}
+    <<jump Ask_FenwickTully_Menu>>
+-> That banded pebble on your tray. Where did you get it? <<if quest_state("quest.favour-lucky-stone") == "active" and !flag("flag.favour-lucky-stone-have")>>
+    Fenwick Tully: That? A ring-people charm, that is. Very old. Very lucky. Five copper to you.
+    -> It's a dead miner's pocket stone, and his boy wants it back. #check:diplomacy:15 #line:ask_check_10
+        <<if check_passed()>>
+            Fenwick Tully: ...Saints. Take it. Don't tell anyone I had a heart.
+            <<set_flag flag.favour-lucky-stone-have true>>
+        <<else>>
+            Fenwick Tully: Everyone's got a sad story. Five copper.
+        <<endif>>
+    -> Five copper, then. <<if copper() >= 5>>
+        <<pay_copper 5>>
+        <<set_flag flag.favour-lucky-stone-have true>>
+        Fenwick Tully: Pleasure. May it bring you luck.
+    -> Never mind.
+    <<jump Ask_FenwickTully_Menu>>
+-> I've a banded pebble for your tray, if you're buying. <<if quest_state("quest.favour-lucky-stone") == "active" and flag("flag.favour-lucky-stone-have")>>
+    Fenwick Tully: A ring-people charm! Five copper, and I'll sell it for twenty.
+    <<give_copper 5>>
+    <<remember person.pip-coombs mem.pip-coombs.lucky-stone-selfish>>
+    <<set_flag flag.favour-lucky-stone-done true>>
+    <<quest_complete quest.favour-lucky-stone>>
+    <<jump Ask_FenwickTully_Menu>>
+-> Goodbye.
+===
+
+title: Ask_HobbTwins
+---
+<<set $opinion to opinion("person.hobb-twins")>>
+<<if $opinion != "">>
+    The Hobb Twins: {$opinion}
+<<endif>>
+<<jump Ask_HobbTwins_Menu>>
+===
+
+title: Ask_HobbTwins_More
+---
+-> Ask about something else.
+    <<jump Ask_HobbTwins_Menu>>
+-> That's all.
+===
+
+title: Ask_HobbTwins_Menu
+---
+-> Ask about tinkering. <<if topic_open("topic.hobb-twins.tinkering")>>
+    <<topic_heard topic.hobb-twins.tinkering>>
+    The Hobb Twins: Pots mended, knives ground, news carried, both of us for the price of one. We argue, but the pots don't mind.
+    <<jump Ask_HobbTwins_Menu>>
+-> Ask about Old Hamm. <<if topic_open("topic.hobb-twins.old-hamm")>>
+    <<topic_heard topic.hobb-twins.old-hamm>>
+    The Hobb Twins: Great-uncle Hamm. He'll tell you about the old workings if you sit still long enough. We never could.
+    <<jump Ask_HobbTwins_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.hobb-twins.town-talk")>>
+    <<topic_heard topic.hobb-twins.town-talk>>
+    The Hobb Twins: {rumour(dice(1000))}
+    <<jump Ask_HobbTwins_Menu>>
+-> Goodbye.
+===
+
+title: Ask_JemTarrow
+---
+<<set $opinion to opinion("person.jem-tarrow")>>
+<<if $opinion != "">>
+    Jem Tarrow: {$opinion}
+<<endif>>
+<<jump Ask_JemTarrow_Menu>>
+===
+
+title: Ask_JemTarrow_More
+---
+-> Ask about something else.
+    <<jump Ask_JemTarrow_Menu>>
+-> That's all.
+===
+
+title: Ask_JemTarrow_Menu
+---
+-> Ask about your trade. <<if topic_open("topic.jem-tarrow.your-trade")>>
+    <<topic_heard topic.jem-tarrow.your-trade>>
+    Jem Tarrow: I buy what people need to sell. I sell what people need to buy. I don't ask which is which.
+    <<jump Ask_JemTarrow_Menu>>
+-> Ask about Lark. <<if topic_open("topic.jem-tarrow.lark")>>
+    <<topic_heard topic.jem-tarrow.lark>>
+    Jem Tarrow: Lark runs my messages. Fastest legs in the Diggings and the shortest memory for what's in them.
+    <<jump Ask_JemTarrow_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.jem-tarrow.town-talk")>>
+    <<topic_heard topic.jem-tarrow.town-talk>>
+    Jem Tarrow: {rumour(dice(1000))}
+    <<jump Ask_JemTarrow_Menu>>
+-> That Grey Company spear on the wall. Whose was it? <<if quest_state("quest.favour-ursel-spear") == "not_started">>
+    Jem Tarrow: The watchwoman's. Gill. Pawned it for her sister's sake, and here it hangs. Eight silver and it's yours.
+    <<quest_start quest.favour-ursel-spear>>
+    <<jump Ask_JemTarrow_Menu>>
+-> Eight silver for Ursel's spear. <<if quest_state("quest.favour-ursel-spear") == "active" and !flag("flag.favour-ursel-spear-have") and copper() >= 80>>
+    <<pay_copper 80>>
+    <<set_flag flag.favour-ursel-spear-have true>>
+    Jem Tarrow: Pleasure. Mind the point.
+    <<jump Ask_JemTarrow_Menu>>
+-> Sell the spear back to you. <<if quest_state("quest.favour-ursel-spear") == "active" and flag("flag.favour-ursel-spear-have")>>
+    Jem Tarrow: Six silver. I've a wall to fill.
+    <<give_copper 60>>
+    <<remember person.ursel-gill mem.ursel-gill.ursel-spear-selfish>>
+    <<set_flag flag.favour-ursel-spear-done true>>
+    <<quest_complete quest.favour-ursel-spear>>
+    <<jump Ask_JemTarrow_Menu>>
+-> I've a good brass miner's lamp. Interested? <<if quest_state("quest.favour-hamm-lamps") == "active" and flag("flag.favour-hamm-lamps-key")>>
+    Jem Tarrow: Two silver. No questions.
+    <<give_copper 20>>
+    Word gets round by evening. Old Hamm won't look at you again.
+    <<standing faction.deepdelve-compact -5>>
+    <<remember person.old-hamm mem.old-hamm.hamm-lamps-selfish>>
+    <<set_flag flag.favour-hamm-lamps-done true>>
+    <<quest_complete quest.favour-hamm-lamps>>
+    <<jump Ask_JemTarrow_Menu>>
+-> Goodbye.
+===
+
+title: Ask_KitVarley
+---
+<<set $opinion to opinion("person.kit-varley")>>
+<<if $opinion != "">>
+    Kit Varley: {$opinion}
+<<endif>>
+<<jump Ask_KitVarley_Menu>>
+===
+
+title: Ask_KitVarley_More
+---
+-> Ask about something else.
+    <<jump Ask_KitVarley_Menu>>
+-> That's all.
+===
+
+title: Ask_KitVarley_Menu
+---
+-> Ask about the Grey Company. <<if topic_open("topic.kit-varley.grey-company")>>
+    <<topic_heard topic.kit-varley.grey-company>>
+    Kit Varley: Bow and pay and a cot at the camp. Better than the plough, worse than the stories.
+    <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
+        Wren: Hale's people would take her back tomorrow. So would I.
+    <<endif>>
+    <<jump Ask_KitVarley_Menu>>
+-> Ask about Orrin Shaw. <<if topic_open("topic.kit-varley.orrin-shaw")>>
+    <<topic_heard topic.kit-varley.orrin-shaw>>
+    Kit Varley: Orrin watches us drill like it's church. Gorse says he'll take him at sixteen. If he still wants it.
+    <<jump Ask_KitVarley_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.kit-varley.town-talk")>>
+    <<topic_heard topic.kit-varley.town-talk>>
+    Kit Varley: {rumour(dice(1000))}
+    <<jump Ask_KitVarley_Menu>>
+-> Goodbye.
+===
+
+title: Ask_LaySister
+---
+<<set $opinion to opinion("person.lay-sister")>>
+<<if $opinion != "">>
+    The Lay Sister: {$opinion}
+<<endif>>
+<<jump Ask_LaySister_Menu>>
+===
+
+title: Ask_LaySister_More
+---
+-> Ask about something else.
+    <<jump Ask_LaySister_Menu>>
+-> That's all.
+===
+
+title: Ask_LaySister_Menu
+---
+-> Ask about the infirmary. <<if topic_open("topic.lay-sister.infirmary")>>
+    <<topic_heard topic.lay-sister.infirmary>>
+    The Lay Sister: Linen, broth, quiet. Father holds the hands. I keep the rest in order.
+    <<jump Ask_LaySister_Menu>>
+-> Ask about Jennet Carrow. <<if topic_open("topic.lay-sister.jennet-carrow")>>
+    <<topic_heard topic.lay-sister.jennet-carrow>>
+    The Lay Sister: I sit with Jennet at her boy's bed. We don't talk. Some days that's the kindest thing.
+    <<jump Ask_LaySister_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.lay-sister.town-talk")>>
+    <<topic_heard topic.lay-sister.town-talk>>
+    The Lay Sister: {rumour(dice(1000))}
+    <<jump Ask_LaySister_Menu>>
+-> Goodbye.
+===
+
+title: Ask_Marrow
+---
+<<set $opinion to opinion("person.marrow")>>
+<<if $opinion != "">>
+    Marrow: {$opinion}
+<<endif>>
+<<jump Ask_Marrow_Menu>>
+===
+
+title: Ask_Marrow_More
+---
+-> Ask about something else.
+    <<jump Ask_Marrow_Menu>>
+-> That's all.
+===
+
+title: Ask_Marrow_Menu
+---
+-> Ask about the shut gate. <<if topic_open("topic.marrow.shut-gate")>>
+    <<topic_heard topic.marrow.shut-gate>>
+    Marrow: Six years on one pick with Pell. Now we stand at the gate and look at it.
+    <<jump Ask_Marrow_Menu>>
+-> Ask about Old Hamm. <<if topic_open("topic.marrow.old-hamm")>>
+    <<topic_heard topic.marrow.old-hamm>>
+    Marrow: Hamm tells the old stories. Ring-people and lamps under the hill. We listen. Nothing else to do.
+    <<jump Ask_Marrow_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.marrow.town-talk")>>
+    <<topic_heard topic.marrow.town-talk>>
+    Marrow: {rumour(dice(1000))}
+    <<jump Ask_Marrow_Menu>>
+-> Goodbye.
+===
+
+title: Ask_NedThatcher
+---
+<<set $opinion to opinion("person.ned-thatcher")>>
+<<if $opinion != "">>
+    Ned Thatcher: {$opinion}
+<<endif>>
+<<jump Ask_NedThatcher_Menu>>
+===
+
+title: Ask_NedThatcher_More
+---
+-> Ask about something else.
+    <<jump Ask_NedThatcher_Menu>>
+-> That's all.
+===
+
+title: Ask_NedThatcher_Menu
+---
+-> Ask about yourself. <<if topic_open("topic.ned-thatcher.yourself")>>
+    <<topic_heard topic.ned-thatcher.yourself>>
+    Ned Thatcher: I'm seven. I do the hens and the gate and I'm not scared of the bull.
+    <<jump Ask_NedThatcher_Menu>>
+-> Ask about the bull. <<if topic_open("topic.ned-thatcher.bull")>>
+    <<topic_heard topic.ned-thatcher.bull>>
+    Ned Thatcher: He's called Bishop. Don't tell Brother Osgood.
+    <<jump Ask_NedThatcher_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.ned-thatcher.town-talk")>>
+    <<topic_heard topic.ned-thatcher.town-talk>>
+    Ned Thatcher: {rumour(dice(1000))}
+    <<jump Ask_NedThatcher_Menu>>
+-> Goodbye.
+===
+
+title: Ask_NettleTumblebank
+---
+<<set $opinion to opinion("person.nettle-tumblebank")>>
+<<if $opinion != "">>
+    Nettle Tumblebank: {$opinion}
+<<endif>>
+<<jump Ask_NettleTumblebank_Menu>>
+===
+
+title: Ask_NettleTumblebank_More
+---
+-> Ask about something else.
+    <<jump Ask_NettleTumblebank_Menu>>
+-> That's all.
+===
+
+title: Ask_NettleTumblebank_Menu
+---
+-> Ask about the hens. <<if topic_open("topic.nettle-tumblebank.hens")>>
+    <<topic_heard topic.nettle-tumblebank.hens>>
+    Nettle Tumblebank: Eggs for the Strike, eggs for the manor, eggs for anyone with a penny. The hens don't care about the mine.
+    <<jump Ask_NettleTumblebank_Menu>>
+-> Ask about Wilber. <<if topic_open("topic.nettle-tumblebank.wilber")>>
+    <<topic_heard topic.nettle-tumblebank.wilber>>
+    Nettle Tumblebank: Wilber walks the gate all night. Comes home at dawn smelling of cold. I keep the pot warm.
+    <<jump Ask_NettleTumblebank_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.nettle-tumblebank.town-talk")>>
+    <<topic_heard topic.nettle-tumblebank.town-talk>>
+    Nettle Tumblebank: {rumour(dice(1000))}
+    <<jump Ask_NettleTumblebank_Menu>>
+-> Goodbye.
+===
+
+title: Ask_OrrinShaw
+---
+<<set $opinion to opinion("person.orrin-shaw")>>
+<<if $opinion != "">>
+    Orrin Shaw: {$opinion}
+<<endif>>
+<<jump Ask_OrrinShaw_Menu>>
+===
+
+title: Ask_OrrinShaw_More
+---
+-> Ask about something else.
+    <<jump Ask_OrrinShaw_Menu>>
+-> That's all.
+===
+
+title: Ask_OrrinShaw_Menu
+---
+-> Ask about the stables. <<if topic_open("topic.orrin-shaw.stables")>>
+    <<topic_heard topic.orrin-shaw.stables>>
+    Orrin Shaw: I muck out for Wat and sleep in the loft. One day I'll have a spear and a horse of my own.
+    <<jump Ask_OrrinShaw_Menu>>
+-> Ask about Ursel Gill. <<if topic_open("topic.orrin-shaw.ursel-gill")>>
+    <<topic_heard topic.orrin-shaw.ursel-gill>>
+    Orrin Shaw: Ursel Gill fought with the Grey Company twelve years. Twelve! I'm going to be just like her.
+    <<jump Ask_OrrinShaw_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.orrin-shaw.town-talk")>>
+    <<topic_heard topic.orrin-shaw.town-talk>>
+    Orrin Shaw: {rumour(dice(1000))}
+    <<jump Ask_OrrinShaw_Menu>>
+-> Durgan wants an apprentice. Interested? <<if quest_state("quest.favour-durgan-apprentice") == "active">>
+    Orrin Shaw: The forge? I'm for the Grey Company, me. Spears, not horseshoes.
+    <<jump Ask_OrrinShaw_Menu>>
+-> Goodbye.
+===
+
+title: Ask_OsricPenn
+---
+<<set $opinion to opinion("person.osric-penn")>>
+<<if $opinion != "">>
+    Master Osric Penn: {$opinion}
+<<endif>>
+<<jump Ask_OsricPenn_Menu>>
+===
+
+title: Ask_OsricPenn_More
+---
+-> Ask about something else.
+    <<jump Ask_OsricPenn_Menu>>
+-> That's all.
+===
+
+title: Ask_OsricPenn_Menu
+---
+-> Ask about the counting-house. <<if topic_open("topic.penn.the-counting-house")>>
+    <<topic_heard topic.penn.the-counting-house>>
+    Master Osric Penn: Glass in the windows and honest ledgers. People find it reassuring, or they ought to.
+    <<jump Ask_OsricPenn_Menu>>
+-> (Let Penn's clerk see Brack's weights.) <<if quest_state("quest.favour-brack-weights") == "active">>
+    Master Osric Penn: How interesting. Do thank Master Brack for me.
+    <<give_copper 10>>
+    <<remember person.ludo-brack mem.ludo-brack.brack-weights-selfish>>
+    <<set_flag flag.favour-brack-weights-done true>>
+    <<quest_complete quest.favour-brack-weights>>
+    <<jump Ask_OsricPenn_Menu>>
+-> Give Rafe Cotterill a month on his loan. <<if quest_state("quest.favour-rafe-loan") == "active">> #check:diplomacy:18 #line:ask_check_11
+    <<if check_passed()>>
+        Master Osric Penn: A month. Very well. Goodwill is an asset too.
+        <<standing faction.deepdelve-compact 2>>
+        <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-kind>>
+        <<set_flag flag.favour-rafe-loan-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-rafe-loan>>
+    <<else>>
+        Master Osric Penn: The bank's terms are the bank's terms.
+    <<endif>>
+    <<jump Ask_OsricPenn_Menu>>
+-> I'll pay Rafe Cotterill's four shillings myself. <<if quest_state("quest.favour-rafe-loan") == "active" and copper() >= 40>>
+    <<pay_copper 40>>
+    Master Osric Penn: Paid in full. How generous.
+    <<standing faction.deepdelve-compact 2>>
+    <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-kind>>
+    <<set_flag flag.favour-rafe-loan-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-rafe-loan>>
+    <<jump Ask_OsricPenn_Menu>>
+-> Rafe keeps his savings in his boot. <<if quest_state("quest.favour-rafe-loan") == "active">>
+    Master Osric Penn: Does he. How useful.
+    <<give_copper 10>>
+    <<standing faction.deepdelve-compact -3>>
+    <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-selfish>>
+    <<set_flag flag.favour-rafe-loan-done true>>
+    <<quest_complete quest.favour-rafe-loan>>
+    <<jump Ask_OsricPenn_Menu>>
+-> Goodbye.
+===
+
+title: Ask_Pell
+---
+<<set $opinion to opinion("person.pell")>>
+<<if $opinion != "">>
+    Pell: {$opinion}
+<<endif>>
+<<jump Ask_Pell_Menu>>
+===
+
+title: Ask_Pell_More
+---
+-> Ask about something else.
+    <<jump Ask_Pell_Menu>>
+-> That's all.
+===
+
+title: Ask_Pell_Menu
+---
+-> Ask about the shut gate. <<if topic_open("topic.pell.shut-gate")>>
+    <<topic_heard topic.pell.shut-gate>>
+    Pell: Marrow and me, six years on one pick. Now we wait. Waiting's harder.
+    <<jump Ask_Pell_Menu>>
+-> Ask about Bodvar. <<if topic_open("topic.pell.bodvar")>>
+    <<topic_heard topic.pell.bodvar>>
+    Pell: Bodvar checks the gate every morning. Says the stone's quiet. Says it like he's trying to believe it.
+    <<jump Ask_Pell_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.pell.town-talk")>>
+    <<topic_heard topic.pell.town-talk>>
+    Pell: {rumour(dice(1000))}
+    <<jump Ask_Pell_Menu>>
+-> Goodbye.
+===
+
+title: Ask_PipCoombs
+---
+<<set $opinion to opinion("person.pip-coombs")>>
+<<if $opinion != "">>
+    Pip Coombs: {$opinion}
+<<endif>>
+<<jump Ask_PipCoombs_Menu>>
+===
+
+title: Ask_PipCoombs_More
+---
+-> Ask about something else.
+    <<jump Ask_PipCoombs_Menu>>
+-> That's all.
+===
+
+title: Ask_PipCoombs_Menu
+---
+-> Ask about your stones. <<if topic_open("topic.pip-coombs.your-stones")>>
+    <<topic_heard topic.pip-coombs.your-stones>>
+    Pip Coombs: I collect them. This one's got a stripe. This one looks like a dog if you squint.
+    <<jump Ask_PipCoombs_Menu>>
+-> Ask about Poppy. <<if topic_open("topic.pip-coombs.poppy")>>
+    <<topic_heard topic.pip-coombs.poppy>>
+    Pip Coombs: Poppy's my best friend. She's braver than me but I'm better at stones.
+    <<jump Ask_PipCoombs_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.pip-coombs.town-talk")>>
+    <<topic_heard topic.pip-coombs.town-talk>>
+    Pip Coombs: {rumour(dice(1000))}
+    <<jump Ask_PipCoombs_Menu>>
+-> You look like you've lost something. <<if quest_state("quest.favour-lucky-stone") == "not_started">>
+    Pip Coombs: Dad's stone. Grey, with a white band right round. He had it in his pocket every shift.
+    Pip Coombs: I had it last week on the miners' path. Now I don't.
+    <<quest_start quest.favour-lucky-stone>>
+    <<jump Ask_PipCoombs_Menu>>
+-> Search the miners' path for it. <<if quest_state("quest.favour-lucky-stone") == "active" and !flag("flag.favour-lucky-stone-have")>> #check:perception:15 #line:ask_check_12
+    <<if check_passed()>>
+        Between the spoil and the ruts you find the place, a scuff where a pebble sat, and a strip of tinker's ribbon caught on a thorn.
+        Someone with a tinker's tray picked it up. Fenwick Tully sells charms on the Rows.
+    <<else>>
+        Grey stones, grey dust, grey ruts. Every pebble on the hill looks like the one Pip lost.
+    <<endif>>
+    <<jump Ask_PipCoombs_Menu>>
+-> Here. Your father's stone. <<if quest_state("quest.favour-lucky-stone") == "active" and flag("flag.favour-lucky-stone-have")>>
+    Pip turns it over twice, then closes his fist round it and runs for the house.
+    Hester Coombs: (from the door) He told me. He told me first thing. Here, take this. No, take it.
+    <<give_copper 3>>
+    <<remember person.hester-coombs mem.hester-coombs.lucky-stone-kind>>
+    <<standing faction.deepdelve-compact 2>>
+    <<remember person.pip-coombs mem.pip-coombs.lucky-stone-kind>>
+    <<set_flag flag.favour-lucky-stone-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-lucky-stone>>
+    <<stop>>
+-> Would you like to learn smithing? <<if quest_state("quest.favour-durgan-apprentice") == "active">>
+    Pip Coombs: Ma says I'm too little. She's right. I can't lift the hammer.
+    <<jump Ask_PipCoombs_Menu>>
+-> Goodbye.
+===
+
+title: Ask_PoppyHayward
+---
+<<set $opinion to opinion("person.poppy-hayward")>>
+<<if $opinion != "">>
+    Poppy Hayward: {$opinion}
+<<endif>>
+<<jump Ask_PoppyHayward_Menu>>
+===
+
+title: Ask_PoppyHayward_More
+---
+-> Ask about something else.
+    <<jump Ask_PoppyHayward_Menu>>
+-> That's all.
+===
+
+title: Ask_PoppyHayward_Menu
+---
+-> Ask about the orchard. <<if topic_open("topic.poppy-hayward.orchard")>>
+    <<topic_heard topic.poppy-hayward.orchard>>
+    Poppy Hayward: Grandad's apples are the best in the Dell. The grey water's spoiling the bottom row, though.
+    <<jump Ask_PoppyHayward_Menu>>
+-> Ask about Pip. <<if topic_open("topic.poppy-hayward.pip")>>
+    <<topic_heard topic.poppy-hayward.pip>>
+    Poppy Hayward: Pip doesn't laugh any more. I'm working on it.
+    <<jump Ask_PoppyHayward_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.poppy-hayward.town-talk")>>
+    <<topic_heard topic.poppy-hayward.town-talk>>
+    Poppy Hayward: {rumour(dice(1000))}
+    <<jump Ask_PoppyHayward_Menu>>
+-> Goodbye.
+===
+
+title: Ask_QuinceHayward
+---
+<<set $opinion to opinion("person.quince-hayward")>>
+<<if $opinion != "">>
+    Quince Hayward: {$opinion}
+<<endif>>
+<<jump Ask_QuinceHayward_Menu>>
+===
+
+title: Ask_QuinceHayward_More
+---
+-> Ask about something else.
+    <<jump Ask_QuinceHayward_Menu>>
+-> That's all.
+===
+
+title: Ask_QuinceHayward_Menu
+---
+-> Ask about the cider. <<if topic_open("topic.quince-hayward.cider")>>
+    <<topic_heard topic.quince-hayward.cider>>
+    Quince Hayward: Sharp and cloudy, the way it ought to be. Faith Thatcher and I press it together every Leaffall.
+    <<jump Ask_QuinceHayward_Menu>>
+-> Ask about Poppy. <<if topic_open("topic.quince-hayward.poppy")>>
+    <<topic_heard topic.quince-hayward.poppy>>
+    Quince Hayward: My granddaughter. Runs about with that message girl and the foreman's boy. I let her. Childhood's short.
+    <<jump Ask_QuinceHayward_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.quince-hayward.town-talk")>>
+    <<topic_heard topic.quince-hayward.town-talk>>
+    Quince Hayward: {rumour(dice(1000))}
+    <<jump Ask_QuinceHayward_Menu>>
+-> Trouble in the orchard? <<if quest_state("quest.favour-quince-ditch") == "not_started">>
+    Quince Hayward: Grey water off the hill, every wet week, sitting round my bottom row. A short ditch would take it. My back won't.
+    <<quest_start quest.favour-quince-ditch>>
+    <<jump Ask_QuinceHayward_Menu>>
+-> I'll dig your ditch. For nothing. <<if quest_state("quest.favour-quince-ditch") == "active">> #check:athletics:15 #line:ask_check_13
+    <<pass_time 120>>
+    <<if check_passed()>>
+        Two hours with a spade and the grey water runs off the low row and into the hedge-bottom.
+    <<else>>
+        Two hours with a spade. The ditch is crooked, but the water finds it in the end.
+    <<endif>>
+    Quince Hayward: Well dug. Have a jug of cider. Have one every week, come to that.
+    <<give_item item.food-cider-jug>>
+    <<remember person.poppy-hayward mem.poppy-hayward.quince-ditch-kind>>
+    <<remember person.quince-hayward mem.quince-hayward.quince-ditch-kind>>
+    <<set_flag flag.favour-quince-ditch-done true>>
+    <<inc_flag flag.favours-kind>>
+    <<quest_complete quest.favour-quince-ditch>>
+    <<jump Ask_QuinceHayward_Menu>>
+-> I'll dig it. A penny a yard. <<if quest_state("quest.favour-quince-ditch") == "active">>
+    <<pass_time 120>>
+    Quince Hayward: A penny a yard. I'll pay it. I'll remember it, too.
+    <<give_copper 8>>
+    <<remember person.quince-hayward mem.quince-hayward.quince-ditch-selfish>>
+    <<set_flag flag.favour-quince-ditch-done true>>
+    <<quest_complete quest.favour-quince-ditch>>
+    <<jump Ask_QuinceHayward_Menu>>
+-> Goodbye.
+===
+
+title: Ask_TibbyYeadon
+---
+<<set $opinion to opinion("person.tibby-yeadon")>>
+<<if $opinion != "">>
+    Tibby Yeadon: {$opinion}
+<<endif>>
+<<jump Ask_TibbyYeadon_Menu>>
+===
+
+title: Ask_TibbyYeadon_More
+---
+-> Ask about something else.
+    <<jump Ask_TibbyYeadon_Menu>>
+-> That's all.
+===
+
+title: Ask_TibbyYeadon_Menu
+---
+-> Ask about carting. <<if topic_open("topic.tibby-yeadon.carting")>>
+    <<topic_heard topic.tibby-yeadon.carting>>
+    Tibby Yeadon: Moor carter, moor cart, moor horse. Folk still hire me, when nobody's watching.
+    <<jump Ask_TibbyYeadon_Menu>>
+-> Ask about Rafe Cotterill. <<if topic_open("topic.tibby-yeadon.rafe-cotterill")>>
+    <<topic_heard topic.tibby-yeadon.rafe-cotterill>>
+    Tibby Yeadon: Rafe wants a fight. I won't give him one. Sybil would never let me hear the end of it.
+    <<jump Ask_TibbyYeadon_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.tibby-yeadon.town-talk")>>
+    <<topic_heard topic.tibby-yeadon.town-talk>>
+    Tibby Yeadon: {rumour(dice(1000))}
+    <<jump Ask_TibbyYeadon_Menu>>
+-> Goodbye.
+===
+
+title: Ask_WatCobb
+---
+<<set $opinion to opinion("person.wat-cobb")>>
+<<if $opinion != "">>
+    Wat Cobb: {$opinion}
+<<endif>>
+<<jump Ask_WatCobb_Menu>>
+===
+
+title: Ask_WatCobb_More
+---
+-> Ask about something else.
+    <<jump Ask_WatCobb_Menu>>
+-> That's all.
+===
+
+title: Ask_WatCobb_Menu
+---
+-> Ask about the stables. <<if topic_open("topic.wat-cobb.stables")>>
+    <<topic_heard topic.wat-cobb.stables>>
+    Wat Cobb: Six stalls, two carts, one boy and a loan I don't understand. Still, the horses are good.
+    <<jump Ask_WatCobb_Menu>>
+-> Ask about Orrin. <<if topic_open("topic.wat-cobb.orrin")>>
+    <<topic_heard topic.wat-cobb.orrin>>
+    Wat Cobb: Orrin's a good lad. Wants a spear more than a pitchfork. They all do, at his age.
+    <<jump Ask_WatCobb_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.wat-cobb.town-talk")>>
+    <<topic_heard topic.wat-cobb.town-talk>>
+    Wat Cobb: {rumour(dice(1000))}
+    <<jump Ask_WatCobb_Menu>>
+-> Want me to read that paper for you? <<if quest_state("quest.favour-wat-clause") == "not_started">> #check:society:15 #line:ask_check_14
+    <<quest_start quest.favour-wat-clause>>
+    Wat Cobb: "The security of the yard." What's that, then?
+    <<if check_passed()>>
+        It's plain once you see it. Miss one payment and the bank may take the stables.
+    <<else>>
+        It takes three readings, but it's there. One missed payment and the bank may take the stables.
+    <<endif>>
+    -> Tell him plainly. Pay a little early, and ask Nell, who managed the same.
+        Wat Cobb: One payment. The whole yard. ...Right. Early it is. You stable free here, you hear me? And the cart's yours when you want it.
+        <<remember person.wat-cobb mem.wat-cobb.wat-clause-kind>>
+        <<set_flag flag.favour-wat-clause-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-wat-clause>>
+    -> It's nothing. Standard words.
+        Wat Cobb: Nothing. Good. I'd started to worry.
+        <<remember person.wat-cobb mem.wat-cobb.wat-clause-selfish>>
+        <<set_flag flag.favour-wat-clause-done true>>
+        <<quest_complete quest.favour-wat-clause>>
+    <<stop>>
+-> Goodbye.
+===
+
+title: Ask_WennaHollis
+---
+<<set $opinion to opinion("person.wenna-hollis")>>
+<<if $opinion != "">>
+    Wenna Hollis: {$opinion}
+<<endif>>
+<<jump Ask_WennaHollis_Menu>>
+===
+
+title: Ask_WennaHollis_More
+---
+-> Ask about something else.
+    <<jump Ask_WennaHollis_Menu>>
+-> That's all.
+===
+
+title: Ask_WennaHollis_Menu
+---
+-> Ask about mending. <<if topic_open("topic.wenna-hollis.mending")>>
+    <<topic_heard topic.wenna-hollis.mending>>
+    Wenna Hollis: Torn coats, split boots, a miner's shirt with a hole for every week. Bring it here.
+    <<jump Ask_WennaHollis_Menu>>
+-> Ask about Hettie Larch. <<if topic_open("topic.wenna-hollis.hettie-larch")>>
+    <<topic_heard topic.wenna-hollis.hettie-larch>>
+    Wenna Hollis: Hettie and I trade gossip like coin. She's the richer, but I'm the more careful.
+    <<jump Ask_WennaHollis_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.wenna-hollis.town-talk")>>
+    <<topic_heard topic.wenna-hollis.town-talk>>
+    Wenna Hollis: {rumour(dice(1000))}
+    <<jump Ask_WennaHollis_Menu>>
+-> Goodbye.
+===
+
+title: Ask_WilberTumblebank
+---
+<<set $opinion to opinion("person.wilber-tumblebank")>>
+<<if $opinion != "">>
+    Wilber Tumblebank: {$opinion}
+<<endif>>
+<<jump Ask_WilberTumblebank_Menu>>
+===
+
+title: Ask_WilberTumblebank_More
+---
+-> Ask about something else.
+    <<jump Ask_WilberTumblebank_Menu>>
+-> That's all.
+===
+
+title: Ask_WilberTumblebank_Menu
+---
+-> Ask about the night gate. <<if topic_open("topic.wilber-tumblebank.night-gate")>>
+    <<topic_heard topic.wilber-tumblebank.night-gate>>
+    Wilber Tumblebank: All night at the Diggings gate, me and a lamp. Nothing comes through. Mostly.
+    <<jump Ask_WilberTumblebank_Menu>>
+-> Ask about Nettle. <<if topic_open("topic.wilber-tumblebank.nettle")>>
+    <<topic_heard topic.wilber-tumblebank.nettle>>
+    Wilber Tumblebank: Nettle keeps the hens and the house and me. In that order, some days.
+    <<jump Ask_WilberTumblebank_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.wilber-tumblebank.town-talk")>>
+    <<topic_heard topic.wilber-tumblebank.town-talk>>
+    Wilber Tumblebank: {rumour(dice(1000))}
+    <<jump Ask_WilberTumblebank_Menu>>
+-> Goodbye.
+===
+
+title: Ask_WilmotGorse
+---
+<<set $opinion to opinion("person.wilmot-gorse")>>
+<<if $opinion != "">>
+    Sergeant Wilmot Gorse: {$opinion}
+<<endif>>
+<<jump Ask_WilmotGorse_Menu>>
+===
+
+title: Ask_WilmotGorse_More
+---
+-> Ask about something else.
+    <<jump Ask_WilmotGorse_Menu>>
+-> That's all.
+===
+
+title: Ask_WilmotGorse_Menu
+---
+-> Ask about yourself. <<if topic_open("topic.wilmot-gorse.yourself")>>
+    <<topic_heard topic.wilmot-gorse.yourself>>
+    Sergeant Wilmot Gorse: thinks he's seen that fiddler's face before
+    <<jump Ask_WilmotGorse_Menu>>
+-> Ask about the drill. <<if topic_open("topic.wilmot-gorse.drill")>>
+    <<topic_heard topic.wilmot-gorse.drill>>
+    Sergeant Wilmot Gorse: Shields up, spears level, feet together. Three words, every morning, till they're in your bones.
+    <<jump Ask_WilmotGorse_Menu>>
+-> Ask about Ursel Gill. <<if topic_open("topic.wilmot-gorse.ursel-gill")>>
+    <<topic_heard topic.wilmot-gorse.ursel-gill>>
+    Sergeant Wilmot Gorse: I trained her. Best spear I ever had, and she left for a roof. Can't blame her.
+    <<jump Ask_WilmotGorse_Menu>>
+-> Ask about what people are saying. <<if topic_open("topic.wilmot-gorse.town-talk")>>
+    <<topic_heard topic.wilmot-gorse.town-talk>>
+    Sergeant Wilmot Gorse: {rumour(dice(1000))}
+    <<jump Ask_WilmotGorse_Menu>>
+-> Something on your mind, Sergeant? <<if quest_state("quest.favour-gorse-face") == "not_started">>
+    Sergeant Wilmot Gorse: That fiddler at the Strike. I know that face. Can't place it. It's driving me mad. Find out for me.
+    <<quest_start quest.favour-gorse-face>>
+    <<jump Ask_WilmotGorse_Menu>>
+-> Come to the fire tonight. Humphrey will be there. You were both soldiers. <<if quest_state("quest.favour-gorse-face") == "active" and flag("flag.favour-gorse-face-known")>> #check:diplomacy:15 #line:ask_check_15
+    <<if check_passed()>>
+        That night at the camp fire two old soldiers drink to the ones under the grass. Humphrey plays "The Long Winter", and nobody talks over it.
+        <<standing faction.grey-company 3>>
+        <<set_flag flag.song-long-winter true>>
+        <<remember person.wilmot-gorse mem.wilmot-gorse.gorse-face-kind>>
+        <<set_flag flag.favour-gorse-face-done true>>
+        <<inc_flag flag.favours-kind>>
+        <<quest_complete quest.favour-gorse-face>>
+    <<else>>
+        Sergeant Wilmot Gorse: A Raven drummer at my fire? I'll think about it.
+    <<endif>>
+    <<jump Ask_WilmotGorse_Menu>>
+-> He was a Raven drummer. <<if quest_state("quest.favour-gorse-face") == "active" and flag("flag.favour-gorse-face-known")>>
+    Sergeant Wilmot Gorse: Was he. Was he, by the Shield.
+    By the next evening Humphrey Raine has been turned out of the Strike, and by the one after he's left the valley.
+    <<set_flag flag.humphrey-gone true>>
+    <<remember person.wilmot-gorse mem.wilmot-gorse.gorse-face-selfish>>
+    <<set_flag flag.favour-gorse-face-done true>>
+    <<quest_complete quest.favour-gorse-face>>
+    <<jump Ask_WilmotGorse_Menu>>
+-> Goodbye.
+===
+

@@ -1,0 +1,52 @@
+{
+  "id": "topics.barnaby-crook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barnaby Crook: Ask about",
+  "description": "FF-3 (draft): what Barnaby Crook will talk about. From docs/world/dell-valley.md.",
+  "person": "person.barnaby-crook",
+  "speaker": "Barnaby Crook",
+  "node": "Ask_BarnabyCrook",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.barnaby.strike",
+      "subject": "the Strike",
+      "lines": [
+        "Stew, beds, ale and fiddle. Rules on the board. Rule four's the one that matters."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.barnaby.town",
+      "subject": "the town",
+      "lines": [
+        "Ask me anything. Everything said in this town gets said in my house by midnight."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.barnaby.tabs",
+      "subject": "tabs",
+      "lines": [
+        "I've got half the Diggings in my book. When the mine opens, I'm rich. If it doesn't, I'm a very well-liked man."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.barnaby.raven-men",
+      "subject": "the raven men",
+      "lines": [
+        "Sir Garrick tips well and talks less. His captain doesn't tip at all. Make of it what you like."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.barnaby.rumours",
+      "subject": "rumours",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

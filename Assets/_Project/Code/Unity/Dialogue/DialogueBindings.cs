@@ -29,6 +29,7 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "standing", (Action<string, int>)((id, amount) => api().ChangeStanding(id, amount)));
             Command(runner, "meet", (Action<string>)(id => api().Meet(id)));
             Command(runner, "remember", (Action<string, string>)((person, memory) => api().Remember(person, memory)));
+            Command(runner, "topic_heard", (Action<string>)(id => api().TopicHeard(id)));
             Command(runner, "mark", (Action<string>)(amount => api().Mark(amount)));
             Command(runner, "fight", (Action<string>)(id => { if (Story.StoryDirector.Instance != null) { Story.StoryDirector.Instance.PendingFight = id; } }));
             Command(runner, "pass_time", (Action<int>)(minutes => api().PassTime(minutes)));
@@ -107,6 +108,11 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "pc_saint", (Func<string>)(() => api().PlayerSaint));
             Function(runner, "pc_tradition", (Func<string>)(() => api().PlayerTradition));
             Function(runner, "mark_visible", (Func<bool>)(() => api().MarkVisible()));
+            Function(runner, "topic_open", (Func<string, bool>)(id => api().TopicOpen(id)));
+            Function(runner, "topic_new", (Func<string, bool>)(id => api().TopicNew(id)));
+            Function(runner, "talks", (Func<string, bool>)(id => api().Talks(id)));
+            Function(runner, "opinion", (Func<string, string>)(id => api().Opinion(id)));
+            Function(runner, "rumour", (Func<float, string>)(roll => api().Rumour((int)roll)));
             Function(runner, "mark_hidden", (Func<bool>)(() => api().MarkHidden()));
             Function(runner, "mark_close_look", (Func<float, bool>)(dc => api().MarkCloseLook((int)dc)));
             Function(runner, "standing_word", (Func<string, string>)(id => api().StandingWord(id)));

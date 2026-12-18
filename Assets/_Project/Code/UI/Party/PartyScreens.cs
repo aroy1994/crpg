@@ -544,6 +544,7 @@ namespace Crpg.UI.Party
 
         public void OpenMerchant(string merchantName, string[] stockIds, string merchantId = null)
         {
+            var figure = merchantName;
             var registry = ContentSource.Registry;
             if (!string.IsNullOrEmpty(merchantId) && registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var data))
             {
@@ -554,8 +555,9 @@ namespace Crpg.UI.Party
             var buysTouched = !string.IsNullOrEmpty(merchantId) && registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var shop) && shop.BuysTouched;
             Places.Merchant = new Merchant(merchantName, Merchant.OffersFrom(stockIds, registry)) { BuysTouched = buysTouched };
             // FF-2: a keeper who remembers the party kindly (or not) prices accordingly.
-            var keeper = Crpg.Unity.World.PeopleBook.Find(merchantName);
+            var keeper = Crpg.Unity.World.PeopleBook.Find(figure) ?? Crpg.Unity.World.PeopleBook.Find(merchantName);
             Places.Merchant.PriceFactor = Crpg.Game.World.PeopleReactions.PriceFactor(keeper, Party, Crpg.Unity.World.PeopleBook.Settings);
+            _side.TalkNode = Crpg.Unity.World.TalkRoute.For(null, figure).Node ?? Crpg.Unity.World.TalkRoute.For(null, merchantName).Node;
             _side.ShowMerchant(Places.Merchant);
             OpenSide();
         }
@@ -1023,7 +1025,9 @@ namespace Crpg.UI.Party
         {
             _talkTarget = null;
             CloseAll();
-            FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(person.YarnNode, person.DisplayName);
+            // FF-3: townsfolk open on their Ask-about; story people get it after their own talk.
+            var route = Crpg.Unity.World.TalkRoute.For(person.YarnNode, person.DisplayName);
+            FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(route.Node, person.DisplayName, route.FollowUp);
         }
 
         private void TickTalk()

@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-rafe-loan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Four Shillings",
+  "description": "FF-3 (draft): favour.rafe-loan, Rafe Cotterill's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Rafe Cotterill",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Rafe Cotterill can't pay his loan from the bank while the mine is shut. He asked me to speak to Osric Penn for a month's delay.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Win Rafe a month's delay",
+          "where": "Osric Penn at the counting-house.",
+          "completeOnFlag": "flag.favour-rafe-loan-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "topics.wenna-hollis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wenna Hollis: Ask about",
+  "description": "FF-3 (draft): what Wenna Hollis will talk about. From docs/world/dell-valley.md.",
+  "person": "person.wenna-hollis",
+  "speaker": "Wenna Hollis",
+  "node": "Ask_WennaHollis",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.wenna-hollis.mending",
+      "subject": "mending",
+      "lines": [
+        "Torn coats, split boots, a miner's shirt with a hole for every week. Bring it here."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wenna-hollis.hettie-larch",
+      "subject": "Hettie Larch",
+      "lines": [
+        "Hettie and I trade gossip like coin. She's the richer, but I'm the more careful."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wenna-hollis.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "topics.ned-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ned Thatcher: Ask about",
+  "description": "FF-3 (draft): what Ned Thatcher will talk about. From docs/world/dell-valley.md.",
+  "person": "person.ned-thatcher",
+  "speaker": "Ned Thatcher",
+  "node": "Ask_NedThatcher",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.ned-thatcher.yourself",
+      "subject": "yourself",
+      "lines": [
+        "I'm seven. I do the hens and the gate and I'm not scared of the bull."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ned-thatcher.bull",
+      "subject": "the bull",
+      "lines": [
+        "He's called Bishop. Don't tell Brother Osgood."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ned-thatcher.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

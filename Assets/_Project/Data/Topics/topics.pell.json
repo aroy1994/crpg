@@ -1,0 +1,36 @@
+{
+  "id": "topics.pell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pell: Ask about",
+  "description": "FF-3 (draft): what Pell will talk about. From docs/world/dell-valley.md.",
+  "person": "person.pell",
+  "speaker": "Pell",
+  "node": "Ask_Pell",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.pell.shut-gate",
+      "subject": "the shut gate",
+      "lines": [
+        "Marrow and me, six years on one pick. Now we wait. Waiting's harder."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pell.bodvar",
+      "subject": "Bodvar",
+      "lines": [
+        "Bodvar checks the gate every morning. Says the stone's quiet. Says it like he's trying to believe it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pell.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

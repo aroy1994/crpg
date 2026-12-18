@@ -1,0 +1,36 @@
+{
+  "id": "topics.quince-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quince Hayward: Ask about",
+  "description": "FF-3 (draft): what Quince Hayward will talk about. From docs/world/dell-valley.md.",
+  "person": "person.quince-hayward",
+  "speaker": "Quince Hayward",
+  "node": "Ask_QuinceHayward",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.quince-hayward.cider",
+      "subject": "the cider",
+      "lines": [
+        "Sharp and cloudy, the way it ought to be. Faith Thatcher and I press it together every Leaffall."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.quince-hayward.poppy",
+      "subject": "Poppy",
+      "lines": [
+        "My granddaughter. Runs about with that message girl and the foreman's boy. I let her. Childhood's short."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.quince-hayward.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

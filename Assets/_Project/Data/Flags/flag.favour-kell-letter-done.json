@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-kell-letter-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kell's Letter done",
+  "description": "FF-3: the favour for Brother Kell is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

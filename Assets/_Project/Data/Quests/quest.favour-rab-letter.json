@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-rab-letter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Letter from Merrow",
+  "description": "FF-3 (draft): favour.rab-letter, Rab Grieve's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Rab Grieve",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Rab Grieve can't read the letter from his daughter Nan, and Felix is away. He asked me to read it to him and write his reply.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Read Rab his letter, and write his reply",
+          "where": "Rab Grieve, in the Diggings or the Lucky Strike.",
+          "completeOnFlag": "flag.favour-rab-letter-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

@@ -37,6 +37,7 @@ namespace Crpg.UI.Story
 
         public void ShowHints()
         {
+            _errandsTab = false;
             _hintsTab = true;
             _howToTab = false;
             _libraryTab = false;
@@ -50,6 +51,7 @@ namespace Crpg.UI.Story
 
         public void ShowPeople()
         {
+            _errandsTab = false;
             _peopleTab = true;
             _hintsTab = false;
             _howToTab = false;
@@ -67,6 +69,7 @@ namespace Crpg.UI.Story
 
         public void ShowLibrary()
         {
+            _errandsTab = false;
             _libraryTab = true;
             _hintsTab = false;
             _howToTab = false;
@@ -82,14 +85,30 @@ namespace Crpg.UI.Story
 
         public void ShowHowTo()
         {
+            _errandsTab = false;
             _howToTab = true;
             _hintsTab = false;
             _libraryTab = false;
             _peopleTab = false;
         }
 
+        private bool _errandsTab;
+
+        /// <summary>FF-3: townsfolk's small favours, listed apart from quests (active first, then done).</summary>
+        public bool ErrandsTab => _errandsTab;
+
+        public void ShowErrands()
+        {
+            ShowTab(QuestStatus.Active);
+            _errandsTab = true;
+        }
+
+        private static bool IsErrand(PartyState party, string questId) =>
+            party.Registry.TryGet<QuestData>(questId, out var quest) && quest.Category == QuestData.Errand;
+
         public void ShowTab(QuestStatus tab)
         {
+            _errandsTab = false;
             _hintsTab = false;
             _howToTab = false;
             _libraryTab = false;
@@ -106,11 +125,16 @@ namespace Crpg.UI.Story
             var tabs = UiKit.Box("journal-tabs");
             foreach (var tab in new[] { QuestStatus.Active, QuestStatus.Completed, QuestStatus.Failed })
             {
-                var count = party.Quests.WithStatus(tab).Count();
+                var count = party.Quests.WithStatus(tab).Count(q => !IsErrand(party, q.QuestId));
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab && !_errandsTab);
                 tabs.Add(button);
             }
+
+            var errandCount = party.Quests.WithStatus(QuestStatus.Active).Count(q => IsErrand(party, q.QuestId));
+            var errands = UiKit.Button($"Errands ({errandCount})", () => { ShowErrands(); Refresh(party); }, "journal-tab");
+            errands.EnableInClassList("journal-tab--selected", _errandsTab);
+            tabs.Add(errands);
 
             // Z-5: the Library, after the quest tabs.
             var library = UiKit.Button($"Library ({party.Library.Count})", () => { ShowLibrary(); Refresh(party); }, "journal-tab");
@@ -183,13 +207,15 @@ namespace Crpg.UI.Story
             _body.Add(columns);
 
             // Newest activity first.
-            var quests = party.Quests.WithStatus(_tab)
-                .OrderByDescending(q => q.Entries.Count == 0 ? 0 : q.Entries.Max(e => e.GameSeconds))
+            var quests = (_errandsTab ? party.Quests.WithStatus(QuestStatus.Active).Concat(party.Quests.WithStatus(QuestStatus.Completed)) : party.Quests.WithStatus(_tab))
+                .Where(q => IsErrand(party, q.QuestId) == _errandsTab)
+                .OrderBy(q => _errandsTab && q.Status != QuestStatus.Active ? 1 : 0)
+                .ThenByDescending(q => q.Entries.Count == 0 ? 0 : q.Entries.Max(e => e.GameSeconds))
                 .ThenBy(q => q.QuestId)
                 .ToList();
             if (quests.Count == 0)
             {
-                list.Add(UiKit.Label(_tab == QuestStatus.Active ? "No quests yet." : "Nothing here yet.", "journal-empty"));
+                list.Add(UiKit.Label(_errandsTab ? "Townsfolk's small favours appear here." : _tab == QuestStatus.Active ? "No quests yet." : "Nothing here yet.", "journal-empty"));
                 return;
             }
 
@@ -202,7 +228,7 @@ namespace Crpg.UI.Story
             {
                 var data = party.Registry.Get<QuestData>(progress.QuestId);
                 var id = progress.QuestId;
-                var row = UiKit.Button(data.Name, () => { _selected = id; Refresh(party); }, "journal-quest");
+                var row = UiKit.Button(data.Name + (_errandsTab && progress.Status == QuestStatus.Completed ? " (done)" : string.Empty), () => { _selected = id; Refresh(party); }, "journal-quest");
                 row.EnableInClassList("journal-quest--selected", id == _selected);
                 list.Add(row);
             }

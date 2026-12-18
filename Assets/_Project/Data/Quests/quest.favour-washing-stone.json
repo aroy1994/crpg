@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-washing-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One Stone, Two Washerwomen",
+  "description": "FF-3 (draft): favour.washing-stone, Hettie Larch's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Hettie Larch",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Hettie Larch and Jennet Carrow both want the clean washing stone at the Clearspring. Someone has to settle it.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Settle the washing stone",
+          "where": "The washing place on the Clearspring.",
+          "completeOnFlag": "flag.favour-washing-stone-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-gorse-face",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Where Have I Seen That Face?",
+  "description": "FF-3 (draft): favour.gorse-face, Sergeant Wilmot Gorse's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Sergeant Wilmot Gorse",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Sergeant Wilmot Gorse is sure he knows the Lucky Strike's fiddler from somewhere, and wants to know where.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Find out who the fiddler was",
+          "where": "Humphrey Raine plays at the Lucky Strike.",
+          "completeOnFlag": "flag.favour-gorse-face-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

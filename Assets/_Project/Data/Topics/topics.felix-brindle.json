@@ -1,0 +1,36 @@
+{
+  "id": "topics.felix-brindle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felix Brindle: Ask about",
+  "description": "FF-3 (draft): what Felix Brindle will talk about. From docs/world/dell-valley.md.",
+  "person": "person.felix-brindle",
+  "speaker": "Felix Brindle",
+  "node": "Ask_FelixBrindle",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.felix-brindle.road",
+      "subject": "the road",
+      "lines": [
+        "Merrow and back in two days, with the post and anything else that pays. Don't ask what's in the parcels."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.felix-brindle.orrin-shaw",
+      "subject": "Orrin Shaw",
+      "lines": [
+        "Orrin thinks he's faster than me. He's faster to the first turn."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.felix-brindle.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

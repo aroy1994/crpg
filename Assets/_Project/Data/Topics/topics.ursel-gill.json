@@ -1,0 +1,54 @@
+{
+  "id": "topics.ursel-gill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ursel Gill: Ask about",
+  "description": "FF-3 (draft): what Ursel Gill will talk about. From docs/world/dell-valley.md.",
+  "person": "person.ursel-gill",
+  "speaker": "Ursel Gill",
+  "node": "Ask_UrselGill",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.ursel.grey-company",
+      "subject": "the Grey Company",
+      "lines": [
+        "Twelve years with Hale. Left for a roof and steady pay. Got the roof."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ursel.arm-wrestling",
+      "subject": "arm-wrestling",
+      "lines": [
+        "Lucky Strike, any evening. I'll go easy. I won't win easy."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ursel.being-a-half-orc-here",
+      "subject": "being a half-orc here",
+      "lines": [
+        "People step aside. Then they see the armband and they step back. I'll take it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ursel.eastmarch",
+      "subject": "the Eastmarch",
+      "lines": [
+        "My sister lives in the Mattock village, on the frontier. Old soldiers' families. I send what I can. This month I couldn't."
+      ],
+      "unlock": [
+        "friendly"
+      ]
+    },
+    {
+      "id": "topic.ursel.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

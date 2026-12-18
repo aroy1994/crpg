@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-wat-clause-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Clause done",
+  "description": "FF-3: the favour for Wat Cobb is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

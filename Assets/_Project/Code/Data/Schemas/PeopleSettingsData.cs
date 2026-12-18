@@ -129,7 +129,13 @@ namespace Crpg.Data
             }
         }
 
-        public MemoryEffectData Memory(string id) => Memories.FirstOrDefault(m => m.Id == id);
+        /// <summary>
+        /// The effect of a memory: an exact id, or (FF-3) the effect whose <see cref="MemoryEffectData.Suffix"/> ends the id,
+        /// so each favour's own memory (mem.pip-coombs.lucky-stone-kind) still warms the greeting.
+        /// </summary>
+        public MemoryEffectData Memory(string id) =>
+            Memories.FirstOrDefault(m => m.Id == id)
+            ?? (string.IsNullOrEmpty(id) ? null : Memories.FirstOrDefault(m => !string.IsNullOrEmpty(m.Suffix) && id.EndsWith(m.Suffix, System.StringComparison.Ordinal)));
     }
 
     public sealed class StoryMemoryData
@@ -152,5 +158,8 @@ namespace Crpg.Data
 
         /// <summary>The journal's line for it.</summary>
         public string Words { get; set; }
+
+        /// <summary>FF-3: memory ids ending with this share the effect (favours' "-kind" and "-selfish").</summary>
+        public string Suffix { get; set; }
     }
 }

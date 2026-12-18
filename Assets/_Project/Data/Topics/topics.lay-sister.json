@@ -1,0 +1,36 @@
+{
+  "id": "topics.lay-sister",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lay sister: Ask about",
+  "description": "FF-3 (draft): what The lay sister will talk about. From docs/world/dell-valley.md.",
+  "person": "person.lay-sister",
+  "speaker": "The Lay Sister",
+  "node": "Ask_LaySister",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.lay-sister.infirmary",
+      "subject": "the infirmary",
+      "lines": [
+        "Linen, broth, quiet. Father holds the hands. I keep the rest in order."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lay-sister.jennet-carrow",
+      "subject": "Jennet Carrow",
+      "lines": [
+        "I sit with Jennet at her boy's bed. We don't talk. Some days that's the kindest thing."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lay-sister.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

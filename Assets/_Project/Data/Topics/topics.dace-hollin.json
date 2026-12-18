@@ -1,0 +1,54 @@
+{
+  "id": "topics.dace-hollin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dace Hollin: Ask about",
+  "description": "FF-3 (draft): what Dace Hollin will talk about. From docs/world/dell-valley.md.",
+  "person": "person.dace-hollin",
+  "speaker": "Dace Hollin",
+  "node": "Ask_DaceHollin",
+  "requires": [
+    "flag.m1-miner-saved"
+  ],
+  "topics": [
+    {
+      "id": "topic.dace.blast",
+      "subject": "the blast",
+      "lines": [
+        "I don't remember the noise. I remember the dark after, and your hand."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dace.cold",
+      "subject": "the cold",
+      "lines": [
+        "It went past me. Like a door opening in winter. I haven't been warm since."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dace.going-back-down",
+      "subject": "going back down",
+      "lines": [
+        "Bodvar says I'll be ready when I'm ready. I don't think he believes it either."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dace.thanks",
+      "subject": "thanks",
+      "lines": [
+        "If you ever need a pick-man, or a man to stand somewhere and not run, ask me."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dace.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

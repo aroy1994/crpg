@@ -1,0 +1,52 @@
+{
+  "id": "topics.hettie-larch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hettie Larch: Ask about",
+  "description": "FF-3 (draft): what Hettie Larch will talk about. From docs/world/dell-valley.md.",
+  "person": "person.hettie-larch",
+  "speaker": "Hettie Larch",
+  "node": "Ask_HettieLarch",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.hettie.gossip",
+      "subject": "gossip",
+      "lines": [
+        "A penny a story. Two for a true one."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hettie.sir-garrick",
+      "subject": "Sir Garrick",
+      "lines": [
+        "Clean linen, lace on the cuffs. Washes the cuffs twice. A man who washes his cuffs twice has been somewhere."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hettie.jennet-carrow",
+      "subject": "Jennet Carrow",
+      "lines": [
+        "She can have the washing stone when she can lift a sheet that wet."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hettie.town",
+      "subject": "the town",
+      "lines": [
+        "Everything that happens here comes through my tubs in the end. Mud, wine, ink, blood. I don't ask."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hettie.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

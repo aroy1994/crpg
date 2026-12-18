@@ -43,3 +43,17 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - New text (all draft): the Mark-seen bark lines, the three individuals' descriptions, and the poses' "doing" phrases.
 - FF-17 must wire the real Mixamo clips and remove the strike stand-in for hammering.
 - Silverdell on Medium: 222 fps average, 67 at the 1% low.
+
+## FF-3: Conversations with depth
+- Every named Silverdell townsperson has an Ask-about menu: 57 people, 240 topics (31 people with 4–8 topics). Topics unlock as the story moves and as people warm to you.
+- People open with what they think of you, from your reputation, what they remember and who is with you. Wren, Tobs and Vance sometimes chip in.
+- 20 small favours, listed in a new **Errands** journal tab. Each pays a little and is remembered: people who were helped charge less and are warmer.
+- Shopkeepers have a Talk button. Story people offer "Ask about something else" after their own talk.
+- New IDs:
+  - `topics.*` ×57, `topic.*` ×240.
+  - `quest.favour-*` ×20 (the spec's `favour.*` IDs, renamed because quest IDs must start with `quest.`).
+  - 41 `flag.*`.
+  - `item.curio-lamp-tally`, `item.curio-brannoc-pick`, `item.food-cider-jug`.
+- New text (all draft): every topic answer, aside, rumour, opinion and favour line.
+- Gaps: no kitchen girl; no Ask-about for the story visitors or companions; the kind-errands notice is left for FF-10; the new speakers use the generic townsfolk portrait.
+

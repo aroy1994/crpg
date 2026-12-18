@@ -1,0 +1,36 @@
+{
+  "id": "topics.bess-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bess Thatcher: Ask about",
+  "description": "FF-3 (draft): what Bess Thatcher will talk about. From docs/world/dell-valley.md.",
+  "person": "person.bess-thatcher",
+  "speaker": "Bess Thatcher",
+  "node": "Ask_BessThatcher",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.bess-thatcher.yourself",
+      "subject": "yourself",
+      "lines": [
+        "I'm five. I'm nearly six. Ned says I'm not but I am."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.bess-thatcher.ned",
+      "subject": "Ned",
+      "lines": [
+        "Ned's got a frog. He won't let me hold it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.bess-thatcher.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

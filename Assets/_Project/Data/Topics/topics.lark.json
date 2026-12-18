@@ -1,0 +1,55 @@
+{
+  "id": "topics.lark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lark: Ask about",
+  "description": "FF-3 (draft): what Lark will talk about. From docs/world/dell-valley.md.",
+  "person": "person.lark",
+  "speaker": "Lark",
+  "node": "Ask_Lark",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.lark.errands",
+      "subject": "errands",
+      "lines": [
+        "A penny a message. Two if it's up the hill. Three if it's to the camp and it's raining."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lark.town",
+      "subject": "the town",
+      "lines": [
+        "I know every back way in the Diggings. Every one. Want to know how many? A penny."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lark.night-of-the-blast",
+      "subject": "the night of the blast",
+      "lines": [
+        "All the dogs. Then something cold went down the lane, and it wasn't anyone."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lark.her-den",
+      "subject": "her den",
+      "lines": [
+        "I've got a place. In the wood. Nobody knows. You can see it if you swear on the Shield."
+      ],
+      "unlock": [
+        "friendly"
+      ],
+      "sets": "flag.found-lark-den"
+    },
+    {
+      "id": "topic.lark.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

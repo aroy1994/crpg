@@ -1,0 +1,53 @@
+{
+  "id": "topics.gerta-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gerta Stone: Ask about",
+  "description": "FF-3 (draft): what Gerta Stone will talk about. From docs/world/dell-valley.md.",
+  "person": "person.gerta-stone",
+  "speaker": "Gerta Stone",
+  "node": "Ask_GertaStone",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.gerta.brannoc",
+      "subject": "Brannoc",
+      "lines": [
+        "Sixty years we were married. He said, 'Next year we build in stone.' Every year."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.gerta.who-s-to-blame",
+      "subject": "who's to blame",
+      "lines": [
+        "The humans who brought the powder. The bankers who wanted the Lady's paper. The Duke who wanted the bankers. In that order, and all of them."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.gerta.going-home",
+      "subject": "going home",
+      "lines": [
+        "Anvilcrag. My sister's there. It costs what I haven't got."
+      ],
+      "unlock": [],
+      "leads": "quest.favour-road-home"
+    },
+    {
+      "id": "topic.gerta.cairn",
+      "subject": "the cairn",
+      "lines": [
+        "Dwarves aren't buried in wood boxes. Stone over stone, and his tag on top. Don't touch it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.gerta.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

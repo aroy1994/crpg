@@ -1,0 +1,52 @@
+{
+  "id": "topics.sybil-yeadon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sybil Yeadon: Ask about",
+  "description": "FF-3 (draft): what Sybil Yeadon will talk about. From docs/world/dell-valley.md.",
+  "person": "person.sybil-yeadon",
+  "speaker": "Sybil Yeadon",
+  "node": "Ask_SybilYeadon",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.sybil.market",
+      "subject": "the market",
+      "lines": [
+        "Turnips, leeks, apples, mutton pies. The pies are the best on the Rows and nobody buys them because I'm from the moor."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.sybil.ravensmoor",
+      "subject": "Ravensmoor",
+      "lines": [
+        "Wethercote. Sheep, rain, the chapel of St. Gerard. We came for work. We're still waiting for the work."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.sybil.blast",
+      "subject": "the blast",
+      "lines": [
+        "Folk look at me now like I lit it. I sell pies."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.sybil.col-beckett",
+      "subject": "Col Beckett",
+      "lines": [
+        "A good lad. He eats our pies and pays for them. That makes him a hero in this town."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.sybil.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

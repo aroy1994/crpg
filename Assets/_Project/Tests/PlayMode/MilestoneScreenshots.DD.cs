@@ -205,6 +205,58 @@ namespace Crpg.Tests.PlayMode
                         yield return new WaitForSecondsRealtime(0.5f);
                     }
 
+                    // FF-3: "talk:<slug> [option words]" opens their Ask-about (and picks an option, stopping on the answer);
+                    // "errands:<favour> ..." starts those favours and shows the journal's Errands tab.
+                    if (actions.Find(a => a.StartsWith("talk:")) is string talk)
+                    {
+                        var words = talk.Substring(5).Split(new[] { ' ' }, 2);
+                        var person = Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.PersonData>("person." + words[0]);
+                        var set = Crpg.Game.World.Talk.SetFor(Crpg.Unity.Content.ContentSource.Registry, person.Id);
+                        Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>().StartConversation(set.Node, person.FigureName);
+                        var panel = Object.FindAnyObjectByType<Crpg.UI.Dialogue.DialoguePanel>();
+                        for (var i = 0; i < 100 && !panel.IsWaitingOnOptions; i++)
+                        {
+                            if (panel.IsWaitingOnLine && words.Length > 1)
+                            {
+                                panel.Continue();
+                            }
+
+                            yield return null;
+                        }
+
+                        if (words.Length > 1 && words[1] != "menu")
+                        {
+                            var pick = System.Linq.Enumerable.ToList(panel.Options).FindIndex(o => o.Text.IndexOf(words[1], System.StringComparison.OrdinalIgnoreCase) >= 0);
+                            panel.Choose(pick + 1);
+                            for (var i = 0; i < 60 && !panel.IsWaitingOnLine; i++)
+                            {
+                                yield return null;
+                            }
+
+                            // Past the stage line to the answer itself.
+                            if (panel.Speaker == null || panel.Speaker.Length == 0)
+                            {
+                                panel.Continue();
+                                yield return new WaitForSecondsRealtime(0.2f);
+                            }
+                        }
+
+                        yield return new WaitForSecondsRealtime(0.6f);
+                    }
+
+                    if (actions.Find(a => a.StartsWith("errands:")) is string errandList)
+                    {
+                        foreach (var favour in errandList.Substring(8).Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            party.Quests.Start("quest.favour-" + favour);
+                        }
+
+                        var errandScreens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                        errandScreens.Journal.ShowErrands();
+                        errandScreens.OpenJournal(true);
+                        yield return new WaitForSecondsRealtime(0.5f);
+                    }
+
                     // EE-3: "people" opens the journal's People tab; "rain" forces rain on the townsfolk too.
                     if (actions.Contains("people"))
                     {

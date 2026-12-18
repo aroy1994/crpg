@@ -1,0 +1,58 @@
+{
+  "id": "topics.bodvar-flintwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bodvar Flintwell: Ask about",
+  "description": "FF-3 (draft): what Bodvar Flintwell will talk about. From docs/world/dell-valley.md.",
+  "person": "person.bodvar-flintwell",
+  "speaker": "Bodvar Flintwell",
+  "node": "Ask_BodvarFlintwell",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.bodvar.shut-mine",
+      "subject": "the shut mine",
+      "lines": [
+        "We check the gate every dawn. The stone's quiet. Too quiet, some say. I say it's stone."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.bodvar.old-hamm",
+      "subject": "Old Hamm",
+      "lines": [
+        "That old fool saved my life in seventy-two and won't let me thank him. So I buy his ale and say nothing."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.bodvar.dace",
+      "subject": "Dace",
+      "lines": [
+        "You brought the boy up. The Compact owes you a drink. I owe you more than that."
+      ],
+      "unlock": [
+        "saved"
+      ]
+    },
+    {
+      "id": "topic.bodvar.cold",
+      "subject": "the cold",
+      "lines": [
+        "That morning I put my hand on the gallery wall and it was cold. Cold like winter iron. I sent Coombs down instead of me. Saints keep him."
+      ],
+      "unlock": [
+        "friendly",
+        "after-m6"
+      ],
+      "remember": "mem.bodvar-flintwell.confided"
+    },
+    {
+      "id": "topic.bodvar.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "topics.rafe-cotterill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rafe Cotterill: Ask about",
+  "description": "FF-3 (draft): what Rafe Cotterill will talk about. From docs/world/dell-valley.md.",
+  "person": "person.rafe-cotterill",
+  "speaker": "Rafe Cotterill",
+  "node": "Ask_RafeCotterill",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.rafe.shut-mine",
+      "subject": "the shut mine",
+      "lines": [
+        "No digging, no pay. The bank still wants its money at Leaffall. Explain that one."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rafe.yeadons",
+      "subject": "the Yeadons",
+      "lines": [
+        "Moor folk taking our carting. Just saying."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rafe.loan",
+      "subject": "the loan",
+      "lines": [
+        "Two crowns for boots and tools. Two and four back. The four's a 'gift'. Some gift."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rafe.lucky-strike",
+      "subject": "the Lucky Strike",
+      "lines": [
+        "Barnaby's ale is bad and his tab is good. That's all a man needs this month."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rafe.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "topics.nettle-tumblebank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nettle Tumblebank: Ask about",
+  "description": "FF-3 (draft): what Nettle Tumblebank will talk about. From docs/world/dell-valley.md.",
+  "person": "person.nettle-tumblebank",
+  "speaker": "Nettle Tumblebank",
+  "node": "Ask_NettleTumblebank",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.nettle-tumblebank.hens",
+      "subject": "the hens",
+      "lines": [
+        "Eggs for the Strike, eggs for the manor, eggs for anyone with a penny. The hens don't care about the mine."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nettle-tumblebank.wilber",
+      "subject": "Wilber",
+      "lines": [
+        "Wilber walks the gate all night. Comes home at dawn smelling of cold. I keep the pot warm."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nettle-tumblebank.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -83,8 +83,10 @@ namespace Crpg.Game.Dialogue
                 throw new FormatException($"Check tag \"#{check}\" should look like #check:diplomacy:15 (or #check:diplomacy:level).");
             }
 
-            var skill = parts[0].StartsWith("skill.", StringComparison.Ordinal) ? parts[0] : "skill." + parts[0];
-            if (!Known.IsSkill(skill))
+            // FF-3: Perception is not a skill, but townsfolk ask for it (search a path, keep a night watch).
+            var perception = parts[0] == Crpg.Rules.Statistics.StandardStatistics.Perception;
+            var skill = perception || parts[0].StartsWith("skill.", StringComparison.Ordinal) ? parts[0] : "skill." + parts[0];
+            if (!perception && !Known.IsSkill(skill))
             {
                 throw new FormatException($"Check tag \"#{check}\": {parts[0]} isn't a skill.");
             }

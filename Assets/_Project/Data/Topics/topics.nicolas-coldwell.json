@@ -1,0 +1,52 @@
+{
+  "id": "topics.nicolas-coldwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nicolas Coldwell: Ask about",
+  "description": "FF-3 (draft): what Nicolas Coldwell will talk about. From docs/world/dell-valley.md.",
+  "person": "person.nicolas-coldwell",
+  "speaker": "Nicolas Coldwell",
+  "node": "Ask_NicolasColdwell",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.nicolas.mill",
+      "subject": "the mill",
+      "lines": [
+        "Grit in the race, grit in the stones, grit in the flour. Silver's made everyone rich but the miller."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nicolas.tithe",
+      "subject": "the tithe",
+      "lines": [
+        "The Church takes a toll off every sack. I pay it. I don't have to like it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nicolas.old-days",
+      "subject": "the old days",
+      "lines": [
+        "Sixty geese on that green, and a fiddler on Mara's Wells. Now there's three fiddlers and no geese."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nicolas.price-of-bread",
+      "subject": "the price of bread",
+      "lines": [
+        "I mill what I'm brought. If the carts don't come up from Merrow, nobody eats. That's the whole of economics."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nicolas.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

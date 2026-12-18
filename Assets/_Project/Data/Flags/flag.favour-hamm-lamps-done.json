@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-hamm-lamps-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lamps for the Dead done",
+  "description": "FF-3: the favour for Old Hamm is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

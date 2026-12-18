@@ -210,6 +210,34 @@
           "priceFactor": 1.1,
           "warmth": -1,
           "words": "Hasn't forgotten how you spoke to them."
+        },
+        {
+          "id": "kind-favour",
+          "suffix": "-kind",
+          "priceFactor": 0.9,
+          "warmth": 2,
+          "words": "Remembers a kindness you did them."
+        },
+        {
+          "id": "selfish-favour",
+          "suffix": "-selfish",
+          "priceFactor": 1.1,
+          "warmth": -2,
+          "words": "Remembers how you handled their favour."
+        },
+        {
+          "id": "confided",
+          "suffix": "-confided",
+          "priceFactor": 1,
+          "warmth": 1,
+          "words": "Told you something they tell nobody."
+        },
+        {
+          "id": "ashamed",
+          "suffix": "-ashamed",
+          "priceFactor": 1,
+          "warmth": -1,
+          "words": "Ashamed of something you showed them."
         }
       ],
       "rememberWhen": [
@@ -960,6 +988,172 @@
           "mixamo": "sitting cross legged",
           "state": "",
           "standIn": "kneel"
+        }
+      ]
+    },
+    "talk": {
+      "friendlyStanding": 10,
+      "friendlyWarmth": 2,
+      "friendlyAfterTopics": 3,
+      "interjectChance": 0.35,
+      "unlocks": [
+        {
+          "tag": "friendly",
+          "anyFlags": [],
+          "words": "They count you a friend: standing Friendly or better, a kindness remembered, or a good few talks."
+        },
+        {
+          "tag": "after-rook",
+          "anyFlags": [
+            "flag.rook-arrived"
+          ],
+          "words": "Inquisitor Rook has come to town."
+        },
+        {
+          "tag": "after-debts",
+          "anyFlags": [
+            "flag.m2-lead-penn",
+            "flag.m2-penn-admitted",
+            "flag.m2-penn-whispered"
+          ],
+          "words": "You've heard the Lady's debts are being sold."
+        },
+        {
+          "tag": "after-powder",
+          "anyFlags": [
+            "flag.s1-bill-found",
+            "flag.s1-done"
+          ],
+          "words": "You've followed the powder trail."
+        },
+        {
+          "tag": "after-m6",
+          "anyFlags": [
+            "flag.m6-entered"
+          ],
+          "words": "You've been to the Breach."
+        },
+        {
+          "tag": "after-vance",
+          "anyFlags": [
+            "flag.vance-arrived"
+          ],
+          "words": "Magister Vance is in town."
+        },
+        {
+          "tag": "saved",
+          "anyFlags": [
+            "flag.m1-miner-saved"
+          ],
+          "words": "You brought miners up alive."
+        },
+        {
+          "tag": "after-s5",
+          "anyFlags": [
+            "flag.s5-offered"
+          ],
+          "words": "The witch hunt has begun."
+        }
+      ],
+      "rumours": [
+        {
+          "line": "It wasn't gas that blew the mine. My cousin smelled black powder."
+        },
+        {
+          "line": "Lady Thorne owes more than the whole vale is worth."
+        },
+        {
+          "line": "There's a Raven man in town buying up paper debts."
+        },
+        {
+          "line": "Something walked out of the mine that night. Dogs wouldn't stop howling."
+        },
+        {
+          "line": "The survivor from the mine has a cursed hand. Saw it glow."
+        },
+        {
+          "line": "The Ashen burned a witch in Saint's Ford last spring. Wrong woman, they say."
+        },
+        {
+          "line": "The old folk in the woods can cure the sleeping sickness."
+        },
+        {
+          "line": "The ring-stones under the hill were put there by giants.",
+          "after": "flag.m6-entered"
+        },
+        {
+          "line": "The old watchers never died. They walk the world in plain clothes, watching.",
+          "after": "flag.m6-entered"
+        },
+        {
+          "line": "The Emperor's dying. When he does, the Duke means to be next."
+        },
+        {
+          "line": "Baron Harwick would sooner eat his own boots than bow to Blackwood."
+        },
+        {
+          "line": "There's silver enough down there to buy a crown."
+        }
+      ],
+      "opinions": [
+        {
+          "when": "spit",
+          "line": "You sold this valley to the Raven. Say what you want and go."
+        },
+        {
+          "when": "fearful",
+          "line": "Keep that hand where I can see it. What do you want?"
+        },
+        {
+          "when": "stole",
+          "line": "I know what went missing when you were last about. Ask, then. Quickly."
+        },
+        {
+          "when": "-selfish",
+          "line": "Oh. You. I remember how you dealt with me last time."
+        },
+        {
+          "when": "-ashamed",
+          "line": "I'd rather not talk long. You know why."
+        },
+        {
+          "when": "flag.m1-miner-saved",
+          "line": "You're the one who brought Dace Hollin up. Ask what you like."
+        },
+        {
+          "when": "-kind",
+          "line": "You again. Good. It's not often anyone does a kindness round here."
+        },
+        {
+          "when": "-confided",
+          "line": "You've a way of making people talk. I've noticed."
+        },
+        {
+          "when": "warm",
+          "line": "Good to see a friendly face. There aren't many this month."
+        },
+        {
+          "when": "cold",
+          "line": "What now?"
+        },
+        {
+          "when": "polite",
+          "companion": "companion.tobias-underhill",
+          "line": "Is that Tobs Underhill with you? Keep his hands where I can see them. ...I'm joking. Mostly."
+        },
+        {
+          "when": "polite",
+          "companion": "companion.aurelian-vance",
+          "line": "Mind your robes, Magister, the lane's all mud. What can I do for you?"
+        },
+        {
+          "when": "polite",
+          "companion": "companion.wren-ashby",
+          "line": "Grey Company with you, is it? Fair enough. What is it?"
+        },
+        {
+          "when": "anyone",
+          "line": "Yes? What is it?"
         }
       ]
     }

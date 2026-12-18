@@ -1,0 +1,63 @@
+{
+  "id": "topics.old-hamm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Hamm: Ask about",
+  "description": "FF-3 (draft): what Old Hamm will talk about. From docs/world/dell-valley.md.",
+  "person": "person.old-hamm",
+  "speaker": "Old Hamm",
+  "node": "Ask_OldHamm",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.hamm.blast",
+      "subject": "the blast",
+      "lines": [
+        "The deep gallery was singing the week before. Nobody listens to a one-handed man."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hamm.hobb",
+      "subject": "Hobb",
+      "lines": [
+        "My sister's boy. First silver of the rush was his; his initials are on the beam at the Strike. Now they're on the chapel door too."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hamm.lamp-room",
+      "subject": "the lamp room",
+      "lines": [
+        "Every lamp out, every lamp back. That was the rule. Nine didn't come back. Their lamps stay on the hooks till their men do."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hamm.his-hand",
+      "subject": "his hand",
+      "lines": [
+        "Old lead workings up the hill, before the silver. Roof came down in seventy-two. I got a friend out. I didn't get the other one."
+      ],
+      "unlock": [],
+      "sets": "flag.found-gully-adit"
+    },
+    {
+      "id": "topic.hamm.ring-people",
+      "subject": "the ring-people",
+      "lines": [
+        "My granddad said they put lamps under the hills to keep the dark from walking. He said a lot of things."
+      ],
+      "unlock": [
+        "after-m6"
+      ]
+    },
+    {
+      "id": "topic.hamm.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

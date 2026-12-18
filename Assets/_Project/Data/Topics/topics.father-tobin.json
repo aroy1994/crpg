@@ -1,0 +1,75 @@
+{
+  "id": "topics.father-tobin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Father Tobin: Ask about",
+  "description": "FF-3 (draft): what Father Tobin will talk about. From docs/world/dell-valley.md.",
+  "person": "person.father-tobin",
+  "speaker": "Father Tobin",
+  "node": "Ask_FatherTobin",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.tobin.blast",
+      "subject": "the blast",
+      "lines": [
+        "I buried seven in four days. I've done it before, for other reasons. It doesn't get lighter; you get stronger, or you don't."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.tobin.sleepers",
+      "subject": "the sleepers",
+      "lines": [
+        "Cold to the touch, breathing slow, not waking. I've tried everything a priest is allowed to try."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.tobin.st-wendel",
+      "subject": "St. Wendel",
+      "lines": [
+        "He went into the earth and came up again. Miners pray to him for the second part."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.tobin.rook",
+      "subject": "Rook",
+      "lines": [
+        "He's honest. That's what frightens me about him."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.tobin.st-corvin-s-rites",
+      "subject": "St. Corvin's rites",
+      "lines": [
+        "The old rites of the dead talk about doors kept and watches kept. I always read them as poetry. I'm reading them again."
+      ],
+      "unlock": [
+        "after-m6"
+      ]
+    },
+    {
+      "id": "topic.tobin.unwritten-king",
+      "subject": "the unwritten king",
+      "lines": [
+        "A scholar's phrase. A name struck so hard nobody remembers it. The rhyme the children sing is all most folk have. I'd rather they kept it that way."
+      ],
+      "unlock": [
+        "friendly",
+        "after-m6"
+      ]
+    },
+    {
+      "id": "topic.tobin.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

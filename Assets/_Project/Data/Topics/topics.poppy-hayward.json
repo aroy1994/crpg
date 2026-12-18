@@ -1,0 +1,36 @@
+{
+  "id": "topics.poppy-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poppy Hayward: Ask about",
+  "description": "FF-3 (draft): what Poppy Hayward will talk about. From docs/world/dell-valley.md.",
+  "person": "person.poppy-hayward",
+  "speaker": "Poppy Hayward",
+  "node": "Ask_PoppyHayward",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.poppy-hayward.orchard",
+      "subject": "the orchard",
+      "lines": [
+        "Grandad's apples are the best in the Dell. The grey water's spoiling the bottom row, though."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.poppy-hayward.pip",
+      "subject": "Pip",
+      "lines": [
+        "Pip doesn't laugh any more. I'm working on it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.poppy-hayward.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

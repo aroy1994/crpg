@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-ursel-spear",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Pawned Spear",
+  "description": "FF-3 (draft): favour.ursel-spear, Ursel Gill's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Ursel Gill",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Ursel Gill pawned her old Grey Company spear at Tarrow's to send money to her sister. Tarrow wants eight silver for it.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Redeem Ursel's spear",
+          "where": "Tarrow's pawnshop in the Diggings.",
+          "completeOnFlag": "flag.favour-ursel-spear-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

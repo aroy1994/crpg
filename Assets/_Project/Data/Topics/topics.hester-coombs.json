@@ -1,0 +1,52 @@
+{
+  "id": "topics.hester-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hester Coombs: Ask about",
+  "description": "FF-3 (draft): what Hester Coombs will talk about. From docs/world/dell-valley.md.",
+  "person": "person.hester-coombs",
+  "speaker": "Hester Coombs",
+  "node": "Ask_HesterCoombs",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.hester.jory",
+      "subject": "Jory",
+      "lines": [
+        "He was the foreman. He'd have gone down first and come up last. He did go down first."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hester.who-did-it",
+      "subject": "who did it",
+      "lines": [
+        "Someone lit something. Someone paid for it. I want both names. I'll be civil till I have them."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hester.pip",
+      "subject": "Pip",
+      "lines": [
+        "He doesn't laugh. He collects stones. Every stone on the hill, I think."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hester.house",
+      "subject": "the house",
+      "lines": [
+        "It's the Compact's house. Brunna says stay as long as I like. The next foreman won't like it as long as that."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hester.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

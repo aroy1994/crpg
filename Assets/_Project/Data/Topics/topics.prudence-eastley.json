@@ -1,0 +1,55 @@
+{
+  "id": "topics.prudence-eastley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prudence Eastley: Ask about",
+  "description": "FF-3 (draft): what Prudence Eastley will talk about. From docs/world/dell-valley.md.",
+  "person": "person.prudence-eastley",
+  "speaker": "Prudence Eastley",
+  "node": "Ask_PrudenceEastley",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.prudence.lady",
+      "subject": "the Lady",
+      "lines": [
+        "She eats when I stand over her. So I stand over her."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.prudence.silver-plate",
+      "subject": "the silver plate",
+      "lines": [
+        "Three pieces gone from the dresser. Nobody comes into this house but family, the dogs and the girl, and the girl's honest."
+      ],
+      "unlock": [
+        "friendly"
+      ],
+      "leads": "quest.favour-missing-plate"
+    },
+    {
+      "id": "topic.prudence.jago",
+      "subject": "Jago",
+      "lines": [
+        "My sister's boy. Quick hands, quick temper. He'll be a sergeant if he learns to count to ten first."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.prudence.diggings",
+      "subject": "the Diggings",
+      "lines": [
+        "Three years ago that hill had sheep on it. Now it has a tavern. I know which I'd rather."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.prudence.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

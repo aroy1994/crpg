@@ -496,7 +496,7 @@ namespace Crpg.Tests.EditMode.Game
         public void EverySideAndCompanionQuest_SaysWhatItWouldAdd_InItsData()
         {
             var quests = Registry.OfType<QuestData>()
-                .Where(q => q.Pack == "base" && !q.Id.StartsWith("quest.test-") && q.Category != QuestData.Main)
+                .Where(q => q.Pack == "base" && !q.Id.StartsWith("quest.test-") && q.Category != QuestData.Main && q.Category != QuestData.Errand)
                 .ToList();
             Assert.GreaterOrEqual(quests.Count, 9, "S1 to S6 and C1 to C3");
             foreach (var quest in quests)

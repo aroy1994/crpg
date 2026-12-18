@@ -42,7 +42,7 @@ namespace Crpg.Tests.EditMode.Game
         [Test]
         public void ThereAreFixtures_FromBatch4_AndBatch6_ForEveryStage()
         {
-            var stages = Registry.OfType<QuestData>().SelectMany(q => q.Stages.Select(s => $"{q.Id}--{s.Id}")).ToList();
+            var stages = Registry.OfType<QuestData>().Where(q => q.Category != QuestData.Errand).SelectMany(q => q.Stages.Select(s => $"{q.Id}--{s.Id}")).ToList();
             foreach (var batch in new[] { "batch-4", "batch-6" })
             {
                 var folder = Path.Combine(StagesFolder, batch);
@@ -86,7 +86,7 @@ namespace Crpg.Tests.EditMode.Game
             label = string.IsNullOrEmpty(label) ? "batch-6" : label;
             var folder = Path.Combine(StagesFolder, label);
             Directory.CreateDirectory(folder);
-            foreach (var quest in Registry.OfType<QuestData>())
+            foreach (var quest in Registry.OfType<QuestData>().Where(q => q.Category != QuestData.Errand))
             {
                 for (var i = 0; i < quest.Stages.Count; i++)
                 {

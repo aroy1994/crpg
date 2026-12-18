@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-gully-adit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heard of the gully adit",
+  "description": "FF-3: Old Hamm told the party about the old lead workings where he lost his hand (a found story).",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

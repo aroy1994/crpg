@@ -1,0 +1,36 @@
+{
+  "id": "topics.tibby-yeadon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tibby Yeadon: Ask about",
+  "description": "FF-3 (draft): what Tibby Yeadon will talk about. From docs/world/dell-valley.md.",
+  "person": "person.tibby-yeadon",
+  "speaker": "Tibby Yeadon",
+  "node": "Ask_TibbyYeadon",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.tibby-yeadon.carting",
+      "subject": "carting",
+      "lines": [
+        "Moor carter, moor cart, moor horse. Folk still hire me, when nobody's watching."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.tibby-yeadon.rafe-cotterill",
+      "subject": "Rafe Cotterill",
+      "lines": [
+        "Rafe wants a fight. I won't give him one. Sybil would never let me hear the end of it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.tibby-yeadon.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

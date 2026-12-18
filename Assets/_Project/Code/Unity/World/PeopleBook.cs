@@ -39,6 +39,13 @@ namespace Crpg.Unity.World
                 {
                     _byName[person.FigureName] = person;
                     _byName.TryAdd(person.Name, person);
+
+                    // FF-3: a keeper's figure is named for their shop ("Nell Hesketh (Hesketh's Wares)").
+                    var open = person.FigureName.IndexOf('(');
+                    if (open > 0 && person.FigureName.EndsWith(")"))
+                    {
+                        _byName.TryAdd(person.FigureName.Substring(open + 1, person.FigureName.Length - open - 2), person);
+                    }
                 }
             }
 

@@ -1,0 +1,36 @@
+{
+  "id": "topics.kit-varley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kit Varley: Ask about",
+  "description": "FF-3 (draft): what Kit Varley will talk about. From docs/world/dell-valley.md.",
+  "person": "person.kit-varley",
+  "speaker": "Kit Varley",
+  "node": "Ask_KitVarley",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.kit-varley.grey-company",
+      "subject": "the Grey Company",
+      "lines": [
+        "Bow and pay and a cot at the camp. Better than the plough, worse than the stories."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.kit-varley.orrin-shaw",
+      "subject": "Orrin Shaw",
+      "lines": [
+        "Orrin watches us drill like it's church. Gorse says he'll take him at sixteen. If he still wants it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.kit-varley.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

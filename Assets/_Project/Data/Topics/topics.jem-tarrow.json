@@ -1,0 +1,36 @@
+{
+  "id": "topics.jem-tarrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jem Tarrow: Ask about",
+  "description": "FF-3 (draft): what Jem Tarrow will talk about. From docs/world/dell-valley.md.",
+  "person": "person.jem-tarrow",
+  "speaker": "Jem Tarrow",
+  "node": "Ask_JemTarrow",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.jem-tarrow.your-trade",
+      "subject": "your trade",
+      "lines": [
+        "I buy what people need to sell. I sell what people need to buy. I don't ask which is which."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jem-tarrow.lark",
+      "subject": "Lark",
+      "lines": [
+        "Lark runs my messages. Fastest legs in the Diggings and the shortest memory for what's in them."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jem-tarrow.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

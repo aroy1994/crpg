@@ -3045,8 +3045,40 @@ Spec "FF-2". **Result:** Done 2026-12-17.
   - Some extras' Meshy models don't match the gender or ancestry of the person they now are. They need new models or a recast.
   - All the new words (ties, greetings, meeting lines, journal lines) are draft.
 
-## [ ] FF-3 Conversations with depth
-Spec "FF-3". **Result:**
+## [x] FF-3 Conversations with depth
+Spec "FF-3". **Result:** Done. Every named Silverdell townsperson has an Ask-about menu.
+- **Topics:** 57 topic sets with 240 topics in all, and 31 people have 4–8 topics each. Each person has a "what people are saying" rumour topic, except Lady Thorne.
+  - Topics unlock from story flags (Rook arrives, the debts, the powder, the mine, Vance, the miner saved, S5). A friendly unlock opens at standing 10, warmth 2, or after hearing 3 of their topics.
+  - Some topics close once heard. Heard topics are saved (`PeopleMemoryState.Heard`; older saves load empty).
+- **Opinions:** each person opens with what they think of the party, from 14 draft rules (reputation greetings, Mark-seen, theft, favour memories, the miner saved, and Wren, Tobs or Vance present).
+  - Companions interject in topics (asides, 35% chance, set in settings).
+  - All numbers are in `settings.world-life.json` → `worldLife.talk`.
+- **Favours:** 20 favours run through the quest system under a new **errand** category, listed in a new journal tab, **Errands**.
+  - Each gives a little coin, a `mem.<person>.<favour>-kind` (or `-selfish`) memory, which changes prices and warmth, and `flag.favours-kind`.
+  - A test plays all 20 to their kind ending.
+- **Talking to people:** placeholder townsfolk go straight to their Ask-about. Story people get "Ask about something else" after their own talk. Shopkeepers have a **Talk** button in the shop panel.
+- **New IDs:**
+  - Topics: `topics.<person>` ×57 and `topic.<person>.<topic>` ×240.
+  - Favours: `quest.favour-<x>` ×20. The spec's `favour.*` IDs had to be `quest.*`, because quest IDs need that prefix.
+  - Flags: 41, including `flag.favour-*-done` and step flags, `flag.favours-kind`, `flag.found-gully-adit`, `flag.found-lark-den`, `flag.nan-home`, `flag.kell-letter-posted`, `flag.kell-letter-told`, `flag.song-long-winter` and `flag.humphrey-gone`.
+  - Items: `item.curio-lamp-tally`, `item.curio-brannoc-pick` (light-pick rules, checked on AoN: 1d4 P, agile, fatal d8) and `item.food-cider-jug`.
+  - Yarn: `Dialogue/Town/AskAbout.yarn`.
+  - No new `bark.*` IDs and no new names.
+- **New text (all draft):** every topic answer, aside, rumour, opinion line and favour line, plus the errand quest names and journal entries. None of it answers the deliberate mysteries. Townsfolk don't say "Vigil" or "ward stone".
+- **Code:**
+  - Perception checks are now allowed in dialogue (`#check:perception:N`).
+  - Dialogue can now chain one conversation into the next.
+  - Shop figures named "Person (Shop)" are found by either name.
+- **Gaps:**
+  - There is no kitchen-girl person, so that lead was skipped.
+  - The story visitors and companions have no Ask-about.
+  - The "kind errands" notice (`notice.dell.kind-errands`) is left for FF-10.
+  - The 41 new Ask-about speakers use the generic townsfolk portrait.
+- **Tests:**
+  - EditMode: 2,270 run, 2,268 passed. The 2 failures were fixed and re-run green: the weapon count now leaves out story curios, and the new speakers got portraits.
+  - PlayMode: 273 run, 196 passed, 0 failed, 77 skipped (screenshot-only tests).
+  - New tests: TalkTests, FavourPlayTests and TalkSceneTests.
+- Screenshots: FF-3-1..4.
 
 ## [ ] FF-4 Things to do
 Spec "FF-4". **Result:**

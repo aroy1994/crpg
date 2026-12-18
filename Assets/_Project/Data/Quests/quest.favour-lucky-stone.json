@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-lucky-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Lucky Stone",
+  "description": "FF-3 (draft): favour.lucky-stone, Pip Coombs's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Pip Coombs",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Pip Coombs has lost his father's lucky stone, a grey pebble with a white band, somewhere on the miners' path.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Find Pip's lucky stone",
+          "where": "The miners' path and spoil heaps; someone may have picked it up.",
+          "completeOnFlag": "flag.favour-lucky-stone-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

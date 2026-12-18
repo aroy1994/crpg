@@ -677,6 +677,19 @@
       "language": "csharp",
       "documentation": "DD-5: the watch has dealt with the party's thefts.",
       "parameters": []
+    },
+    {
+      "yarnName": "topic_heard",
+      "definitionName": "topic_heard",
+      "language": "csharp",
+      "documentation": "FF-3: marks an Ask-about topic heard, keeping its memory and flag.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
     }
   ],
   "functions": [
@@ -1077,6 +1090,86 @@
       "parameters": [],
       "return": {
         "type": "number"
+      }
+    },
+    {
+      "yarnName": "topic_open",
+      "definitionName": "topic_open",
+      "language": "csharp",
+      "documentation": "FF-3: whether an Ask-about topic is open to ask now.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "topic_new",
+      "definitionName": "topic_new",
+      "language": "csharp",
+      "documentation": "FF-3: true until the topic has been heard.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "talks",
+      "definitionName": "talks",
+      "language": "csharp",
+      "documentation": "FF-3: whether the person talks at all yet.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "opinion",
+      "definitionName": "opinion",
+      "language": "csharp",
+      "documentation": "FF-3: what the person thinks of the party, said as a talk opens (empty for nothing).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "rumour",
+      "definitionName": "rumour",
+      "language": "csharp",
+      "documentation": "FF-3: a town rumour fit to tell now, picked by the roll.",
+      "parameters": [
+        {
+          "name": "roll",
+          "type": "number",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
       }
     }
   ]

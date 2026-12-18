@@ -1,0 +1,52 @@
+{
+  "id": "topics.jennet-carrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jennet Carrow: Ask about",
+  "description": "FF-3 (draft): what Jennet Carrow will talk about. From docs/world/dell-valley.md.",
+  "person": "person.jennet-carrow",
+  "speaker": "Jennet Carrow",
+  "node": "Ask_JennetCarrow",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.jennet.her-son",
+      "subject": "her son",
+      "lines": [
+        "Seventeen. Asleep and cold, and nobody can wake him. You say you can help? Then help."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jennet.hettie-larch",
+      "subject": "Hettie Larch",
+      "lines": [
+        "There's room for one at that washing stone, and I was there first."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jennet.chapel",
+      "subject": "the chapel",
+      "lines": [
+        "The lay sister sits with me. She doesn't talk. That's a kindness, and she knows it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jennet.after-the-cure",
+      "subject": "after the cure",
+      "lines": [
+        "He woke up and asked for me. For me. Anything you need washed, ever, it's free."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jennet.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

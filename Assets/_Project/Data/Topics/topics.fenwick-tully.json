@@ -1,0 +1,36 @@
+{
+  "id": "topics.fenwick-tully",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fenwick Tully: Ask about",
+  "description": "FF-3 (draft): what Fenwick Tully will talk about. From docs/world/dell-valley.md.",
+  "person": "person.fenwick-tully",
+  "speaker": "Fenwick Tully",
+  "node": "Ask_FenwickTully",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.fenwick-tully.yourself",
+      "subject": "yourself",
+      "lines": [
+        "lucky silver charms"
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.fenwick-tully.your-cart",
+      "subject": "your cart",
+      "lines": [
+        "Charms, ribbons, pots that mostly don't leak. Everything a body needs and nothing it should."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.fenwick-tully.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

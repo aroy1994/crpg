@@ -15,7 +15,10 @@ namespace Crpg.Data
         public const string Side = "side";
         public const string CompanionQuest = "companion";
 
-        public static readonly IReadOnlyCollection<string> Categories = new[] { Main, Side, CompanionQuest };
+        /// <summary>FF-3: a townsperson's small favour; the journal lists errands apart from quests.</summary>
+        public const string Errand = "errand";
+
+        public static readonly IReadOnlyCollection<string> Categories = new[] { Main, Side, CompanionQuest, Errand };
 
         /// <summary>Who gives it, as the journal shows it ("Sergeant Marsh").</summary>
         [JsonProperty(Required = Required.Always)]

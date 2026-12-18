@@ -1,0 +1,54 @@
+{
+  "id": "topics.nell-hesketh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nell Hesketh: Ask about",
+  "description": "FF-3 (draft): what Nell Hesketh will talk about. From docs/world/dell-valley.md.",
+  "person": "person.nell-hesketh",
+  "speaker": "Nell Hesketh",
+  "node": "Ask_NellHesketh",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.nell.shop",
+      "subject": "the shop",
+      "lines": [
+        "Rope, lamps, gloves, everything you need and two things you don't."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nell.prices",
+      "subject": "prices",
+      "lines": [
+        "Bread's gone from one penny to two since the mine shut. Flour comes up from Merrow and the carters want paying."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nell.barnaby",
+      "subject": "Barnaby",
+      "lines": [
+        "Thirty years of friendship, and he still owes me for candles."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.nell.penn",
+      "subject": "Penn",
+      "lines": [
+        "I owe the bank for my stock. So does everyone. That's how banks make towns."
+      ],
+      "unlock": [
+        "after-debts"
+      ]
+    },
+    {
+      "id": "topic.nell.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

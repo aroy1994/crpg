@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-sybil-pies-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moor Pies done",
+  "description": "FF-3: the favour for Sybil Yeadon is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

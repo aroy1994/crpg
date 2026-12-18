@@ -1,0 +1,10 @@
+{
+  "id": "flag.kell-letter-posted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kell's letter posted",
+  "description": "FF-3: the party posted Brother Kell's letter to the Ash House (release 2).",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

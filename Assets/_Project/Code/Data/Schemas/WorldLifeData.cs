@@ -61,8 +61,16 @@ namespace Crpg.Data
         /// <summary>FF-A: the clips at each kind of use spot, and the life clip list (stand-ins until Mixamo's arrive).</summary>
         public AnimationLifeData Animation { get; set; } = new AnimationLifeData();
 
+        /// <summary>FF-3: what unlocks Ask-about topics, opinions, rumours and companions' asides.</summary>
+        public TalkSettingsData Talk { get; set; } = new TalkSettingsData();
+
         public IEnumerable<string> Check()
         {
+            foreach (var problem in Talk?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
             foreach (var problem in Animation?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;

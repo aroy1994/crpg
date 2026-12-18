@@ -1,0 +1,36 @@
+{
+  "id": "topics.wilber-tumblebank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wilber Tumblebank: Ask about",
+  "description": "FF-3 (draft): what Wilber Tumblebank will talk about. From docs/world/dell-valley.md.",
+  "person": "person.wilber-tumblebank",
+  "speaker": "Wilber Tumblebank",
+  "node": "Ask_WilberTumblebank",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.wilber-tumblebank.night-gate",
+      "subject": "the night gate",
+      "lines": [
+        "All night at the Diggings gate, me and a lamp. Nothing comes through. Mostly."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wilber-tumblebank.nettle",
+      "subject": "Nettle",
+      "lines": [
+        "Nettle keeps the hens and the house and me. In that order, some days."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wilber-tumblebank.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

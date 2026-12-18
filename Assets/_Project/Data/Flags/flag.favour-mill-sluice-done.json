@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-mill-sluice-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Who Opens the Sluice? done",
+  "description": "FF-3: the favour for Nicolas Coldwell is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "topics.dewberry-goodbody",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dewberry Goodbody: Ask about",
+  "description": "FF-3 (draft): what Dewberry Goodbody will talk about. From docs/world/dell-valley.md.",
+  "person": "person.dewberry-goodbody",
+  "speaker": "Dewberry Goodbody",
+  "node": "Ask_DewberryGoodbody",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.dewberry-goodbody.kitchen",
+      "subject": "the kitchen",
+      "lines": [
+        "Stew on, bread up, and Barnaby's thumb out of my pot. That's a good day."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dewberry-goodbody.lark",
+      "subject": "Lark",
+      "lines": [
+        "Lark gets the scraps. Don't call them scraps in front of her; she calls them her wages."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dewberry-goodbody.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

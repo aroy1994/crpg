@@ -1,0 +1,72 @@
+{
+  "id": "topics.ada-moss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Ada Moss: Ask about",
+  "description": "FF-3 (draft): what Sergeant Ada Moss will talk about. From docs/world/dell-valley.md.",
+  "person": "person.ada-moss",
+  "speaker": "Sergeant Ada Moss",
+  "node": "Ask_AdaMoss",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.ada.blast",
+      "subject": "the blast",
+      "lines": [
+        "I carried four of them up myself. Don't ask me which four."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ada.watch",
+      "subject": "the watch",
+      "lines": [
+        "Four guards. Gate, market, lane, night. Pick any two and I'll tell you which two we leave empty."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ada.vane-and-his-captain",
+      "subject": "Vane and his captain",
+      "lines": [
+        "They're polite, they pay for their drinks, and I'd like them both a long way from here. None of that's a crime."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ada.rook",
+      "subject": "Rook",
+      "lines": [
+        "He has the right to question and hold. He doesn't have the right to try anyone here. I've read the law twice this week to make sure."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.ada.grey-company",
+      "subject": "the Grey Company",
+      "lines": [
+        "Hale's people keep the road. I'd hire the lot of them if the Lady had the coin. She doesn't."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ada.pay",
+      "subject": "pay",
+      "lines": [
+        "The Lady's two weeks behind. I paid my lot one week from my own purse. Don't tell her, she'd be ashamed, and she's carrying enough."
+      ],
+      "unlock": [
+        "friendly"
+      ]
+    },
+    {
+      "id": "topic.ada.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

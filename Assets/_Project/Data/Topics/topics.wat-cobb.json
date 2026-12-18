@@ -1,0 +1,36 @@
+{
+  "id": "topics.wat-cobb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wat Cobb: Ask about",
+  "description": "FF-3 (draft): what Wat Cobb will talk about. From docs/world/dell-valley.md.",
+  "person": "person.wat-cobb",
+  "speaker": "Wat Cobb",
+  "node": "Ask_WatCobb",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.wat-cobb.stables",
+      "subject": "the stables",
+      "lines": [
+        "Six stalls, two carts, one boy and a loan I don't understand. Still, the horses are good."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wat-cobb.orrin",
+      "subject": "Orrin",
+      "lines": [
+        "Orrin's a good lad. Wants a spear more than a pitchfork. They all do, at his age."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wat-cobb.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

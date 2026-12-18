@@ -40,6 +40,9 @@ namespace Crpg.UI.Party
             Refresh();
         }
 
+        /// <summary>FF-3: the shopkeeper's Ask-about node, when they have one (a Talk button above the stock).</summary>
+        public string TalkNode { get; set; }
+
         public void ShowMerchant(Crpg.Game.Inventory.Merchant merchant)
         {
             Mode = SidePanelMode.Merchant;
@@ -101,6 +104,18 @@ namespace Crpg.UI.Party
         {
             _title.text = _merchant?.Name ?? "Merchant";
             _body.Add(UiKit.Label("Buy at full price; drop your items here to sell them for half (gems, art and raw materials for full).", "muted"));
+            // FF-3: the keeper has more to say than prices.
+            if (!string.IsNullOrEmpty(TalkNode))
+            {
+                var node = TalkNode;
+                var keeper = _merchant?.Name;
+                _body.Add(UiKit.Button("Talk", () =>
+                {
+                    _screens.CloseAll();
+                    UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(node, keeper);
+                }, "side-talk"));
+            }
+
             var list = new ScrollView();
             list.AddToClassList("side-list");
             list.userData = DropTarget.Sell();

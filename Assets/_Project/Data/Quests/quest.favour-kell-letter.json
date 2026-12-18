@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-kell-letter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kell's Letter",
+  "description": "FF-3 (draft): favour.kell-letter, Brother Kell's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Brother Kell",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Brother Kell asked me to put his letter to the Ash House into Felix Brindle's bag without Father Tobin knowing.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Decide what to do with Kell's letter",
+          "where": "Felix Brindle carries the post; Father Tobin is at the chapel.",
+          "completeOnFlag": "flag.favour-kell-letter-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

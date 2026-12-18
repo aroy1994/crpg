@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-lark-coat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Coat for Lark",
+  "description": "FF-3 (draft): favour.lark-coat, Lark's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Lark",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Dewberry Goodbody says Lark needs a coat before Frostfall, and Lark will never ask.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Get Lark a coat",
+          "where": "Hesketh's Wares sells them; Dorcas Heron could cut one down.",
+          "completeOnFlag": "flag.favour-lark-coat-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

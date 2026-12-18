@@ -1,0 +1,36 @@
+{
+  "id": "topics.pip-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Coombs: Ask about",
+  "description": "FF-3 (draft): what Pip Coombs will talk about. From docs/world/dell-valley.md.",
+  "person": "person.pip-coombs",
+  "speaker": "Pip Coombs",
+  "node": "Ask_PipCoombs",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.pip-coombs.your-stones",
+      "subject": "your stones",
+      "lines": [
+        "I collect them. This one's got a stripe. This one looks like a dog if you squint."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pip-coombs.poppy",
+      "subject": "Poppy",
+      "lines": [
+        "Poppy's my best friend. She's braver than me but I'm better at stones."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pip-coombs.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

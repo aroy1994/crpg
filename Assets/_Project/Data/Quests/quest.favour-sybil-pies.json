@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-sybil-pies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moor Pies",
+  "description": "FF-3 (draft): favour.sybil-pies, Sybil Yeadon's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Sybil Yeadon",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Nobody buys Sybil Yeadon's pies since the blast, because she's from the moor. Someone respected should be seen eating one.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Get someone respected seen eating a moor pie",
+          "where": "Barnaby, Sergeant Ada Moss, or the party in the Market Rows.",
+          "completeOnFlag": "flag.favour-sybil-pies-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

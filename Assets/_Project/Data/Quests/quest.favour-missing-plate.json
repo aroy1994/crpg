@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-missing-plate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Missing Plate",
+  "description": "FF-3 (draft): favour.missing-plate, Prudence Eastley's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Prudence Eastley",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Prudence Eastley says three pieces of silver plate have gone from the manor dresser, and wants to know who is taking them.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Find out who is taking the manor's silver",
+          "where": "The manor; whoever carries parcels out of it.",
+          "completeOnFlag": "flag.favour-missing-plate-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

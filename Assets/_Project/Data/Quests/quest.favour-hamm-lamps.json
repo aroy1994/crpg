@@ -1,0 +1,33 @@
+{
+  "id": "quest.favour-hamm-lamps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lamps for the Dead",
+  "description": "FF-3 (draft): favour.hamm-lamps, Old Hamm's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Old Hamm",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Old Hamm asked me to take the lamp-room key from Bodvar, clean the nine lamps of the dead and light them on their hooks.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Light the nine lamps",
+          "where": "Bodvar Flintwell has the lamp-room key.",
+          "completeOnFlag": "flag.favour-hamm-lamps-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  },
+  "giverId": "individual.old-hamm"
+}

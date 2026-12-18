@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-col-letter-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Letter to Ravenhold done",
+  "description": "FF-3: the favour for Col Beckett is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

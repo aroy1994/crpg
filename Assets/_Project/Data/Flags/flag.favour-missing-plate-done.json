@@ -1,0 +1,10 @@
+{
+  "id": "flag.favour-missing-plate-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Missing Plate done",
+  "description": "FF-3: the favour for Prudence Eastley is settled, kindly or not.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

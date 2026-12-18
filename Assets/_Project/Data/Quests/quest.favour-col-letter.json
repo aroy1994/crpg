@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-col-letter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Letter to Ravenhold",
+  "description": "FF-3 (draft): favour.col-letter, Col Beckett's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Col Beckett",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Col Beckett asked me to put his letter to his brother in the Duke's Own into Felix Brindle's bag without anyone seeing. Jago Brightwell would read it on the street.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Get Col's letter into Felix's bag unseen",
+          "where": "Felix Brindle, the courier.",
+          "completeOnFlag": "flag.favour-col-letter-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

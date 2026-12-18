@@ -1,0 +1,53 @@
+{
+  "id": "topics.rab-grieve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rab Grieve: Ask about",
+  "description": "FF-3 (draft): what Rab Grieve will talk about. From docs/world/dell-valley.md.",
+  "person": "person.rab-grieve",
+  "speaker": "Rab Grieve",
+  "node": "Ask_RabGrieve",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.rab.sela",
+      "subject": "Sela",
+      "lines": [
+        "Best hewer on the shift. Better than me at everything but driving a cart."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rab.nan",
+      "subject": "Nan",
+      "lines": [
+        "My girl's with her aunt in Merrow. She writes. I can't read it. Felix reads it to me."
+      ],
+      "unlock": [],
+      "leads": "quest.favour-rab-letter"
+    },
+    {
+      "id": "topic.rab.cards",
+      "subject": "cards",
+      "lines": [
+        "Humphrey plays fair till you're winning. Then he plays the fiddle."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rab.drink",
+      "subject": "drink",
+      "lines": [
+        "I'm not drunk. I'm grieving at speed."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.rab.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

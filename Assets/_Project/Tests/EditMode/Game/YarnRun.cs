@@ -44,6 +44,14 @@ namespace Crpg.Tests.EditMode.Game
 
         public PartyState Party { get; }
 
+        /// <summary>FF-3: each preferred option is taken at most once a run (menus that loop back to themselves).</summary>
+        public bool PreferOnce { get; set; }
+
+        /// <summary>FF-3: roll an option's #check as the dialogue panel does (with <see cref="Dice"/>), so check_passed() answers.</summary>
+        public bool RollChecks { get; set; }
+
+        private readonly HashSet<string> _used = new HashSet<string>();
+
         /// <summary>What every die rolls (capped by its size): 10 by default; 20 passes checks, 1 fails them.</summary>
         public FixedDice Dice { get; }
 
@@ -176,13 +184,23 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             var pick = available[0];
-            foreach (var preferred in _prefer)
+            foreach (var preferred in _prefer.Where(p => !PreferOnce || !_used.Contains(p)))
             {
                 var match = available.FindIndex(s => s.text.IndexOf(preferred, StringComparison.OrdinalIgnoreCase) >= 0);
                 if (match >= 0)
                 {
                     pick = available[match];
+                    _used.Add(preferred);
                     break;
+                }
+            }
+
+            if (RollChecks && Compiled.StringTable.TryGetValue(pick.option.Line.ID, out var picked) && picked.metadata != null)
+            {
+                var check = DialogueCheck.FromTags(picked.metadata, pick.option.Line.ID);
+                if (check != null)
+                {
+                    Api.Roll(Api.Prepare(check));
                 }
             }
 
@@ -206,6 +224,8 @@ namespace Crpg.Tests.EditMode.Game
             {
                 case "standing": Api.ChangeStanding(a[0], int.Parse(a[1])); break;
                 case "meet": Api.Meet(a[0]); break;
+                case "topic_heard": Api.TopicHeard(a[0]); break;
+                case "remember": Api.Remember(a[0], a[1]); break;
                 case "mark": Api.Mark(a[0]); break;
                 case "pass_time": Api.PassTime(int.Parse(a[0])); break;
                 case "pass_until_hour": Api.PassUntilHour(int.Parse(a[0])); break;
@@ -263,6 +283,11 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("pc_saint", (Func<string>)(() => Api.PlayerSaint));
             library.Fn("pc_tradition", (Func<string>)(() => Api.PlayerTradition));
             library.Fn("mark_visible", (Func<bool>)(() => Api.MarkVisible()));
+            library.Fn("topic_open", (Func<string, bool>)(id => Api.TopicOpen(id)));
+            library.Fn("topic_new", (Func<string, bool>)(id => Api.TopicNew(id)));
+            library.Fn("talks", (Func<string, bool>)(id => Api.Talks(id)));
+            library.Fn("opinion", (Func<string, string>)(id => Api.Opinion(id)));
+            library.Fn("rumour", (Func<float, string>)(roll => Api.Rumour((int)roll)));
             library.Fn("mark_hidden", (Func<bool>)(() => Api.MarkHidden()));
             library.Fn("mark_close_look", (Func<float, bool>)(dc => Api.MarkCloseLook((int)dc)));
             library.Fn("standing_word", (Func<string, string>)(id => Api.StandingWord(id)));

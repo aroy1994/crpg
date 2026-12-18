@@ -1,0 +1,54 @@
+{
+  "id": "topics.ludo-brack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Ludo Brack: Ask about",
+  "description": "FF-3 (draft): what Master Ludo Brack will talk about. From docs/world/dell-valley.md.",
+  "person": "person.ludo-brack",
+  "speaker": "Master Ludo Brack",
+  "node": "Ask_LudoBrack",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.brack.silver",
+      "subject": "the silver",
+      "lines": [
+        "It's a good vein. A very good vein. I shouldn't say how good."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brack.scales",
+      "subject": "the scales",
+      "lines": [
+        "St. Isolde watches my scales. And Edda Orefast, every Wendelsday."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brack.penn",
+      "subject": "Penn",
+      "lines": [
+        "Somebody's buying up her debts. Cheap. I shouldn't have told you that."
+      ],
+      "unlock": [
+        "after-debts"
+      ]
+    },
+    {
+      "id": "topic.brack.shares",
+      "subject": "the shares",
+      "lines": [
+        "One for the Crown, four for the Compact, five for the Lady. The Church says one for them. The Lady says 'on grain'. I just weigh."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brack.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

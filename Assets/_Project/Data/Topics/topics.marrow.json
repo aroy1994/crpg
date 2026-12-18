@@ -1,0 +1,36 @@
+{
+  "id": "topics.marrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marrow: Ask about",
+  "description": "FF-3 (draft): what Marrow will talk about. From docs/world/dell-valley.md.",
+  "person": "person.marrow",
+  "speaker": "Marrow",
+  "node": "Ask_Marrow",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.marrow.shut-gate",
+      "subject": "the shut gate",
+      "lines": [
+        "Six years on one pick with Pell. Now we stand at the gate and look at it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.marrow.old-hamm",
+      "subject": "Old Hamm",
+      "lines": [
+        "Hamm tells the old stories. Ring-people and lamps under the hill. We listen. Nothing else to do."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.marrow.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

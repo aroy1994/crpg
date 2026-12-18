@@ -1,0 +1,54 @@
+{
+  "id": "topics.col-beckett",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Col Beckett: Ask about",
+  "description": "FF-3 (draft): what Col Beckett will talk about. From docs/world/dell-valley.md.",
+  "person": "person.col-beckett",
+  "speaker": "Col Beckett",
+  "node": "Ask_ColBeckett",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.col.ravensmoor",
+      "subject": "Ravensmoor",
+      "lines": [
+        "Scarsby. Grey stone, wind, sheep. People here say 'moor' like it's a word for 'thief'."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.col.night-of-the-blast",
+      "subject": "the night of the blast",
+      "lines": [
+        "Every dog in the town howled at once. Then they all stopped at once. That's the part I can't forget."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.col.yeadons",
+      "subject": "the Yeadons",
+      "lines": [
+        "Sybil makes the best pies on the Rows and nobody buys them because of how she talks. That's the whole story."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.col.his-brother",
+      "subject": "his brother",
+      "lines": [
+        "He's in the Duke's Own. He's a soldier, that's all. I haven't written to him since the blast. I don't know what I'd say."
+      ],
+      "unlock": [
+        "friendly"
+      ]
+    },
+    {
+      "id": "topic.col.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

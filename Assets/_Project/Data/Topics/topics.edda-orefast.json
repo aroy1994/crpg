@@ -1,0 +1,36 @@
+{
+  "id": "topics.edda-orefast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Edda Orefast: Ask about",
+  "description": "FF-3 (draft): what Edda Orefast will talk about. From docs/world/dell-valley.md.",
+  "person": "person.edda-orefast",
+  "speaker": "Edda Orefast",
+  "node": "Ask_EddaOrefast",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.edda-orefast.compact-s-books",
+      "subject": "the Compact's books",
+      "lines": [
+        "Every shift, every share, every penny owed. The books don't grieve. Somebody has to keep them."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.edda-orefast.pip-coombs",
+      "subject": "Pip Coombs",
+      "lines": [
+        "Pip comes up to the loft and sorts my brass tags for me. His father's tag is in the box. He knows which."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.edda-orefast.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

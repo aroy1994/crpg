@@ -1,0 +1,44 @@
+{
+  "id": "topics.wilmot-gorse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Wilmot Gorse: Ask about",
+  "description": "FF-3 (draft): what Sergeant Wilmot Gorse will talk about. From docs/world/dell-valley.md.",
+  "person": "person.wilmot-gorse",
+  "speaker": "Sergeant Wilmot Gorse",
+  "node": "Ask_WilmotGorse",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.wilmot-gorse.yourself",
+      "subject": "yourself",
+      "lines": [
+        "thinks he's seen that fiddler's face before"
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wilmot-gorse.drill",
+      "subject": "the drill",
+      "lines": [
+        "Shields up, spears level, feet together. Three words, every morning, till they're in your bones."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wilmot-gorse.ursel-gill",
+      "subject": "Ursel Gill",
+      "lines": [
+        "I trained her. Best spear I ever had, and she left for a roof. Can't blame her."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.wilmot-gorse.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

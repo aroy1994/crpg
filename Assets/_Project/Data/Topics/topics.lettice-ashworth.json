@@ -1,0 +1,54 @@
+{
+  "id": "topics.lettice-ashworth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lettice Ashworth: Ask about",
+  "description": "FF-3 (draft): what Lettice Ashworth will talk about. From docs/world/dell-valley.md.",
+  "person": "person.lettice-ashworth",
+  "speaker": "Lettice Ashworth",
+  "node": "Ask_LetticeAshworth",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.lettice.will-and-tam",
+      "subject": "Will and Tam",
+      "lines": [
+        "Will was the careful one. Tam made him laugh in church. They went down together; that's something."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lettice.stones",
+      "subject": "the stones",
+      "lines": [
+        "Wood rots. I want their names in stone, where Old Dell can read them in a hundred years."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lettice.penn-s-man",
+      "subject": "Penn's man",
+      "lines": [
+        "He came to ask if the cottage was pledged. I told him it was pledged to God and closed the door."
+      ],
+      "unlock": [
+        "after-debts"
+      ]
+    },
+    {
+      "id": "topic.lettice.faith-thatcher",
+      "subject": "Faith Thatcher",
+      "lines": [
+        "She brings bread. I don't eat it. She brings more."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.lettice.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

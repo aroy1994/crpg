@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-lark-den",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lark's den",
+  "description": "FF-3: Lark showed the party her den in the wood (a found story; S1's back way needs no key check).",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

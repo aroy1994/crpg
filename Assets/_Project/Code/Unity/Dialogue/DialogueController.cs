@@ -103,6 +103,20 @@ namespace Crpg.Unity.Dialogue
             StartConversation(node, null);
         }
 
+        /// <summary>
+        /// FF-3: starts a story conversation and, when it ends of itself, offers a follow-up node (the person's
+        /// "Ask about something else"), unless the talk started a fight or another conversation.
+        /// </summary>
+        public void StartConversation(string node, string partner, string followUp)
+        {
+            StartConversation(node, partner);
+            if (Active == this && !string.IsNullOrEmpty(followUp) && _runner.Dialogue.NodeExists(followUp))
+            {
+                _followUp = followUp;
+                _followUpPartner = partner;
+            }
+        }
+
         /// <summary>Starts a conversation at a Yarn node.</summary>
         public void StartConversation(string node, string partner)
         {
@@ -127,6 +141,9 @@ namespace Crpg.Unity.Dialogue
             RunningChanged?.Invoke(true);
         }
 
+        private string _followUp;
+        private string _followUpPartner;
+
         private void OnComplete()
         {
             IsDream = false;
@@ -136,6 +153,30 @@ namespace Crpg.Unity.Dialogue
             }
 
             RunningChanged?.Invoke(false);
+            var fight = Crpg.Unity.Story.StoryDirector.Instance != null && !string.IsNullOrEmpty(Crpg.Unity.Story.StoryDirector.Instance.PendingFight);
+            if (!string.IsNullOrEmpty(_followUp) && !fight)
+            {
+                StartCoroutine(FollowUpSoon(_followUp, _followUpPartner));
+            }
+
+            _followUp = null;
+        }
+
+        private System.Collections.IEnumerator FollowUpSoon(string node, string partner)
+        {
+            // The runner finishes stopping a frame or two after it reports the end.
+            for (var i = 0; i < 30 && (IsAnyOpen || _runner.IsDialogueRunning); i++)
+            {
+                yield return null;
+            }
+
+            yield return null;
+            yield return null;
+
+            if (!IsAnyOpen && !_runner.IsDialogueRunning && GameSession.PartyForScene() != null)
+            {
+                StartConversation(node, partner);
+            }
         }
 
         private void OnDestroy()

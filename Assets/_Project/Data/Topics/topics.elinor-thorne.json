@@ -1,0 +1,77 @@
+{
+  "id": "topics.elinor-thorne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lady Elinor Thorne: Ask about",
+  "description": "FF-3 (draft): what Lady Elinor Thorne will talk about. From docs/world/dell-valley.md.",
+  "person": "person.elinor-thorne",
+  "speaker": "Lady Elinor Thorne",
+  "node": "Ask_ElinorThorne",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.thorne.blast",
+      "subject": "the blast",
+      "lines": [
+        "I sent you down with an order to stop the digging. A day late. I'll carry that; you needn't."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.thorne.dead",
+      "subject": "the dead",
+      "lines": [
+        "Nine. I knew seven of them by name and two by their mothers. That's how small this place was, three years ago."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.thorne.silver",
+      "subject": "the silver",
+      "lines": [
+        "It was supposed to pay for everything. It's going to cost me everything instead, unless someone is very clever or very lucky."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.thorne.debts",
+      "subject": "the debts",
+      "lines": [
+        "Yes, I owe the bank. Yes, someone is buying the paper. No, I am not selling Silverdell to a raven. Is that all?"
+      ],
+      "unlock": [
+        "after-debts"
+      ]
+    },
+    {
+      "id": "topic.thorne.blackwood",
+      "subject": "Blackwood",
+      "lines": [
+        "He'll be charming about it. That's the worst of him. He'll mean every kind word."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.thorne.rook",
+      "subject": "Rook",
+      "lines": [
+        "The Ashen are the Archbishop of Stonehaven's dogs, and he is Blackwood's friend. Draw your own line between them; I have."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.thorne.rowan",
+      "subject": "Rowan",
+      "lines": [
+        "My son. The Ravensmoor campaign. Eighteen."
+      ],
+      "unlock": [
+        "friendly"
+      ],
+      "aside": "She says no more.",
+      "closes": true
+    }
+  ]
+}

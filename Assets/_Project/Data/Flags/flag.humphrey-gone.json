@@ -1,0 +1,10 @@
+{
+  "id": "flag.humphrey-gone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humphrey has left",
+  "description": "FF-3: the camp learned Humphrey was a Raven drummer; he left the valley.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "topics.osric-penn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Osric Penn: Ask about",
+  "description": "FF-3 (draft): what Master Osric Penn will talk about. From docs/world/dell-valley.md.",
+  "person": "person.osric-penn",
+  "speaker": "Master Osric Penn",
+  "node": "Ask_OsricPenn",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.penn.the-counting-house",
+      "subject": "the counting-house",
+      "lines": [
+        "Glass in the windows and honest ledgers. People find it reassuring, or they ought to."
+      ],
+      "unlock": []
+    }
+  ]
+}

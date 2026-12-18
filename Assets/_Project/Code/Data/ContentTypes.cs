@@ -56,6 +56,7 @@ namespace Crpg.Data
             new ContentType("Schedules", "schedule", typeof(ScheduleData)),
             new ContentType("People", "person", typeof(PersonData)),
             new ContentType("UseSpots", "usespots", typeof(UseSpotSetData)),
+            new ContentType("Topics", "topics", typeof(TopicSetData)),
             new ContentType("Barks", "bark", typeof(BarkData)),
             new ContentType("BarkPairs", "barkpair", typeof(BarkPairData)),
             new ContentType("Dressing", "dressing", typeof(DressingSetData)),

@@ -1,0 +1,52 @@
+{
+  "id": "topics.will-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Will Thatcher: Ask about",
+  "description": "FF-3 (draft): what Will Thatcher will talk about. From docs/world/dell-valley.md.",
+  "person": "person.will-thatcher",
+  "speaker": "Will Thatcher",
+  "node": "Ask_WillThatcher",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.will.tithe-barn",
+      "subject": "the tithe barn",
+      "lines": [
+        "Our grandfathers built it. The Bishop says a paper from 604 makes it his. I say paper burns."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.will.grey-water",
+      "subject": "the grey water",
+      "lines": [
+        "The bottom field floods grey every wet week. The barley comes up tasting of tin."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.will.diggings",
+      "subject": "the Diggings",
+      "lines": [
+        "They pay well for butter. They pay well for everything. Then they leave."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.will.brother-osgood",
+      "subject": "Brother Osgood",
+      "lines": [
+        "Counts my sheaves like they're his. Smiles while he does it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.will.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "topics.dorcas-heron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dorcas Heron: Ask about",
+  "description": "FF-3 (draft): what Dorcas Heron will talk about. From docs/world/dell-valley.md.",
+  "person": "person.dorcas-heron",
+  "speaker": "Dorcas Heron",
+  "node": "Ask_DorcasHeron",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.dorcas-heron.weaving",
+      "subject": "weaving",
+      "lines": [
+        "Wool from the Haywards' ewes, dye from the hedge. Slow work. Honest work."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dorcas-heron.poppy-hayward",
+      "subject": "Poppy Hayward",
+      "lines": [
+        "Poppy's learning to spin. She talks the whole time. The thread's coming on, though."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dorcas-heron.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

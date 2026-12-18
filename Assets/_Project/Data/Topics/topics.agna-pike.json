@@ -1,0 +1,64 @@
+{
+  "id": "topics.agna-pike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goodwife Agna Pike: Ask about",
+  "description": "FF-3 (draft): what Goodwife Agna Pike will talk about. From docs/world/dell-valley.md.",
+  "person": "person.agna-pike",
+  "speaker": "Goodwife Agna Pike",
+  "node": "Ask_AgnaPike",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.pike.remedies",
+      "subject": "remedies",
+      "lines": [
+        "Willow for pain, feverfew for the head, honey for most things. Bring me what grows and I'll tell you what it's for."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pike.sleepers",
+      "subject": "the sleepers",
+      "lines": [
+        "The old folk of the woods know a cold sleep when they see one. That's all I'll say inside these walls."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pike.ashen",
+      "subject": "the Ashen",
+      "lines": [
+        "The inquisitor has been to look at my herbs. He found herbs."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.pike.elsa-reed",
+      "subject": "Elsa Reed",
+      "lines": [
+        "If I knew where a frightened old woman was, would I tell a stranger?"
+      ],
+      "unlock": [
+        "after-s5"
+      ]
+    },
+    {
+      "id": "topic.pike.elves",
+      "subject": "elves",
+      "lines": [
+        "I came out of the deep woods a long time ago. The woods haven't forgiven me and the town hasn't noticed."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.pike.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

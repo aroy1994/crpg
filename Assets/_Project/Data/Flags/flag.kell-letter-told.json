@@ -1,0 +1,10 @@
+{
+  "id": "flag.kell-letter-told",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kell's letter told",
+  "description": "FF-3: the party told Father Tobin about Kell's letter (release 2).",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

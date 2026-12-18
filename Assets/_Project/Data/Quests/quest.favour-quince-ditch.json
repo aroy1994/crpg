@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-quince-ditch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Water in the Orchard",
+  "description": "FF-3 (draft): favour.quince-ditch, Quince Hayward's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Quince Hayward",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Quince Hayward's lowest row floods grey every wet week. He needs a short ditch dug to take the water off.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Dig Quince's ditch",
+          "where": "The Hayward orchard in Old Dell.",
+          "completeOnFlag": "flag.favour-quince-ditch-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "topics.durgan-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Durgan Ironvein: Ask about",
+  "description": "FF-3 (draft): what Durgan Ironvein will talk about. From docs/world/dell-valley.md.",
+  "person": "person.durgan-ironvein",
+  "speaker": "Durgan Ironvein",
+  "node": "Ask_DurganIronvein",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.durgan.forge",
+      "subject": "the forge",
+      "lines": [
+        "Steel for anyone with coin. Better steel for anyone the Compact likes."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.durgan.graves",
+      "subject": "the graves",
+      "lines": [
+        "I made the iron lamp-hooks for the new row. Seven. I'd rather have made seven ploughshares."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.durgan.pratt",
+      "subject": "Pratt",
+      "lines": [
+        "I told him a hundred times: no powder within a stone's throw of my fire. Turns out his powder had worse places to go."
+      ],
+      "unlock": [
+        "after-powder"
+      ]
+    },
+    {
+      "id": "topic.durgan.an-apprentice",
+      "subject": "an apprentice",
+      "lines": [
+        "Know any boy who wants to learn real smithing from a dwarf? No? That's the trouble."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.durgan.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

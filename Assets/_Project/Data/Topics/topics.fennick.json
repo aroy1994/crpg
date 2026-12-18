@@ -1,0 +1,56 @@
+{
+  "id": "topics.fennick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fennick: Ask about",
+  "description": "FF-3 (draft): what Fennick will talk about. From docs/world/dell-valley.md.",
+  "person": "person.fennick",
+  "speaker": "Fennick",
+  "node": "Ask_Fennick",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.fennick.alchemy",
+      "subject": "alchemy",
+      "lines": [
+        "Elixirs, bombs, mutagens, honest prices, no refunds."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.fennick.fenwick-tully",
+      "subject": "Fenwick Tully",
+      "lines": [
+        "Fen-NICK. Alchemist. Not a charm-seller. People confuse us twice a day. I've started charging for it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.fennick.pratt",
+      "subject": "Pratt",
+      "lines": [
+        "Pratt sells powder by licence. Mostly."
+      ],
+      "unlock": [
+        "after-powder"
+      ]
+    },
+    {
+      "id": "topic.fennick.ashen",
+      "subject": "the Ashen",
+      "lines": [
+        "He asked what a bomb was for. I said 'rats'. He wrote it down."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.fennick.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

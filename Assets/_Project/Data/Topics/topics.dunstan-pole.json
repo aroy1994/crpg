@@ -1,0 +1,36 @@
+{
+  "id": "topics.dunstan-pole",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dunstan Pole: Ask about",
+  "description": "FF-3 (draft): what Dunstan Pole will talk about. From docs/world/dell-valley.md.",
+  "person": "person.dunstan-pole",
+  "speaker": "Dunstan Pole",
+  "node": "Ask_DunstanPole",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.dunstan-pole.prospecting",
+      "subject": "prospecting",
+      "lines": [
+        "The vein runs east, I'd swear it. Soon as they open that gate, I'm digging."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dunstan-pole.fenwick-tully",
+      "subject": "Fenwick Tully",
+      "lines": [
+        "Tully sold me a pick that bent on the first rock. I'll pay him when it straightens."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.dunstan-pole.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

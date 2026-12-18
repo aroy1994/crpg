@@ -261,8 +261,22 @@ namespace Crpg.Game.World
     {
         private readonly Dictionary<string, HashSet<string>> _memories = new Dictionary<string, HashSet<string>>();
         private readonly HashSet<string> _met = new HashSet<string>();
+        private readonly HashSet<string> _heard = new HashSet<string>();
 
         public IEnumerable<string> Met => _met.OrderBy(m => m);
+
+        /// <summary>FF-3: the Ask-about topics the party has heard.</summary>
+        public IEnumerable<string> Heard => _heard.OrderBy(h => h);
+
+        public bool HasHeard(string topicId) => _heard.Contains(topicId ?? string.Empty);
+
+        public void Hear(string topicId)
+        {
+            if (!string.IsNullOrEmpty(topicId))
+            {
+                _heard.Add(topicId);
+            }
+        }
 
         public bool HasMet(string personId) => _met.Contains(personId);
 
@@ -306,6 +320,7 @@ namespace Crpg.Game.World
         public PeopleMemoryState Export() => new PeopleMemoryState
         {
             Met = _met.OrderBy(m => m).ToList(),
+            Heard = _heard.OrderBy(h => h).ToList(),
             Memories = _memories.Where(p => p.Value.Count > 0).OrderBy(p => p.Key)
                 .Select(p => new PersonMemoryState { Person = p.Key, Memories = p.Value.OrderBy(m => m).ToList() }).ToList(),
         };
@@ -313,6 +328,7 @@ namespace Crpg.Game.World
         public void Import(PeopleMemoryState state)
         {
             _met.Clear();
+            _heard.Clear();
             _memories.Clear();
             if (state == null)
             {
@@ -322,6 +338,11 @@ namespace Crpg.Game.World
             foreach (var id in state.Met ?? new List<string>())
             {
                 Meet(id);
+            }
+
+            foreach (var topic in state.Heard ?? new List<string>())
+            {
+                Hear(topic);
             }
 
             foreach (var person in state.Memories ?? new List<PersonMemoryState>())
@@ -337,6 +358,9 @@ namespace Crpg.Game.World
     public sealed class PeopleMemoryState
     {
         public List<string> Met { get; set; } = new List<string>();
+
+        /// <summary>FF-3: topics heard (saves from before FF-3 have none).</summary>
+        public List<string> Heard { get; set; } = new List<string>();
 
         public List<PersonMemoryState> Memories { get; set; } = new List<PersonMemoryState>();
     }

@@ -1,0 +1,10 @@
+{
+  "id": "flag.favours-kind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kind favours done",
+  "description": "FF-3: how many townsfolk's favours the party has done kindly (the notice board thanks them at 5).",
+  "type": "int",
+  "default": 0,
+  "setBy": "FF-3 favours (Dialogue/Town/Favours.yarn)."
+}

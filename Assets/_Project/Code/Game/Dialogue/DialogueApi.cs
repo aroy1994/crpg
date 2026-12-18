@@ -183,6 +183,53 @@ namespace Crpg.Game.Dialogue
         /// <summary>FF-2: a townsperson remembers something of the party ("rude", "helped"); "person.x", "memory".</summary>
         public void Remember(string personId, string memory) => Party.People.Remember(personId, memory);
 
+        // FF-3: Ask about. The generated Ask_ nodes offer a topic when TopicOpen says so, and mark it heard.
+        private Crpg.Game.World.TopicContext TopicContext(string topicId)
+        {
+            var set = Crpg.Game.World.Talk.SetOf(Party.Registry, topicId);
+            var person = set == null || !Party.Registry.TryGet<Crpg.Data.PersonData>(set.Person, out var p) ? null : p;
+            return new Crpg.Game.World.TopicContext(set, set?.Topic(topicId), person,
+                Crpg.Game.World.Talk.Settings(Party.Registry), Crpg.Game.World.Week.Settings(Party.Registry));
+        }
+
+        public bool TopicOpen(string topicId)
+        {
+            var c = TopicContext(topicId);
+            return Crpg.Game.World.Talk.IsOpen(c.Set, c.Topic, c.Person, Party, c.TalkSettings, c.PeopleSettings);
+        }
+
+        public bool TopicNew(string topicId) => !Party.People.HasHeard(topicId);
+
+        /// <summary>Marks the topic heard, and keeps its memory and flag if it has them.</summary>
+        public void TopicHeard(string topicId)
+        {
+            var c = TopicContext(topicId);
+            Party.People.Hear(topicId);
+            if (c.Topic == null)
+            {
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(c.Topic.Remember))
+            {
+                Party.People.Remember(c.Set.Person, c.Topic.Remember);
+            }
+
+            if (!string.IsNullOrEmpty(c.Topic.Sets))
+            {
+                Party.Flags.Set(c.Topic.Sets, true);
+            }
+        }
+
+        /// <summary>Whether the person talks at all yet (Dace only once he's been saved).</summary>
+        public bool Talks(string personId) => Crpg.Game.World.Talk.Talks(Crpg.Game.World.Talk.SetFor(Party.Registry, personId), Party);
+
+        public string Opinion(string personId) =>
+            !Party.Registry.TryGet<Crpg.Data.PersonData>(personId, out var person) ? string.Empty
+            : Crpg.Game.World.Talk.Opinion(person, Party, Crpg.Game.World.Talk.Settings(Party.Registry), Crpg.Game.World.Week.Settings(Party.Registry), InParty);
+
+        public string Rumour(int roll) => Crpg.Game.World.Talk.Rumour(Party, Crpg.Game.World.Talk.Settings(Party.Registry), roll);
+
         public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");
 
         /// <summary>

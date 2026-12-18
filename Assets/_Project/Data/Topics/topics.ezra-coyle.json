@@ -1,0 +1,36 @@
+{
+  "id": "topics.ezra-coyle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ezra Coyle: Ask about",
+  "description": "FF-3 (draft): what Ezra Coyle will talk about. From docs/world/dell-valley.md.",
+  "person": "person.ezra-coyle",
+  "speaker": "Ezra Coyle",
+  "node": "Ask_EzraCoyle",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.ezra-coyle.no-shift",
+      "subject": "no shift",
+      "lines": [
+        "No shift, no pay, no drink. I sweep for Barnaby and carry for anyone."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ezra-coyle.dace-hollin",
+      "subject": "Dace Hollin",
+      "lines": [
+        "Dace was on my shift. He doesn't come out much. I don't blame him."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.ezra-coyle.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

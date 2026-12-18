@@ -1,0 +1,22 @@
+{
+  "id": "item.curio-brannoc-pick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brannoc's Pick",
+  "description": "A small dwarven pick, the haft worn dark by sixty years of one man's hands. Gerta Stone wanted it used.",
+  "traits": [
+    "trait.agile",
+    "trait.fatal-d8"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 40,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "pick",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

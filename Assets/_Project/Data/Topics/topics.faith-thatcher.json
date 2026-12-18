@@ -1,0 +1,36 @@
+{
+  "id": "topics.faith-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Faith Thatcher: Ask about",
+  "description": "FF-3 (draft): what Faith Thatcher will talk about. From docs/world/dell-valley.md.",
+  "person": "person.faith-thatcher",
+  "speaker": "Faith Thatcher",
+  "node": "Ask_FaithThatcher",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.faith-thatcher.dairy",
+      "subject": "the dairy",
+      "lines": [
+        "Butter in the morning, cheese by Wendelsday, and the Diggings buys every crumb."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.faith-thatcher.lettice-ashworth",
+      "subject": "Lettice Ashworth",
+      "lines": [
+        "Lettice and I were girls together. I take her bread. One day she'll eat it."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.faith-thatcher.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -24,7 +24,7 @@ namespace Crpg.Tests.EditMode.Data
         [Test]
         public void Counts_CoverTheBooks()
         {
-            Assert.AreEqual(83, All<WeaponData>().Count, "Player Core weapons");
+            Assert.AreEqual(83, All<WeaponData>().Count(w => !w.Id.StartsWith("item.curio-")), "Player Core weapons (story curios such as Brannoc's pick use their rules but are not new weapons)");
             Assert.AreEqual(12, All<ArmorData>().Count, "Player Core armor");
             Assert.AreEqual(4, All<ShieldData>().Count, "Player Core shields");
             Assert.AreEqual(72, All<RuneData>().Count, "GM Core runes");

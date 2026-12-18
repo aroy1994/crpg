@@ -1,0 +1,57 @@
+{
+  "id": "topics.jago-brightwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jago Brightwell: Ask about",
+  "description": "FF-3 (draft): what Jago Brightwell will talk about. From docs/world/dell-valley.md.",
+  "person": "person.jago-brightwell",
+  "speaker": "Jago Brightwell",
+  "node": "Ask_JagoBrightwell",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.jago.blast",
+      "subject": "the blast",
+      "lines": [
+        "I was on the gate. The ground jumped. Then the dust."
+      ],
+      "unlock": [],
+      "aside": "He looks away."
+    },
+    {
+      "id": "topic.jago.old-dell",
+      "subject": "Old Dell",
+      "lines": [
+        "Born here. My gran was born here. The Diggings came in three summers and thinks it's the town."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jago.col-beckett",
+      "subject": "Col Beckett",
+      "lines": [
+        "Moor accent. Moor friends. I'm just saying someone ought to be watching."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.jago.dust",
+      "subject": "the dust",
+      "lines": [
+        "When it came out of the mouth I ran. Away. Two steps, then I turned. Two steps. You're the only one I've told."
+      ],
+      "unlock": [
+        "friendly",
+        "saved"
+      ],
+      "remember": "mem.jago-brightwell.confided"
+    },
+    {
+      "id": "topic.jago.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

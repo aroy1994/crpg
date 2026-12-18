@@ -1,0 +1,57 @@
+{
+  "id": "topics.brother-kell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Kell: Ask about",
+  "description": "FF-3 (draft): what Brother Kell will talk about. From docs/world/dell-valley.md.",
+  "person": "person.brother-kell",
+  "speaker": "Brother Kell",
+  "node": "Ask_BrotherKell",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.kell.infirmary",
+      "subject": "the infirmary",
+      "lines": [
+        "I hold the bowl and Father holds the hand. I'm learning the bowl."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.kell.rook",
+      "subject": "Rook",
+      "lines": [
+        "He knows what he believes. Do you know what that's like? I'd like to."
+      ],
+      "unlock": [
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.kell.father-tobin",
+      "subject": "Father Tobin",
+      "lines": [
+        "He's the kindest man I know. He'd hate that I said so."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.kell.ashen",
+      "subject": "the Ashen",
+      "lines": [
+        "I've written to them. Don't tell Father. I want to be the kind of person who goes towards the dark, not away."
+      ],
+      "unlock": [
+        "friendly",
+        "after-rook"
+      ]
+    },
+    {
+      "id": "topic.kell.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

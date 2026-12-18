@@ -1,0 +1,36 @@
+{
+  "id": "topics.orrin-shaw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orrin Shaw: Ask about",
+  "description": "FF-3 (draft): what Orrin Shaw will talk about. From docs/world/dell-valley.md.",
+  "person": "person.orrin-shaw",
+  "speaker": "Orrin Shaw",
+  "node": "Ask_OrrinShaw",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.orrin-shaw.stables",
+      "subject": "the stables",
+      "lines": [
+        "I muck out for Wat and sleep in the loft. One day I'll have a spear and a horse of my own."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.orrin-shaw.ursel-gill",
+      "subject": "Ursel Gill",
+      "lines": [
+        "Ursel Gill fought with the Grey Company twelve years. Twelve! I'm going to be just like her."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.orrin-shaw.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

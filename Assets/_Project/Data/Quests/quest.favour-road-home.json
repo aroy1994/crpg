@@ -1,0 +1,33 @@
+{
+  "id": "quest.favour-road-home",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Road Home",
+  "description": "FF-3 (draft): favour.road-home, Gerta Stone's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Gerta Stone",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Gerta Stone wants to go home to her sister in Anvilcrag, but won't ask the Compact for the fare. She asked me to find out if a carter goes that way.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Find Gerta a way to Anvilcrag",
+          "where": "Edda Orefast knows the Compact's wagons; Brunna Ironvein keeps the widows' fund.",
+          "completeOnFlag": "flag.favour-road-home-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  },
+  "giverId": "individual.gerta-stone"
+}

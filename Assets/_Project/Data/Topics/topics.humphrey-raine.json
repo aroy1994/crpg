@@ -1,0 +1,55 @@
+{
+  "id": "topics.humphrey-raine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humphrey Raine: Ask about",
+  "description": "FF-3 (draft): what Humphrey Raine will talk about. From docs/world/dell-valley.md.",
+  "person": "person.humphrey-raine",
+  "speaker": "Humphrey Raine",
+  "node": "Ask_HumphreyRaine",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.humphrey.music",
+      "subject": "music",
+      "lines": [
+        "Requests are a penny. Silence is two."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.humphrey.cards",
+      "subject": "cards",
+      "lines": [
+        "I never cheat. I just remember better than other people."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.humphrey.where-he-s-from",
+      "subject": "where he's from",
+      "lines": [
+        "Here and there. Mostly there."
+      ],
+      "unlock": [],
+      "aside": "He changes the subject."
+    },
+    {
+      "id": "topic.humphrey.second-foot",
+      "subject": "the Second Foot",
+      "lines": [
+        "Drummer. Turned off with three quarters owed, like the rest. I play for my supper now. Sounds nicer."
+      ],
+      "unlock": [
+        "friendly"
+      ]
+    },
+    {
+      "id": "topic.humphrey.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "topics.brunna-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brunna Ironvein: Ask about",
+  "description": "FF-3 (draft): what Brunna Ironvein will talk about. From docs/world/dell-valley.md.",
+  "person": "person.brunna-ironvein",
+  "speaker": "Brunna Ironvein",
+  "node": "Ask_BrunnaIronvein",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.brunna.blast",
+      "subject": "the blast",
+      "lines": [
+        "Powder, and nine dead. It was not gas. A Compact mine doesn't have gas."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brunna.compact",
+      "subject": "the Compact",
+      "lines": [
+        "We dig, we keep the tunnels, we keep our own law under the hill. Above it, we pay the Lady and the Crown and we keep our tempers. Mostly."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brunna.reopening",
+      "subject": "reopening",
+      "lines": [
+        "When I know who did this. When I know nothing else is down there. Not before."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.brunna.penn",
+      "subject": "Penn",
+      "lines": [
+        "The bank's man counts things that aren't his. I've told the Lady so. I'll tell him so, soon."
+      ],
+      "unlock": [
+        "after-debts"
+      ]
+    },
+    {
+      "id": "topic.brunna.deep-gallery",
+      "subject": "the deep gallery",
+      "lines": [
+        "I have dug in stone for a hundred years and I never saw stone like it. I don't want to see it again."
+      ],
+      "unlock": [
+        "after-m6"
+      ]
+    },
+    {
+      "id": "topic.brunna.gerta",
+      "subject": "Gerta",
+      "lines": [
+        "She blames me a little. She's right a little. I gave the order to dig that seam."
+      ],
+      "unlock": [
+        "friendly"
+      ]
+    },
+    {
+      "id": "topic.brunna.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}

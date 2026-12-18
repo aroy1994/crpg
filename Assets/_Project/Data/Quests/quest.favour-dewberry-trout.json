@@ -1,0 +1,32 @@
+{
+  "id": "quest.favour-dewberry-trout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trout for the Pot",
+  "description": "FF-3 (draft): favour.dewberry-trout, Dewberry Goodbody's small favour. docs/world/dell-valley.md section 4.",
+  "giver": "Dewberry Goodbody",
+  "category": "errand",
+  "stages": [
+    {
+      "id": "ask",
+      "journal": "Dewberry Goodbody wants three trout for the Lucky Strike's pot, from the clean Silverrun above the mine.",
+      "objectives": [
+        {
+          "id": "do",
+          "text": "Bring Dewberry three clean trout",
+          "where": "The Silverrun above the mine, not the grey water below it.",
+          "completeOnFlag": "flag.favour-dewberry-trout-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Done.",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

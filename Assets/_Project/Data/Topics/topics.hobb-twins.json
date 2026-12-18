@@ -1,0 +1,36 @@
+{
+  "id": "topics.hobb-twins",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hobb twins: Ask about",
+  "description": "FF-3 (draft): what The Hobb twins will talk about. From docs/world/dell-valley.md.",
+  "person": "person.hobb-twins",
+  "speaker": "The Hobb Twins",
+  "node": "Ask_HobbTwins",
+  "requires": [],
+  "topics": [
+    {
+      "id": "topic.hobb-twins.tinkering",
+      "subject": "tinkering",
+      "lines": [
+        "Pots mended, knives ground, news carried, both of us for the price of one. We argue, but the pots don't mind."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hobb-twins.old-hamm",
+      "subject": "Old Hamm",
+      "lines": [
+        "Great-uncle Hamm. He'll tell you about the old workings if you sit still long enough. We never could."
+      ],
+      "unlock": []
+    },
+    {
+      "id": "topic.hobb-twins.town-talk",
+      "subject": "what people are saying",
+      "lines": [],
+      "unlock": [],
+      "rumours": true
+    }
+  ]
+}
