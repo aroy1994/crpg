@@ -502,6 +502,8 @@ namespace Crpg.UI.Party
                 Examine(mouse.position.ReadValue());
             }
 
+            _barks ??= new BarkOverlay(_root);
+            _barks.Tick(viewCamera);
             _highlight ??= new HighlightOverlay(_root);
             _highlight.Tick(!InCombat && (ForceHighlight || Crpg.Unity.Settings.GameInput.Held(Crpg.Unity.Settings.GameInput.Highlight)), viewCamera);
             AreaMap.Tick();
@@ -910,6 +912,7 @@ namespace Crpg.UI.Party
         private Label _hoverName;
 
         private HighlightOverlay _highlight;
+        private BarkOverlay _barks;
 
         /// <summary>DD-6: shows the Alt overlay without the key (tests and screenshots).</summary>
         public bool ForceHighlight { get; set; }

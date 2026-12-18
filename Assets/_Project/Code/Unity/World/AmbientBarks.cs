@@ -209,6 +209,15 @@ namespace Crpg.Unity.World
             }
         }
 
+        /// <summary>
+        /// The line on show now, where it hangs in the world (over the speaker's head) and how faded (1 full); null
+        /// line when nothing is said. The UI draws it in the game's own font (FF-6), so the world text below stays off.
+        /// </summary>
+        public static (string line, Vector3 at, float alpha) Current { get; private set; }
+
+        /// <summary>FF-6: the UI draws barks; the old world-space text is only a fallback for scenes with no UI.</summary>
+        public static bool DrawnByUi { get; set; }
+
         private void Show(Transform speaker, string line)
         {
             if (_text == null)
@@ -243,6 +252,7 @@ namespace Crpg.Unity.World
             if (_speaker == null || age > ShowSeconds || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
             {
                 _text.gameObject.SetActive(false);
+                Current = (null, Vector3.zero, 0f);
                 return;
             }
 
@@ -255,6 +265,8 @@ namespace Crpg.Unity.World
 
             var fade = Mathf.Clamp01((ShowSeconds - age) / 0.8f);
             _text.color = new Color(0.97f, 0.93f, 0.8f, fade);
+            Current = (LastLine, _text.transform.position, fade);
+            _text.GetComponent<MeshRenderer>().enabled = !DrawnByUi;
         }
 
         /// <summary>Breaks a line into rows of about this many characters.</summary>

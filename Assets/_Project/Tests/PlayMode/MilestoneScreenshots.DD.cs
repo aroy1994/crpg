@@ -69,6 +69,13 @@ namespace Crpg.Tests.PlayMode
 
                     GameSession.Clear();
                     var party = late ? BreachStorySceneTests.IntoTheBreach() : MainQuestTownSceneTests.AfterTheOpening();
+                    // Owner (2026-12-18): no stand-in figures in screenshots. The quick-start dwarf keeps its stand-in
+                    // body in the game (BB-5); for the shot, the hero wears the dwarf miner's model.
+                    if (party.MainCharacter.Build.Appearance != null && !Crpg.Game.Characters.HeroBodies.IsModel(party.MainCharacter.Build.Appearance.Body))
+                    {
+                        party.MainCharacter.Build.Appearance.Body = "body.model.dwarf-miner";
+                    }
+
                     party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
                     // Optional 9th field: comma-separated actions: "weather:rain", "alt", "open:<wo id>".
                     var actions = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(System.Linq.Enumerable.SelectMany(System.Linq.Enumerable.Skip(f, 8), field => field.Split(',')), a => a.Trim()));
@@ -103,6 +110,14 @@ namespace Crpg.Tests.PlayMode
                         }
 
                         OpeningSceneTests.Warp(to);
+                    }
+
+                    // "home:<home id>" steps the party through that home's door, into its room.
+                    if (actions.Find(a => a.StartsWith("home:")) is string homeId)
+                    {
+                        var door = System.Linq.Enumerable.First(Object.FindObjectsByType<Crpg.Unity.World.HomeDoor>(FindObjectsSortMode.None), d => !d.LeadsOut && d.HomeId == homeId.Substring(5));
+                        OpeningSceneTests.Warp(door.Through.position);
+                        yield return new WaitForSeconds(1f);
                     }
 
                     yield return VirtualInput.Point(new Vector2(Screen.width * 0.25f, Screen.height * 0.75f));
