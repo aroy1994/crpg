@@ -1,0 +1,14 @@
+{
+  "id": "feat.advanced-shooter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Shooter",
+  "description": "You use advanced firearms as if they were martial firearms and advanced crossbows as if they were martial crossbows.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

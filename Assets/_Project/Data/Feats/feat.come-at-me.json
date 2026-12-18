@@ -1,0 +1,19 @@
+{
+  "id": "feat.come-at-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Come at Me!",
+  "description": "You can keep any number of Pistolero's Challenges going at once.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.pistoleros-challenge"
+    }
+  ],
+  "needsEngineSupport": true
+}

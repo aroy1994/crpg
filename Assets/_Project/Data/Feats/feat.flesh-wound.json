@@ -1,0 +1,15 @@
+{
+  "id": "feat.flesh-wound",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flesh Wound",
+  "description": "You make a ranged Strike. On a failure (not a critical failure) it still deals one weapon damage die plus your weapon specialization damage, nothing else.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

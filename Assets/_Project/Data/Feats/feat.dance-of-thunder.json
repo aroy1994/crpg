@@ -1,0 +1,18 @@
+{
+  "id": "feat.dance-of-thunder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dance of Thunder",
+  "description": "In any order you Step, Strike a target in your first range increment, and Interact to reload. If the Strike hit you do it all again, and once more if the second Strike hit. Afterwards you are fatigued for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "3",
+  "frequency": "once per minute",
+  "requirements": "You are wielding a loaded firearm or crossbow and are not fatigued.",
+  "needsEngineSupport": true
+}

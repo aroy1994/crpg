@@ -1,0 +1,17 @@
+{
+  "id": "feat.cover-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cover Fire",
+  "description": "You fire to keep a foe's head down. Before you roll, the target chooses: duck, gaining +2 circumstance to AC against this shot (+4 if it has cover) but taking -2 circumstance to its ranged attacks until the end of its next turn; or stand, giving you +1 circumstance to the attack.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per round",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

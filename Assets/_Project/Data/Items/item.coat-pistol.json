@@ -1,0 +1,29 @@
+{
+  "id": "item.coat-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coat Pistol",
+  "description": "A small pistol made to hide in a coat or sleeve.",
+  "traits": [
+    "trait.concealable",
+    "trait.concussive",
+    "trait.fatal-d8",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "firearm",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 30,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

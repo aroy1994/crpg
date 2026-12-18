@@ -1,0 +1,14 @@
+{
+  "id": "feat.piercing-critical",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Piercing Critical",
+  "description": "With firearms and crossbows you are legendary in, a natural 19 that hits is a critical hit.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

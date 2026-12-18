@@ -1,0 +1,19 @@
+{
+  "id": "item.firearm-ammunition-5-rounds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heavy Firearm Rounds",
+  "description": "Larger charges of shot and powder for the heaviest scatterguns.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "consumableType": "ammunition",
+  "bundleSize": 5
+}

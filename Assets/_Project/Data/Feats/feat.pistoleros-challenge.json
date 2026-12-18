@@ -1,0 +1,24 @@
+{
+  "id": "feat.pistoleros-challenge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pistolero's Challenge",
+  "description": "You challenge a foe within 30 feet who can hear you, rolling Deception or Intimidation against its Will DC. On a success you and it gain a +2 status bonus to damage with Strikes against each other (+3 if you are master in the skill, +4 if legendary) until one of you falls or flees or the fight ends. One challenge at a time. On a critical failure you are frightened 1 and can't try again for 1 minute. The foe is immune to it until noon the next day.",
+  "traits": [
+    "trait.auditory",
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger",
+    "trait.linguistic",
+    "trait.mental"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.pistolero"
+    }
+  ],
+  "needsEngineSupport": true
+}

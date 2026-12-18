@@ -22,7 +22,8 @@ namespace Crpg.Tests.EditMode.Game
         {
             var words = new Regex(@"\b(gun|guns|cannon|musket|pistol|firearm|gunpowder)\b", RegexOptions.IgnoreCase);
             StringAssert.DoesNotMatch(words.ToString(), AllYarn);
-            foreach (var item in Registry.OfType<ItemData>())
+            // HH-7: firearms content stays hidden behind settings.firearms (off) until the firearms lore is approved.
+            foreach (var item in Registry.OfType<ItemData>().Where(i => !i.Traits.Contains(Crpg.Game.Settings.FirearmsGate.Trait)))
             {
                 Assert.IsFalse(words.IsMatch(item.Description ?? string.Empty), item.Id);
             }

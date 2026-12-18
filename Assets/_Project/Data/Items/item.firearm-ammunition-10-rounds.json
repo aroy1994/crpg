@@ -1,0 +1,19 @@
+{
+  "id": "item.firearm-ammunition-10-rounds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Firearm Rounds",
+  "description": "Ball and powder wrapped together in paper, ready to load into most guns.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "consumableType": "ammunition",
+  "bundleSize": 10
+}

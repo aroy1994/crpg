@@ -1,0 +1,37 @@
+{
+  "id": "subclass.gunslinger.vanguard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Way of the Vanguard",
+  "description": "You carry a heavy gun into the thick of the fight and use it as a club and a shield as well. You are trained in Athletics.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "choice": "way",
+  "trainedSkills": [
+    "skill.athletics"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.gunslinger.clear-a-path",
+        "feature.gunslinger.living-fortification"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.gunslinger.spinning-crush"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.gunslinger.siegebreaker"
+      ]
+    }
+  ]
+}

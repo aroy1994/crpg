@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.raconteurs-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raconteur's Reload",
+  "description": "You Interact to reload, then either Create a Diversion with Deception or Demoralize with Intimidation.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

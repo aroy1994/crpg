@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.covered-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Covered Reload",
+  "description": "You Take Cover or Hide, then Interact to reload. You need cover, concealment or something to take cover behind, as those actions normally require.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.blast-lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blast Lock",
+  "description": "You shoot a lock within 10 feet, rolling an attack against its Pick a Lock DC. A success opens it (a critical success counts as two successes on a lock that needs several); a failure leaves it harder to pick (-2 circumstance to later tries), a critical failure much harder (-4).",
+  "traits": [
+    "trait.attack",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a loaded firearm.",
+  "needsEngineSupport": true
+}

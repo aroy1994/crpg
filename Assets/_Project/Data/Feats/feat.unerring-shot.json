@@ -1,0 +1,14 @@
+{
+  "id": "feat.unerring-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unerring Shot",
+  "description": "With ranged weapons you are master or better in, you ignore range increment penalties (not maximum range), and cover counts as one step less.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.clear-a-path",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clear a Path",
+  "description": "With a two-handed firearm or crossbow, you Shove a foe in reach with the weapon (no free hand needed, adding its item bonus), then Interact to reload. If your last action was a ranged Strike with it, the Shove uses that Strike's multiple attack penalty; it still counts toward the penalty.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

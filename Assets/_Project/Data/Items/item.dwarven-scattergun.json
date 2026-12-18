@@ -1,0 +1,30 @@
+{
+  "id": "item.dwarven-scattergun",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarven Scattergun",
+  "description": "A thick-barrelled dwarven gun that throws a wide, hard-kicking spray of shot.",
+  "traits": [
+    "trait.concussive",
+    "trait.dwarf",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.kickback",
+    "trait.scatter-10",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 1,
+  "priceCopper": 1000,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "advanced",
+  "group": "firearm",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 50,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-5-rounds"
+}

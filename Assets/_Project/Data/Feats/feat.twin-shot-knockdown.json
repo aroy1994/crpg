@@ -1,0 +1,16 @@
+{
+  "id": "feat.twin-shot-knockdown",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Shot Knockdown",
+  "description": "You Strike the same target with each of your two guns or crossbows. If both hit, it is knocked prone.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm or crossbow in each hand.",
+  "needsEngineSupport": true
+}

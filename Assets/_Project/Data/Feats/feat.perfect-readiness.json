@@ -1,0 +1,14 @@
+{
+  "id": "feat.perfect-readiness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Readiness",
+  "description": "You are always quickened, but the extra action can only Step or Interact to reload.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

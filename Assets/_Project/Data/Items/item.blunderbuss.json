@@ -1,0 +1,28 @@
+{
+  "id": "item.blunderbuss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blunderbuss",
+  "description": "A flared barrel that throws a spray of shot over everyone near the target.",
+  "traits": [
+    "trait.concussive",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.scatter-10",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 600,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 40,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

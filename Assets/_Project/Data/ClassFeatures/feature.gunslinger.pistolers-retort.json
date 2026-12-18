@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.pistolers-retort",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pistoler's Retort",
+  "description": "When a foe within your one-handed firearm or crossbow's first range increment critically fails an attack roll against you, you Strike it with that weapon.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "reaction",
+  "trigger": "A foe within the first range increment of your one-handed firearm or crossbow critically fails an attack roll against you."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "subclass.gunslinger.drifter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Way of the Drifter",
+  "description": "You fight with a gun in one hand and a blade or fist in the other, darting in and out of reach. You are trained in Acrobatics.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "choice": "way",
+  "trainedSkills": [
+    "skill.acrobatics"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.gunslinger.reloading-strike",
+        "feature.gunslinger.into-the-fray"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.gunslinger.finish-the-job"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.gunslinger.drifters-wake"
+      ]
+    }
+  ]
+}

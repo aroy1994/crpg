@@ -1,0 +1,14 @@
+{
+  "id": "feat.defensive-armaments",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Armaments",
+  "description": "Your two-handed firearms and crossbows gain the parry trait; if one already has it, parrying gives +2 instead of +1. While parrying with it you are immune to splash damage.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

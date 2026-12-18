@@ -1,0 +1,19 @@
+{
+  "id": "feat.leap-and-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leap and Fire",
+  "description": "When you use Hit the Dirt!, you can also make a ranged Strike with a loaded firearm or crossbow at the attacker during your Leap.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.hit-the-dirt"
+    }
+  ],
+  "needsEngineSupport": true
+}

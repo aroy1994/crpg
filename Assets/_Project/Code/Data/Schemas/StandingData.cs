@@ -103,14 +103,17 @@ namespace Crpg.Data
         /// <summary>GG-5 to GG-7: prices, stock, haggling, costs of living and the bank (settings.economy).</summary>
         public EconomySettingsData Economy { get; set; }
 
+        /// <summary>HH-7: firearms and the gunslinger, off until the firearms lore is approved (settings.firearms).</summary>
+        public FirearmsSettingsData Firearms { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp, CombatWorld, Stealth, Economy };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp, CombatWorld, Stealth, Economy, Firearms };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives, camp, combatWorld, stealth or economy)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives, camp, combatWorld, stealth, economy or firearms)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -412,5 +415,10 @@ namespace Crpg.Data
 
         /// <summary>Status bonus to initiative and Will saves while Loyal.</summary>
         public int LoyaltyBonus { get; set; } = 1;
+    }
+    /// <summary>HH-7: whether firearms content (trait.firearms-gated: guns, rounds, the gunslinger) can be picked or found.</summary>
+    public sealed class FirearmsSettingsData
+    {
+        public bool Enabled { get; set; }
     }
 }

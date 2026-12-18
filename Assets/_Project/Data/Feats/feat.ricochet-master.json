@@ -1,0 +1,19 @@
+{
+  "id": "feat.ricochet-master",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Master",
+  "description": "Your Ricochet Shot can bounce off two surfaces, and the first time each fight you hit a creature with it, it is off-guard against that shot.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.ricochet-shot"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.medium-armor-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium Armor Expertise",
+  "description": "Your proficiency in light armor, medium armor and unarmored defense becomes expert.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

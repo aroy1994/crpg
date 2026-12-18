@@ -1,0 +1,18 @@
+{
+  "id": "feature.gunslinger.grim-swagger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grim Swagger",
+  "description": "With a one-handed firearm or crossbow on show, you roll Deception or Intimidation against the Will DC of every non-ally within 30 feet. A critical success makes a creature frightened 3 (and fleeing for 1 round if its level is lower than yours); a success makes it frightened 2. Each creature is then immune for 10 minutes.",
+  "traits": [
+    "trait.auditory",
+    "trait.emotion",
+    "trait.fear",
+    "trait.firearms-gated",
+    "trait.gunslinger",
+    "trait.linguistic",
+    "trait.mental"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "2"
+}

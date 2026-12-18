@@ -1,0 +1,14 @@
+{
+  "id": "feat.sword-and-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sword and Pistol",
+  "description": "With a one-handed gun or crossbow in one hand and a one-handed melee weapon in the other: a ranged hit on a foe within your reach leaves it off-guard to your next melee attack, and a melee hit means your next one-handed ranged Strike against it triggers no reactions that only answer ranged attacks. Each benefit lasts until the end of your next turn.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

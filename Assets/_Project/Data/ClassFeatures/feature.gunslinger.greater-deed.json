@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.greater-deed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Deed",
+  "description": "Your way gives you its last and greatest deed.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

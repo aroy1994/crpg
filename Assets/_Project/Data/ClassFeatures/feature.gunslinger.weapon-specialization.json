@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.weapon-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Specialization",
+  "description": "You deal 2 extra damage with weapons and unarmed attacks you are expert in, 3 if master and 4 if legendary.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

@@ -185,6 +185,7 @@ namespace Crpg.Game.Characters
             var taken = new HashSet<string>(context.Feats.Concat(takenElsewhere ?? Enumerable.Empty<string>()));
             return registry.OfType<FeatData>()
                 .Where(f => FitsSlot(f, slot, context))
+                .Where(f => Settings.FirearmsGate.Allows(registry, f))
                 .Where(f => f.Repeatable || !taken.Contains(f.Id))
                 .Where(f => !UnmetPrerequisites(f, context).Any())
                 .OrderBy(f => f.Level).ThenBy(f => f.Name, StringComparer.Ordinal);

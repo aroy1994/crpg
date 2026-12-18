@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.medium-armor-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium Armor Mastery",
+  "description": "Your proficiency in light armor, medium armor and unarmored defense becomes master.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

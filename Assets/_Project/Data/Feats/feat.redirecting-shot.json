@@ -1,0 +1,18 @@
+{
+  "id": "feat.redirecting-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Redirecting Shot",
+  "description": "When a willing ally misses a target in your first range increment with a thrown weapon or ammunition, you fire to nudge it: roll a d20, and the ally uses your roll instead, ignoring lesser and standard cover.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.fortune",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A willing ally misses with a thrown weapon or ammunition against a target you can see within your weapon's first range increment.",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

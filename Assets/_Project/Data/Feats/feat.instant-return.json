@@ -1,0 +1,17 @@
+{
+  "id": "feat.instant-return",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instant Return",
+  "description": "When a foe misses you with ammunition your empty weapon can use, you catch it, load it and fire it back at that foe, with any special effects of that ammunition.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy misses you with a ranged attack using ammunition your weapon can fire.",
+  "requirements": "You are wielding an unloaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "subclass.gunslinger.sniper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Way of the Sniper",
+  "description": "You shoot from hiding, at long range, and make the first shot count. You are trained in Stealth.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "choice": "way",
+  "trainedSkills": [
+    "skill.stealth"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.gunslinger.covered-reload",
+        "feature.gunslinger.one-shot-one-kill"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.gunslinger.vital-shot"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.gunslinger.ghost-shot"
+      ]
+    }
+  ]
+}

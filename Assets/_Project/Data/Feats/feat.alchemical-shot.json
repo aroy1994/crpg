@@ -1,0 +1,16 @@
+{
+  "id": "feat.alchemical-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Shot",
+  "description": "You pour an alchemical bomb over your shot (drawing it if needed) and Strike with your firearm. The Strike deals the bomb's damage type plus 1d6 persistent damage of that type (2d6 with a bomb of level 11+, 3d6 at 17+). If the Strike fails, you take 1d6 of that damage and the gun misfires.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You have an alchemical bomb worn or in hand and are wielding a firearm or crossbow.",
+  "needsEngineSupport": true
+}

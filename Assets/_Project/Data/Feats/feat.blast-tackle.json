@@ -1,0 +1,21 @@
+{
+  "id": "feat.blast-tackle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blast Tackle",
+  "description": "You Grapple a foe (letting go with one hand if needed). On a success you can Strike it with the weapon, even one-handed, for 3d6 extra precision damage. While it stays grabbed or restrained, you can reload and fire at it one-handed.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a two-handed crossbow or a firearm with the kickback or scatter trait.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.vanguard"
+    }
+  ],
+  "needsEngineSupport": true
+}

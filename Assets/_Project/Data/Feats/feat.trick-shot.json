@@ -1,0 +1,16 @@
+{
+  "id": "feat.trick-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trick Shot",
+  "description": "You shoot something near your foe instead, against an easy DC for your level. On a success you knock an unattended object of 2 Bulk or less up to 10 feet, or set off something explosive for 6d6 damage in a 20-foot burst (basic Reflex against your class DC; +1d6 for every 2 levels above 10th).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.gunslinger-weapon-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinger Weapon Mastery",
+  "description": "Simple and martial firearms and crossbows become master, advanced firearms and crossbows expert, and other simple and martial weapons and unarmed attacks expert. You gain the critical specialization effects of firearms and crossbows.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

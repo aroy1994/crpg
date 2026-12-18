@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.finish-the-job",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Finish the Job",
+  "description": "Right after a one-handed firearm or crossbow Strike that failed (not critically), you Strike with the weapon or unarmed attack in your other hand at the same multiple attack penalty as the failed shot; the penalty then rises as normal.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

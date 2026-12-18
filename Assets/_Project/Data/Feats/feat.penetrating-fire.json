@@ -1,0 +1,16 @@
+{
+  "id": "feat.penetrating-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penetrating Fire",
+  "description": "You shoot through one foe into another behind it: one ranged Strike against both, ignoring the lesser cover the nearer gives the farther. Roll damage once for each hit. It counts as two attacks.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

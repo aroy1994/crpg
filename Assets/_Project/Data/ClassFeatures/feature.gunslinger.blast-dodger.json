@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.blast-dodger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blast Dodger",
+  "description": "Your Reflex save becomes master, and when you succeed at a Reflex save you critically succeed instead.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

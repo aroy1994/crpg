@@ -1,0 +1,27 @@
+{
+  "id": "item.fire-lance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire Lance",
+  "description": "A powder tube on a long haft that belches a short, ugly blast. Slow to reload and only good up close.",
+  "traits": [
+    "trait.fatal-d10",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "simple",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 10,
+  "reload": 2,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

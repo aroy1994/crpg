@@ -263,11 +263,11 @@ namespace Crpg.Game.Characters
 
         public IEnumerable<BackgroundData> BackgroundOptions => _registry.OfType<BackgroundData>().OrderBy(b => b.Name);
 
-        public IEnumerable<ClassData> ClassOptions => _registry.OfType<ClassData>().Where(c => GameRelease.IsSelectable(c.PlayerSelectableFrom)).OrderBy(c => c.Name);
+        public IEnumerable<ClassData> ClassOptions => _registry.OfType<ClassData>().Where(c => GameRelease.IsSelectable(c.PlayerSelectableFrom) && Settings.FirearmsGate.Allows(_registry, c)).OrderBy(c => c.Name);
 
         public IEnumerable<SubclassChoiceData> SubclassChoices => Class?.SubclassChoices.Where(c => c.Level <= 1) ?? Enumerable.Empty<SubclassChoiceData>();
 
-        public IEnumerable<SubclassData> SubclassOptions(string choiceKey) => _registry.OfType<SubclassData>().Where(s => s.ClassId == ClassId && s.Choice == choiceKey).OrderBy(s => s.Name);
+        public IEnumerable<SubclassData> SubclassOptions(string choiceKey) => _registry.OfType<SubclassData>().Where(s => s.ClassId == ClassId && s.Choice == choiceKey && Settings.FirearmsGate.Allows(_registry, s)).OrderBy(s => s.Name);
 
         public IEnumerable<SaintData> SaintOptions => _registry.OfType<SaintData>().OrderBy(s => s.Name);
 

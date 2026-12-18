@@ -1,0 +1,16 @@
+{
+  "id": "feat.shattering-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shattering Shot",
+  "description": "You toss a bomb to a point within your first range increment and shoot it in the air. Everything in a 15-foot burst takes the bomb's damage (basic Reflex against your class DC), without its splash or persistent damage.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a loaded firearm or crossbow and are wearing or holding an alchemical bomb.",
+  "needsEngineSupport": true
+}

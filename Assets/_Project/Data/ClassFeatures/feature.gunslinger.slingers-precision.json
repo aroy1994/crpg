@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.slingers-precision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slinger's Precision",
+  "description": "Your shots find the weak spot. Strikes with a crossbow that isn't repeating deal 2 extra precision damage, and Strikes with a firearm that isn't repeating deal 1d4 extra precision damage. At 13th level these rise to 3 and 1d6. If a combination weapon has a firearm or crossbow mode, you use your firearm and crossbow proficiency for its melee mode too.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.reloading-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reloading Strike",
+  "description": "With a firearm or crossbow in one hand and a one-handed melee weapon (or nothing) in the other, you make a melee Strike with that weapon (or an unarmed attack) against a foe in reach, then Interact to reload. The reload needs no free hand and triggers no reactions.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

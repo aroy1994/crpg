@@ -1,0 +1,23 @@
+{
+  "id": "feat.showstopper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Showstopper",
+  "description": "Your Pistol Twirl can Feint every foe in your first range increment who can see you, with one Deception roll against each one's Perception DC.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.pistol-twirl"
+    },
+    {
+      "proficiency": "skill.deception",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

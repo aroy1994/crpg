@@ -1,0 +1,20 @@
+{
+  "id": "feat.shooters-camouflage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shooter's Camouflage",
+  "description": "Choose natural or urban ground. There you can Hide and Sneak without cover or concealment.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

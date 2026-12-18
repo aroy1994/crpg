@@ -1,0 +1,21 @@
+{
+  "id": "item.black-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Powder",
+  "description": "Small paper doses of black powder. A dose bangs and flashes if lit, but does no harm by itself. Some gunslinger tricks use an extra dose. Ruined if it gets wet.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "consumableType": "other",
+  "bundleSize": 10
+}

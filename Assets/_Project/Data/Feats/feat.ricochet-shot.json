@@ -1,0 +1,16 @@
+{
+  "id": "feat.ricochet-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Shot",
+  "description": "You make a firearm or crossbow Strike, bouncing it off one solid surface within your first range increment; the target's cover is judged from that point.",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.hit-the-dirt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hit the Dirt!",
+  "description": "When a creature you can see makes a ranged Strike at you, you Leap aside, gaining +2 circumstance to AC against that attack. You land prone whatever happens.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature you can see attempts a ranged Strike against you.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.gunslinger-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinger Expertise",
+  "description": "Your gunslinger class DC becomes expert.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.cauterize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cauterize",
+  "description": "You Strike with your firearm, then press the hot barrel to a bleeding wound on you or an ally in reach, who at once rolls the easier flat check to end the bleeding.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "trigger": "You are wielding a loaded firearm and you or an adjacent ally is taking persistent bleed damage.",
+  "needsEngineSupport": true
+}

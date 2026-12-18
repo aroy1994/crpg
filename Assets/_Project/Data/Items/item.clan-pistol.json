@@ -1,0 +1,29 @@
+{
+  "id": "item.clan-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clan Pistol",
+  "description": "A finely made dwarven pistol with a long, true barrel.",
+  "traits": [
+    "trait.concussive",
+    "trait.dwarf",
+    "trait.fatal-d10",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 80,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.perception-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perception Mastery",
+  "description": "Your Perception becomes master.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

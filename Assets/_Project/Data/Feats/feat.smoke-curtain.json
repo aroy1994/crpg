@@ -1,0 +1,16 @@
+{
+  "id": "feat.smoke-curtain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smoke Curtain",
+  "description": "You add an extra dose of powder and Strike; a 20-foot cloud of smoke spreads around you until the start of your next turn. Creatures in it are concealed, and creatures outside it are concealed to those inside. A critical failure misfires.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm and are wearing or holding a dose of black powder.",
+  "needsEngineSupport": true
+}

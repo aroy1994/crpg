@@ -1,0 +1,14 @@
+{
+  "id": "feat.crossbow-crack-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crossbow Crack Shot",
+  "description": "The first time each round you Interact to reload a crossbow (including through your slinger's reload), your next Strike with it gains 10 feet of range increment and 1 extra precision damage per weapon damage die. With a backstabber crossbow against an off-guard foe, backstabber deals 2 precision damage per die instead.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

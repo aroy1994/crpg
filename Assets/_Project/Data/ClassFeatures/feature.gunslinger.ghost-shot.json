@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.ghost-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Shot",
+  "description": "You make a firearm or crossbow Strike. If the target can't see you (you're hidden or undetected), it adds your One Shot, One Kill precision damage once. If no one had noticed you, you stay hidden from them afterwards.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "1"
+}

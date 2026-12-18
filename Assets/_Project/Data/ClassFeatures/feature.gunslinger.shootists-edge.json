@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.shootists-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shootist's Edge",
+  "description": "Your gunslinger class DC becomes master. With ranged weapons you are master or better in, you take no penalty for the second and third range increments.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

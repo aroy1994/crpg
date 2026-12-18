@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.ten-paces",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ten Paces",
+  "description": "As you roll initiative, you gain a +2 circumstance bonus to it and can Interact to draw a one-handed firearm or crossbow. Your first action on your first turn can be a free Step of up to 10 feet.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "free",
+  "trigger": "You roll initiative."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "feat.hair-trigger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hair Trigger",
+  "description": "When your initial deed would let you draw a weapon, you can instead Strike with a firearm or crossbow you hold; a hit leaves the target off-guard until the end of your first turn. If the deed draws twice, you can swap only one draw.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.gunslinger.drifter"
+        },
+        {
+          "subclass": "subclass.gunslinger.pistolero"
+        },
+        {
+          "subclass": "subclass.gunslinger.sniper"
+        },
+        {
+          "subclass": "subclass.gunslinger.vanguard"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

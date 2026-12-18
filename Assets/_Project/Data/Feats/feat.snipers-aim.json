@@ -1,0 +1,21 @@
+{
+  "id": "feat.snipers-aim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sniper's Aim",
+  "description": "You steady your breath and make a ranged Strike with a +2 circumstance bonus, ignoring the target's concealment. A kickback weapon takes no penalty for low Strength or no stand on this shot.",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.sniper"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.two-weapon-fusillade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Two-Weapon Fusillade",
+  "description": "You Strike once with each weapon.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding two weapons, one in each hand, and at least one is a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

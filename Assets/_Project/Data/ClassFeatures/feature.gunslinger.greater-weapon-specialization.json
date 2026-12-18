@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.greater-weapon-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Weapon Specialization",
+  "description": "Your weapon specialization damage rises to 4 if expert, 6 if master and 8 if legendary.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

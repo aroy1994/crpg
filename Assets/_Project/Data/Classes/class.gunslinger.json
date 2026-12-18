@@ -1,0 +1,352 @@
+{
+  "id": "class.gunslinger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinger",
+  "description": "A sharpshooter who trusts firearms and crossbows over the sword. Gunslingers land deadly, precise shots, reload in the middle of other tricks, and fight in a style of their own: drifter, pistolero, sniper or vanguard.",
+  "traits": [
+    "trait.firearms-gated"
+  ],
+  "playerSelectableFrom": null,
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "dexterity"
+  ],
+  "skillTraining": {
+    "trained": [],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "way",
+      "name": "Gunslinger's Way",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.initial-proficiencies",
+        "feature.gunslinger.gunslingers-way",
+        "feature.gunslinger.slingers-reload",
+        "feature.gunslinger.initial-deed",
+        "feature.gunslinger.slingers-precision",
+        "feature.gunslinger.gunslinger-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.stubborn"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.gunslinger-weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.perception-mastery",
+        "feature.gunslinger.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.advanced-deed",
+        "feature.gunslinger.gunslinger-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.blast-dodger"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.gunslinging-legend",
+        "feature.gunslinger.medium-armor-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.gunslinger.greater-deed",
+        "feature.gunslinger.greater-weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        },
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.lead-constitution",
+        "feature.gunslinger.shootists-edge"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        },
+        {
+          "key": "perception",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.gunslinger.medium-armor-mastery",
+        "feature.gunslinger.perception-legend"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.vital-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vital Shot",
+  "description": "You make a ranged Strike. Against an off-guard target it deals one extra weapon damage die and persistent bleed damage equal to your One Shot, One Kill precision dice.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "2"
+}

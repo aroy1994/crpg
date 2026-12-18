@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.advanced-deed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Deed",
+  "description": "Your way gives you a second, stronger deed.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

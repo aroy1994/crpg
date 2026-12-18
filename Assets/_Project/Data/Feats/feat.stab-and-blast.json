@@ -1,0 +1,17 @@
+{
+  "id": "feat.stab-and-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stab and Blast",
+  "description": "You make a melee Strike with your gun's bayonet, stock or blade; on a hit you then fire at the same target with +2 circumstance. Both count toward your multiple attack penalty, applied after both.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a firearm with an attached bayonet or reinforced stock, a fire lance, or a combination weapon.",
+  "needsEngineSupport": true
+}

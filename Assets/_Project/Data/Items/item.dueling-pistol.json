@@ -1,0 +1,29 @@
+{
+  "id": "item.dueling-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dueling Pistol",
+  "description": "A balanced, accurate pistol made for formal duels. Small enough to hide.",
+  "traits": [
+    "trait.concealable",
+    "trait.concussive",
+    "trait.fatal-d10",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 1,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 60,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

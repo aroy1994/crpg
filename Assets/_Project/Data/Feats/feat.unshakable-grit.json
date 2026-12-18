@@ -1,0 +1,19 @@
+{
+  "id": "feat.unshakable-grit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unshakable Grit",
+  "description": "When you reroll with Grit and Tenacity, a success becomes a critical success and a critical failure becomes a failure.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.grit-and-tenacity"
+    }
+  ],
+  "needsEngineSupport": true
+}

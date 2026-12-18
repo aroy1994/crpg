@@ -1,0 +1,19 @@
+{
+  "id": "feat.disruptive-blur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disruptive Blur",
+  "description": "After you Strike with a firearm or crossbow, your movement triggers no reactions for the rest of your turn.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.drifter"
+    }
+  ],
+  "needsEngineSupport": true
+}

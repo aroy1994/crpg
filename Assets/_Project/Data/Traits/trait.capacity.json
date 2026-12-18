@@ -1,0 +1,7 @@
+{
+  "id": "trait.capacity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "capacity",
+  "description": "The weapon has several barrels or chambers, each holding one shot. After firing, an Interact action that needs no free hand turns the next loaded one into place; anything that lets you Interact to reload can do this instead. Each one is reloaded separately."
+}

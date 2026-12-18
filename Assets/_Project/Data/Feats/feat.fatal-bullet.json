@@ -1,0 +1,14 @@
+{
+  "id": "feat.fatal-bullet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fatal Bullet",
+  "description": "When you critically hit with a fatal firearm, you add one more fatal die after doubling.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

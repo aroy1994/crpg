@@ -1,0 +1,17 @@
+{
+  "id": "feat.blood-in-the-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood in the Air",
+  "description": "You make a ranged Strike at a foe you hurt with a ranged weapon in the last minute that is now concealed or hidden from you. It ignores concealment, and the hidden flat check drops from 11 to 5.",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "An enemy you damaged with a ranged weapon in the last minute is concealed or hidden from you.",
+  "needsEngineSupport": true
+}

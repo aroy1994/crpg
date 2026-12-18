@@ -1,0 +1,14 @@
+{
+  "id": "feat.dual-weapon-reload-gunslinger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual-Weapon Reload",
+  "description": "While you hold a one-handed weapon in each hand, you can reload a one-handed ranged weapon you hold without a free hand.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

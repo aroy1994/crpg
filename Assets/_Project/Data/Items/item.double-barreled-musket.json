@@ -1,0 +1,29 @@
+{
+  "id": "item.double-barreled-musket",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double-Barreled Musket",
+  "description": "A musket with two barrels side by side, fired one at a time or both together.",
+  "traits": [
+    "trait.concussive",
+    "trait.double-barrel",
+    "trait.fatal-d10",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 1,
+  "priceCopper": 1100,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 60,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

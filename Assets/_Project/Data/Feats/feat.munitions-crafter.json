@@ -1,0 +1,14 @@
+{
+  "id": "feat.munitions-crafter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Munitions Crafter",
+  "description": "You become trained in Crafting and can make a few bombs or alchemical rounds each day (4 + half your level, rounded up); rounds come in batches of 4. You get a formula book with black powder and four 1st-level alchemical rounds or bombs.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

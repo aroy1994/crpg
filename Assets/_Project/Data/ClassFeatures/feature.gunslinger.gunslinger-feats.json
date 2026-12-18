@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.gunslinger-feats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinger Feats",
+  "description": "You gain a gunslinger feat at 1st level and at every even level.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

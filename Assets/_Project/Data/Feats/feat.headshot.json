@@ -1,0 +1,22 @@
+{
+  "id": "feat.headshot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Headshot",
+  "description": "You make a firearm or crossbow Strike. If you damaged the target with this weapon in the last minute and you critically hit, it must succeed at a Fortitude save against your class DC or die; a survivor is immune for a day. Headless creatures are immune. (Death and incapacitation effect.)",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.sniper"
+    }
+  ],
+  "needsEngineSupport": true
+}

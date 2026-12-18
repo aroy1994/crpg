@@ -1,0 +1,16 @@
+{
+  "id": "feat.final-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Final Shot",
+  "description": "You cram in three extra doses of powder and fire at a creature in your first range increment: a success becomes a critical success, a failure misfires. Afterwards you are off-guard until your next turn and stunned 1.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You are wielding an unloaded firearm.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.bullet-split",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bullet Split",
+  "description": "You split your shot on your blade to Strike two adjacent targets within range, each at -2. They count as one attack for your multiple attack penalty.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a firearm or crossbow in one hand and a slashing (or versatile S) melee weapon in the other.",
+  "needsEngineSupport": true
+}

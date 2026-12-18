@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.gunslinging-legend",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinging Legend",
+  "description": "Simple and martial firearms and crossbows become legendary, advanced firearms and crossbows master, and other simple and martial weapons and unarmed attacks master. Slinger's precision rises to 3 for crossbows and 1d6 for firearms.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

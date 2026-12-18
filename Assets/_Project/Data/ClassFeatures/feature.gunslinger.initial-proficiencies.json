@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.initial-proficiencies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Initial Proficiencies",
+  "description": "You are an expert with simple and martial firearms and crossbows, and trained with advanced firearms and crossbows. Other simple and martial weapons and your unarmed attacks are trained. (Engine note: needs firearm and crossbow proficiency keys.)",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

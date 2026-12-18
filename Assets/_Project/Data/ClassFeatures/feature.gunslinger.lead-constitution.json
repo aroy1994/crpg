@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.lead-constitution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lead Constitution",
+  "description": "Your Fortitude save becomes master, and when you succeed at a Fortitude save you critically succeed instead.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

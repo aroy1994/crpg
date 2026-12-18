@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.perception-legend",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perception Legend",
+  "description": "Your Perception becomes legendary.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

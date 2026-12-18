@@ -1,0 +1,10 @@
+{
+  "id": "settings.firearms",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Firearms",
+  "description": "HH-7: firearms, black powder rounds and the gunslinger (everything with trait.firearms-gated). Off until the world's firearms lore is approved; while off, none of it can be picked at creation or level-up.",
+  "firearms": {
+    "enabled": false
+  }
+}

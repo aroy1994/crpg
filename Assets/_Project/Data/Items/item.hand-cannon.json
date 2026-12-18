@@ -1,0 +1,27 @@
+{
+  "id": "item.hand-cannon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Handgonne",
+  "description": "A crude, heavy barrel on a stick. It can be loaded with shot that crushes, pierces or cuts.",
+  "traits": [
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.modular",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 30,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

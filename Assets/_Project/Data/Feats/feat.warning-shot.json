@@ -1,0 +1,22 @@
+{
+  "id": "feat.warning-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warning Shot",
+  "description": "You fire into the air to Demoralize a foe anywhere within the firearm's maximum range instead of 30 feet, and take no penalty if it doesn't share your language.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a loaded firearm.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.deadeye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deadeye",
+  "description": "Until the start of your next turn you can make out invisible creatures and objects, which are only concealed to you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.gunslingers-way",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gunslinger's Way",
+  "description": "Your way is your fighting style. It gives you a trained skill, a slinger's reload action, an initial deed at 1st level, an advanced deed at 9th and a greater deed at 15th.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.scatter-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scatter Blast",
+  "description": "You overload a scatter gun and fire: +20 feet to its range increment and +20 feet to its scatter radius. On a failure it misfires; on a critical failure it also bursts, becoming broken and hitting everyone within 20 feet of it with its weapon damage (basic Reflex against your class DC).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm with the scatter trait.",
+  "needsEngineSupport": true
+}

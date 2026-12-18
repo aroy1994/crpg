@@ -1,0 +1,23 @@
+{
+  "id": "feat.munitions-machinist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Munitions Machinist",
+  "description": "You can make bombs or alchemical rounds on the spot with Quick Alchemy, from up to 4 versatile vials made each day. Making a round this way also counts as 1 action toward activating it.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.munitions-crafter"
+    },
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

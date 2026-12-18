@@ -1,0 +1,21 @@
+{
+  "id": "feat.phalanx-breaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phalanx Breaker",
+  "description": "You fire at a target within your weapon's first range increment. On a hit it is pushed 10 feet straight back (20 on a critical hit), taking bludgeoning damage equal to half your level if it hits an obstacle.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a two-handed firearm or crossbow.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.vanguard"
+    }
+  ],
+  "needsEngineSupport": true
+}

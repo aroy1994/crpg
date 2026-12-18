@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.siegebreaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Siegebreaker",
+  "description": "With a kickback or scatter firearm or a two-handed crossbow, you Leap or Stride, then Strike an adjacent target for 3d8 extra bludgeoning damage, ignoring 10 of its Hardness (or its shield's). Until your next turn you are immobilized and braced: +1 circumstance bonus to AC (+2 with a parry weapon), and anything that would move you must beat your class DC.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "2"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "item.dragon-mouth-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon-Mouth Pistol",
+  "description": "A pistol with a flared muzzle that sprays shot at close range.",
+  "traits": [
+    "trait.concussive",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.scatter-5",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 700,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 20,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

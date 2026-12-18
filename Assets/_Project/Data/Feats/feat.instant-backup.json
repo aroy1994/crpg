@@ -1,0 +1,16 @@
+{
+  "id": "feat.instant-backup",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instant Backup",
+  "description": "When your firearm misfires, you let it go and draw another weapon that needs no more hands.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your attack with a firearm misfires.",
+  "needsEngineSupport": true
+}

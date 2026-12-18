@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.one-shot-one-kill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One Shot, One Kill",
+  "description": "When you roll Stealth for initiative, you Interact to draw a firearm or crossbow. Your first hit with it this fight deals 1d6 extra precision damage (2d6 at 9th level, 3d6 at 15th).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "free",
+  "trigger": "You roll Stealth for initiative."
+}

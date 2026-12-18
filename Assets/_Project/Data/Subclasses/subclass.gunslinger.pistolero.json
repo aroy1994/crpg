@@ -1,0 +1,38 @@
+{
+  "id": "subclass.gunslinger.pistolero",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Way of the Pistolero",
+  "description": "A duellist with a one-handed gun and a sharp tongue. You are trained in Deception or Intimidation (your choice).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "choice": "way",
+  "trainedOneOf": [
+    "skill.deception",
+    "skill.intimidation"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.gunslinger.raconteurs-reload",
+        "feature.gunslinger.ten-paces"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.gunslinger.pistolers-retort"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.gunslinger.grim-swagger"
+      ]
+    }
+  ]
+}

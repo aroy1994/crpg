@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.initial-deed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Initial Deed",
+  "description": "Your way gives you a deed, a trick you can pull off with your guns. Most initial deeds happen as you roll initiative.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

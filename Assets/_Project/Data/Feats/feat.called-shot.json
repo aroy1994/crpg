@@ -1,0 +1,16 @@
+{
+  "id": "feat.called-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Called Shot",
+  "description": "You aim at one part of a foe and make a ranged Strike. If it hits and deals damage: arms, enfeebled 2 until the end of your next turn; head, stupefied 2 for the same time; legs, -10-foot status penalty to Speeds for the same time; wings, a flier drops 20 feet without harm. A critical hit adds enfeebled 1, stupefied 1 or a -5-foot penalty for 1 minute (wings: 40 feet).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

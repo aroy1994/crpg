@@ -1,0 +1,29 @@
+{
+  "id": "item.double-barreled-pistol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double-Barreled Pistol",
+  "description": "A pistol with two barrels, fired one at a time or both together.",
+  "traits": [
+    "trait.concussive",
+    "trait.double-barrel",
+    "trait.fatal-d8",
+    "trait.firearm",
+    "trait.firearms-gated",
+    "trait.uncommon"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 600,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "firearm",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 30,
+  "reload": 1,
+  "ammunition": "item.firearm-ammunition-10-rounds"
+}

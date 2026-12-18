@@ -1,0 +1,16 @@
+{
+  "id": "feat.black-powder-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Powder Boost",
+  "description": "You fire as you jump to go further: Leap with a +10-foot status bonus to the distance. For 2 actions you High Jump or Long Jump instead (1 action if something lets you do those jumps as one action).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1-2",
+  "requirements": "You are wielding a loaded firearm.",
+  "needsEngineSupport": true
+}

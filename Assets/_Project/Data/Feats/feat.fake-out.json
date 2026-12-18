@@ -1,0 +1,18 @@
+{
+  "id": "feat.fake-out",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fake Out",
+  "description": "When an ally is about to attack a creature within your weapon's first range increment, you make an attack roll to Aid them, with +1 circumstance if you damaged that foe with this weapon since your last turn began. You don't have to fire.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger",
+    "trait.visual"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally is about to make an attack roll against a creature within your weapon's first range increment.",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}

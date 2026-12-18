@@ -1,0 +1,14 @@
+{
+  "id": "feat.slingers-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slinger's Reflexes",
+  "description": "At the start of every creature's turn you gain an extra reaction, usable that turn only for a gunslinger reaction.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

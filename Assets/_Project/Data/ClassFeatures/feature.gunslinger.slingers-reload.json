@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.slingers-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slinger's Reload",
+  "description": "Your way gives you a special action that pairs a reload (one Interact) with something else. A weapon with reload 2 or more still needs its other Interact actions.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

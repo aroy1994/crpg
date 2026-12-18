@@ -1,0 +1,16 @@
+{
+  "id": "feat.rebounding-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rebounding Assault",
+  "description": "You throw your melee weapon (it gains thrown 10 feet) and shoot it in flight, both at your current multiple attack penalty (two attacks). If both hit, add their damage together as the thrown weapon's type plus 1d6 precision, and the weapon bounces back to your hand; otherwise resolve them separately.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a loaded firearm or crossbow in one hand and a bludgeoning or slashing melee weapon in the other.",
+  "needsEngineSupport": true
+}

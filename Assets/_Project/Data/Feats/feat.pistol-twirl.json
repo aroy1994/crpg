@@ -1,0 +1,22 @@
+{
+  "id": "feat.pistol-twirl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pistol Twirl",
+  "description": "You Feint a foe within the first range increment of your loaded one-handed ranged weapon. On a success it is off-guard to your ranged attacks as well as your melee ones; on a critical failure you are off-guard to both kinds of its attacks.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a loaded one-handed ranged weapon.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

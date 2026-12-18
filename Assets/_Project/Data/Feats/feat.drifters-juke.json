@@ -1,0 +1,22 @@
+{
+  "id": "feat.drifters-juke",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drifter's Juke",
+  "description": "You Step, Strike, Step and Strike; one Strike must be a ranged Strike with your gun or crossbow and the other a melee Strike. You can skip either Step.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a firearm or crossbow in one hand, and your other hand holds a melee weapon or is empty.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.gunslinger.drifter"
+    }
+  ],
+  "needsEngineSupport": true
+}

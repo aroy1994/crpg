@@ -1,0 +1,17 @@
+{
+  "id": "feat.risky-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Risky Reload",
+  "description": "You Interact to reload a firearm and Strike with it. If the Strike fails, the firearm misfires.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.flourish",
+    "trait.gunslinger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a firearm.",
+  "needsEngineSupport": true
+}

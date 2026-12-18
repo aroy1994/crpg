@@ -1,0 +1,19 @@
+{
+  "id": "feat.ricochet-legend",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Legend",
+  "description": "Your Ricochet Shot can bounce off any surface in your first three range increments, and only total cover on all sides protects the target. The first time each fight you hit a creature with it, it must make a Will save against your class DC or be stunned 2.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.ricochet-master"
+    }
+  ],
+  "needsEngineSupport": true
+}

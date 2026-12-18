@@ -1,0 +1,19 @@
+{
+  "id": "feat.reach-for-the-stars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reach for the Stars",
+  "description": "With Black Powder Boost, you can burn extra doses of powder or rounds you carry for +10 feet each (up to five, +50 feet), changing direction at each one.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.black-powder-boost"
+    }
+  ],
+  "needsEngineSupport": true
+}

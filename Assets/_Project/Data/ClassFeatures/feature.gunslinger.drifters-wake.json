@@ -1,0 +1,13 @@
+{
+  "id": "feature.gunslinger.drifters-wake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drifter's Wake",
+  "description": "You Stride and make up to three Strikes during the move, each at a different foe, with one-handed firearms, crossbows, melee weapons or unarmed attacks. The multiple attack penalty doesn't rise until all three are done, and your movement triggers no reactions.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "3"
+}

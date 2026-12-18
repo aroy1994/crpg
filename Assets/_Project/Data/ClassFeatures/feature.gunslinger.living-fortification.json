@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.living-fortification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Living Fortification",
+  "description": "As you roll initiative, you Interact to draw a firearm or crossbow and hold it as a guard, as if it had the parry trait: +1 circumstance bonus to AC until the end of your first turn (+2 if it really has parry).",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "free",
+  "trigger": "You roll initiative."
+}

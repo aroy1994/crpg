@@ -1,0 +1,12 @@
+{
+  "id": "feature.gunslinger.stubborn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stubborn",
+  "description": "Your Will save becomes expert. If you fail (but don't critically fail) a Will save against being controlled, you can try the save again at the start of your next turn; a success then ends only the controlled condition.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger"
+}

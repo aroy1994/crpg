@@ -1,0 +1,16 @@
+{
+  "id": "feat.paired-shots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paired Shots",
+  "description": "You fire both one-handed guns or crossbows at the same target, each Strike at your current multiple attack penalty. If both hit, add their damage together (precision damage once), applying resistances and weaknesses once. It counts as two attacks for the penalty.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding two loaded one-handed firearms or crossbows.",
+  "needsEngineSupport": true
+}

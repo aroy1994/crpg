@@ -1,0 +1,18 @@
+{
+  "id": "feat.grit-and-tenacity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grit and Tenacity",
+  "description": "When you fail a Fortitude or Will save, you reroll it with a +2 circumstance bonus and must take the new result.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.fortune",
+    "trait.gunslinger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fail a Fortitude or Will save.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

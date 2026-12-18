@@ -1,0 +1,19 @@
+{
+  "id": "feat.precious-munitions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precious Munitions",
+  "description": "Your daily alchemy can make standard-grade adamantine, cold iron or silver rounds, one per batch; high-grade at 15th level.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.munitions-machinist"
+    }
+  ],
+  "needsEngineSupport": true
+}

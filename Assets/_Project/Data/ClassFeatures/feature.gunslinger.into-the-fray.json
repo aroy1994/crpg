@@ -1,0 +1,14 @@
+{
+  "id": "feature.gunslinger.into-the-fray",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Into the Fray",
+  "description": "As you roll initiative, you Interact to draw a one-handed ranged weapon and again to draw a one-handed melee weapon. Your first action on your first turn can be a free Stride that ends closer to a foe you can perceive.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "classId": "class.gunslinger",
+  "actions": "free",
+  "trigger": "You roll initiative."
+}

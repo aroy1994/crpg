@@ -1,0 +1,17 @@
+{
+  "id": "feat.deflecting-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deflecting Shot",
+  "description": "When an ally in your weapon's first range increment is hit by an attacker you can see, you fire to spoil the blow: the ally gains +2 circumstance to AC against it. You decide after seeing the roll.",
+  "traits": [
+    "trait.firearms-gated",
+    "trait.gunslinger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within the first range increment of your firearm or crossbow is hit by an attack and you can see the attacker.",
+  "requirements": "You are wielding a loaded firearm or crossbow.",
+  "needsEngineSupport": true
+}
