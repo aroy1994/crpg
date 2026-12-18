@@ -6,5 +6,6 @@
   "description": "Subterfuge suit only. Your armor shifts color to match your surroundings, letting you Hide without cover or concealment while you stay still.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

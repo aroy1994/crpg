@@ -6,5 +6,6 @@
   "description": "Power suit only. Your suit becomes heavy armor with better protection, without the usual drawbacks.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

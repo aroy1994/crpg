@@ -6,5 +6,6 @@
   "description": "Melee only. Softer parts and hooks give it the disarm, hampering and nonlethal traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

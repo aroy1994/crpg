@@ -6,5 +6,6 @@
   "description": "Subterfuge suit only. Your shape blurs to every sense, leaving you concealed against all creatures.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "revolutionary-modification"
 }

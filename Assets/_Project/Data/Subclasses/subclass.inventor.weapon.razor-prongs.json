@@ -6,5 +6,6 @@
   "description": "Melee only. Curved blades give it the tearing, trip and versatile S traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

@@ -6,5 +6,6 @@
   "description": "Thrown only. An extending line gives it the parry, ranged trip and tethered traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "breakthrough-modification"
 }

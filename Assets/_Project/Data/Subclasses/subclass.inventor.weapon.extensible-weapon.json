@@ -6,5 +6,6 @@
   "description": "Melee only. It gains reach, or 10 more feet of reach if it already had it.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "revolutionary-modification"
 }

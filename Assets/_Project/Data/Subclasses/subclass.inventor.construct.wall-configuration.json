@@ -6,5 +6,6 @@
   "description": "Your construct can unfold into a thin metal wall on the battlefield.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "revolutionary-modification"
 }

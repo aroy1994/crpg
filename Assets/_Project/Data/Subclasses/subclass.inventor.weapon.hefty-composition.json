@@ -6,5 +6,6 @@
   "description": "Melee only. A heavy, blunt build gives it the shove, razing and versatile B traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

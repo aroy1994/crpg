@@ -6,5 +6,6 @@
   "description": "Your weapon can hold one more property rune than normal.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "revolutionary-modification"
 }

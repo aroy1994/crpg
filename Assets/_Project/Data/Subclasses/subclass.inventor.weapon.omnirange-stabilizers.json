@@ -6,5 +6,6 @@
   "description": "Ranged only. It loses volley, or gains much more range.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "revolutionary-modification"
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
 using Crpg.Rules.Creatures;
@@ -66,8 +67,10 @@ namespace Crpg.UI.Common
                 return;
             }
 
-            var line = UiKit.Label("Speaks " + Crpg.Game.Text.LanguageNames.List(_registry, ancestry.Languages), "muted");
-            _tip.Attach(line, () => string.Join("\n", ancestry.Languages.Select(id => $"<b>{Crpg.Game.Text.LanguageNames.Of(_registry, id)}</b>: {Crpg.Game.Text.LanguageNames.NoteOf(_registry, id)}")));
+            // HH-12: plus the languages picked at creation.
+            var spoken = ancestry.Languages.Concat(build.Languages ?? new List<string>()).Distinct().ToList();
+            var line = UiKit.Label("Speaks " + Crpg.Game.Text.LanguageNames.List(_registry, spoken), "muted");
+            _tip.Attach(line, () => string.Join("\n", spoken.Select(id => $"<b>{Crpg.Game.Text.LanguageNames.Of(_registry, id)}</b>: {Crpg.Game.Text.LanguageNames.NoteOf(_registry, id)}")));
             Root.Add(line);
         }
 

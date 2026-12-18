@@ -6,5 +6,6 @@
   "description": "Power suit only. When you are critically hit, a DC 13 flat check can turn it into a normal hit.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "revolutionary-modification"
 }

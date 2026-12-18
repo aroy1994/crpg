@@ -32,9 +32,12 @@ namespace Crpg.UI.Creation
             [CreationStep.Class] = "Class",
             [CreationStep.Boosts] = "Attribute Boosts",
             [CreationStep.Skills] = "Skills",
+            [CreationStep.Languages] = "Languages",
             [CreationStep.Feats] = "Feats",
             [CreationStep.Spells] = "Spells",
+            [CreationStep.Kit] = "Kit and Money",
             [CreationStep.Appearance] = "Appearance",
+            [CreationStep.Voice] = "Voice",
             [CreationStep.Portrait] = "Portrait",
             [CreationStep.Name] = "Name",
             [CreationStep.Review] = "Review",
@@ -154,7 +157,9 @@ namespace Crpg.UI.Creation
                     _options.ScrollTo(target);
                 }
 
-                _problems.text = missing == "saint" ? "Choose your saint (below the classes)." : "Choose your " + Draft.SubclassChoices.First(c => c.Key == missing).Name.ToLowerInvariant() + " (below the classes).";
+                _problems.text = missing == "saint" ? "Choose your saint (below the classes)."
+                    : missing == VariantKey ? $"Choose your {Draft.VariantSubclass.Name.ToLowerInvariant()} (below the classes)."
+                    : "Choose your " + Draft.SubclassChoices.First(c => c.Key == missing).Name.ToLowerInvariant() + " (below the classes).";
                 return;
             }
 
@@ -177,8 +182,16 @@ namespace Crpg.UI.Creation
                 }
             }
 
+            if (Draft.VariantSubclass != null && Draft.ChosenVariant == null)
+            {
+                return VariantKey;
+            }
+
             return Draft.IsCleric && string.IsNullOrEmpty(Draft.SaintId) ? "saint" : null;
         }
+
+        /// <summary>HH-12: the section name of a subclass's versions (a draconic bloodline's dragon).</summary>
+        private const string VariantKey = "variant";
 
         private static string SectionName(string key) => "class-choice-" + key;
 
@@ -226,9 +239,12 @@ namespace Crpg.UI.Creation
                 case CreationStep.Class: RenderClass(); break;
                 case CreationStep.Boosts: RenderBoosts(); break;
                 case CreationStep.Skills: RenderSkills(); break;
+                case CreationStep.Languages: RenderLanguages(); break;
                 case CreationStep.Feats: RenderFeats(); break;
                 case CreationStep.Spells: RenderSpells(); break;
+                case CreationStep.Kit: RenderKit(); break;
                 case CreationStep.Appearance: RenderAppearance(); break;
+                case CreationStep.Voice: RenderVoice(); break;
                 case CreationStep.Portrait: RenderPortrait(); break;
                 case CreationStep.Name: RenderName(); break;
                 case CreationStep.Review: RenderReview(); break;
@@ -352,12 +368,39 @@ namespace Crpg.UI.Creation
                 var section = UiKit.Section(choice.Name);
                 section.name = SectionName(key);
                 _options.Add(section);
-                foreach (var subclass in Draft.SubclassOptions(key))
+                var subclassOptions = Draft.SubclassOptions(key).ToList();
+                if (subclassOptions.Count == 0)
+                {
+                    // HH-12: an inventor's modifications wait for the innovation they belong to.
+                    _options.Add(UiKit.Label("Make the choice above first.", "muted"));
+                }
+
+                foreach (var subclass in subclassOptions)
                 {
                     var s = subclass;
                     var selected = Draft.Subclasses.TryGetValue(key, out var current) && current == s.Id;
                     // Z-3 (R5-18): every subclass card (a bloodline, a doctrine…) carries a one-line summary.
-                    _options.Add(UiKit.Option(s.Name, FirstSentence(s.Description), s.Description, selected, () => Change(() => Draft.Subclasses[key] = s.Id), _tip));
+                    _options.Add(UiKit.Option(s.Name, FirstSentence(s.Description), s.Description, selected, () => Change(() => Draft.SetSubclass(key, s.Id)), _tip));
+                }
+            }
+
+            // HH-12: a subclass that comes in versions (a draconic bloodline's dragon, an elemental bloodline's element).
+            var variantOf = Draft.VariantSubclass;
+            if (variantOf != null)
+            {
+                var variantSection = UiKit.Section(variantOf.Name);
+                variantSection.name = SectionName(VariantKey);
+                _options.Add(variantSection);
+                foreach (var variant in Draft.VariantOptions)
+                {
+                    var v = variant;
+                    var facts = string.Join(" · ", new[]
+                    {
+                        v.Tradition != null ? v.Tradition + " tradition" : null,
+                        v.TrainedSkill != null ? "trains " + Names.Of(_registry, v.TrainedSkill) : null,
+                        v.DamageType != null ? v.DamageType + " damage" : null,
+                    }.Where(f => f != null));
+                    _options.Add(UiKit.Option(v.Name, string.IsNullOrEmpty(facts) ? null : facts, $"<b>{v.Name}</b> ({variantOf.Name})", Draft.SubclassVariant == v.Name, () => Change(() => Draft.SubclassVariant = v.Name), _tip));
                 }
             }
 
@@ -410,6 +453,11 @@ namespace Crpg.UI.Creation
             _options.Add(UiKit.Label($"Free boosts: {Draft.AncestryFreeBoosts.Count}/{Draft.AncestryFreeBoostCount}", "muted"));
             AddAttributeToggles(Draft.AncestryFreeBoosts, Draft.AncestryFreeBoostCount, fixedBoosts);
 
+            // HH-12: Player Core's optional voluntary flaws (roleplaying only: they give nothing back).
+            _options.Add(UiKit.Section($"Voluntary flaws (optional, {Draft.VoluntaryFlaws.Count} taken)"));
+            _options.Add(UiKit.Label("Each lowers an attribute by 1 and gives nothing in return, for a hero with a real weakness. One per attribute.", "muted"));
+            AddAttributeToggles(Draft.VoluntaryFlaws, AttributeOrder.Length, AttributeOrder.Except(Draft.VoluntaryFlawOptions).ToList());
+
             _options.Add(UiKit.Section($"Background: {Draft.Background.Name}"));
             AddAttributePicker(Draft.Background.AttributeBoostOptions, () => Draft.BackgroundBoost, a => Draft.BackgroundBoost = a);
             _options.Add(UiKit.Label("Free boost (not the same attribute):", "muted"));
@@ -456,6 +504,14 @@ namespace Crpg.UI.Creation
             {
                 _options.Add(UiKit.Section($"{Draft.Background.Name}: trained in one of"));
                 AddChoiceButtons(Draft.Background.TrainedOneOf, id => Draft.BackgroundOneOfSkill == id, id => Draft.BackgroundOneOfSkill = id);
+            }
+
+            // HH-12: a subclass that trains one skill from a list (a mastermind's field of study).
+            foreach (var subclass in Draft.SubclassOneOfChoices.ToList())
+            {
+                var id = subclass.Id;
+                _options.Add(UiKit.Section($"{subclass.Name}: trained in one of"));
+                AddChoiceButtons(subclass.TrainedOneOf, skill => Draft.SubclassOneOfSkills.TryGetValue(id, out var picked) && picked == skill, skill => Draft.SubclassOneOfSkills[id] = skill);
             }
 
             _options.Add(UiKit.Section($"Choose {Draft.FreeSkillCount} more ({Draft.FreeSkills.Count} chosen)"));
@@ -618,6 +674,59 @@ namespace Crpg.UI.Creation
             }
         }
 
+        /// <summary>HH-12: the ancestry's languages, and the extra ones Intelligence (and a human's extra) allows.</summary>
+        private void RenderLanguages()
+        {
+            if (Draft.Ancestry == null)
+            {
+                _options.Add(UiKit.Label("Choose an ancestry first.", "muted"));
+                return;
+            }
+
+            _options.Add(UiKit.Label("You speak " + Crpg.Game.Text.LanguageNames.List(_registry, Draft.AncestryLanguages) + ".", "muted"));
+            var count = Draft.LanguageCount;
+            _options.Add(UiKit.Section($"Extra languages ({Draft.Languages.Count}/{count})"));
+            _options.Add(UiKit.Label(count == 0
+                ? "An Intelligence modifier of +1 or more lets you learn more languages (raise it on the Attribute Boosts step)."
+                : "One for each point of Intelligence" + (Draft.Ancestry.AdditionalLanguages > 0 ? $", plus {Draft.Ancestry.AdditionalLanguages} from your ancestry" : string.Empty) + ". Any you leave open can be learned later.", "muted"));
+            foreach (var language in Draft.LanguageOptions)
+            {
+                var id = language;
+                var name = Crpg.Game.Text.LanguageNames.Of(_registry, id);
+                _options.Add(UiKit.Option(name, Crpg.Game.Text.LanguageNames.NoteOf(_registry, id), $"<b>{name}</b>\n{Crpg.Game.Text.LanguageNames.NoteOf(_registry, id)}", Draft.Languages.Contains(id), () => Change(() =>
+                {
+                    if (!Draft.Languages.Remove(id) && Draft.Languages.Count < Draft.LanguageCount)
+                    {
+                        Draft.Languages.Add(id);
+                    }
+                }), _tip));
+            }
+        }
+
+        /// <summary>HH-12: what the class kit holds, and the starting money.</summary>
+        private void RenderKit()
+        {
+            if (Draft.Class == null)
+            {
+                _options.Add(UiKit.Label("Choose a class first.", "muted"));
+                return;
+            }
+
+            _options.Add(UiKit.Label($"You start with the {Draft.Class.Name}'s kit and {CharacterDraft.StartingGold} gp to spend in town.", "muted"));
+            _options.Add(UiKit.Section("Kit"));
+            var items = Draft.KitItems.ToList();
+            _options.Add(UiKit.Label(items.Count == 0 ? "—" : string.Join(", ", items.Select(i => Names.Of(_registry, ItemSpec.ItemId(i)))), "muted"));
+            _options.Add(UiKit.Section("Money"));
+            _options.Add(UiKit.Label($"{CharacterDraft.StartingGold} gp", "muted"));
+        }
+
+        /// <summary>HH-12: the voice set (stand-in names until HH-11's recorded sets).</summary>
+        private void RenderVoice()
+        {
+            AddPresetRow("Voice", CreationCatalog.Voices, () => Draft.Voice, v => Draft.Voice = v);
+            _options.Add(UiKit.Label("Your hero's barks and battle cries.", "muted"));
+        }
+
         private void RenderAppearance()
         {
             var a = Draft.Appearance;
@@ -742,6 +851,19 @@ namespace Crpg.UI.Creation
             // P-3 fix 20: the box is ready to type in, and a button offers a name that fits the setting.
             field.schedule.Execute(() => field.Focus());
             _options.Add(UiKit.Row(UiKit.Button("Random name", () => Change(() => Draft.Name = RandomName()))));
+
+            // HH-12 (Player Core, step 10): pronouns and age, both optional and without rules effects.
+            _options.Add(UiKit.Section("Pronouns (optional)"));
+            AddPresetRow(null, CreationCatalog.Pronouns.Select(p => new PresetOption(p, p)), () => Draft.Pronouns, v => Draft.Pronouns = Draft.Pronouns == v ? null : v);
+            var pronouns = new TextField("Your own") { value = CreationCatalog.Pronouns.Contains(Draft.Pronouns) ? string.Empty : Draft.Pronouns ?? string.Empty, maxLength = 24 };
+            pronouns.AddToClassList("wide-field");
+            pronouns.RegisterCallback<FocusOutEvent>(_ => Change(() => Draft.Pronouns = string.IsNullOrWhiteSpace(pronouns.value) ? Draft.Pronouns : pronouns.value.Trim()));
+            _options.Add(pronouns);
+            _options.Add(UiKit.Section("Age (optional)"));
+            var age = new TextField("Years") { value = Draft.Age?.ToString() ?? string.Empty, maxLength = 3 };
+            age.AddToClassList("wide-field");
+            age.RegisterCallback<FocusOutEvent>(_ => Change(() => Draft.Age = int.TryParse(age.value.Trim(), out var years) ? years : (int?)null));
+            _options.Add(age);
             var portrait = new Image { image = PortraitLibrary.Get(Draft.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
             portrait.AddToClassList("portrait-large");
             _options.Add(portrait);
@@ -756,12 +878,36 @@ namespace Crpg.UI.Creation
                 ("Background", Names.Of(_registry, Draft.BackgroundId)),
                 ("Class", Names.Of(_registry, Draft.ClassId) + string.Concat(Draft.Subclasses.Values.Select(v => ", " + Names.Of(_registry, v)))),
                 ("Skills", string.Join(", ", Draft.TrainedSkills.Select(s => Names.Of(_registry, s)))),
+                ("Languages", Crpg.Game.Text.LanguageNames.List(_registry, Draft.AncestryLanguages.Concat(Draft.Languages).Distinct())),
                 // P-3 fix 19: every feat the character will have, granted ones included (General Training's pick).
                 ("Feats", string.Join(", ", (SafePreview()?.Feats ?? Draft.Feats.Where(f => f != null).Concat(Draft.AutomaticFeats)).Distinct().Select(f => Names.Of(_registry, f)))),
             };
             if (Draft.Saint != null)
             {
                 lines.Add(("Saint", Draft.Saint.Name));
+            }
+
+            // HH-12: the other choices made on the new steps.
+            if (Draft.ChosenVariant != null)
+            {
+                lines.Add((Draft.VariantSubclass.Name, Draft.ChosenVariant.Name));
+            }
+
+            if (Draft.VoluntaryFlaws.Count > 0)
+            {
+                lines.Add(("Voluntary flaws", string.Join(", ", Draft.VoluntaryFlaws.Select(UiKit.AttributeName))));
+            }
+
+            lines.Add(("Kit", string.Join(", ", Draft.KitItems.Select(i => Names.Of(_registry, ItemSpec.ItemId(i)))) + $" · {CharacterDraft.StartingGold} gp"));
+            lines.Add(("Voice", CreationCatalog.Voices.FirstOrDefault(v => v.Id == Draft.Voice)?.Label ?? "—"));
+            if (!string.IsNullOrWhiteSpace(Draft.Pronouns))
+            {
+                lines.Add(("Pronouns", Draft.Pronouns));
+            }
+
+            if (Draft.Age.HasValue)
+            {
+                lines.Add(("Age", Draft.Age.Value.ToString()));
             }
 
             // Z-3 (R5-18): the spells picked on the Spells step (a spellbook's curriculum picks included).
@@ -872,7 +1018,11 @@ namespace Crpg.UI.Creation
 
         private void AddPresetRow(string title, IEnumerable<PresetOption> options, Func<string> current, Action<string> choose)
         {
-            _options.Add(UiKit.Section(title));
+            if (title != null)
+            {
+                _options.Add(UiKit.Section(title));
+            }
+
             var grid = UiKit.Box("choice-grid");
             foreach (var option in options)
             {

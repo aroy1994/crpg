@@ -6,5 +6,6 @@
   "description": "Flexible layers give you resistance to bludgeoning damage equal to half your level.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

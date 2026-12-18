@@ -63,6 +63,12 @@ namespace Crpg.Data
         {
             var attributes = AttributeSet.Zero();
             ancestry.ApplyBoosts(attributes, build.Boosts.Ancestry, build.Boosts.AncestryTwoFree);
+            foreach (var flaw in (build.Boosts.VoluntaryFlaws ?? new List<CoreAttribute>()).Distinct())
+            {
+                // HH-12: Player Core's optional voluntary flaws come with the ancestry's boosts and flaws.
+                attributes.Flaw(flaw);
+            }
+
             background.ApplyBoosts(attributes, build.Boosts.Background, build.Boosts.BackgroundFree);
             if (!KeyAttributeOptions(classData, subclasses).Contains(build.Boosts.Key))
             {

@@ -6,5 +6,6 @@
   "description": "You gain resistance to all physical damage.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "revolutionary-modification"
 }

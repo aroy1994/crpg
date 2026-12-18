@@ -6,5 +6,6 @@
   "description": "One-handed weapon only. Built into a gauntlet, it gains the free-hand trait.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "breakthrough-modification"
 }

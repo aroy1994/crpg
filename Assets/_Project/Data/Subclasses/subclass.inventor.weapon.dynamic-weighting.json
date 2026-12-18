@@ -6,5 +6,6 @@
   "description": "One-handed melee weapon without agile, attached or free-hand only. It gains the two-hand trait with a damage die one size larger.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

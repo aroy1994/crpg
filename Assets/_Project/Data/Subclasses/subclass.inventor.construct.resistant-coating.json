@@ -6,5 +6,6 @@
   "description": "Your construct gains resistance 5 to all damage.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "revolutionary-modification"
 }

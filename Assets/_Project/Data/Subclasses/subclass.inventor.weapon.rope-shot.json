@@ -6,5 +6,6 @@
   "description": "Ranged only. Its shots can tangle legs and carry grappling lines for climbing.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "breakthrough-modification"
 }

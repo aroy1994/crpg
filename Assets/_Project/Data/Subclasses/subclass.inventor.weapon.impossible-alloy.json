@@ -6,5 +6,6 @@
   "description": "Your alloys hurt foes weak to any of the seven rare sky-metals.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "revolutionary-modification"
 }

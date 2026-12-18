@@ -6,5 +6,6 @@
   "description": "Your armor hums against force and sound. You gain resistance to force and sonic damage equal to 3 + half your level, 2 more while in overdrive.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

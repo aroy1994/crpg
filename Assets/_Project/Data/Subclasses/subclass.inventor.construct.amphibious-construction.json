@@ -6,5 +6,6 @@
   "description": "Rudders and a propeller give your construct a swim Speed of 25 feet.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

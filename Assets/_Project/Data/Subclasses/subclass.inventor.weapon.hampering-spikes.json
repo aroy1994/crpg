@@ -6,5 +6,6 @@
   "description": "Melee only. Snagging spikes give it the hampering, trip and versatile P traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

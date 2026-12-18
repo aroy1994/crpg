@@ -6,5 +6,6 @@
   "description": "Your construct gains a climb Speed equal to half its land Speed.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "breakthrough-modification"
 }

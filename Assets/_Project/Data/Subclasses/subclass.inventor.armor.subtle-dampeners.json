@@ -6,5 +6,6 @@
   "description": "Subterfuge suit only. Dampeners muffle your movements: +1 circumstance bonus to Stealth while in overdrive (+2 once you master Crafting).",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

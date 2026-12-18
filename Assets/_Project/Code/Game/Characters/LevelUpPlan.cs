@@ -255,6 +255,7 @@ namespace Crpg.Game.Characters
                 AttributeBoosts = AttributeBoosts.ToList(),
             };
             build.LevelUps.Add(levelUp);
+            ApplySubclassPicks(build); // HH-12: a blessing or epithet chosen at this level
 
             // Feature picks can add feats (Combat Flexibility), so they stay out of the feat-free preview used for feat options.
             if (includeFeats)

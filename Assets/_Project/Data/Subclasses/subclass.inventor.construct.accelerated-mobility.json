@@ -6,5 +6,6 @@
   "description": "Better legs or wheels raise your construct's Speed to 40 feet.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

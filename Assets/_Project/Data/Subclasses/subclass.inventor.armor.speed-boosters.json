@@ -6,5 +6,6 @@
   "description": "Boosters push you along: +5 feet of status bonus to Speed, or +10 feet while in overdrive.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

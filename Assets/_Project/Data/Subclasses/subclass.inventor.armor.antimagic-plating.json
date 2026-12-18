@@ -6,5 +6,6 @@
   "description": "Your armor is hardened against magic, giving you a circumstance bonus to saves against spells.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

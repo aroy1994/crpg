@@ -18,6 +18,12 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string Choice { get; set; }
 
+        /// <summary>
+        /// HH-12: another subclass that must be chosen before this one is offered (an inventor's armor modification needs
+        /// the armor innovation); null when any character of the class may take it.
+        /// </summary>
+        public string RequiresSubclass { get; set; }
+
         /// <summary>An extra key attribute option this subclass allows (e.g. a ruffian may use Strength).</summary>
         public CoreAttribute? KeyAttributeOption { get; set; }
 
@@ -93,6 +99,11 @@ namespace Crpg.Data
             }
 
             yield return new ContentReference("classId", ClassId, typeof(ClassData));
+            if (RequiresSubclass != null)
+            {
+                yield return new ContentReference("requiresSubclass", RequiresSubclass, typeof(SubclassData));
+            }
+
             if (StartingArmor != null)
             {
                 yield return new ContentReference("startingArmor", StartingArmor, typeof(ArmorData));

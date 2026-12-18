@@ -6,5 +6,6 @@
   "description": "Rotors or wings give your construct a fly Speed of 25 feet.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "revolutionary-modification"
 }

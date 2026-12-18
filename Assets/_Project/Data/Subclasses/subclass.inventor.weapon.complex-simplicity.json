@@ -6,5 +6,6 @@
   "description": "Simple weapon only. Its damage die grows one step, and it gains two of versatile B, versatile P, versatile S or razing.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

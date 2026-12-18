@@ -6,5 +6,6 @@
   "description": "Ranged only. Your shots can batter as well as pierce, and can knock a foe over.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

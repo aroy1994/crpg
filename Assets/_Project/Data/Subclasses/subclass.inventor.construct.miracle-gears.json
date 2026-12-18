@@ -6,5 +6,6 @@
   "description": "Your construct grows clever: +2 Intelligence modifier and a language you know.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "revolutionary-modification"
 }

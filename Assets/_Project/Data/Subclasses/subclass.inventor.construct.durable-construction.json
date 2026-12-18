@@ -6,5 +6,6 @@
   "description": "Your construct's maximum HP rises by your level.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "breakthrough-modification"
 }

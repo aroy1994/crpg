@@ -6,5 +6,6 @@
   "description": "An adjustable striking surface gives it the modular trait for bludgeoning, piercing and slashing.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

@@ -6,5 +6,6 @@
   "description": "Jointed hands let your construct use manipulate actions with up to two limbs, though it still can't wield weapons.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

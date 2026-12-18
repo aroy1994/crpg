@@ -6,5 +6,6 @@
   "description": "Melee only. Wires and straps give it the disarm, grapple and trip traits.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

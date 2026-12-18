@@ -6,5 +6,6 @@
   "description": "Its damage die grows one step.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "revolutionary-modification"
 }

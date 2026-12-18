@@ -6,5 +6,6 @@
   "description": "Your construct can fold into a stationary turret and back.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "breakthrough-modification"
 }

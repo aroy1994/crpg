@@ -6,5 +6,6 @@
   "description": "Your construct becomes trained in Intimidation, Stealth and Survival.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

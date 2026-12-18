@@ -14,9 +14,12 @@ namespace Crpg.Game.Characters
         Class,
         Boosts,
         Skills,
+        Languages,
         Feats,
         Spells,
+        Kit,
         Appearance,
+        Voice,
         Portrait,
         Name,
         Review,
@@ -41,7 +44,7 @@ namespace Crpg.Game.Characters
     /// (Player Core rules: boosts, skills, feats), previews the character live, and turns into a <see cref="BuildData"/>
     /// that <see cref="CharacterFactory"/> builds like any other.
     /// </summary>
-    public sealed class CharacterDraft
+    public sealed partial class CharacterDraft
     {
         /// <summary>No attribute modifier may start above this (Player Core, step 6).</summary>
         public const int MaxStartingModifier = 4;
@@ -217,6 +220,8 @@ namespace Crpg.Game.Characters
             HeritageId = null;
             HeritageSkill = null;
             AncestryFreeBoosts.Clear();
+            VoluntaryFlaws.Clear();
+            Languages.Clear();
             Feats.Clear();
             FeatPicks?.ClearAll();
             AutomaticPicks?.Clear();
@@ -252,6 +257,8 @@ namespace Crpg.Game.Characters
             AutomaticPicks?.Clear();
             Spells.Clear();
             CurriculumSpells.Clear();
+            SubclassVariant = null;
+            SubclassOneOfSkills.Clear();
         }
 
         // ---------- options ----------
@@ -267,7 +274,7 @@ namespace Crpg.Game.Characters
 
         public IEnumerable<SubclassChoiceData> SubclassChoices => Class?.SubclassChoices.Where(c => c.Level <= 1) ?? Enumerable.Empty<SubclassChoiceData>();
 
-        public IEnumerable<SubclassData> SubclassOptions(string choiceKey) => _registry.OfType<SubclassData>().Where(s => s.ClassId == ClassId && s.Choice == choiceKey && Settings.FirearmsGate.Allows(_registry, s)).OrderBy(s => s.Name);
+        public IEnumerable<SubclassData> SubclassOptions(string choiceKey) => _registry.OfType<SubclassData>().Where(s => s.ClassId == ClassId && s.Choice == choiceKey && Settings.FirearmsGate.Allows(_registry, s) && MeetsRequirement(s)).OrderBy(s => s.Name);
 
         public IEnumerable<SaintData> SaintOptions => _registry.OfType<SaintData>().OrderBy(s => s.Name);
 
@@ -297,7 +304,7 @@ namespace Crpg.Game.Characters
                 attributes.Boost(boost);
             }
 
-            foreach (var flaw in AncestryFlaws)
+            foreach (var flaw in AncestryFlaws.Concat(VoluntaryFlaws.Distinct()))
             {
                 attributes.Flaw(flaw);
             }
@@ -346,6 +353,7 @@ namespace Crpg.Game.Characters
             }
 
             list.AddRange(SubclassData.SelectMany(s => s.TrainedSkills));
+            list.AddRange(SubclassSkillPicks());
             if (IsCleric && Saint?.DivineSkill != null)
             {
                 list.Add(Saint.DivineSkill);
@@ -410,6 +418,12 @@ namespace Crpg.Game.Characters
                     slots.AddRange(first.FeatSlots.Select(s => new FeatSlot(s, s == "ancestry" && Ancestry != null ? Ancestry.Name : Class.Name)));
                 }
 
+                // HH-12: a subclass can add level-1 slots (a fury barbarian's extra class feat, a kineticist gate's impulses).
+                foreach (var subclass in SubclassData)
+                {
+                    slots.AddRange(subclass.Levels.Where(l => l.Level == 1).SelectMany(l => l.FeatSlots).Select(s => new FeatSlot(s, subclass.Name)));
+                }
+
                 if (Heritage != null)
                 {
                     slots.AddRange(Heritage.GrantedFeatSlots.Select(s => new FeatSlot(s, Heritage.Name)));
@@ -447,7 +461,9 @@ namespace Crpg.Game.Characters
             }
 
             // P-3 fix 18 (owner choice 4): this release hides feats whose rules the game doesn't carry out yet.
-            return FeatRules.Options(_registry, slots[slot].Type, context).Where(f => !HideUnsupportedFeats || !f.NeedsEngineSupport);
+            // HH-12: as in level-up, a slot whose every feat waits on the engine (the alchemist's level-1 feats) offers them all
+            // anyway, marked "rules not automated yet", so the hero can still be finished.
+            return EngineSupport.Offered(FeatRules.Options(_registry, slots[slot].Type, context), HideUnsupportedFeats);
         }
 
         /// <summary>Leave out feats marked needsEngineSupport (on for this release: they would do nothing in play).</summary>
@@ -510,7 +526,7 @@ namespace Crpg.Game.Characters
         // ---------- spells ----------
 
         /// <summary>The spell tradition (class's, or the subclass's for sorcerers), or null for non-casters.</summary>
-        public string Tradition => Class?.Spellcasting == null ? null : Class.Spellcasting.Tradition ?? SubclassData.Select(s => s.Tradition).FirstOrDefault(t => t != null);
+        public string Tradition => Class?.Spellcasting == null ? null : Class.Spellcasting.Tradition ?? ChosenVariant?.Tradition ?? SubclassData.Select(s => s.Tradition).FirstOrDefault(t => t != null);
 
         /// <summary>Spontaneous casters pick a repertoire at creation; prepared casters choose spells each day instead.</summary>
         public bool ChoosesSpells => Class?.Spellcasting?.Type == CastingType.Spontaneous || Class?.Spellcasting?.SpellbookStart != null;
@@ -576,7 +592,13 @@ namespace Crpg.Game.Characters
                 case CreationStep.Boosts:
                     return BoostProblems();
                 case CreationStep.Skills:
-                    return SkillProblems();
+                    return SkillProblems().Concat(SubclassSkillProblems());
+                case CreationStep.Languages:
+                    return LanguageProblems();
+                case CreationStep.Kit:
+                    return Array.Empty<string>();
+                case CreationStep.Voice:
+                    return string.IsNullOrEmpty(Voice) ? new[] { "Choose a voice." } : Array.Empty<string>();
                 case CreationStep.Feats:
                     return FeatProblems();
                 case CreationStep.Spells:
@@ -586,7 +608,7 @@ namespace Crpg.Game.Characters
                 case CreationStep.Portrait:
                     return string.IsNullOrEmpty(Portrait) ? new[] { "Choose a portrait." } : Array.Empty<string>();
                 case CreationStep.Name:
-                    return string.IsNullOrWhiteSpace(Name) ? new[] { "Enter a name." } : Array.Empty<string>();
+                    return NameProblems();
                 case CreationStep.Review:
                     return Steps.Where(s => s != CreationStep.Review).SelectMany(Problems).ToList();
                 default:
@@ -627,6 +649,11 @@ namespace Crpg.Game.Characters
             if (IsCleric && SaintId == null)
             {
                 yield return "Choose a saint.";
+            }
+
+            foreach (var problem in VariantProblems())
+            {
+                yield return problem;
             }
         }
 
@@ -670,6 +697,11 @@ namespace Crpg.Game.Characters
             if (FreeBoosts.Count != FreeBoostCount || FreeBoosts.Distinct().Count() != FreeBoostCount)
             {
                 yield return "Assign four free boosts to four different attributes.";
+            }
+
+            foreach (var problem in VoluntaryFlawProblems())
+            {
+                yield return problem;
             }
 
             var attributes = Attributes();
@@ -840,8 +872,14 @@ namespace Crpg.Game.Characters
                     BackgroundFree = BackgroundFreeBoost,
                     Key = KeyAttribute ?? CoreAttribute.Strength,
                     Free = FreeBoosts.ToList(),
+                    VoluntaryFlaws = VoluntaryFlaws.Distinct().ToList(),
                 },
-                TrainedSkills = new[] { ClassOneOfSkill, BackgroundOneOfSkill }.Where(s => s != null).Concat(FreeSkills).Distinct().ToList(),
+                TrainedSkills = new[] { ClassOneOfSkill, BackgroundOneOfSkill }.Where(s => s != null).Concat(SubclassSkillPicks()).Concat(FreeSkills).Distinct().ToList(),
+                SubclassVariant = ChosenVariant?.Name,
+                Languages = Languages.Distinct().ToList(),
+                Pronouns = string.IsNullOrWhiteSpace(Pronouns) ? null : Pronouns.Trim(),
+                Age = Age,
+                Voice = Voice,
                 Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
                 FeatChoices = includeFeats
                     ? FeatPicks.ToChoices(Feats).Concat(AutomaticFeats.Distinct().Where(id => AutomaticPicks.TryGetValue(id, out var p) && p.Count > 0).Select(id => new BuildFeatChoiceData { Feat = id, Values = AutomaticPicks[id].ToList() })).ToList()
@@ -906,6 +944,12 @@ namespace Crpg.Game.Characters
             }
 
             draft.SaintId = build.SaintId;
+            draft.SubclassVariant = build.SubclassVariant;
+            draft.VoluntaryFlaws.AddRange(build.Boosts.VoluntaryFlaws ?? new List<CoreAttribute>());
+            draft.Languages.AddRange(build.Languages ?? new List<string>());
+            draft.Pronouns = build.Pronouns;
+            draft.Age = build.Age;
+            draft.Voice = build.Voice ?? draft.Voice;
             draft.AncestryTwoFree = build.Boosts.AncestryTwoFree;
             draft.AncestryFreeBoosts.AddRange(build.Boosts.Ancestry);
             draft.BackgroundBoost = build.Boosts.Background;
@@ -918,6 +962,17 @@ namespace Crpg.Game.Characters
             skills.Remove(draft.ClassOneOfSkill);
             draft.BackgroundOneOfSkill = skills.FirstOrDefault(draft.Background.TrainedOneOf.Contains);
             skills.Remove(draft.BackgroundOneOfSkill);
+            foreach (var subclass in draft.SubclassOneOfChoices)
+            {
+                var pick = skills.FirstOrDefault(subclass.TrainedOneOf.Contains);
+                if (pick != null)
+                {
+                    draft.SubclassOneOfSkills[subclass.Id] = pick;
+                    skills.Remove(pick);
+                }
+            }
+
+            skills.RemoveAll(s => s == draft.ChosenVariant?.TrainedSkill);
             draft.FreeSkills.AddRange(skills);
 
             // Feats go to the first open slot they fit, in the build's order.

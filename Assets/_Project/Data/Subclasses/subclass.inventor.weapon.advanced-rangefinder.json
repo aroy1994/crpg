@@ -6,5 +6,6 @@
   "description": "Ranged only. A sight gives it the backstabber trait and 20 more feet of range increment.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "breakthrough-modification"
 }

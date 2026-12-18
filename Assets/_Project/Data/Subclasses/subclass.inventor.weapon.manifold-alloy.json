@@ -6,5 +6,6 @@
   "description": "Your weapon counts as cold iron and silver.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "breakthrough-modification"
 }

@@ -6,5 +6,6 @@
   "description": "Fields around your armor make every space next to you difficult terrain for creatures you choose.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "revolutionary-modification"
 }

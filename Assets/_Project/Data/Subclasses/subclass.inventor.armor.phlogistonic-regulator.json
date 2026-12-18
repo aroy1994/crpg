@@ -6,5 +6,6 @@
   "description": "Insulation shields you from sudden heat and cold. You gain resistance to cold and fire damage equal to half your level, 2 more while in overdrive.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

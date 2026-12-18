@@ -6,5 +6,6 @@
   "description": "Extra sensors give your construct low-light vision, darkvision and imprecise tremorsense out to 30 feet.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

@@ -6,5 +6,6 @@
   "description": "Hinges and telescoping parts give it the modular trait, and it folds down to light Bulk.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }

@@ -92,6 +92,21 @@ namespace Crpg.Data
         /// <summary>A portrait ID ("portrait.…") or a custom image as "file:" plus its path.</summary>
         public string Portrait { get; set; }
 
+        /// <summary>
+        /// HH-12: languages picked at creation on top of the ancestry's own (Intelligence extras, a human's extra one), by
+        /// language data ID. Builds and saves from before HH-12 have none.
+        /// </summary>
+        public List<string> Languages { get; set; } = new List<string>();
+
+        /// <summary>HH-12: pronouns as the player wrote or picked them ("she/her"); null if not given. No rules effect.</summary>
+        public string Pronouns { get; set; }
+
+        /// <summary>HH-12: age in years; null if not given. No rules effect (Player Core, step 10).</summary>
+        public int? Age { get; set; }
+
+        /// <summary>HH-12: the voice set's ID (see CreationCatalog.Voices until HH-11's voice sets); null for none.</summary>
+        public string Voice { get; set; }
+
         /// <summary>A deep copy (through JSON, so it always matches what a save would hold).</summary>
         public BuildData Clone()
         {
@@ -313,5 +328,11 @@ namespace Crpg.Data
         /// <summary>The four free boosts every character gets at 1st level.</summary>
         [JsonProperty(Required = Required.Always)]
         public List<CoreAttribute> Free { get; set; }
+
+        /// <summary>
+        /// HH-12: Player Core's optional voluntary flaws, taken with the ancestry's boosts: each lowers one attribute by 1
+        /// and gives nothing back. At most one flaw per attribute (none on an attribute the ancestry already flaws).
+        /// </summary>
+        public List<CoreAttribute> VoluntaryFlaws { get; set; } = new List<CoreAttribute>();
     }
 }

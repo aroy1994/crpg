@@ -6,5 +6,6 @@
   "description": "Your construct can hold a property rune.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "revolutionary-modification"
 }

@@ -6,5 +6,6 @@
   "description": "One of your construct's unarmed attacks gains an initial weapon modification.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "breakthrough-modification"
 }

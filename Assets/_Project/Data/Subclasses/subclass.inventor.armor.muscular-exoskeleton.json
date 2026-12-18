@@ -6,5 +6,6 @@
   "description": "Power suit only. An exoskeleton backs up your muscles: +1 circumstance bonus to Athletics while in overdrive (+2 once you master Crafting).",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

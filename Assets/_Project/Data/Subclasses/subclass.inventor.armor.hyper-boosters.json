@@ -6,5 +6,6 @@
   "description": "Stronger boosters: +10 feet of status bonus to Speed, or +20 feet while in overdrive.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

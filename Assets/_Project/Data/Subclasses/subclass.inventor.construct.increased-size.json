@@ -6,5 +6,6 @@
   "description": "Your construct is built Large.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

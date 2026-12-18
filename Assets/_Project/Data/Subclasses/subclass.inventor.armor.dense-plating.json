@@ -6,5 +6,6 @@
   "description": "Heavy plates give you resistance to slashing damage equal to half your level.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "breakthrough-modification"
 }

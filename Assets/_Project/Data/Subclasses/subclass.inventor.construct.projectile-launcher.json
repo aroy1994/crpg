@@ -6,5 +6,6 @@
   "description": "A mounted launcher gives your construct a ranged unarmed attack dealing 1d4 bludgeoning or piercing damage.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.construct",
   "choice": "initial-modification"
 }

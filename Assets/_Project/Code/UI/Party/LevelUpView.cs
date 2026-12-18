@@ -91,6 +91,19 @@ namespace Crpg.UI.Party
                 _choices.Add(UiKit.Label(string.Join(", ", Plan.Features.Select(f => Names.Of(_registry, f))), "muted"));
             }
 
+            // HH-12: a subclass choice made at this level (a champion's blessing, an exemplar's root epithet).
+            foreach (var choice in Plan.SubclassChoices)
+            {
+                var key = choice.Key;
+                _choices.Add(UiKit.Section(choice.Name));
+                foreach (var subclass in Plan.SubclassOptions(key))
+                {
+                    var s = subclass;
+                    var selected = Plan.SubclassPicks.TryGetValue(key, out var picked) && picked == s.Id;
+                    _choices.Add(UiKit.Option(s.Name, null, $"<b>{s.Name}</b>\n{s.Description}", selected, () => Change(() => Plan.SubclassPicks[key] = s.Id), _screens.Tip));
+                }
+            }
+
             if (Plan.AttributeBoostCount > 0)
             {
                 _choices.Add(UiKit.Section($"Attribute boosts ({Plan.AttributeBoosts.Count}/{Plan.AttributeBoostCount}, different attributes)"));

@@ -61,6 +61,28 @@ namespace Crpg.Game.Characters
 
         public static readonly IReadOnlyList<PresetOption> Portraits = BuildPortraits();
 
+        /// <summary>
+        /// HH-12: the voice sets creation offers. Stand-in IDs until HH-11 records the real voice sets; a build keeps the
+        /// ID, so a recorded set can take the same ID later.
+        /// </summary>
+        public static readonly IReadOnlyList<PresetOption> Voices = new[]
+        {
+            new PresetOption("voice.calm", "Calm"),
+            new PresetOption("voice.gruff", "Gruff"),
+            new PresetOption("voice.bright", "Bright"),
+            new PresetOption("voice.wry", "Wry"),
+            new PresetOption("voice.stern", "Stern"),
+            new PresetOption("voice.soft", "Soft"),
+        };
+
+        /// <summary>HH-12: pronouns offered as one-click picks; the player can also write their own.</summary>
+        public static readonly IReadOnlyList<string> Pronouns = new[] { "she/her", "he/him", "they/them" };
+
+        /// <summary>Ages creation accepts (Player Core: age has no rules effect; this only keeps typos out).</summary>
+        public const int MinAge = 1;
+
+        public const int MaxAge = 999;
+
         public static bool IsCustomPortrait(string portrait) => portrait != null && portrait.StartsWith(CustomPortraitPrefix, System.StringComparison.Ordinal);
 
         /// <summary>V-2: a portrait rendered from the character's own appearance, over one of these backgrounds.</summary>

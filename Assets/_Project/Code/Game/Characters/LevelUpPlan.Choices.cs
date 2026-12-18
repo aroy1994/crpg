@@ -45,6 +45,61 @@ namespace Crpg.Game.Characters
             }
         }
 
+        // ---------- subclass choices made after 1st level ----------
+
+        /// <summary>
+        /// HH-12: the class's subclass choices made at the new level (a champion's blessing at 3, an exemplar's root
+        /// epithet at 3), unless the build already has one for that choice.
+        /// </summary>
+        public IReadOnlyList<SubclassChoiceData> SubclassChoices
+        {
+            get
+            {
+                var classData = _registry.Get<ClassData>(_build.ClassId);
+                var taken = new HashSet<string>(_build.SubclassIds.Select(id => _registry.TryGet<SubclassData>(id, out var s) ? s.Choice : null).Where(c => c != null));
+                return classData.SubclassChoices.Where(c => c.Level == NewLevel && !taken.Contains(c.Key)).ToList();
+            }
+        }
+
+        /// <summary>The subclass picked for each of <see cref="SubclassChoices"/>, by choice key.</summary>
+        public Dictionary<string, string> SubclassPicks { get; } = new Dictionary<string, string>();
+
+        public IReadOnlyList<SubclassData> SubclassOptions(string choiceKey)
+        {
+            var chosen = new HashSet<string>(_build.SubclassIds.Concat(SubclassPicks.Values.Where(v => v != null)));
+            return _registry.OfType<SubclassData>()
+                .Where(s => s.ClassId == _build.ClassId && s.Choice == choiceKey && Settings.FirearmsGate.Allows(_registry, s)
+                    && (s.RequiresSubclass == null || chosen.Contains(s.RequiresSubclass)))
+                .OrderBy(s => s.Name)
+                .ToList();
+        }
+
+        private IEnumerable<string> SubclassChoiceProblems()
+        {
+            foreach (var choice in SubclassChoices)
+            {
+                if (!SubclassPicks.TryGetValue(choice.Key, out var pick) || pick == null)
+                {
+                    yield return $"Choose a {choice.Name.ToLowerInvariant()}.";
+                }
+                else if (SubclassOptions(choice.Key).All(s => s.Id != pick))
+                {
+                    yield return $"{pick} isn't a {choice.Name.ToLowerInvariant()} you can take.";
+                }
+            }
+        }
+
+        private void ApplySubclassPicks(BuildData build)
+        {
+            foreach (var choice in SubclassChoices)
+            {
+                if (SubclassPicks.TryGetValue(choice.Key, out var pick) && pick != null && _registry.TryGet<SubclassData>(pick, out _) && !build.SubclassIds.Contains(pick))
+                {
+                    build.SubclassIds.Add(pick);
+                }
+            }
+        }
+
         // ---------- spells ----------
 
         /// <summary>One group of spells to pick at this level: how many, of which ranks, from where.</summary>
@@ -175,6 +230,11 @@ namespace Crpg.Game.Characters
 
         private IEnumerable<string> ChoiceProblems()
         {
+            foreach (var problem in SubclassChoiceProblems())
+            {
+                yield return problem;
+            }
+
             foreach (var feature in ChoiceFeatures)
             {
                 if (!FeatureChoices.TryGetValue(feature.Id, out var pick) || pick == null)

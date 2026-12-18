@@ -6,5 +6,6 @@
   "description": "Grounded alloys guard you from acid and lightning. You gain resistance to acid and electricity damage equal to 3 + half your level, 2 more while in overdrive.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.armor",
   "choice": "initial-modification"
 }

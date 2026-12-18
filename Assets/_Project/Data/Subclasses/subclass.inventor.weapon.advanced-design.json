@@ -6,5 +6,6 @@
   "description": "Your innovation uses a level-0 advanced weapon, which you treat as a martial weapon.",
   "traits": [],
   "classId": "class.inventor",
+  "requiresSubclass": "subclass.inventor.weapon",
   "choice": "initial-modification"
 }
