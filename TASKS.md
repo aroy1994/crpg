@@ -3300,3 +3300,22 @@ Spec "GG-8". **Result:** Nothing arrived from the owner's playtest, so this fixe
 ## [x] GG-9 Build (next free version), checks and summary
 (Renumbered: the next free version is 0.1.9, since 0.1.7 went to the EE build and Batch 13 built 0.1.8.)
 Spec "GG-9". **Result:** Build **0.1.9** (`bundleVersion` 0.1.9) copied to `CRPG-Playtest\0.1.9\` with the shortcut "CRPG 0.1.9 playtest" and PLAYTEST.txt. EditMode 2,456 (1 failure fixed: the new notice sounds varied pitch 10%, now 5%); PlayMode 313 (233 passed, 0 failed, 80 need a screen); built player 29 (1 screen-only test updated for GG-0's senses, rerun 5/5); smoke pass; frame rate within 10% of the FF-17 control everywhere (The Diggings 60 on Medium). Screenshots GG-9-1..3 and gg-e-1..3 (the hover tip now uses the game font; the Journal's tabs wrap). No new r3 pieces. Summary, wealth report and questions: `docs/batch-14-summary.md`.
+
+## Batch 15 "Every hero" (queued 2026-12-17; spec `docs/systems/batch-15.md`)
+Run after Batch 14. (Renumbered: the spec says build 0.1.9, but Batch 14 took 0.1.9, so this batch builds **0.1.10**, with stage builds 0.1.10-s1, -s2 and so on; 1.0 is Batch 16.) Follow the spec's stages in order; build after stages 2, 3, 4 and 5. A stage that runs long is stopped and noted, never left blocking the next (HH-7 firearms may finish after 1.0).
+
+- [ ] **HH-0** Lists and licences → `docs/rules/content-licences.md`. Done when every class, ancestry, heritage and background is listed with book, licence and build-now or owner-decision.
+- [ ] **HH-1** Engine gaps → `docs/rules/engine-gaps.md`; build the gaps stages 2–4 need, with tests.
+- [ ] **HH-2** Every build-now ancestry, versatile heritage and background (data 1–20, effects 1–3, senses and sizes).
+- [ ] **HH-3** Bard, druid, ranger, witch. Build 0.1.10-s2 (spec: 0.1.9-a).
+- [ ] **HH-4** Alchemist, barbarian, champion, investigator, monk, oracle, swashbuckler. Build 0.1.10-s3 (spec: 0.1.9-b).
+- [ ] **HH-5** Every other ORC class from HH-0. Build 0.1.10-s4 (spec: 0.1.9-c).
+- [ ] **HH-6** OGL-only classes (owner approved 17:50), with `LICENSES/OGL-NOTICE.md`.
+- [ ] **HH-7** Firearms and the gunslinger behind `settings.firearms` (off). May slip past 1.0.
+- [ ] **HH-8** Character generator approach: UMA (package approved by the owner 17:50) vs Meshy bases + Blender shape keys; renders and choice in `docs/art/character-generator.md`.
+- [ ] **HH-9** Rigged base body per ancestry, two body types, Mixamo skeleton.
+- [ ] **HH-10** About 30 face and 10 body sliders, ranges per ancestry.
+- [ ] **HH-11** Skin, eyes, hair (12+), beards (8+), brows, scars/tattoos/paint, age, voice set.
+- [ ] **HH-12** The generator screen and the full creation screens; portraits rendered from the model.
+- [ ] **HH-13** Appearance saved as data with migration; armour fits every body; Hesketh's mirror; Quick Start looks.
+- [ ] **HH-14** Tests (every class and ancestry; 200 random characters; fps with 4 generated heroes), 12 screenshots, build 0.1.10 (spec: 0.1.9).
