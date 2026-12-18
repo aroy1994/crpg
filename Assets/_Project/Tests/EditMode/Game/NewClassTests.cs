@@ -90,16 +90,19 @@ namespace Crpg.Tests.EditMode.Game
             CollectionAssert.IsNotEmpty(used, $"{classId} used a class action. {Diagnose(classId)}");
         }
 
-        private static (bool Ended, bool Won, string Log) Fight(string classId, int seed, List<string> used)
+        private static (bool Ended, bool Won, string Log) Fight(string classId, int seed, List<string> used) =>
+            FightRat(Kit(classId), Registry.Get<CreatureData>("creature.giant-rat"), classId.GetHashCode() + seed, used);
+
+        /// <summary>A level-1 hero from the build alone against the rat, played as a player would (PT-1 uses it too).</summary>
+        internal static (bool Ended, bool Won, string Log) FightRat(BuildData build, CreatureData ratData, int seed, List<string> used)
         {
-            var build = Kit(classId);
             build.Level = 1;
             var hero = CombatantFactory.FromBuild(CharacterFactory.Create(build, Registry), Registry, 0);
             hero.Position = new GroundPoint(0, 0);
             PrepareLikeAPlayer(hero);
-            var rat = CombatantFactory.FromCreature(Registry.Get<CreatureData>("creature.giant-rat"), "creature.giant-rat#1", 1, CombatSide.Enemies, Registry);
+            var rat = CombatantFactory.FromCreature(ratData, "creature.giant-rat#1", 1, CombatSide.Enemies, Registry);
             rat.Position = new GroundPoint(0, 15);
-            var encounter = new Encounter(new List<Combatant> { hero, rat }, new FakeTerrain(), new RandomDiceRoller(classId.GetHashCode() + seed));
+            var encounter = new Encounter(new List<Combatant> { hero, rat }, new FakeTerrain(), new RandomDiceRoller(seed));
             encounter.Registry = Registry;
             AnimalCompanions.JoinAll(encounter);
             encounter.Start("class test");

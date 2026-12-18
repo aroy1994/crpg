@@ -954,21 +954,10 @@ namespace Crpg.UI.Party
             ShowHoverName(name, screen);
             _hoverName?.EnableInClassList("hover-name--steal", hovered != null && hovered.Owned);
 
-            if (hovered == _hovered)
-            {
-                return;
-            }
-
-            if (_hovered != null)
-            {
-                _hovered.SetHovered(false);
-            }
-
+            // PT-1: pointing at a usable thing changes the cursor and shows its name; the thing itself doesn't light up
+            // (only the Highlight key does that).
+            Crpg.Unity.World.GameCursor.Show(hovered != null, hovered != null && hovered.Owned);
             _hovered = hovered;
-            if (_hovered != null)
-            {
-                _hovered.SetHovered(true);
-            }
         }
 
         private Interactable _hovered;

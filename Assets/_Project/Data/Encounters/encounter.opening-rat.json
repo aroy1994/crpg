@@ -3,18 +3,19 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "A rat in the dark",
-  "description": "M1 escape, the combat tutorial: one giant rat driven out of its nest by the blast. 20 XP: a moderate fight for one level-1 character, who is alone here.",
+  "description": "M1 escape, the combat tutorial: one weak giant rat (the Monster Core weak adjustment) driven out of its nest by the blast. 15 XP: a low-threat fight for one level-1 character, who is alone here (PT-1: the plain rat, a moderate fight, killed lone heroes too often).",
   "creatures": [
     {
       "creatureId": "creature.giant-rat",
       "count": 1,
-      "placement": "any"
+      "placement": "any",
+      "adjustment": "weak"
     }
   ],
   "allowedExtras": [],
   "levelType": "fixed",
   "minLevel": 1,
   "maxLevel": 1,
-  "threat": "moderate",
+  "threat": "low",
   "kind": "filler"
 }

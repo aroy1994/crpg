@@ -102,9 +102,9 @@ namespace Crpg.Tests.PlayMode
                     var point = VirtualInput.ScreenPointOf(ladder.GetComponent<Collider>().bounds.center);
                     yield return VirtualInput.Point(point);
                     yield return new WaitForSeconds(0.2f);
-                    if (!ladder.Hovered)
+                    if (!Crpg.Unity.World.GameCursor.OverUsable)
                     {
-                        problems.Add("the ladder doesn't light up under the pointer");
+                        problems.Add("the cursor doesn't change over the ladder");
                     }
 
                     yield return VirtualInput.Click(point);

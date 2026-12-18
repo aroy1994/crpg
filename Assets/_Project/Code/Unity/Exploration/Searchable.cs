@@ -73,7 +73,6 @@ namespace Crpg.Unity.Exploration
                 searchable.AddStandIn();
             }
 
-            searchable.AddGlint();
             searchable.Refresh();
             return searchable;
         }
@@ -88,7 +87,6 @@ namespace Crpg.Unity.Exploration
             searchable.Title = title;
             searchable._isSearched = isSearched;
             searchable._markSearched = markSearched;
-            searchable.AddGlint();
             searchable.Refresh();
             return searchable;
         }
