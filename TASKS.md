@@ -3260,3 +3260,43 @@ Spec "FF-18". **Result:** Done 2026-12-18. Build **0.1.8** in `C:\Users\antho\CR
 - **New:** `R3Importer`, `R3Placer` (editor), `LampGlass`. People lists: `docs/batch-13-people.md`. New IDs: `docs/batch-13-ids.md`. 11 numbered questions for the owner are in the summary.
 - **Not done:** the Mixamo clips (none arrived), MQ-1 and MQ-7, and the missing animal models.
 
+
+---
+
+# Batch 14: "Eyes and coin" (owner approved 2026-12-17, 17:07)
+
+**Spec:** `docs/systems/batch-14.md`. Runs after Batch 13. Do GG-0 to GG-9 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.8 in GG-9; renumbered: GG-9 adds 0.1.9) or the owner's saves, options or logs.
+
+## [ ] GG-0 Perception and awareness
+Spec "GG-0". **Result:**
+
+## [ ] GG-1 Sneaking out of combat
+Spec "GG-1". **Result:**
+
+## [ ] GG-2 Patrols and sleep
+Spec "GG-2". **Result:**
+
+## [ ] GG-3 Crime and stealth in town
+Spec "GG-3". **Result:**
+
+## [ ] GG-4 Stealth in the story
+Spec "GG-4". **Result:**
+
+## [ ] GG-5 Supply, demand and the story
+Spec "GG-5". **Result:**
+
+## [ ] GG-6 Haggling and reputation
+Spec "GG-6". **Result:**
+
+## [ ] GG-7 Money that matters
+Spec "GG-7". **Result:**
+
+## [ ] GG-E The Encyclopedia (in-game wiki)
+Spec `docs/systems/encyclopedia.md` (owner approved 2026-12-17, 20:58). World pages from `docs/world/encyclopedia.md` if present, else draft about 30. **Result:**
+
+## [ ] GG-8 Polish and fixes from the owner's 0.1.7 playtest
+Spec "GG-8". **Result:**
+
+## [ ] GG-9 Build (next free version), checks and summary
+(Renumbered: the next free version is 0.1.9, since 0.1.7 went to the EE build and Batch 13 built 0.1.8.)
+Spec "GG-9". **Result:**
