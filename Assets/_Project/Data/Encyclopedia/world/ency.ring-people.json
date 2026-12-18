@@ -1,0 +1,28 @@
+{
+  "id": "ency.ring-people",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The ring-people",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "History",
+  "text": "An old wives' tale of the valley: the ring-people put lamps under the hills to keep the dark from walking, and the ring-stones on the fells are their marks. Children skip to a rhyme about a king with no name. Nobody takes it seriously.",
+  "keywords": [
+    "ring-people",
+    "old watchers",
+    "ring-stones"
+  ],
+  "unlock": "",
+  "sections": [
+    {
+      "flag": "flag.m6-vigil-met",
+      "title": "Under the hill",
+      "text": "Something under the hill still keeps watch, and it wears rings. Whether the tale is about it, nobody living can say."
+    },
+    {
+      "flag": "flag.m6-done",
+      "title": "What the scholars call him",
+      "text": "Scholars and priests have a name for what the rhyme sings of: the Unwritten King. It isn't a name. It's the hole where one was struck out."
+    }
+  ],
+  "draft": true
+}

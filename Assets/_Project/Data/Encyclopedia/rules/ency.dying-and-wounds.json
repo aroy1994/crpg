@@ -1,0 +1,15 @@
+{
+  "id": "ency.dying-and-wounds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dying and wounds",
+  "description": "GG-E: a core-rules Encyclopedia page (our own words, draft).",
+  "category": "Rules",
+  "text": "At 0 hit points you are knocked out and dying. At the start of each of your turns you roll a recovery check against a flat DC that rises with your dying value; a success lowers it, a failure raises it. At dying 4 you die.\n\nHealing gets you up at once, but you gain the wounded condition, and the next time you fall your dying value starts higher. A hero point can pull you back from the edge.",
+  "keywords": [
+    "dying",
+    "wounded"
+  ],
+  "unlock": "",
+  "draft": true
+}

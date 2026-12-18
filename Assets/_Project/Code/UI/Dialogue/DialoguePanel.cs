@@ -53,6 +53,26 @@ namespace Crpg.UI.Dialogue
         private Label _portraitLetter;
         private Label _speaker;
         private Label _text;
+
+        /// <summary>GG-E: the line again with its terms linked, shown in place of <see cref="_text"/> when it has any.</summary>
+        private VisualElement _linked;
+
+        private void ShowLinked(string text)
+        {
+            _linked?.RemoveFromHierarchy();
+            _linked = null;
+            _text.style.display = DisplayStyle.Flex;
+            var linked = string.IsNullOrEmpty(text) ? null : Crpg.UI.Story.EncyclopediaLinks.Label(text, "dialogue-text");
+            if (linked == null || linked is Label)
+            {
+                return;
+            }
+
+            linked.EnableInClassList("dialogue-text--mark", IsMarkLine);
+            _linked = linked;
+            _text.parent.Insert(_text.parent.IndexOf(_text) + 1, linked);
+            _text.style.display = DisplayStyle.None;
+        }
         private Label _roll;
         private Label _hint;
         private VisualElement _options;
@@ -330,6 +350,7 @@ namespace Crpg.UI.Dialogue
         {
             SetRoll(string.Empty);
             _text.text = string.Empty;
+            ShowLinked(null);
             _options.Clear();
             _panel.style.display = DisplayStyle.Flex;
             // P-4 fix 25: open but unseen until the first line or choice, so there's no empty panel flash.
@@ -370,6 +391,7 @@ namespace Crpg.UI.Dialogue
             _panel.focusController?.focusedElement?.Blur();
             _text.text = line.TextWithoutCharacterName.Text;
             _text.EnableInClassList("dialogue-text--mark", IsMarkLine);
+            ShowLinked(_text.text);
             _options.Clear();
             _hint.style.display = DisplayStyle.Flex;
 

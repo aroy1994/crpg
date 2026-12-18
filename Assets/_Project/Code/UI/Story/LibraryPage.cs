@@ -87,7 +87,7 @@ namespace Crpg.UI.Story
 
             foreach (var paragraph in entry.Text.Replace("\r", string.Empty).Split("\n\n"))
             {
-                detail.Add(UiKit.Label(paragraph.Trim(), "library-text"));
+                detail.Add(EncyclopediaLinks.Label(paragraph.Trim(), "library-text"));
             }
 
             if (!string.IsNullOrEmpty(entry.Note))

@@ -116,6 +116,9 @@ namespace Crpg.UI.Party
             _side = new SidePanelView(this, sideBody, _sideWindow.Q<Label>(className: "window-title"));
             _journalWindow = Window("Journal", out var journalBody, "window--left");
             Journal = new Crpg.UI.Story.JournalView(journalBody);
+            // GG-E: linked terms anywhere open their Encyclopedia page.
+            Crpg.UI.Story.EncyclopediaLinks.Party = () => Party;
+            Crpg.UI.Story.EncyclopediaLinks.Open = OpenEncyclopedia;
             _campWindow = Window("Camp", out var campBody, "window--right");
             Camp = new Crpg.UI.Story.CampView(campBody);
             _modal = UiKit.Box("modal");
@@ -345,6 +348,19 @@ namespace Crpg.UI.Party
         public bool CampOpen => _campWindow != null && _campWindow.style.display == DisplayStyle.Flex;
 
         public void ToggleJournal() => OpenJournal(!JournalOpen);
+
+        /// <summary>GG-E: opens the Journal's Encyclopedia on a page (in the background: only into its history).</summary>
+        public void OpenEncyclopedia(string pageId, bool background = false)
+        {
+            Journal.ShowEncyclopedia(pageId, background);
+            if (background)
+            {
+                Say("Added to the Encyclopedia's history.");
+                return;
+            }
+
+            OpenJournal(true);
+        }
 
         public void OpenJournal(bool open)
         {

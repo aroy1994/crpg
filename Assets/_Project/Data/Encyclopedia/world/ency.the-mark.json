@@ -1,0 +1,26 @@
+{
+  "id": "ency.the-mark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "The Mark",
+  "text": "Since the blast, a cold spot in your hand that doesn't warm. Sometimes it seems to listen. Sometimes, if you let it, it speaks.\n\nPeople who see it look away, and the Ashen look closer.",
+  "keywords": [
+    "the Mark"
+  ],
+  "unlock": "flag.m1-marked",
+  "sections": [
+    {
+      "flag": "flag.m4-dream-accepted",
+      "title": "When you listened",
+      "text": "You've taken what the cold offered. It helped. It was very glad to."
+    },
+    {
+      "flag": "flag.m6-done",
+      "title": "What it's tied to",
+      "text": "Whatever left the Breach left this on you on its way out."
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ency.hollow-banners",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hollow Banners",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "Factions",
+  "text": "Veterans turned bandits: deserters, and soldiers turned off unpaid after the war. They take work from whoever pays.",
+  "keywords": [
+    "Hollow Banners",
+    "Hollow Banner"
+  ],
+  "unlock": "flag.m2-thorne-met",
+  "sections": [
+    {
+      "flag": "flag.m5-evidence-found",
+      "title": "Who paid them",
+      "text": "The Deep Works held proof of who was paying them."
+    }
+  ],
+  "draft": true
+}

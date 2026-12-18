@@ -1,0 +1,15 @@
+{
+  "id": "ency.recall-knowledge-rule",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recalling knowledge",
+  "description": "GG-E: a core-rules Encyclopedia page (our own words, draft).",
+  "category": "Rules",
+  "text": "In a fight you can spend an action to remember what you know about a creature, with the skill that fits it (Nature for beasts, Occultism for the strange, Religion for the dead). Success tells you something true: a weakness, a resistance, its best defence. A critical failure tells you something false, and you won't know which.\n\nWhat you recall is kept in the creature's Encyclopedia page.",
+  "keywords": [
+    "Recall Knowledge",
+    "recall knowledge"
+  ],
+  "unlock": "",
+  "draft": true
+}

@@ -58,6 +58,7 @@ namespace Crpg.Game.Saves
                 WorldObjects = WriteWorldObjects(party.WorldObjects),
                 Thefts = party.Thefts.Export(),
                 Trade = party.Trade.Export(),
+                Encyclopedia = party.Lore.Export(),
                 People = party.People.Export(),
                 Activities = party.Activities.Export(),
                 WeatherOverride = party.WeatherOverride?.ToString().ToLowerInvariant(),

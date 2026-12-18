@@ -1,0 +1,21 @@
+{
+  "id": "ency.sevenfold-ray",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Sevenfold Ray",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "Saints and Faith",
+  "text": "The Church's sign: a ring with seven rays, over every altar and on every priest's breast.",
+  "keywords": [
+    "Sevenfold Ray"
+  ],
+  "unlock": "",
+  "sections": [
+    {
+      "flag": "flag.m6-entered",
+      "title": "A ring like the others",
+      "text": "There are rings carved in the Breach too. Nobody in the Church will say why their sign looks like them."
+    }
+  ],
+  "draft": true
+}

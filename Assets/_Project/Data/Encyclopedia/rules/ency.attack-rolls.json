@@ -1,0 +1,15 @@
+{
+  "id": "ency.attack-rolls",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Attack rolls",
+  "description": "GG-E: a core-rules Encyclopedia page (our own words, draft).",
+  "category": "Rules",
+  "text": "A Strike is an attack roll: a d20 plus your attack modifier (Strength for most melee weapons, Dexterity for ranged and finesse ones, plus your proficiency) against the target's AC. A hit deals the weapon's damage; a critical hit deals double.",
+  "keywords": [
+    "attack roll",
+    "attack rolls"
+  ],
+  "unlock": "",
+  "draft": true
+}

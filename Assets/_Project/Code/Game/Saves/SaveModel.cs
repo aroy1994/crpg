@@ -72,6 +72,9 @@ namespace Crpg.Game.Saves
         /// <summary>GG-5: shops' stock, the bank and loans (null in older saves: full shops, nothing banked).</summary>
         public Crpg.Game.Trade.TradeState Trade { get; set; }
 
+        /// <summary>GG-E: the Encyclopedia (null in older saves: pages open from flags already set).</summary>
+        public Crpg.Game.Lore.EncyclopediaState Encyclopedia { get; set; }
+
         /// <summary>FF-2: whom the party has met and what townsfolk remember (missing in older saves: nobody met).</summary>
         public Crpg.Game.World.PeopleMemoryState People { get; set; }
 

@@ -16,6 +16,9 @@ namespace Crpg.Game.Combat.Actions
     /// </summary>
     public sealed class RecallKnowledgeAction : ICombatAction
     {
+        /// <summary>GG-E: the party recalled something about a foe (the Encyclopedia keeps it).</summary>
+        public static event System.Action<Combatant, System.Collections.Generic.IReadOnlyList<string>> Recalled;
+
         public const string DubiousKnowledgeFeatId = "feat.dubious-knowledge";
 
         /// <summary>Player Core's creature identification skills, by creature trait.</summary>
@@ -124,6 +127,11 @@ namespace Crpg.Game.Combat.Actions
             foreach (var fact in learned.Where(f => f != null))
             {
                 foe.KnownFacts.Add(fact);
+            }
+
+            if (actor.Side == CombatSide.Party)
+            {
+                Recalled?.Invoke(foe, learned.Where(f => f != null).ToList());
             }
 
             var name = skill.Substring(skill.IndexOf('.') + 1);

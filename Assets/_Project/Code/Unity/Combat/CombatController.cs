@@ -296,6 +296,8 @@ namespace Crpg.Unity.Combat
             {
                 partyController.EnemyClicked += OnEnemyClickedOutOfCombat;
             }
+
+            Crpg.Game.Combat.Actions.RecallKnowledgeAction.Recalled += OnRecalled;
         }
 
         private void OnDisable()
@@ -303,6 +305,17 @@ namespace Crpg.Unity.Combat
             if (partyController != null)
             {
                 partyController.EnemyClicked -= OnEnemyClickedOutOfCombat;
+            }
+
+            Crpg.Game.Combat.Actions.RecallKnowledgeAction.Recalled -= OnRecalled;
+        }
+
+        /// <summary>GG-E: what the party recalls goes into the creature's Encyclopedia page.</summary>
+        private void OnRecalled(Crpg.Game.Combat.Combatant foe, IReadOnlyList<string> facts)
+        {
+            if (foe?.StatBlock != null)
+            {
+                Party?.Lore.Recalled(foe.StatBlock.Id, facts);
             }
         }
 
@@ -434,6 +447,12 @@ namespace Crpg.Unity.Combat
             _combatStartedAt = Time.unscaledTime;
             CombatStarted?.Invoke();
             Crpg.Game.Story.HintEvents.Raise(HintData.CombatStarted);
+            // GG-E: the foes' Encyclopedia pages open once faced.
+            foreach (var foe in combatants.Where(v => v.Side != CombatSide.Party && v.Combatant?.StatBlock != null))
+            {
+                Party?.Lore.Faced(foe.Combatant.StatBlock.Id);
+            }
+
             // P-2 fix 13: a new game's first fight is the tutorial, so the player acts first (not for the test party).
             Encounter.PartyActsFirst = surgeParty != null && !GameSession.IsTestParty && !surgeParty.Flags.GetBool(FirstFightDoneFlag);
             Encounter.Start(reason);

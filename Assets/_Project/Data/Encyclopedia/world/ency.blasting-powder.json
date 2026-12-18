@@ -1,0 +1,22 @@
+{
+  "id": "ency.blasting-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blasting powder",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "Customs and Daily Life",
+  "text": "Powder for mines and sieges only, sold under licence through the Deepdelve Compact and counted keg by keg. There are no guns in Westerland. War powder turns up on the black market, and the Compact would very much like to know where from.",
+  "keywords": [
+    "blasting powder",
+    "powder"
+  ],
+  "unlock": "",
+  "sections": [
+    {
+      "flag": "flag.m1-smelled-powder",
+      "title": "After the blast",
+      "text": "The smell in the Upper Workings wasn't Compact powder. Someone brought their own."
+    }
+  ],
+  "draft": true
+}

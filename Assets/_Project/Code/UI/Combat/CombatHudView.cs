@@ -1172,7 +1172,8 @@ namespace Crpg.UI.Combat
             foreach (var entry in entries)
             {
                 var open = _expanded.Contains(entry);
-                var line = UiKit.Label((entry.Details.Count > 0 ? (open ? "▾ " : "▸ ") : "   ") + entry.Summary, "combat-log-entry");
+                // GG-E: terms in the log link to the Encyclopedia.
+                var line = Crpg.UI.Story.EncyclopediaLinks.Label((entry.Details.Count > 0 ? (open ? "▾ " : "▸ ") : "   ") + entry.Summary, "combat-log-entry");
                 var item = entry;
                 line.RegisterCallback<ClickEvent>(_ =>
                 {

@@ -1,0 +1,21 @@
+{
+  "id": "ency.quiet-sleep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Quiet Sleep",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "Customs and Daily Life",
+  "text": "Three miners came up from the blast and lay down and did not wake. Their breath is slow and their skin is cold. Their families keep lamps lit by the beds.",
+  "keywords": [
+    "Quiet Sleep"
+  ],
+  "unlock": "flag.s3-offered",
+  "sections": [
+    {
+      "flag": "flag.s3-done",
+      "title": "A cure",
+      "text": "It could be cured. Whatever caused it was the cold of something passing, not something that stayed."
+    }
+  ],
+  "draft": true
+}

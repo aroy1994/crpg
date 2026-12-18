@@ -1,0 +1,22 @@
+{
+  "id": "ency.elder-age",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Elder Age",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "History",
+  "text": "The age before men ruled, of which nothing is written that anyone can read. Its ruins, tombs and standing stones are everywhere if you know to look, carved with rings. How it ended, nobody knows.",
+  "keywords": [
+    "Elder Age",
+    "Elder"
+  ],
+  "unlock": "",
+  "sections": [
+    {
+      "flag": "flag.m6-entered",
+      "title": "What lies under the hill",
+      "text": "The Breach shows that the Elder Age built under the Thornvale too, and not for living in."
+    }
+  ],
+  "draft": true
+}

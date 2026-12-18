@@ -1,0 +1,15 @@
+{
+  "id": "ency.multiple-attack-penalty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Multiple attack penalty",
+  "description": "GG-E: a core-rules Encyclopedia page (our own words, draft).",
+  "category": "Rules",
+  "text": "Each attack after the first in one turn is harder. The second attack takes a -5 penalty and the third and later ones -10. With an agile weapon (a dagger, a shortsword) the penalties are -4 and -8 instead.\n\nThe penalty resets at the start of your next turn. Spells and other checks that have the attack trait count too.",
+  "keywords": [
+    "multiple attack penalty",
+    "MAP"
+  ],
+  "unlock": "",
+  "draft": true
+}

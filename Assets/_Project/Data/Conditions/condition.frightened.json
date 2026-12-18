@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "frightened",
-  "description": "Fear shakes your focus. You take a status penalty equal to the value to all your checks and DCs. At the end of each of your turns, the value drops by 1.",
+  "description": "Fear shakes your focus. You take a status penalty equal to the value to all your checks and DCs. At the end of each of your turns, the value drops by 1. Most fear comes through a Will save, or an Intimidation check against your Will DC.",
   "hasValue": true,
   "modifiers": [ { "type": "status", "perValue": -1 } ],
   "ending": "decreasesAtEndOfTurn"

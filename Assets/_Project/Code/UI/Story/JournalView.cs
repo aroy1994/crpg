@@ -42,9 +42,32 @@ namespace Crpg.UI.Story
             _howToTab = false;
             _libraryTab = false;
             _peopleTab = false;
+            _encyclopediaTab = false;
         }
 
         private bool _peopleTab;
+
+        private bool _encyclopediaTab;
+
+        /// <summary>GG-E: the Encyclopedia.</summary>
+        public EncyclopediaView Encyclopedia { get; } = new EncyclopediaView();
+
+        public bool EncyclopediaTab => _encyclopediaTab;
+
+        /// <summary>Opens the Encyclopedia tab, on a page when one is named.</summary>
+        public void ShowEncyclopedia(string pageId = null, bool background = false)
+        {
+            _errandsTab = false;
+            _hintsTab = false;
+            _howToTab = false;
+            _libraryTab = false;
+            _peopleTab = false;
+            _encyclopediaTab = true;
+            if (!string.IsNullOrEmpty(pageId))
+            {
+                Encyclopedia.Go(pageId, background);
+            }
+        }
 
         /// <summary>EE-3: the People tab: where each townsperson usually is at this hour.</summary>
         public bool PeopleTab => _peopleTab;
@@ -53,6 +76,7 @@ namespace Crpg.UI.Story
         {
             _errandsTab = false;
             _peopleTab = true;
+            _encyclopediaTab = false;
             _hintsTab = false;
             _howToTab = false;
             _libraryTab = false;
@@ -74,6 +98,7 @@ namespace Crpg.UI.Story
             _hintsTab = false;
             _howToTab = false;
             _peopleTab = false;
+            _encyclopediaTab = false;
         }
 
         public void SelectText(string id) => _selectedText = id;
@@ -90,6 +115,7 @@ namespace Crpg.UI.Story
             _hintsTab = false;
             _libraryTab = false;
             _peopleTab = false;
+            _encyclopediaTab = false;
         }
 
         private bool _errandsTab;
@@ -113,6 +139,7 @@ namespace Crpg.UI.Story
             _howToTab = false;
             _libraryTab = false;
             _peopleTab = false;
+            _encyclopediaTab = false;
             _tab = tab;
             _selected = null;
         }
@@ -127,7 +154,7 @@ namespace Crpg.UI.Story
             {
                 var count = party.Quests.WithStatus(tab).Count(q => !IsErrand(party, q.QuestId));
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab && !_errandsTab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab && !_errandsTab && !_encyclopediaTab);
                 tabs.Add(button);
             }
 
@@ -147,6 +174,13 @@ namespace Crpg.UI.Story
             peopleButton.EnableInClassList("journal-tab--selected", _peopleTab);
             tabs.Add(peopleButton);
 
+            // GG-E: the Encyclopedia, after People.
+            Crpg.Game.Lore.Encyclopedia.Notice(party);
+            var newPages = party.Lore.UnreadCount;
+            var encyclopedia = UiKit.Button(newPages > 0 ? $"Encyclopedia ({newPages} new)" : "Encyclopedia", () => { ShowEncyclopedia(); Refresh(party); }, "journal-tab");
+            encyclopedia.EnableInClassList("journal-tab--selected", _encyclopediaTab);
+            tabs.Add(encyclopedia);
+
             var seen = Crpg.Unity.Settings.OptionsService.Hints.Seen();
             var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
             hints.EnableInClassList("journal-tab--selected", _hintsTab);
@@ -155,6 +189,12 @@ namespace Crpg.UI.Story
             howTo.EnableInClassList("journal-tab--selected", _howToTab);
             tabs.Add(howTo);
             _body.Add(tabs);
+            if (_encyclopediaTab)
+            {
+                Encyclopedia.Build(_body, party, () => Refresh(party));
+                return;
+            }
+
             if (_peopleTab)
             {
                 _body.Add(PeoplePage(people, party));

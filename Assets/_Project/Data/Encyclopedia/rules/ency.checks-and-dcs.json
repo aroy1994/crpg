@@ -1,0 +1,16 @@
+{
+  "id": "ency.checks-and-dcs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Checks and DCs",
+  "description": "GG-E: a core-rules Encyclopedia page (our own words, draft).",
+  "category": "Rules",
+  "text": "To do something hard you roll a d20 and add a modifier (an ability, your proficiency and any bonuses or penalties). You compare the total with a difficulty class, or DC. A DC set by a creature is 10 plus the matching modifier, such as an enemy's Will DC.\n\nWhen no creature sets it, the DC follows the task's level, or a simple scale: 10 for anyone, 15 for the trained, 20 for experts, 30 for masters and 40 for legends.",
+  "keywords": [
+    "DC",
+    "DCs",
+    "difficulty class"
+  ],
+  "unlock": "",
+  "draft": true
+}

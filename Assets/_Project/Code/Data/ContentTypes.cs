@@ -97,6 +97,9 @@ namespace Crpg.Data
             new ContentType("Matters", "matter", typeof(MatterData)),
             new ContentType("Projects", "project", typeof(ProjectData)),
             new ContentType("Errands", "errand", typeof(ErrandData)),
+
+            // GG-E: hand-written Encyclopedia pages (core rules and the world).
+            new ContentType("Encyclopedia", "ency", typeof(EncyclopediaEntryData)),
         };
 
         public static ContentType ForPrefix(string prefix)

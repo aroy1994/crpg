@@ -1,0 +1,21 @@
+{
+  "id": "ency.lowmere-burning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The burning of Lowmere",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "History",
+  "text": "A Thorne manor of about a hundred and twenty people by the mere under the Ravenfells, burned by Raven soldiers in 783. Wren Ashby was born there.",
+  "keywords": [
+    "Lowmere"
+  ],
+  "unlock": "flag.c1-started",
+  "sections": [
+    {
+      "flag": "flag.c1-done",
+      "title": "Who gave the order",
+      "text": "Wren found the man who gave the order on the ground. Whatever she did about it, Lowmere's dead have a name to put to it now."
+    }
+  ],
+  "draft": true
+}

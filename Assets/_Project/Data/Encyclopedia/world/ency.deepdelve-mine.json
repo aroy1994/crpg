@@ -1,0 +1,33 @@
+{
+  "id": "ency.deepdelve-mine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deepdelve mine",
+  "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
+  "category": "Places",
+  "text": "Lady Thorne's silver mine, worked by the Deepdelve Compact under her charter of 809. Three years of good ore made Silverdell; one blast on 3 Leaffall 812 shut it.",
+  "keywords": [
+    "Deepdelve mine",
+    "Deepdelve",
+    "the mine"
+  ],
+  "unlock": "",
+  "sections": [
+    {
+      "flag": "flag.m2-entered-mine",
+      "title": "The Upper Workings",
+      "text": "The first level: collapsed tunnels and old timbering, where the blast trapped miners and someone left powder that wasn't the Compact's."
+    },
+    {
+      "flag": "flag.m4-done",
+      "title": "The Deep Works",
+      "text": "The second level: flooded galleries below the Upper Workings, the kind of place where men who don't want to be found would hide."
+    },
+    {
+      "flag": "flag.m6-entered",
+      "title": "The Breach",
+      "text": "The third level, where the blast broke through into halls nobody dug: smooth pale stone, carved rings, and cold that doesn't come from the air."
+    }
+  ],
+  "draft": true
+}
