@@ -11,7 +11,7 @@ namespace Crpg.Data
     /// state's props and people into the scene (hidden); the game shows them while the state is on and hides the scene
     /// objects it names. Every condition given must hold.
     /// </summary>
-    public sealed class TownStateData : ContentItem
+    public class TownStateData : ContentItem
     {
         public static readonly IReadOnlyCollection<string> StageLetters = NoticeData.Stages;
 
@@ -77,7 +77,9 @@ namespace Crpg.Data
             }
         }
 
-        public override IEnumerable<string> CheckFields()
+        public override IEnumerable<string> CheckFields() => CheckState();
+
+        protected IEnumerable<string> CheckState()
         {
             if (string.IsNullOrWhiteSpace(Scene))
             {

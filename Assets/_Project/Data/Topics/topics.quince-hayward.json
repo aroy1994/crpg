@@ -26,6 +26,19 @@
       "unlock": []
     },
     {
+      "unlock": [
+        "found-fox"
+      ],
+      "id": "topic.quince.the-fox",
+      "subject": "the fox's earth",
+      "lines": [
+        "Feathers and a whole wing? That's my grey goose. And I called Lark a thief to her face. I'll be buying that child a pie."
+      ],
+      "remember": "mem.dell.geese-cleared",
+      "sets": "flag.geese-cleared",
+      "closes": true
+    },
+    {
       "id": "topic.quince-hayward.town-talk",
       "subject": "what people are saying",
       "lines": [],

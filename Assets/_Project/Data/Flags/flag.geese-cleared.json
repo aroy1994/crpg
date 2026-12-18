@@ -1,0 +1,10 @@
+{
+  "id": "flag.geese-cleared",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The geese cleared",
+  "description": "FF-10: Old Dell knows the fox took the geese, not the children.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

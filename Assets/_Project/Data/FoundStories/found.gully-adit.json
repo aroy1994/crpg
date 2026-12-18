@@ -1,0 +1,56 @@
+{
+  "id": "found.gully-adit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The gully adit",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): The fallen-in lead working where Simkin Copley died in 772, a slate still tucked in the props.",
+  "scene": "Silverdell",
+  "why": "The fallen-in lead working where Simkin Copley died in 772, a slate still tucked in the props.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.adit",
+      "name": "The slate in the props",
+      "why": "The slate in the props",
+      "at": [
+        89.6,
+        42.4
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/slate_tablet",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 20,
+          "scale": 0.8
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A slate in the fallen adit",
+  "node": "Found_GullyAdit",
+  "at": [
+    89,
+    42.6
+  ],
+  "size": [
+    2,
+    1.6
+  ],
+  "foundFlag": "flag.found-copley-slate",
+  "ties": "Opens Found_GullyAdit: Copley's slate (book.copley-slate). Old Hamm (topic \"Simkin's slate\") reads it twice and asks that Father Tobin keep it (topic \"Copley's slate\", flag.copley-slate-given, Hamm's and Tobin's thanks). Old lead workings, nothing Elder."
+}

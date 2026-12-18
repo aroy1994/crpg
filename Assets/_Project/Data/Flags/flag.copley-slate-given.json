@@ -1,0 +1,10 @@
+{
+  "id": "flag.copley-slate-given",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The slate given to the chapel",
+  "description": "FF-10: Old Hamm read Copley's slate and Father Tobin keeps it in the chapel.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

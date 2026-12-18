@@ -62,6 +62,18 @@
       ]
     },
     {
+      "unlock": [
+        "found-snares"
+      ],
+      "id": "topic.ada.snares",
+      "subject": "snares in the wood",
+      "lines": [
+        "Cotterill. Of course. I'll have to fine him, and he can't pay, and then I'll have to do something worse. Next time, maybe don't tell me."
+      ],
+      "sets": "flag.snares-reported",
+      "closes": true
+    },
+    {
       "id": "topic.ada.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -1,0 +1,56 @@
+{
+  "id": "found.first-shift-beech",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "First shift",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): A big beech by the miners' path, carved by Jory Coombs and Bodvar Flintwell on their first shift in 809.",
+  "scene": "Silverdell",
+  "why": "A big beech by the miners' path, carved by Jory Coombs and Bodvar Flintwell on their first shift in 809.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.beech",
+      "name": "The carved beech",
+      "why": "The carved beech",
+      "at": [
+        64,
+        42
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/tree_c",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 30,
+          "scale": 1.5
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "Letters cut in a beech",
+  "node": "Found_FirstShiftBeech",
+  "at": [
+    64,
+    41.4
+  ],
+  "size": [
+    1.6,
+    1.6
+  ],
+  "foundFlag": "flag.found-first-shift-beech",
+  "ties": "Opens Found_FirstShiftBeech. Bodvar (topic \"the beech by the path\") gives one quiet line; Hester (topic \"Jory's letters on the beech\") asks the party to show Pip."
+}

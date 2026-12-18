@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-banner-lookout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Banner lookout",
+  "description": "FF-10: the party found the Hollow Banners' hide above the road south.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

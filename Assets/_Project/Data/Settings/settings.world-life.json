@@ -268,6 +268,14 @@
             "You pulled me out of the dark. I won't forget it.",
             "I'd be under the hill but for you."
           ]
+        },
+        {
+          "id": "robbed",
+          "suffix": "-robbed",
+          "warmth": -3,
+          "lines": [
+            "You've no business with me. Not now. Not ever."
+          ]
         }
       ],
       "rememberWhen": [
@@ -320,7 +328,25 @@
       "fullAnimationRange": 40,
       "spotSearchRange": 6,
       "settleSeconds": 0.6,
-      "idle": { "range": 30, "lookRange": 6, "lookEveryMin": 3, "lookEveryMax": 8, "lookMaxYaw": 60, "swayMeters": 0.015, "swaySeconds": 6, "rainHunch": 10, "rainHeadDown": 8, "fireRange": 2.6, "fireUpperArm": 35, "fireForearm": 45, "blend": 2.5, "printSeconds": 40, "printStep": 0.7, "maxPrints": 160, "printWetness": 0.25 },
+      "idle": {
+        "range": 30,
+        "lookRange": 6,
+        "lookEveryMin": 3,
+        "lookEveryMax": 8,
+        "lookMaxYaw": 60,
+        "swayMeters": 0.015,
+        "swaySeconds": 6,
+        "rainHunch": 10,
+        "rainHeadDown": 8,
+        "fireRange": 2.6,
+        "fireUpperArm": 35,
+        "fireForearm": 45,
+        "blend": 2.5,
+        "printSeconds": 40,
+        "printStep": 0.7,
+        "maxPrints": 160,
+        "printWetness": 0.25
+      },
       "poses": [
         {
           "kind": "bench",
@@ -1102,6 +1128,62 @@
             "flag.s5-offered"
           ],
           "words": "The witch hunt has begun."
+        },
+        {
+          "tag": "found-cart",
+          "anyFlags": [
+            "flag.found-overturned-cart"
+          ],
+          "words": "You found the flour cart in the ditch."
+        },
+        {
+          "tag": "found-snares",
+          "anyFlags": [
+            "flag.found-snare-line"
+          ],
+          "words": "You found the snares and the camp in the Dellwood."
+        },
+        {
+          "tag": "found-slate",
+          "anyFlags": [
+            "flag.found-copley-slate"
+          ],
+          "words": "You found Copley's slate in the fallen adit."
+        },
+        {
+          "tag": "slate-read",
+          "anyFlags": [
+            "flag.copley-slate-given"
+          ],
+          "words": "Old Hamm has read Copley's slate."
+        },
+        {
+          "tag": "found-beech",
+          "anyFlags": [
+            "flag.found-first-shift-beech"
+          ],
+          "words": "You read the carving on the beech by the miners' path."
+        },
+        {
+          "tag": "found-fox",
+          "anyFlags": [
+            "flag.found-fox-earth"
+          ],
+          "words": "You found the fox's earth."
+        },
+        {
+          "tag": "found-stakes",
+          "anyFlags": [
+            "flag.found-survey-stakes"
+          ],
+          "words": "You read the tags on the surveyor's stakes."
+        },
+        {
+          "tag": "hoar-offered",
+          "anyFlags": [
+            "flag.hoar-offering-left"
+          ],
+          "words": "You left an offering at the Hoar Stone."
         }
       ],
       "rumours": [

@@ -1,0 +1,10 @@
+{
+  "id": "flag.snares-reported",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snares reported",
+  "description": "FF-10: the party told Sergeant Moss about the snares in the Lady's wood.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

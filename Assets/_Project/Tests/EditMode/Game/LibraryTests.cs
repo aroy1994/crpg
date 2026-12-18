@@ -61,6 +61,12 @@ namespace Crpg.Tests.EditMode.Game
             [Tablet] = LibraryCategories.Inscription,
             ["book.elder-floor-ring"] = LibraryCategories.Inscription,
             [Watchers] = LibraryCategories.Inscription,
+
+            // FF-10: read where a found story lies (Dialogue/Town/Found.yarn).
+            ["book.merrow-miller-letter"] = LibraryCategories.Letter,
+            ["book.lark-letters"] = LibraryCategories.Letter,
+            ["book.copley-slate"] = LibraryCategories.Inscription,
+            ["book.lookout-tally"] = LibraryCategories.Inscription,
         };
 
         private static ContentRegistry Registry => TestContent.Loaded.Registry;
@@ -111,9 +117,9 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             Assert.AreEqual(11, Books.Count(b => b.Category == LibraryCategories.Book));
-            Assert.AreEqual(2, Books.Count(b => b.Category == LibraryCategories.Letter));
+            Assert.AreEqual(4, Books.Count(b => b.Category == LibraryCategories.Letter));
             Assert.AreEqual(3, Books.Count(b => b.Category == LibraryCategories.Notice));
-            Assert.AreEqual(4, Books.Count(b => b.Category == LibraryCategories.Inscription));
+            Assert.AreEqual(6, Books.Count(b => b.Category == LibraryCategories.Inscription));
         }
 
         [Test]
@@ -452,7 +458,9 @@ namespace Crpg.Tests.EditMode.Game
             // FF-6: the books on the home shelves are activity spots (Data/Activities), placed by the activity placer.
             var builder = File.ReadAllText("Assets/_Project/Code/Editor/GreyboxBuilder.Books.cs")
                 + string.Concat(Directory.GetFiles("Assets/_Project/Data/Activities", "*.json").Select(File.ReadAllText));
-            foreach (var book in Books)
+            // FF-10: a book lying in a found story is read from that story's node, and the found story places it.
+            var found = File.ReadAllText("Assets/_Project/Dialogue/Town/Found.yarn");
+            foreach (var book in Books.Where(b => !found.Contains($"<<read {b.Id}>>")))
             {
                 var node = NodeFor(book.Id);
                 StringAssert.Contains($"title: {node}\n", yarn.Replace("\r", string.Empty), book.Id + " has no node");

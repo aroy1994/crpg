@@ -1,0 +1,92 @@
+{
+  "id": "found.overturned-cart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The overturned cart",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): A flour cart from Merrow lies in the ditch below the milestone, axle broken, its horse gone.",
+  "scene": "Silverdell",
+  "why": "A flour cart from Merrow lies in the ditch below the milestone, axle broken, its horse gone.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.cart",
+      "name": "The overturned cart",
+      "why": "The overturned cart",
+      "at": [
+        7.5,
+        -55
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-props/cart_overturned",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 20,
+          "scale": 1
+        },
+        {
+          "model": "b2-dressing/sacks",
+          "offset": [
+            1.8,
+            1.1
+          ],
+          "yaw": 40,
+          "scale": 1
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [
+            -1.4,
+            1.5
+          ],
+          "yaw": 70,
+          "scale": 1
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [
+            2.2,
+            -0.4
+          ],
+          "yaw": 10,
+          "scale": 0.9
+        },
+        {
+          "model": "clutter/crate_open",
+          "offset": [
+            1.6,
+            -1.5
+          ],
+          "yaw": 30,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "An overturned cart",
+  "node": "Found_OverturnedCart",
+  "at": [
+    7.5,
+    -55
+  ],
+  "size": [
+    3.2,
+    2.4
+  ],
+  "foundFlag": "flag.found-overturned-cart",
+  "ties": "Opens Found_OverturnedCart: read the miller's letter (book.merrow-miller-letter, bread prices, Banners on the road). Telling Nicolas Coldwell (topic \"the cart in the ditch\") earns his thanks (mem.nicolas-coldwell.salt-kind)."
+}

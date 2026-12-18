@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-lark-den-seen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lark's den seen",
+  "description": "FF-10: the party has been to Lark's den under the fallen beech.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

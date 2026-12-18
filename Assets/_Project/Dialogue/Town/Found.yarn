@@ -1,0 +1,101 @@
+// FF-10: the found stories (docs/world/dell-valley.md 5). Drafts. Each node opens from its clickable thing.
+
+title: Found_OverturnedCart
+---
+<<set_flag flag.found-overturned-cart true>>
+A flour cart from Merrow lies on its side in the ditch, the axle snapped clean. Split sacks have bled flour into the grass, and a crate of salt has burst beside them.
+The horse is gone. Its hoofprints go off south at a gallop, and other prints, booted, follow them.
+-> Look under the seat.
+    A letter, folded small and tucked where the driver would keep it dry.
+    <<read book.merrow-miller-letter>>
+-> Leave it.
+===
+
+title: Found_SnareLine
+---
+<<set_flag flag.found-snare-line true>>
+The snares lead off the holloway to a lean-to hidden against a fallen log. A cold fire, a skinning knife, rabbit skins pegged out to dry.
+On a nail driven into the log hangs a miner's brass tag, stamped R. COTTERILL.
+-> Leave the tag where it hangs.
+    Whoever he is, he is eating. You leave the camp as you found it.
+-> Pocket the tag.
+    The tag is warm from the sun. Rafe Cotterill would know it anywhere.
+    <<remember person.rafe-cotterill mem.rafe-cotterill.tag-selfish>>
+===
+
+title: Found_LarkDen
+---
+<<set_flag flag.found-lark-den-seen true>>
+Under the fallen beech's roots, a hollow lined with sacking. A cracked mirror leans against the earth. Three apples in a row. A candle stub. A lucky silver charm, the kind Fenwick Tully sells.
+A page of careful capitals is pinned under a stone.
+-> Read the page.
+    <<read book.lark-letters>>
+-> Take the charm.
+    You close your hand on it. Somewhere in the wood a branch snaps, and nothing more.
+    <<give_item item.lucky-charm>>
+    <<remember person.lark mem.lark.den-robbed>>
+-> Leave everything as it is.
+===
+
+title: Found_HoarStone
+---
+<<set_flag flag.found-hoar-stone true>>
+The Hoar Stone leans in its clearing, worn smooth on one side by a great many hands. At its foot lie apples, a crust, a knotted twig with its ends loose, a strip of black armband cloth.
+And a ribbon, stitched with small words. For the men under the hill.
+-> Leave an offering of your own.
+    You set down a little of your bread beside the rest. It looks like it belongs there.
+    <<set_flag flag.hoar-offering-left true>>
+    <<standing faction.greenwardens 2>>
+-> Leave it be.
+===
+
+title: Found_GullyAdit
+---
+<<set_flag flag.found-copley-slate true>>
+One board is gone from the old adit's mouth. A short crawl ends at a wall of fallen rock, long settled.
+In a crack in the props someone has wedged a roofing slate, scratched all over with a nail.
+<<read book.copley-slate>>
+Leaffall 772. Forty years, give or take. The old lead workings, plain tunnels, nothing else.
+===
+
+title: Found_BannerLookout
+---
+<<set_flag flag.found-banner-lookout true>>
+A hollow flattened among the gorse, with the whole road south laid out below it. A cold fire, a strip of cut banner for a groundsheet, and a slate of chalk marks.
+<<read book.lookout-tally>>
+It says what they watched. It doesn't say who paid them to.
+===
+
+title: Found_FirstShiftBeech
+---
+<<set_flag flag.found-first-shift-beech true>>
+Old letters cut deep in the beech bark, stretched wide by the years since. J.C. · B.F. · SHIFT ONE · SUMMER 809. Beneath them, a little carved pick.
+===
+
+title: Found_LostDog
+---
+A small brown terrier lies by the shut mine gate, nose on her paws, watching the dark of the pithead. She lifts her head at you, then puts it down again.
+She will not come away. Not for you.
+-> Go down and fetch Old Hamm.
+    You find Old Hamm by the river, hoarse from calling. He comes up the path as fast as his legs allow.
+    <<pass_time 30>>
+    "Tinker. Tinker, girl. He's not coming up. I know. I know." She goes to him at last.
+    <<set_flag flag.lost-dog-found true>>
+    <<remember person.old-hamm mem.old-hamm.tinker-kind>>
+-> Leave her to her waiting.
+===
+
+title: Found_FoxEarth
+---
+<<set_flag flag.found-fox-earth true>>
+A fox's earth dug into the sandy bank. Goose feathers drift round its mouth, grey and white, and one whole white wing.
+Old Dell has been missing geese. Old Dell has been blaming its children.
+===
+
+title: Found_SurveyStakes
+---
+<<set_flag flag.found-survey-stakes true>>
+A new stake, the wood still pale, with a paper tag tied on, the ink neat and black.
+LOT 14 · THORNE · ORCHARD & STRIPS · FOR VALUATION · O.P.
+There are more of them, down the strips and into the orchard.
+===

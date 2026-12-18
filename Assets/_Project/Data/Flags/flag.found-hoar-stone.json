@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-hoar-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hoar Stone",
+  "description": "FF-10: the party looked at the offerings at the Hoar Stone.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

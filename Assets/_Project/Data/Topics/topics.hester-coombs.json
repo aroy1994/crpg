@@ -42,6 +42,18 @@
       "unlock": []
     },
     {
+      "unlock": [
+        "found-beech"
+      ],
+      "id": "topic.hester.the-beech",
+      "subject": "Jory's letters on the beech",
+      "lines": [
+        "Shift one. He never told me he'd carved it. Will you show Pip? He should see his father's hand somewhere that isn't a grave."
+      ],
+      "remember": "mem.hester-coombs.beech-confided",
+      "closes": true
+    },
+    {
       "id": "topic.hester.town-talk",
       "subject": "what people are saying",
       "lines": [],

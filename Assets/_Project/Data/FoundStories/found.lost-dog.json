@@ -1,0 +1,58 @@
+{
+  "id": "found.lost-dog",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lost dog",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): Hobb Merriweather's terrier Tinker, missing since the blast, waits every night by the shut mine gate.",
+  "scene": "Silverdell",
+  "why": "Hobb Merriweather's terrier Tinker, missing since the blast, waits every night by the shut mine gate.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.lost-dog-found"
+  ],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.dog",
+      "name": "Where Tinker waits",
+      "why": "Where Tinker waits",
+      "at": [
+        51.5,
+        36
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 30,
+          "scale": 0.8
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A small brown dog",
+  "node": "Found_LostDog",
+  "at": [
+    51.5,
+    36
+  ],
+  "size": [
+    1.6,
+    1.6
+  ],
+  "foundFlag": "flag.lost-dog-found",
+  "ties": "Opens Found_LostDog: fetch Old Hamm up to the gate (the favour): flag.lost-dog-found takes down the LOST notice and Hamm remembers it (mem.old-hamm.tinker-kind). The dog itself has no model yet (MQ-7): an old sack marks where she lies."
+}

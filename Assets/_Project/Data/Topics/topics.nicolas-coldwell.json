@@ -42,6 +42,31 @@
       "unlock": []
     },
     {
+      "unlock": [
+        "found-cart"
+      ],
+      "id": "topic.nicolas.the-cart",
+      "subject": "the cart in the ditch",
+      "lines": [
+        "My cousin's cart? In the ditch? Then the Banners have the horse and I have no flour. Thank you for telling me. I'll send the boys down for the salt before the rain gets it."
+      ],
+      "remember": "mem.nicolas-coldwell.salt-kind",
+      "closes": true
+    },
+    {
+      "unlock": [
+        "found-fox"
+      ],
+      "id": "topic.nicolas.the-fox",
+      "subject": "the fox's earth",
+      "lines": [
+        "A fox. Of course it was a fox. I'll tell the green it wasn't the children, and I'll tell it loud."
+      ],
+      "remember": "mem.dell.geese-cleared",
+      "sets": "flag.geese-cleared",
+      "closes": true
+    },
+    {
       "id": "topic.nicolas.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -47,6 +47,19 @@
       ]
     },
     {
+      "unlock": [
+        "hoar-offered",
+        "after-rook"
+      ],
+      "id": "topic.kell.hoar-stone",
+      "subject": "the Hoar Stone",
+      "lines": [
+        "You left bread at a heathen stone. In this week of all weeks. I'll pray for you. Quietly, so Brother Rook doesn't hear me need to."
+      ],
+      "remember": "mem.brother-kell.hoar-ashamed",
+      "closes": true
+    },
+    {
       "id": "topic.kell.town-talk",
       "subject": "what people are saying",
       "lines": [],

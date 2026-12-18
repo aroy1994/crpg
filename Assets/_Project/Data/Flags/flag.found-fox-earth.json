@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-fox-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The fox's earth",
+  "description": "FF-10: the party found the fox's earth with the goose feathers.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

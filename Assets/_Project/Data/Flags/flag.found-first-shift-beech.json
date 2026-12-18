@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-first-shift-beech",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "First shift",
+  "description": "FF-10: the party read the old carving on the beech by the miners' path.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

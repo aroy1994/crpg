@@ -65,6 +65,18 @@
       ]
     },
     {
+      "unlock": [
+        "slate-read"
+      ],
+      "id": "topic.tobin.copley-slate",
+      "subject": "Copley's slate",
+      "lines": [
+        "Simkin Copley. I buried an empty coffin for him, the year I came. I'll set this where the lamp falls on it. Thank you."
+      ],
+      "remember": "mem.father-tobin.slate-kind",
+      "closes": true
+    },
+    {
       "id": "topic.tobin.town-talk",
       "subject": "what people are saying",
       "lines": [],

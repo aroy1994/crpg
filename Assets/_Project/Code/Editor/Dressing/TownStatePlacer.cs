@@ -53,6 +53,11 @@ namespace Crpg.Editor.Dressing
                     }
 
                     var people = state.People.Count(p => Person(holder.transform, p, report));
+                    if (state is FoundStoryData found)
+                    {
+                        Clickable(holder.transform, found);
+                    }
+
                     // Shown and hidden while the game runs: nothing in a state may be batched as static.
                     foreach (var t in holder.GetComponentsInChildren<Transform>(true))
                     {
@@ -73,6 +78,22 @@ namespace Crpg.Editor.Dressing
         }
 
         public static void PlaceFromCommandLine() => PlaceAll();
+
+        /// <summary>FF-10: the one thing to click in a found story: a trigger box (it doesn't cut the NavMesh) that opens its node.</summary>
+        private static void Clickable(Transform holder, FoundStoryData found)
+        {
+            var go = new GameObject(found.ObjectName);
+            go.transform.SetParent(holder, false);
+            var x = found.At[0];
+            var z = found.At[1];
+            var y = Physics.Raycast(new Vector3(x, 200f, z), Vector3.down, out var hit, 400f, ~0, QueryTriggerInteraction.Ignore) ? hit.point.y : 0f;
+            go.transform.position = new Vector3(x, y, z);
+            var box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.center = new Vector3(0f, 0.6f, 0f);
+            box.size = new Vector3(found.Size[0], 1.2f, found.Size[1]);
+            TestMovementSceneBuilder.Interactable(go, InteractableKind.Talk, found.Touch, new string[0], found.Node);
+        }
 
         private static bool Person(Transform holder, StatePersonData data, StringBuilder report)
         {

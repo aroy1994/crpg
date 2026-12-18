@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.banner-lookout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Banner lookout",
+  "description": "FF-10 draft (docs/world/dell-valley.md 6c): said once by the companion near the place (skipped in FF-7: no lookout yet).",
+  "lines": [
+    "They sat up here and counted carts while people slept. Soldiers' work, gone sour."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Found A hollow in the gorse",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

@@ -1,0 +1,103 @@
+{
+  "id": "found.survey-stakes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The surveyor's stakes",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): New stakes with paper tags in Old Dell's strips and the orchard: someone is valuing the Lady's pledged land.",
+  "scene": "Silverdell",
+  "why": "New stakes with paper tags in Old Dell's strips and the orchard: someone is valuing the Lady's pledged land.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.m7-sale-cancelled"
+  ],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.stakes",
+      "name": "Survey stakes",
+      "why": "Survey stakes",
+      "at": [
+        -40,
+        -44
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "fences/fence_post_round",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 0.55
+        },
+        {
+          "model": "clutter/parchment_sheet",
+          "offset": [
+            0.15,
+            -0.1
+          ],
+          "yaw": 20,
+          "scale": 0.35
+        },
+        {
+          "model": "fences/fence_post_round",
+          "offset": [
+            -15,
+            0
+          ],
+          "yaw": 0,
+          "scale": 0.55
+        },
+        {
+          "model": "fences/fence_post_round",
+          "offset": [
+            -30,
+            0.5
+          ],
+          "yaw": 0,
+          "scale": 0.55
+        },
+        {
+          "model": "fences/fence_post_round",
+          "offset": [
+            -10,
+            -26
+          ],
+          "yaw": 0,
+          "scale": 0.55
+        },
+        {
+          "model": "fences/fence_post_round",
+          "offset": [
+            -14,
+            -30
+          ],
+          "yaw": 0,
+          "scale": 0.55
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A stake with a paper tag",
+  "node": "Found_SurveyStakes",
+  "at": [
+    -40,
+    -44
+  ],
+  "size": [
+    1.4,
+    1.4
+  ],
+  "foundFlag": "flag.found-survey-stakes",
+  "ties": "Opens Found_SurveyStakes: the tag (examine.survey-tag). Will Thatcher (topic \"the stakes in the strips\") and Lady Thorne (topic \"the surveyor's stakes\") react. The stakes are gone once the sale is cancelled and stay if it goes ahead."
+}

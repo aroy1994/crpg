@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-overturned-cart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The overturned cart",
+  "description": "FF-10: the party looked over the flour cart in the ditch on the road south.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

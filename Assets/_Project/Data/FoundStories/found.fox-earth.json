@@ -1,0 +1,74 @@
+{
+  "id": "found.fox-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The fox's earth",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): A fox's earth in a sandy bank, goose feathers and a white wing at its mouth: Old Dell's missing geese.",
+  "scene": "Silverdell",
+  "why": "A fox's earth in a sandy bank, goose feathers and a white wing at its mouth: Old Dell's missing geese.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.fox",
+      "name": "The fox's earth",
+      "why": "The fox's earth",
+      "at": [
+        -93,
+        -50
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/boulder",
+          "offset": [
+            0,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1.3
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [
+            0.2,
+            0
+          ],
+          "yaw": 0,
+          "scale": 0.7
+        },
+        {
+          "model": "clutter/dish_bone_feather",
+          "offset": [
+            0.9,
+            -0.5
+          ],
+          "yaw": 40,
+          "scale": 0.8
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A sandy bank",
+  "node": "Found_FoxEarth",
+  "at": [
+    -93,
+    -50
+  ],
+  "size": [
+    2.4,
+    2
+  ],
+  "foundFlag": "flag.found-fox-earth",
+  "ties": "Opens Found_FoxEarth. Telling Quince Hayward or Nicolas Coldwell (topic \"the fox's earth\") clears the children (flag.geese-cleared, mem.dell.geese-cleared on each)."
+}

@@ -42,6 +42,19 @@
       "unlock": []
     },
     {
+      "unlock": [
+        "found-snares"
+      ],
+      "id": "topic.rafe.your-snares",
+      "subject": "your snares",
+      "lines": [
+        "Then I'll say nothing about you either. Have a rabbit, when there's one to spare. And thank you."
+      ],
+      "aside": "He glances at the door before he says it.",
+      "remember": "mem.rafe-cotterill.snares-confided",
+      "closes": true
+    },
+    {
       "id": "topic.rafe.town-talk",
       "subject": "what people are saying",
       "lines": [],

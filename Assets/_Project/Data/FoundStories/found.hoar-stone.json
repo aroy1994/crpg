@@ -1,0 +1,65 @@
+{
+  "id": "found.hoar-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hoar Stone",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): Offerings at the foot of the old standing stone, among them a black armband and a stitched ribbon.",
+  "scene": "Silverdell",
+  "why": "Offerings at the foot of the old standing stone, among them a black armband and a stitched ribbon.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.hoar",
+      "name": "Offerings at the stone",
+      "why": "Offerings at the stone",
+      "at": [
+        -100.5,
+        20
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-props/rubbing_cloth",
+          "offset": [
+            -0.3,
+            -1.3
+          ],
+          "yaw": 20,
+          "scale": 0.7
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [
+            0.6,
+            -1.4
+          ],
+          "yaw": 0,
+          "scale": 0.8
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "Offerings at the Hoar Stone",
+  "node": "Found_HoarStone",
+  "at": [
+    -100.5,
+    19.6
+  ],
+  "size": [
+    2.6,
+    1.6
+  ],
+  "foundFlag": "flag.found-hoar-stone",
+  "ties": "Opens Found_HoarStone: the ribbon (examine.hoar-ribbon). Leaving bread or an apple raises the Greenwardens a little (flag.hoar-offering-left); Brother Kell, once Rook has come, disapproves (topic \"the Hoar Stone\", mem.brother-kell.hoar-ashamed)."
+}

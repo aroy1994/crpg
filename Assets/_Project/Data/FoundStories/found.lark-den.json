@@ -1,0 +1,103 @@
+{
+  "id": "found.lark-den",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lark's den",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): Lark's secret den under a fallen beech at the wood's edge, shown only once she has told the party of it.",
+  "scene": "Silverdell",
+  "why": "Lark's secret den under a fallen beech at the wood's edge, shown only once she has told the party of it.",
+  "stages": [],
+  "allFlags": [
+    "flag.found-lark-den"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.den",
+      "name": "Lark's den",
+      "why": "Lark's den",
+      "at": [
+        -92,
+        -26
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/log",
+          "offset": [
+            0,
+            0.9
+          ],
+          "yaw": 15,
+          "scale": 1.5
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [
+            -0.4,
+            -0.2
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/plate_pewter",
+          "offset": [
+            0.6,
+            -0.4
+          ],
+          "yaw": 0,
+          "scale": 0.8
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [
+            -0.9,
+            -0.5
+          ],
+          "yaw": 30,
+          "scale": 1
+        },
+        {
+          "model": "clutter/candle_dish_clay",
+          "offset": [
+            0.2,
+            0.2
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/parchment_sheet",
+          "offset": [
+            0.9,
+            0.1
+          ],
+          "yaw": 20,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A hollow under a fallen beech",
+  "node": "Found_LarkDen",
+  "at": [
+    -92,
+    -26
+  ],
+  "size": [
+    2.6,
+    2
+  ],
+  "foundFlag": "flag.found-lark-den-seen",
+  "ties": "Shown after Lark's topic \"her den\" (flag.found-lark-den). Opens Found_LarkDen: her page of letters (book.lark-letters). Taking her charm sets mem.lark.den-robbed and she never trusts the party again."
+}

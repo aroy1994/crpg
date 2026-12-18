@@ -1,0 +1,10 @@
+{
+  "id": "flag.hoar-offering-left",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "An offering at the Hoar Stone",
+  "description": "FF-10: the party left an offering at the Hoar Stone.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

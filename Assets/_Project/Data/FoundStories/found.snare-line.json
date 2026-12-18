@@ -1,0 +1,131 @@
+{
+  "id": "found.snare-line",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The snare line",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): Rabbit snares along the holloway lead to a hidden lean-to where an idle miner skins the Lady's rabbits.",
+  "scene": "Silverdell",
+  "why": "Rabbit snares along the holloway lead to a hidden lean-to where an idle miner skins the Lady's rabbits.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.snares",
+      "name": "Snares on the holloway",
+      "why": "Snares on the holloway",
+      "at": [
+        -104,
+        0
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/rope_coil",
+          "offset": [
+            -2,
+            0.8
+          ],
+          "yaw": 0,
+          "scale": 0.45
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [
+            1,
+            -0.9
+          ],
+          "yaw": 60,
+          "scale": 0.45
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [
+            4,
+            0.7
+          ],
+          "yaw": 120,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "id": "vignette.found.camp",
+      "name": "The hidden lean-to",
+      "why": "The hidden lean-to",
+      "at": [
+        -110,
+        9
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/log",
+          "offset": [
+            0,
+            1.2
+          ],
+          "yaw": 80,
+          "scale": 1.1
+        },
+        {
+          "model": "clutter/bedroll",
+          "offset": [
+            -0.6,
+            -0.4
+          ],
+          "yaw": 10,
+          "scale": 1
+        },
+        {
+          "model": "clutter/coal_heap",
+          "offset": [
+            1.3,
+            -0.6
+          ],
+          "yaw": 0,
+          "scale": 0.45
+        },
+        {
+          "model": "clutter/roots_on_cloth",
+          "offset": [
+            1.6,
+            0.8
+          ],
+          "yaw": 40,
+          "scale": 1
+        },
+        {
+          "model": "clutter/knife_table",
+          "offset": [
+            1.9,
+            0.5
+          ],
+          "yaw": 90,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A hidden camp",
+  "node": "Found_SnareLine",
+  "at": [
+    -110,
+    9
+  ],
+  "size": [
+    3,
+    3
+  ],
+  "foundFlag": "flag.found-snare-line",
+  "ties": "Opens Found_SnareLine: Rafe Cotterill's brass tag. Tell Sergeant Moss (topic \"snares in the wood\", flag.snares-reported) or keep quiet and tell Rafe (topic \"your snares\", his trust)."
+}

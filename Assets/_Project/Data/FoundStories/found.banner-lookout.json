@@ -1,0 +1,101 @@
+{
+  "id": "found.banner-lookout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Banner lookout",
+  "description": "FF-10 draft (docs/world/dell-valley.md 5): The Hollow Banners' hide above the road south, where Vettel's crew counted carts before the blast.",
+  "scene": "Silverdell",
+  "why": "The Hollow Banners' hide above the road south, where Vettel's crew counted carts before the blast.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.found.lookout",
+      "name": "The Banner lookout",
+      "why": "The Banner lookout",
+      "at": [
+        26,
+        -48
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/bush_b",
+          "offset": [
+            -1.8,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1.2
+        },
+        {
+          "model": "b2-nature/bush_a",
+          "offset": [
+            1.9,
+            1.4
+          ],
+          "yaw": 60,
+          "scale": 1.1
+        },
+        {
+          "model": "b2-nature/bush_b",
+          "offset": [
+            0.2,
+            2.2
+          ],
+          "yaw": 120,
+          "scale": 1.3
+        },
+        {
+          "model": "clutter/bedroll",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 90,
+          "scale": 1
+        },
+        {
+          "model": "clutter/coal_heap",
+          "offset": [
+            -1.1,
+            -0.9
+          ],
+          "yaw": 0,
+          "scale": 0.35
+        },
+        {
+          "model": "clutter/slate_tablet",
+          "offset": [
+            0.9,
+            -0.6
+          ],
+          "yaw": 30,
+          "scale": 0.7
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "touch": "A hollow in the gorse",
+  "node": "Found_BannerLookout",
+  "at": [
+    26,
+    -48
+  ],
+  "size": [
+    2.6,
+    2.6
+  ],
+  "foundFlag": "flag.found-banner-lookout",
+  "ties": "Opens Found_BannerLookout: the tally (book.lookout-tally). Wren and Tobs each have a line here (bark.wren.banner-lookout, bark.tobs.banner-lookout). Not proof of who paid them."
+}

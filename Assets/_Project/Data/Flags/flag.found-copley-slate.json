@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-copley-slate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Copley's slate",
+  "description": "FF-10: the party found Simkin Copley's slate in the fallen adit.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.found-survey-stakes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The surveyor's stakes",
+  "description": "FF-10: the party read the tags on the new stakes in Old Dell's strips.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10 found stories (Dialogue/Town/Found.yarn) and topics."
+}

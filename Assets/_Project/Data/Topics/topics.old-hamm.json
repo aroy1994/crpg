@@ -53,6 +53,21 @@
       ]
     },
     {
+      "unlock": [
+        "found-slate"
+      ],
+      "id": "topic.hamm.copley-slate",
+      "subject": "Simkin's slate",
+      "lines": [
+        "Give it here.",
+        "Twice, I'll read it. Once for me, once for his ma. She's gone too, now.",
+        "Take it to Father Tobin. It ought to be in the chapel, not in a hole. Not in my pocket either."
+      ],
+      "remember": "mem.old-hamm.slate-confided",
+      "sets": "flag.copley-slate-given",
+      "closes": true
+    },
+    {
       "id": "topic.hamm.town-talk",
       "subject": "what people are saying",
       "lines": [],
