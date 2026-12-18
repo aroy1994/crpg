@@ -29,6 +29,8 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Fresh()
         {
             GameSession.Clear();
+            // EE-3: these check the scene as built: everyone at their post.
+            Crpg.Unity.World.NamedLife.Off = true;
 
             // U-1: banter (the test companions are Tobs and Vance) would hold a conversation open over a quicksave.
             Crpg.Unity.Story.StoryDirector.BanterOn = false;
@@ -45,6 +47,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Forget()
         {
             Crpg.Unity.Story.StoryDirector.BanterOn = true;
+            Crpg.Unity.World.NamedLife.Off = false;
             GameSession.Clear();
             yield return null;
         }

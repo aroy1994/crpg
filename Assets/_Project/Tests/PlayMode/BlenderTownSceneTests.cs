@@ -32,6 +32,8 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Fresh()
         {
             GameSession.Clear();
+            // EE-3: these check the scene as built: everyone at their post.
+            Crpg.Unity.World.NamedLife.Off = true;
             Crpg.Unity.Story.StoryDirector.BanterOn = false;
             yield return null;
         }
@@ -40,6 +42,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Forget()
         {
             Crpg.Unity.Story.StoryDirector.BanterOn = true;
+            Crpg.Unity.World.NamedLife.Off = false;
             GameSession.Clear();
             yield return null;
         }

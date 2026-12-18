@@ -17,7 +17,8 @@ namespace Crpg.Unity.World
     /// (where the scene put them: their shop, their door), a midday meal, the tavern or a walk at evening, home and asleep
     /// out of sight. The plan is plain C# (<see cref="DailyLife"/>, with the rain, the night and the story); this walks the
     /// figure there. Added to the scene's people when a scene loads; on load everyone starts where the hour puts them.
-    /// Nothing changes during a fight, a conversation, a story scene or the Night Before.
+    /// Nothing changes during a fight, a conversation, a story scene or the Night Before. With no game running (the
+    /// editor, scene tests without a party) everyone stays at their post.
     /// </summary>
     public sealed class NamedLife : MonoBehaviour
     {
@@ -168,6 +169,12 @@ namespace Crpg.Unity.World
         private void Choose(bool onLoad)
         {
             var party = GameSession.PartyForScene();
+            if (party == null || Off)
+            {
+                // No game running (the editor, scene tests without a party): everyone at their post, as built.
+                return;
+            }
+
             var step = DailyLife.Now(_schedule, Clock, Raining(), f => party != null && party.Flags.GetBool(f));
             if (step == null)
             {
@@ -209,13 +216,37 @@ namespace Crpg.Unity.World
             }
 
             var spot = RoutineSpot.Find(spotId);
-            return spot != null ? spot.PointFor(_seed) : _post;
+            if (spot == null)
+            {
+                return _post;
+            }
+
+            // Only somewhere the party can walk up to them: a point cut off from the post (an island of navmesh on a
+            // table, a corner behind a cart) keeps them at their post instead.
+            var point = spot.PointFor(_seed);
+            if (NavMesh.SamplePosition(point, out var there, 3f, NavMesh.AllAreas) && NavMesh.SamplePosition(_post, out var home, 3f, NavMesh.AllAreas))
+            {
+                var path = new NavMeshPath();
+                if (NavMesh.CalculatePath(home.position, there.position, NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete)
+                {
+                    return point;
+                }
+
+                return _post;
+            }
+
+            return point;
         }
 
         private void Place(string spotId)
         {
             StopWalking();
             var at = PointOf(spotId);
+            if (at == _post)
+            {
+                spotId = ScheduleData.Post;
+            }
+
             if (spotId != ScheduleData.Post && NavMesh.SamplePosition(at, out var hit, 3f, NavMesh.AllAreas))
             {
                 at = hit.position + (Vector3.up * (_post.y - FeetHeight()));
