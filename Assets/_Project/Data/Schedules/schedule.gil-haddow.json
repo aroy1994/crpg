@@ -81,5 +81,37 @@
   ],
   "shownWhen": [
     "flag.m3-gil-saved"
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 7,
+          "to": 12,
+          "activity": "wander",
+          "spots": [
+            "silverdell.market",
+            "silverdell.stall-3",
+            "silverdell.stall-5"
+          ],
+          "where": "at the market on the miners' day off",
+          "outdoors": true
+        },
+        {
+          "from": 13,
+          "to": 19,
+          "activity": "wander",
+          "spots": [
+            "silverdell.green",
+            "silverdell.market"
+          ],
+          "where": "at the market on the miners' day off",
+          "outdoors": true
+        }
+      ]
+    }
   ]
 }
