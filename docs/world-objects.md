@@ -498,3 +498,19 @@ These would make the vignettes read better; each is stood in for by an existing 
 - **Shaving mirror and razor**: the soldiers' wash-stand.
 - **Eel trap / fish trap**: the miller's traps use lidded baskets.
 - **Campfire ring with ash**: the carters' old fire ring is three rocks and a coal heap.
+
+## Model queue
+
+Owner decision (2026-12-18): feature batches no longer make their own 3D models. A batch that needs a model uses the Blender 2 pieces (`Art/Generated/Blender/b2-*`) or a pack, or places a sized placeholder named `PH_<what>`, and queues the model here. A separate art session builds the queue at the Blender 2 standard into `C:\Users\antho\CRPG-blender-out\r3\` (see `r3\SUMMARY.md`), and each batch build imports what is finished, keeping names, sizes and pivots. Material names are from the Blender 2 library (`CRPG-blender-out\materials\library.json`).
+
+Already built in r3 (2026-12-17), waiting for the next batch build to import: the 12 ground cover pieces (`gc_*`), 19 missing props (toys, broom, mop, wheelbarrow, hen coop, wash-stand, eel trap, campfire ring, bread oven, cooling rack, cart wheels, spears, spear stack, spear stand) and 3 banners (Grey Company banner, Hollow Banner cut-out banner and tie-back strip). They are not queued again here.
+
+| ID | What | Scene | Size (m, x × y up × z) | Pivot | Materials | Why |
+|---|---|---|---|---|---|---|
+| MQ-1 | Wildlife set made by FF-1 in a hurry (`Tools/Blender/Models/wildlife/wildlife.py`): crow, sparrow, owl, chicken, heron, squirrel, fish, frog. Rebuild at the Blender 2 standard; keep the names and the part names `Head`, `WingL`, `WingR` and `Tail`, which the animal code moves. | Silverdell, the roads | about the current FBX sizes: crow 0.46 long, sparrow 0.15, owl 0.4 tall, chicken 0.42, heron 1.0 tall, squirrel 0.4 with tail, fish 0.35, frog 0.1 | feet (base centre) on the ground; fish at body centre | painted feathers and fur (no library match: new painted maps) | Batch-made (FF-1); rough next to the Blender 2 props. Files: `Assets/_Project/Art/Generated/Wildlife/Resources/Wildlife/*.fbx`. |
+| MQ-2 | House shutters, open: the pair folded back against the wall either side of a 1.0 × 1.2 m window (the closed pair is `house_shutters` in the house-interior kit). | Silverdell | 2.0 × 1.2 × 0.08 | window centre, sill height (same origin as `house_shutters`) | oak_weathered, iron_worn | FF-6 closes the shutters in the rain; today "open" just hides the closed pair. |
+| MQ-3 | Lantern post with a glass that reads lit or dark: two material slots, one for the glass that the game swaps. | Silverdell | 0.5 × 2.6 × 0.5 | base centre | oak_weathered, iron_worn, brass | FF-6 lets the party put out street lamps; the post's glass doesn't change today, only the light. |
+| MQ-4 | Field gate, hinged: a five-bar gate with the pivot on the hinge post's axis, so it can swing. | Silverdell (Old Dell fields) | 3.0 × 1.2 × 0.12 | hinge axis at the ground, gate running to +x | oak_weathered, iron_worn | FF-6 swings `wood-fence-gate` on a hinge worked out from its bounds. |
+| MQ-5 | Job board: a roofed board on two posts with pinned papers. | Silverdell | 1.6 × 2.2 × 0.4 | base centre | oak_weathered, linen | FF-4 built it from three boxes and a fence post. |
+| MQ-6 | Memorial board, painted: a dark painted board pegged to the cairn. | Silverdell | 0.9 × 1.3 × 0.1 | base centre | oak_weathered | FF-4 built the board as a box (`Memorial Board Paint`). |
+| MQ-7 | Cat (asleep, and sitting), dog (lying, and standing), hen (standing, pecking). | Silverdell, the roads | cat 0.45 long, dog 0.8 long, hen 0.4 | feet on the ground | painted fur and feathers | DD-7 and FF-6 need them (the stray dog that follows is a box stand-in today). r3 skipped them "as asked": the owner says whether they come from Blender or Meshy. |
