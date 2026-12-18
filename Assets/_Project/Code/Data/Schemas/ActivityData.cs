@@ -92,7 +92,11 @@ namespace Crpg.Data
         public const string Cook = "cook";
         public const string Bunk = "bunk";
 
-        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter, Stall, Cook, Bunk };
+        /// <summary>FF-6: the town well to drink from, and a book on a shelf.</summary>
+        public const string Well = "well";
+        public const string Book = "book";
+
+        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter, Stall, Cook, Bunk, Well, Book };
 
         /// <summary>The Silverrun above the mine, its Deep Pool, the grey water below the mine, and the Clearspring.</summary>
         public const string Above = "above";

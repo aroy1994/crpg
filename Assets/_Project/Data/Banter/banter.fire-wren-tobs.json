@@ -1,0 +1,13 @@
+{
+  "id": "banter.fire-wren-tobs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Tobs: at a fire",
+  "description": "FF-6 draft: Wren and Tobs: at a fire (when the party sits down at a fire).",
+  "yarnNode": "Banter_Fire_WrenTobs",
+  "trigger": "fire",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill"
+  ]
+}

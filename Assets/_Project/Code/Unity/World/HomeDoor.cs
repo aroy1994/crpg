@@ -42,6 +42,11 @@ namespace Crpg.Unity.World
         {
             if (_going == null && through != null)
             {
+                if (!leadsOut)
+                {
+                    TouchDirector.SwingDoorNear(transform.position);
+                }
+
                 _going = StartCoroutine(Go());
             }
         }

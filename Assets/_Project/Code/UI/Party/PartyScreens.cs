@@ -1416,6 +1416,21 @@ namespace Crpg.UI.Party
             {
                 Search(interactable.GetComponent<Crpg.Unity.Exploration.Searchable>());
             }
+            else if (interactable.Kind == InteractableKind.Door && Party != null && interactable.GetComponent<Crpg.Unity.World.HomeDoor>() is Crpg.Unity.World.HomeDoor home
+                && !home.LeadsOut && Crpg.Game.World.Touch.HomeLocked(Party, home.HomeId) is string locked)
+            {
+                // FF-6: homes are barred at night; a knock is answered by whoever's up (by their schedules).
+                _notes?.ShowText(locked + " " + Crpg.Game.World.Touch.Knock(Party, home.HomeId), Time.unscaledTime, 5f);
+            }
+            else if (interactable.Kind == InteractableKind.Touch)
+            {
+                // FF-6: a seat, a lamp, a gate, the stray dog.
+                WalkBeside(interactable.transform.position);
+                if (Party != null && interactable.GetComponent<Crpg.Unity.World.ITouchable>()?.Use(Party) is string said && said.Length > 0)
+                {
+                    _notes?.ShowText(said, Time.unscaledTime, 4f);
+                }
+            }
             else if (interactable.Kind == InteractableKind.Door)
             {
                 CloseAll();
@@ -1423,11 +1438,17 @@ namespace Crpg.UI.Party
             }
             else if (Party != null && Crpg.Game.World.Comfort.ShopClosed(Party, interactable.MerchantId) is string shut)
             {
-                // FF-5: shops keep hours.
-                _notes?.ShowText(shut, Time.unscaledTime, 4f);
+                // FF-5: shops keep hours. FF-6: the bell over the door rings in the empty shop.
+                _notes?.ShowText(Crpg.Game.World.Touch.RingBell(Party, interactable.MerchantId, interactable.DisplayName) + " " + shut, Time.unscaledTime, 4f);
             }
             else
             {
+                if (Party != null && Crpg.Game.World.Comfort.Settings(Party.Registry).Hours(interactable.MerchantId) != null)
+                {
+                    // FF-6: a shop with a door has a bell over it, and someone calls from the back.
+                    _notes?.ShowText(Crpg.Game.World.Touch.RingBell(Party, interactable.MerchantId, interactable.DisplayName), Time.unscaledTime, 3f);
+                }
+
                 OpenMerchant(interactable.DisplayName, interactable.StockItemIds, interactable.MerchantId);
             }
         }

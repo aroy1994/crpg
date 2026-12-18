@@ -1,0 +1,13 @@
+{
+  "id": "banter.fire-tobs-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs and Vance: at a fire",
+  "description": "FF-6 draft: Tobs and Vance: at a fire (when the party sits down at a fire).",
+  "yarnNode": "Banter_Fire_TobsVance",
+  "trigger": "fire",
+  "companions": [
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ]
+}

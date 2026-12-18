@@ -1,0 +1,10 @@
+{
+  "id": "flag.theft-seen-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Day of the last seen theft",
+  "description": "FF-6: the day a theft was last seen in town; the watch's thief notice fades seven days after.",
+  "type": "int",
+  "default": 0,
+  "setBy": "TheftRules.Steal when a theft is seen."
+}

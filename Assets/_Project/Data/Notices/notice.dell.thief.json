@@ -1,0 +1,21 @@
+{
+  "id": "notice.dell.thief",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "WATCH YOUR PURSES",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, by the party's deeds).",
+  "board": "readable.notice-board",
+  "text": "WATCH YOUR PURSES. A thief walks the Diggings: a newcomer, quick-handed, seen at the Rows. Report to the watch. — A. Moss",
+  "note": null,
+  "stage": null,
+  "order": 3,
+  "allFlags": [
+    "flag.theft-seen"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": "flag.theft-seen-day",
+  "freshDays": 7
+}

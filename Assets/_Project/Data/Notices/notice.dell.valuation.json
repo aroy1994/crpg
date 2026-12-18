@@ -1,0 +1,23 @@
+{
+  "id": "notice.dell.valuation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "House Fennimore will value certain lands of this parish for",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, stage C).",
+  "board": "readable.notice-board",
+  "text": "House Fennimore will value certain lands of this parish for the security of its loans. Tenants will kindly not interfere with the stakes. — O. Penn, for the House",
+  "note": "The bottom half has been torn off. Someone has written FOR SHAME in charcoal.",
+  "stage": "C",
+  "order": 2,
+  "allFlags": [],
+  "anyFlags": [
+    "flag.m2-lead-penn",
+    "flag.m2-penn-admitted",
+    "flag.m2-penn-whispered"
+  ],
+  "notFlags": [],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": null,
+  "freshDays": 0
+}

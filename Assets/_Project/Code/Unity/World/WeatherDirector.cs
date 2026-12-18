@@ -26,6 +26,7 @@ namespace Crpg.Unity.World
             if (GetComponent<ComfortDirector>() == null)
             {
                 gameObject.AddComponent<ComfortDirector>();
+                gameObject.AddComponent<TouchDirector>();
             }
         }
 

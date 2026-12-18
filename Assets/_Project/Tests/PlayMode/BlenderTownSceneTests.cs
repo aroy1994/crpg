@@ -99,7 +99,9 @@ namespace Crpg.Tests.PlayMode
             foreach (var interactable in Object.FindObjectsByType<Interactable>(FindObjectsInactive.Include))
             {
                 if (interactable.GetComponentInParent<RoutineWalker>() == null && interactable.GetComponentInParent<TownsfolkRound>() == null
-                    && interactable.GetComponentInParent<PartyMember>() == null)
+                    && interactable.GetComponentInParent<PartyMember>() == null
+                    // FF-6: a touchable thing is the furniture itself (a bench, a lamp, a gate), so it stands on its piece.
+                    && interactable.Kind != InteractableKind.Touch)
                 {
                     places.Add(($"{interactable.Kind} \"{interactable.DisplayName}\"", interactable.transform.position));
                 }

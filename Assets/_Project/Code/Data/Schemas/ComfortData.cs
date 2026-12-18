@@ -50,6 +50,9 @@ namespace Crpg.Data
 
         public string ShiftBark { get; set; }
 
+        /// <summary>FF-6: the touchable world (seats, lamps, the well, the stray dog, doors that lock at night).</summary>
+        public TouchSettingsData Touch { get; set; } = new TouchSettingsData();
+
         public MealSettingData Meal(string id) => Meals.FirstOrDefault(m => m.Id == id);
 
         public ShopHoursData Hours(string merchantId) => ShopHours.FirstOrDefault(h => h.Merchant == merchantId);
@@ -71,6 +74,79 @@ namespace Crpg.Data
                 yield return "comfort: hours run 0 to 24.";
             }
         }
+    }
+
+    /// <summary>FF-6: numbers and words for the things the party can touch.</summary>
+    public sealed class TouchSettingsData
+    {
+        /// <summary>Use-spot kinds the party can sit, lean or warm up at.</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> SeatKinds { get; set; } = new List<string>();
+
+        /// <summary>The use-spot kind that's a fire (companions banter there).</summary>
+        public string FireKind { get; set; } = "fire";
+
+        public string WellKind { get; set; } = "well";
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> WellLines { get; set; } = new List<string>();
+
+        /// <summary>What a stray dog will take (the first carried, cheapest first).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> DogFood { get; set; } = new List<string>();
+
+        /// <summary>How long a fed dog follows the party, in game minutes.</summary>
+        public int DogFollowMinutes { get; set; } = 120;
+
+        public string DogFed { get; set; }
+
+        public string DogNoFood { get; set; }
+
+        /// <summary>A bark (on cue) somebody says when the party puts a street lamp out at night.</summary>
+        public string DarkStreetBark { get; set; }
+
+        public string LampOut { get; set; }
+
+        public string LampLit { get; set; }
+
+        /// <summary>The shop bell: someone calls from the back ({who} is the shop's name).</summary>
+        public string BellOpen { get; set; }
+
+        /// <summary>The bell after hours: nobody comes.</summary>
+        public string BellShut { get; set; }
+
+        /// <summary>A home's door at night.</summary>
+        public string HomeLocked { get; set; }
+
+        /// <summary>Homes are locked from this hour (24h) until <see cref="HomesUnlock"/>.</summary>
+        public int HomesLock { get; set; } = 21;
+
+        public int HomesUnlock { get; set; } = 6;
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<HomeSettingData> Homes { get; set; } = new List<HomeSettingData>();
+
+        public HomeSettingData Home(string homeId) => Homes.FirstOrDefault(h => h.Home == homeId);
+
+        public bool HomesLocked(int hour) => HomesLock > HomesUnlock ? hour >= HomesLock || hour < HomesUnlock : hour >= HomesLock && hour < HomesUnlock;
+    }
+
+    /// <summary>FF-6: who lives behind a door, and what they say to a knock.</summary>
+    public sealed class HomeSettingData
+    {
+        public string Home { get; set; }
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> Household { get; set; } = new List<string>();
+
+        /// <summary>Someone's up and answers.</summary>
+        public string Answer { get; set; }
+
+        /// <summary>They're asleep: a sleepy voice through the door.</summary>
+        public string Asleep { get; set; }
+
+        /// <summary>Nobody's in.</summary>
+        public string Nobody { get; set; }
     }
 
     public sealed class MealSettingData

@@ -122,6 +122,7 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "can_cook", (Func<float>)(() => (float)(api().CanCook())));
             Function(runner, "cook", (Func<float>)(() => (float)(api().Cook())));
             Function(runner, "can_rest", (Func<bool>)(() => api().CanRest()));
+            Function(runner, "well_drink", (Func<string>)(() => api().WellDrink()));
             Function(runner, "bunk", (Func<bool>)(() => api().Bunk()));
 
             // FF-4: the valley's activities.

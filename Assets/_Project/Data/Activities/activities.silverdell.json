@@ -439,6 +439,50 @@
       "yaw": 0,
       "model": "bedroll",
       "finds": []
+    },
+    {
+      "id": "act.silverdell.well",
+      "kind": "well",
+      "name": "The town well",
+      "node": "Touch_Well",
+      "x": -29.5,
+      "z": -11.2,
+      "yaw": 0,
+      "model": null,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shelf-hamm-lamp-roll",
+      "kind": "book",
+      "name": "Old Hamm's Lamp Roll",
+      "node": "Book_HammLampRoll",
+      "x": 183.4,
+      "z": 15.6,
+      "yaw": 0,
+      "model": null,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shelf-gerta-prayer-book",
+      "kind": "book",
+      "name": "Gerta Stone's Prayer Book",
+      "node": "Book_GertaPrayerBook",
+      "x": 183.4,
+      "z": 31.6,
+      "yaw": 0,
+      "model": null,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shelf-pip-copybook",
+      "kind": "book",
+      "name": "Pip's Copybook",
+      "node": "Book_PipCopybook",
+      "x": 170.6,
+      "z": 29,
+      "yaw": 0,
+      "model": null,
+      "finds": []
     }
   ]
 }

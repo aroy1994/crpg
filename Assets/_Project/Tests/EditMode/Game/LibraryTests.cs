@@ -47,6 +47,11 @@ namespace Crpg.Tests.EditMode.Game
             ["book.silverdell-founding"] = LibraryCategories.Book,
             ["book.ring-people-rhyme"] = LibraryCategories.Book,
             [FennimoreRules] = LibraryCategories.Book,
+
+            // FF-6: on the shelves of the homes.
+            ["book.hamm-lamp-roll"] = LibraryCategories.Book,
+            ["book.gerta-prayer-book"] = LibraryCategories.Book,
+            ["book.pip-copybook"] = LibraryCategories.Book,
             [Letter] = LibraryCategories.Letter,
             ["book.miners-note"] = LibraryCategories.Letter,
             ["book.collegium-licence"] = LibraryCategories.Notice,
@@ -94,7 +99,7 @@ namespace Crpg.Tests.EditMode.Game
         // ---- The data ----
 
         [Test]
-        public void AllSeventeenBooks_LoadFromData_WithTheirCategoryAndPlace()
+        public void AllTwentyBooks_LoadFromData_WithTheirCategoryAndPlace()
         {
             CollectionAssert.AreEquivalent(Expected.Keys, Books.Select(b => b.Id).ToList());
             foreach (var book in Books)
@@ -105,7 +110,7 @@ namespace Crpg.Tests.EditMode.Game
                 Assert.IsFalse(string.IsNullOrWhiteSpace(book.Description), book.Id + " has no description");
             }
 
-            Assert.AreEqual(8, Books.Count(b => b.Category == LibraryCategories.Book));
+            Assert.AreEqual(11, Books.Count(b => b.Category == LibraryCategories.Book));
             Assert.AreEqual(2, Books.Count(b => b.Category == LibraryCategories.Letter));
             Assert.AreEqual(3, Books.Count(b => b.Category == LibraryCategories.Notice));
             Assert.AreEqual(4, Books.Count(b => b.Category == LibraryCategories.Inscription));
@@ -444,7 +449,9 @@ namespace Crpg.Tests.EditMode.Game
         public void EveryBook_HasAYarnNodeThatReadsIt_AndAPlaceInTheWorld()
         {
             var yarn = File.ReadAllText("Assets/_Project/Dialogue/Town/Library.yarn");
-            var builder = File.ReadAllText("Assets/_Project/Code/Editor/GreyboxBuilder.Books.cs");
+            // FF-6: the books on the home shelves are activity spots (Data/Activities), placed by the activity placer.
+            var builder = File.ReadAllText("Assets/_Project/Code/Editor/GreyboxBuilder.Books.cs")
+                + string.Concat(Directory.GetFiles("Assets/_Project/Data/Activities", "*.json").Select(File.ReadAllText));
             foreach (var book in Books)
             {
                 var node = NodeFor(book.Id);

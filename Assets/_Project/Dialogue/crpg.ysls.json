@@ -1665,6 +1665,16 @@
       "return": {
         "type": "bool"
       }
+    },
+    {
+      "yarnName": "well_drink",
+      "definitionName": "well_drink",
+      "language": "csharp",
+      "documentation": "FF-6: a drink from the town well (a line)",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
     }
   ]
 }

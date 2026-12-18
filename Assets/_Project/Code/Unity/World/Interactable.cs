@@ -40,6 +40,18 @@ namespace Crpg.Unity.World
         /// Appended last so saved scenes keep their kinds.
         /// </summary>
         Door,
+
+        /// <summary>
+        /// FF-6: something small to touch (a seat, a lamp, a gate, the stray dog): an <see cref="ITouchable"/> beside it
+        /// does it. Appended last so saved scenes keep their kinds.
+        /// </summary>
+        Touch,
+    }
+
+    /// <summary>FF-6: what clicking a Touch interactable does; returns a line to show, or null.</summary>
+    public interface ITouchable
+    {
+        string Use(Crpg.Game.Party.PartyState party);
     }
 
     /// <summary>
@@ -121,6 +133,13 @@ namespace Crpg.Unity.World
 
         /// <summary>DD-5: it belongs to someone: it shows red under the pointer, and taking it is stealing.</summary>
         public bool Owned { get; set; }
+
+        /// <summary>FF-6: set up a Touch interactable at runtime (seats, lamps, gates, the dog).</summary>
+        public void MakeTouch(string name)
+        {
+            kind = InteractableKind.Touch;
+            displayName = name;
+        }
 
         /// <summary>Set up a Walk interactable from builder code.</summary>
         public void MakeWalk(string name, Vector3 offset)

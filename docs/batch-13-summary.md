@@ -73,3 +73,16 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - Shops keep hours, the chapel is barred at night, and a shift horn sounds at 6 and 14.
 - Nothing is required. New IDs and text: see FF-5's Result in TASKS.md.
 
+
+## FF-6: A world you can touch
+- The notice board follows the story (the doc's 21 notices, by stage and by the party's deeds).
+- The party can:
+  - sit on benches and steps, lean at rails, and warm up at fires, where companions banter;
+  - put out and relight street lamps;
+  - push gates;
+  - feed a stray dog, which then follows for a while;
+  - drink at the well;
+  - ring shop bells;
+  - knock on doors. Homes are barred at night, and someone answers by their schedule.
+- Shutters close in the rain. Three new books sit on the home shelves.
+- Everything shows under Alt. New IDs and text: see FF-6's Result in TASKS.md.

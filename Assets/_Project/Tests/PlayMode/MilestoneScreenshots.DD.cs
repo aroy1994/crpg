@@ -211,13 +211,26 @@ namespace Crpg.Tests.PlayMode
                         yield return new WaitForSecondsRealtime(0.5f);
                     }
 
+                    // FF-6: "touch:x z" uses the touchable thing nearest that point (sits the party, feeds the dog) and waits.
+                    if (actions.Find(a => a.StartsWith("touch:")) is string touchAt)
+                    {
+                        var xz = touchAt.Substring(6).Split(' ');
+                        var point = new Vector3(float.Parse(xz[0], System.Globalization.CultureInfo.InvariantCulture), 0f, float.Parse(xz[1], System.Globalization.CultureInfo.InvariantCulture));
+                        Object.FindAnyObjectByType<Crpg.Unity.World.TouchDirector>()?.Install();
+                        var nearest = System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OrderBy(
+                            System.Linq.Enumerable.Where(Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None), i => i.Kind == Crpg.Unity.World.InteractableKind.Touch),
+                            i => Vector3.Distance(new Vector3(i.transform.position.x, 0f, i.transform.position.z), point)));
+                        nearest?.GetComponent<Crpg.Unity.World.ITouchable>()?.Use(Crpg.Unity.Session.GameSession.PartyForScene());
+                        yield return new WaitForSecondsRealtime(6f);
+                    }
+
                     // FF-3: "talk:<slug> [option words]" opens their Ask-about (and picks an option, stopping on the answer);
                     // "errands:<favour> ..." starts those favours and shows the journal's Errands tab.
                     if (actions.Find(a => a.StartsWith("talk:")) is string talk)
                     {
                         var words = talk.Substring(5).Split(new[] { ' ' }, 2);
                         var controller = Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>();
-                        if (words[0].StartsWith("Act_") || words[0].StartsWith("Comfort_"))
+                        if (words[0].StartsWith("Act_") || words[0].StartsWith("Comfort_") || words[0].StartsWith("Read_") || words[0].StartsWith("Touch_"))
                         {
                             // FF-4: an activity spot's own node.
                             controller.StartConversation(words[0], string.Empty);

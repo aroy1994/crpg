@@ -1,0 +1,22 @@
+{
+  "id": "notice.dell.thanks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The families of the Deepdelve thank the one who came back fo",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, by the party's deeds).",
+  "board": "readable.notice-board",
+  "text": "The families of the Deepdelve thank the one who came back for the men. A cup is paid for at the Strike, every night until Darkening. — Hester Coombs, for the families",
+  "note": null,
+  "stage": null,
+  "order": 1,
+  "allFlags": [],
+  "anyFlags": [
+    "flag.m1-miner-saved",
+    "flag.m3-miners-saved"
+  ],
+  "notFlags": [],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": null,
+  "freshDays": 0
+}

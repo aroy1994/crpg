@@ -1,0 +1,21 @@
+{
+  "id": "notice.dell.e-blackwood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "To the good people of Silverdell, greeting",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, stage E).",
+  "board": "readable.notice-board",
+  "text": "To the good people of Silverdell, greeting. Your troubles are over. His Grace the Duke of Ravensmoor holds the Lady's paper, honours the Compact, and will see your mine opened, your wages paid and your roads kept. He asks nothing of you but your peace. — For His Grace, G. Vane",
+  "note": "Someone has scratched a raven's beak onto the seal.",
+  "stage": "E",
+  "order": 4,
+  "allFlags": [
+    "flag.m7-proof-blackwood"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": null,
+  "freshDays": 0
+}

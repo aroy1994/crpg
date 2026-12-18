@@ -93,13 +93,16 @@ namespace Crpg.Game.Story
         /// </summary>
         public Func<string> PlayerName { get; set; }
 
+        /// <summary>FF-6: words worked out now for a readable (a notice board's papers), or null to use its own.</summary>
+        public Func<ReadableData, string> Computed { get; set; }
+
         /// <summary>
         /// BB-1: a readable's words as they show now: the first alternate whose flag is set (else its own text), with
         /// the player's name filled in.
         /// </summary>
         public string TextOf(ReadableData readable)
         {
-            var text = readable.Alternates.FirstOrDefault(a => _flags.GetBool(a.WhenFlag))?.Text ?? readable.Text;
+            var text = Computed?.Invoke(readable) ?? readable.Alternates.FirstOrDefault(a => _flags.GetBool(a.WhenFlag))?.Text ?? readable.Text;
             if (text == null || text.IndexOf(ReadableData.PlayerToken, StringComparison.Ordinal) < 0)
             {
                 return text;

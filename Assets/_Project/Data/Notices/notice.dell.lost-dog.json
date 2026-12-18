@@ -1,0 +1,21 @@
+{
+  "id": "notice.dell.lost-dog",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "LOST",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, stage A).",
+  "board": "readable.notice-board",
+  "text": "LOST: brown terrier bitch, answers to Tinker. Old Hamm by the chapel. She was Hobb's.",
+  "note": null,
+  "stage": "A",
+  "order": 4,
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.lost-dog-found"
+  ],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": null,
+  "freshDays": 0
+}

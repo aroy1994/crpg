@@ -3112,8 +3112,46 @@ Spec "FF-5". **Result:** done. Nothing here is needed to play; every number is i
 - **Tests:** EditMode 2,306 run, 2,304 passed, 0 failed (new: ComfortTests). PlayMode 276 run, 198 passed, 1 failed, 77 skipped; the failure was GreyboxSceneTests counting the new stall and camp spots as people (now it skips every activity spot), re-run green with the scene tests (19/19) (new: ComfortSceneTests). Fixtures untouched.
 - Screenshots: FF-5-1..3.
 
-## [ ] FF-6 A world you can touch
-Spec "FF-6". **Result:**
+## [x] FF-6 A world you can touch
+Spec "FF-6". **Result:** done.
+- **Notice board:** the Lucky Strike board now shows the doc's 21 `notice.dell.*` papers (dell-valley.md 7a) by story stage and deeds. Each stage's papers go up at their stage and come down at the stage after next. The ending's notice matches the proof. The party's deeds go on top: the families' thanks, Dace's drink, the watch's thief warning, and the kind-errands thanks. It shows at most five, newest on top, with the board's four old papers below.
+  - New content type `Notices` (NoticeData).
+  - New code: `StoryStage` (A to E from the flags in dell-valley-numbers 12) and `NoticeBoard`.
+  - The board's text is worked out when read (`Library.Computed`).
+  - The thief notice fades 7 days after the last seen theft (new int flag `flag.theft-seen-day`, set by TheftRules.Steal).
+  - Kind errands counts any 5 of the 20 `flag.favour-*-done` flags (I took every favour as a kind one).
+  - The lost dog's notice comes down on new `flag.lost-dog-found`. Nothing sets it yet; FF-10's found story will.
+- **Touchable things** (new `InteractableKind.Touch`, appended last; `TouchDirector` is added to every scene by the weather director). Each has a named click box, so the Alt key (DD-6) shows them:
+  - **Seats:** benches, steps, rails and fires (use spots). Click one and the party takes the nearest free seats of that kind and sits, leaning at a rail. Kneeling stands in for sitting until FF-17's clips. They get up when they move on. At a fire with two or more seated, a fire banter plays: 3 new banters, new trigger `fire`. Silverdell has no fire use spot (the camp fire isn't one), so fire banter happens at the road and mine fires.
+  - **Street lamps:** the lantern posts' lights can be put out and lit again. A dark street at night cues `bark.silverdell-dark-street`, and the lamps relight by day. Silverdell has only 2–3 lantern posts.
+  - **Field gates:** a gate swings open when the party walks into it or clicks it, and swings back.
+  - **Stray dogs:** give one a scrap (rations or game) and it follows the leader for 2 game hours, then goes home.
+  - **Doors:** a home's door leaf swings as the party goes in. Homes are barred 21:00–06:00. Knocking then gets an answer by the household's schedules: answered, a sleepy voice, or nobody in. Lines are in settings for the 4 enterable homes.
+  - **Shutters:** they close while it rains and are hidden (open) otherwise.
+  - **Shop bell:** it rings when you click a shop with hours, someone calls from the back, and nobody comes after hours.
+  - **The well:** you can drink from it (`Touch_Well`, `well_drink()`).
+  - **Books:** 3 new readable books on the home shelves (Old Hamm's lamp roll, Gerta Stone's prayer book, Pip's copybook). They are activity spots of the new kinds `book` and `well`.
+- **Settings:** `comfort.touch` in settings.comfort.json holds every number and line.
+- **New IDs:**
+  - `notice.dell.*` ×21.
+  - `flag.theft-seen-day`, `flag.lost-dog-found`.
+  - `bark.silverdell-dark-street`.
+  - `banter.fire-wren-tobs`, `-tobs-vance`, `-wren-vance`.
+  - `book.hamm-lamp-roll`, `book.gerta-prayer-book`, `book.pip-copybook`.
+  - Spots `act.silverdell.well`, `act.silverdell.shelf-*` ×3.
+- **New text (all draft):** the 3 books, the 3 fire banters, the knock, bell, well, lamp and dog lines, and the dark-street barks. The notices are the doc's approved texts.
+- **Gaps and choices:**
+  - The shutter model is one closed pair, so "open" means not drawn.
+  - Sitting uses the kneel stand-in.
+  - The party-use and search/open/pick-up clips deferred from FF-A still wait for real clips (FF-17).
+  - Homes in Silverdell are the 4 enterable ones.
+  - The board stays by the Lucky Strike (the doc says outside the guildhall), so its old papers stay too.
+- **Tests:**
+  - EditMode full run before the last fixes: 2,318 run, 2,314 passed, 2 failed (LibraryTests, since fixed and re-run green: LibraryTests 21/21, Touch and NoticeBoard 12/12). New tests: TouchTests, NoticeBoardTests.
+  - PlayMode: 279 run, 201 passed, 1 failed, 77 skipped. The failure was BlenderTownSceneTests counting a seat click box as something standing on a bench; it now skips Touch things. Re-run green (BlenderTown and Touch scene tests, 5 of 5). New: TouchSceneTests.
+  - GreyboxSceneTests now reaches a book in a home through the home's door.
+  - Fixtures untouched.
+- **Screenshot:** FF-6-1 (the notice board after the miners were saved). The sitting and well shots didn't frame well with the shot harness and were dropped.
 
 ## [ ] FF-7 The world remembers
 Spec "FF-7". **Result:**

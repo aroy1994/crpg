@@ -1,0 +1,13 @@
+{
+  "id": "banter.fire-wren-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Vance: at a fire",
+  "description": "FF-6 draft: Wren and Vance: at a fire (when the party sits down at a fire).",
+  "yarnNode": "Banter_Fire_WrenVance",
+  "trigger": "fire",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.aurelian-vance"
+  ]
+}

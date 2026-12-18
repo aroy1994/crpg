@@ -1,0 +1,10 @@
+{
+  "id": "flag.lost-dog-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tinker found",
+  "description": "FF-6: Hobb's lost terrier is found; her notice comes down. (The found story itself comes with FF-10.)",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-10's found story (found.lost-dog)."
+}

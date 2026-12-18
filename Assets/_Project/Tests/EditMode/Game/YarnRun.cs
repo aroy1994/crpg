@@ -300,6 +300,7 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("can_cook", (Func<float>)(() => (float)(Api.CanCook())));
             library.Fn("cook", (Func<float>)(() => (float)(Api.Cook())));
             library.Fn("can_rest", (Func<bool>)(() => Api.CanRest()));
+            library.Fn("well_drink", (Func<string>)(() => Api.WellDrink()));
             library.Fn("bunk", (Func<bool>)(() => Api.Bunk()));
             library.Fn("act_open", (Func<string, bool>)((a0) => Api.ActivityOpen(a0)));
             library.Fn("act_result", (Func<string>)(() => Api.ActivityResult()));

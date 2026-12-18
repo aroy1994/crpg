@@ -130,6 +130,9 @@ namespace Crpg.Game.Theft
         /// <summary>Set when a theft is seen (barks and dialogue react).</summary>
         public const string TheftSeenFlag = "flag.theft-seen";
 
+        /// <summary>FF-6: the day of the last seen theft (the watch's notice fades a week after).</summary>
+        public const string TheftSeenDayFlag = "flag.theft-seen-day";
+
         public static TheftSettingsData Settings(ContentRegistry registry) =>
             registry.OfType<SettingsData>().Select(s => s.WorldLife?.Theft).FirstOrDefault(t => t != null) ?? new TheftSettingsData();
 
@@ -186,6 +189,11 @@ namespace Crpg.Game.Theft
                 if (party.Flags.IsDeclared(TheftSeenFlag))
                 {
                     party.Flags.Set(TheftSeenFlag, true);
+                }
+
+                if (party.Flags.IsDeclared(TheftSeenDayFlag))
+                {
+                    party.Flags.Set(TheftSeenDayFlag, (int)party.Clock.Day);
                 }
 
                 if (!party.Thefts.Confronted && scene == settings.ConfrontScene && party.Thefts.SeenIn(scene) >= settings.ConfrontAfter)

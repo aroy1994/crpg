@@ -24,6 +24,7 @@ namespace Crpg.Game.Party
             Flags = new StoryFlags(registry);
             Quests = new QuestLog(this);
             Library = new Library(registry, Flags) { PlayerName = () => MainCharacter?.Name };
+            Library.Computed = readable => Crpg.Game.World.NoticeBoard.IsBoard(registry, readable.Id) ? Crpg.Game.World.NoticeBoard.Text(this, readable, readable.Alternates.FirstOrDefault(a => Flags.GetBool(a.WhenFlag))?.Text ?? readable.Text) : null;
             Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
             Standing.Changed += change =>
             {

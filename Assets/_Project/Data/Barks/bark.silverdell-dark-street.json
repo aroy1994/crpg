@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-dark-street",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A dark street",
+  "description": "FF-6 draft: somebody minds that a street lamp has gone out at night (said on cue).",
+  "lines": [
+    "Who's let the lamp go out? Hamm'll have a fit.",
+    "Dark as the deep out here. Someone fetch a light.",
+    "Mind your feet, the lamp's out again."
+  ],
+  "requiresFlags": [
+    "flag.on-cue-only"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

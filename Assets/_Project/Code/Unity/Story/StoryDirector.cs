@@ -317,6 +317,9 @@ namespace Crpg.Unity.Story
             Play(Banter.Pick(_party, BanterData.FlagTrigger));
         }
 
+        /// <summary>FF-6: banter for a moment (the party sat down at a fire); false when nobody has anything to say.</summary>
+        public bool TryBanter(string trigger) => _party != null && Play(Banter.Pick(_party, trigger));
+
         private bool Play(BanterData banter)
         {
             if (banter == null)

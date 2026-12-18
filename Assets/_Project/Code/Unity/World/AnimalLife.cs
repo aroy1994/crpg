@@ -187,6 +187,12 @@ namespace Crpg.Unity.World
 
         public string Kind => _group?.Kind;
 
+        /// <summary>FF-6: the group's data id (dog-tavern).</summary>
+        public string GroupId => _group?.Id;
+
+        /// <summary>FF-6: a fed dog trots at the heels of this (the party's leader) while it's set.</summary>
+        public Transform Following { get; set; }
+
         /// <summary>Running (or flying) from the party right now.</summary>
         public bool Fleeing => Time.time < _fleeUntil;
 
@@ -327,6 +333,13 @@ namespace Crpg.Unity.World
                 return;
             }
 
+            if (Following != null)
+            {
+                Heel();
+                Breathe();
+                return;
+            }
+
             if (leader != null && Scare > 0f && !Fleeing && Vector3.Distance(Flat(leader.transform.position), Flat(transform.position)) < Scare)
             {
                 Startle(leader.transform.position);
@@ -391,6 +404,21 @@ namespace Crpg.Unity.World
                     _target = Ground(transform.position + (away * (_group.Kind == "deer" ? 12f : _group.Kind == "fox" ? 8f : 4f)));
                     break;
             }
+        }
+
+        /// <summary>FF-6: keeps a couple of metres off the leader's heels, trotting to catch up.</summary>
+        private void Heel()
+        {
+            var to = Flat(Following.position) - Flat(transform.position);
+            if (to.magnitude < 1.8f)
+            {
+                return;
+            }
+
+            var step = Speed * (to.magnitude > 5f ? 2.2f : 1.4f) * Time.deltaTime;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(to.normalized), 360f * Time.deltaTime);
+            transform.position = Ground(transform.position + (to.normalized * Mathf.Min(step, to.magnitude - 1.8f)));
+            _target = transform.position;
         }
 
         private void Wander()

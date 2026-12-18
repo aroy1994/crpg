@@ -71,11 +71,18 @@ namespace Crpg.Tests.PlayMode
         private static PartyMember Leader => Object.FindAnyObjectByType<PartyController>().Members.First(m => m.Slot == 0);
 
         /// <summary>The leader can walk there: a complete NavMesh path from where they stand.</summary>
-        private static void AssertWalkable(Vector3 to, string what)
+        private static void AssertWalkable(Vector3 to, string what, Vector3? from = null)
         {
             Assert.IsTrue(NavMesh.SamplePosition(to, out var target, 3f, NavMesh.AllAreas), $"{what} is off the NavMesh");
+            var start = Leader.transform.position;
+            if (from.HasValue)
+            {
+                Assert.IsTrue(NavMesh.SamplePosition(from.Value, out var near, 3f, NavMesh.AllAreas), $"the way in to {what} is off the NavMesh");
+                start = near.position;
+            }
+
             var path = new NavMeshPath();
-            Assert.IsTrue(NavMesh.CalculatePath(Leader.transform.position, target.position, NavMesh.AllAreas, path), $"no path to {what}");
+            Assert.IsTrue(NavMesh.CalculatePath(start, target.position, NavMesh.AllAreas, path), $"no path to {what}");
             Assert.AreEqual(NavMeshPathStatus.PathComplete, path.status, $"the path to {what} is cut off");
         }
 
@@ -159,6 +166,16 @@ namespace Crpg.Tests.PlayMode
             Assert.IsNotEmpty(texts, $"{scene} has lore texts");
             foreach (var text in texts)
             {
+                // FF-6: a book on a home's shelf is reached through the home's door (a step through, not a walk).
+                var home = Crpg.Unity.World.HomeInterior.At(text.transform.position);
+                var door = home == null ? null : Object.FindObjectsByType<Crpg.Unity.World.HomeDoor>(FindObjectsInactive.Exclude).FirstOrDefault(d => d.LeadsOut && d.HomeId == home.HomeId);
+                if (home != null)
+                {
+                    Assert.IsNotNull(door, $"{text.DisplayName} is in a home with a way out");
+                    AssertWalkable(text.transform.position, $"{text.DisplayName} ({text.YarnNode}) in {scene}", door.transform.position);
+                    continue;
+                }
+
                 AssertWalkable(text.transform.position, $"{text.DisplayName} ({text.YarnNode}) in {scene}");
             }
         }

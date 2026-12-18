@@ -225,6 +225,9 @@ namespace Crpg.Data
         public const string FlagTrigger = "flag";
         public const string RestTrigger = "rest";
 
+        /// <summary>FF-6: the party sat down together at a fire.</summary>
+        public const string FireTrigger = "fire";
+
         [JsonProperty(Required = Required.Always)]
         public string YarnNode { get; set; }
 
@@ -253,9 +256,9 @@ namespace Crpg.Data
                 yield return "banter needs a yarnNode";
             }
 
-            if (Trigger != AreaTrigger && Trigger != FlagTrigger && Trigger != RestTrigger)
+            if (Trigger != AreaTrigger && Trigger != FlagTrigger && Trigger != RestTrigger && Trigger != FireTrigger)
             {
-                yield return "trigger must be area, flag or rest";
+                yield return "trigger must be area, flag, rest or fire";
             }
 
             if (Trigger == AreaTrigger && Checks.IsBlank(AreaId))

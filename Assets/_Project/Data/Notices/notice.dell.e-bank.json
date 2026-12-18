@@ -1,0 +1,21 @@
+{
+  "id": "notice.dell.e-bank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "NOTICE",
+  "description": "FF-6: a notice on the Silverdell board (dell-valley.md section 7a, stage E).",
+  "board": "readable.notice-board",
+  "text": "NOTICE. House Fennimore holds the pledges of the lands of Silverdell. The mine reopens under the Compact's charter. Payments to the counting-house as before. — L. Teague, Factor",
+  "note": null,
+  "stage": "E",
+  "order": 3,
+  "allFlags": [
+    "flag.m7-proof-bank"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "countFlags": [],
+  "atLeast": 0,
+  "dayFlag": null,
+  "freshDays": 0
+}

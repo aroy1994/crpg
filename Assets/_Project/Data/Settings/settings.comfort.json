@@ -163,6 +163,78 @@
       6,
       14
     ],
-    "shiftBark": "bark.silverdell-shift-change"
+    "shiftBark": "bark.silverdell-shift-change",
+    "touch": {
+      "seatKinds": [
+        "bench",
+        "steps",
+        "rail",
+        "fire"
+      ],
+      "fireKind": "fire",
+      "wellKind": "well",
+      "wellLines": [
+        "The water is cold enough to ache in the teeth, and tastes of stone.",
+        "A long cold drink. Far down the shaft, water drips into water.",
+        "The bucket comes up brimming. It tastes faintly of iron, like everything in the Dell."
+      ],
+      "dogFood": [
+        "item.rations",
+        "item.game-rabbit",
+        "item.game-brown-hare",
+        "item.game-grey-partridge",
+        "item.game-wood-pigeon"
+      ],
+      "dogFollowMinutes": 120,
+      "dogFed": "The dog takes the scrap gently, thinks about it, and decides you're worth following for a while.",
+      "dogNoFood": "The dog looks at your empty hands, then up at you, and sits down to wait in case that changes.",
+      "darkStreetBark": "bark.silverdell-dark-street",
+      "lampOut": "You pinch out the lamp. The street goes dark around you.",
+      "lampLit": "You light the lamp again. The street comes back.",
+      "bellOpen": "The bell over the door of {who} jangles, and someone calls from the back, \"Coming! Mind the step.\"",
+      "bellShut": "The bell over the door of {who} jangles in the empty shop. Nobody comes.",
+      "homeLocked": "The door's barred for the night. You knock.",
+      "homesLock": 21,
+      "homesUnlock": 6,
+      "homes": [
+        {
+          "home": "home.coombs",
+          "household": [
+            "person.hester-coombs",
+            "person.pip-coombs"
+          ],
+          "answer": "Hester Coombs opens the door a crack, sees who it is, and doesn't open it further. \"It's late. Come by in the day.\"",
+          "asleep": "A boy's voice, close behind the door, \"Mam, there's someone,\" and a woman's, further off, \"Back to bed.\"",
+          "nobody": "Nobody answers. The Coombs house is dark."
+        },
+        {
+          "home": "home.gerta-stone",
+          "household": [
+            "person.gerta-stone"
+          ],
+          "answer": "Gerta Stone's voice, through the wood, \"I'm not opening to anyone after dark. Saints keep you.\"",
+          "asleep": "Nothing, then a cough, then nothing. Gerta Stone is asleep, or wants you to think so.",
+          "nobody": "Nobody answers. Gerta Stone isn't home."
+        },
+        {
+          "home": "home.diggings-shack",
+          "household": [
+            "person.ezra-coyle"
+          ],
+          "answer": "Ezra Coyle shouts without opening, \"Nothing to steal and nothing to sell! Go on!\"",
+          "asleep": "Snoring, loud and steady, through the planks.",
+          "nobody": "Nobody answers. The shack is empty and the latch is tied."
+        },
+        {
+          "home": "home.old-hamm",
+          "household": [
+            "person.old-hamm"
+          ],
+          "answer": "Old Hamm opens up, a lamp in his hand, and peers out. \"Not a lamp gone out, is it? No? Then good night to you.\"",
+          "asleep": "Inside, a dog growls once and is hushed by a sleepy old voice.",
+          "nobody": "Nobody answers. Old Hamm is out with his lamps."
+        }
+      ]
+    }
   }
 }
