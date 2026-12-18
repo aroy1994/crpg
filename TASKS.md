@@ -3319,4 +3319,5 @@ Run after Batch 14. (Renumbered: the spec says build 0.1.9, but Batch 14 took 0.
 - [ ] **HH-12** The generator screen and the full creation screens; portraits rendered from the model.
 - [ ] **HH-13** Appearance saved as data with migration; armour fits every body; Hesketh's mirror; Quick Start looks.
 - [ ] **HH-15** Startup freeze (owner, 2026-12-18, added to Batch 15): about half of the 0.1.9 starts froze before the first scene (Player.log stops after `<RI> Initializing input.` / `Using Windows.Gaming.Input`; window without a title, idle at about 345 MB). Find the cause, fix it, log startup checkpoints so a future freeze shows where it stopped, and check it with 20 cold starts in the 0.1.10 checks.
+- [ ] **PT-1** Owner playtest fixes (0.1.9): the list in `docs/playtest-0.1.9-notes.md` (opening fire, blast sound, the fall into the mine, no glow on usable objects, the Mark effect with sound, weaker opening rats). Check each in the built game; screenshots of the fire and the Mark effect.
 - [ ] **HH-14** Tests (every class and ancestry; 200 random characters; fps with 4 generated heroes), 12 screenshots, build 0.1.10 (spec: 0.1.9).
