@@ -124,6 +124,26 @@ namespace Crpg.Game.Exploration
                 }
             }
 
+            // HH-2: feats that sharpen sight (Orc Sight, Cat's Eyes-style feats).
+            var featIds = (build.Feats ?? new List<string>()).Concat(build.LevelUps?.SelectMany(l => l.Feats ?? new List<string>()) ?? Enumerable.Empty<string>());
+            foreach (var id in featIds)
+            {
+                if (id == null || !registry.TryGet<FeatData>(id, out var feat))
+                {
+                    continue;
+                }
+
+                if (feat.VisionUpgrade && vision == Vision.LowLight)
+                {
+                    vision = Vision.Darkvision;
+                }
+                else if (feat.Vision != null)
+                {
+                    var better = Parse(feat.Vision, vision);
+                    vision = better > vision ? better : vision;
+                }
+            }
+
             return vision;
         }
 

@@ -9,5 +9,7 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "grantsFeats": [
+    "feat.ride"
+  ]
 }

@@ -9,5 +9,39 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.stealth",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.survival",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.gnollkin",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.gnollkin",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.gnollkin",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.gnollkin",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
 }

@@ -10,5 +10,19 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.religion",
+      "rank": "trained"
+    },
+    {
+      "type": "modifier",
+      "value": 1,
+      "bonusType": "circumstance",
+      "targets": [
+        "initiative"
+      ]
+    }
+  ]
 }

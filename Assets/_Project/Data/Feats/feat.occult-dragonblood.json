@@ -10,5 +10,14 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.occultism",
+      "rank": "trained"
+    }
+  ],
+  "grantsFeats": [
+    "feat.oddity-identification"
+  ]
 }

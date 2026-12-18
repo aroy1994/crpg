@@ -10,5 +10,19 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.deception",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.legal",
+      "rank": "trained"
+    }
+  ],
+  "grantsFeats": [
+    "feat.lie-to-me"
+  ]
 }

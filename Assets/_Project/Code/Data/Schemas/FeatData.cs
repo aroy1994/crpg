@@ -31,6 +31,15 @@ namespace Crpg.Data
         /// <summary>HH-1: an action this feat adds whose rules are data (a stance, a rage-like state, a one-turn boost).</summary>
         public FeatActionData ActionRules { get; set; }
 
+        /// <summary>HH-2: feats this feat gives outright (each without a choice of its own), e.g. Hobnobber.</summary>
+        public List<string> GrantsFeats { get; set; } = new List<string>();
+
+        /// <summary>HH-2: vision the feat gives ("low-light" or "darkvision"), kept only if better than the hero's.</summary>
+        public string Vision { get; set; }
+
+        /// <summary>HH-2: a hero who already has low-light vision gets darkvision instead (Adapted Eyes-style feats).</summary>
+        public bool VisionUpgrade { get; set; }
+
         /// <summary>BB-7: a Strike this feat adds to the action bar, with what it does on a hit (Combat Grab, Brutish Shove).</summary>
         public FeatStrikeData Strike { get; set; }
 
@@ -82,6 +91,11 @@ namespace Crpg.Data
             if (Level < 1 || Level > 20)
             {
                 yield return "level must be 1 to 20";
+            }
+
+            if (Vision != null && (Vision == "normal" || !Known.Visions.Contains(Vision)))
+            {
+                yield return "vision must be low-light or darkvision";
             }
 
             if (Actions != null && !Known.ActionCosts.Contains(Actions))
@@ -143,7 +157,8 @@ namespace Crpg.Data
         public override IEnumerable<ContentReference> References()
         {
             return base.References().Concat(Prerequisites.SelectMany(p => p.References())).Concat(SpellRules.SelectMany(r => r.References()))
-                .Concat(ActionRules?.References() ?? Enumerable.Empty<ContentReference>());
+                .Concat(ActionRules?.References() ?? Enumerable.Empty<ContentReference>())
+                .Concat(GrantsFeats.Select(f => new ContentReference("grantsFeats", f, typeof(FeatData))));
         }
     }
 
@@ -313,6 +328,9 @@ namespace Crpg.Data
 
         /// <summary>A cantrip from the character's tradition list (Cantrip Expansion for a spontaneous caster).</summary>
         Cantrip,
+
+        /// <summary>HH-1 (G3): an animal companion type (the druid's and ranger's Animal Companion feats).</summary>
+        AnimalCompanion,
     }
 
     /// <summary>What a feat asks the player to pick, and which options are allowed.</summary>

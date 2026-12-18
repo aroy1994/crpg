@@ -16,5 +16,7 @@
       "rank": "trained"
     }
   ],
-  "needsEngineSupport": true
+  "grantsFeats": [
+    "feat.hobnobber"
+  ]
 }

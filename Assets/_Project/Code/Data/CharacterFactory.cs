@@ -205,6 +205,18 @@ namespace Crpg.Data
 
             // T-4: feats the story gave (the Mark's gifts, a rite's blessing).
             AddTaken(instances, build.StoryFeats ?? new List<string>(), new List<BuildFeatChoiceData>(), registry);
+            // HH-2: feats a feat grants outright (Hobnobber from Cat's Charm), followed through chains.
+            for (var i = 0; i < instances.Count; i++)
+            {
+                if (registry.TryGet<FeatData>(instances[i].Id, out var granting))
+                {
+                    foreach (var grantedId in granting.GrantsFeats.Where(g => instances.All(x => x.Id != g)))
+                    {
+                        instances.Add((grantedId, null));
+                    }
+                }
+            }
+
             var feats = instances.Select(i => i.Id).Distinct().ToList();
 
             // Granted feats can name class features that aren't feat content; only real feats carry effects. A

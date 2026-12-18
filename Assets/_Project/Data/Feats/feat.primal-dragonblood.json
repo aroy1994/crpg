@@ -10,5 +10,11 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.nature",
+      "rank": "trained"
+    }
+  ]
 }

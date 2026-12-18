@@ -10,5 +10,14 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.arcana",
+      "rank": "trained"
+    }
+  ],
+  "grantsFeats": [
+    "feat.arcane-sense"
+  ]
 }
