@@ -1,0 +1,167 @@
+{
+  "scene": "Chapel_StWendel",
+  "spots": [
+    {
+      "id": "use.chapel-stwendel.altar-1",
+      "kind": "altar",
+      "at": [
+        0.0,
+        0.08,
+        6.67
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "chapel_altar"
+    },
+    {
+      "id": "use.chapel-stwendel.pew-1",
+      "kind": "pew",
+      "at": [
+        -3.25,
+        0.08,
+        7.83
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "SM_chapel_pew_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.pew-2",
+      "kind": "pew",
+      "at": [
+        -2.35,
+        0.08,
+        7.83
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "SM_chapel_pew_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.pew-3",
+      "kind": "pew",
+      "at": [
+        1.67,
+        0.08,
+        3.85
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "SM_chapel_pew_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.pew-4",
+      "kind": "pew",
+      "at": [
+        1.67,
+        0.08,
+        4.75
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "SM_chapel_pew_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.stool-1",
+      "kind": "stool",
+      "at": [
+        3.08,
+        0.08,
+        5.28
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool (Father Tobin's)"
+    },
+    {
+      "id": "use.chapel-stwendel.stool-2",
+      "kind": "stool",
+      "at": [
+        -2.4,
+        0.08,
+        -4.87
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool (west 1)"
+    },
+    {
+      "id": "use.chapel-stwendel.bedroll-1",
+      "kind": "bedroll",
+      "at": [
+        -3.3,
+        0.08,
+        -5.59
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.bedroll-2",
+      "kind": "bedroll",
+      "at": [
+        -2.95,
+        0.08,
+        -1.7
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.stool-3",
+      "kind": "stool",
+      "at": [
+        -2.6,
+        0.08,
+        1.67
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool (west 3)"
+    },
+    {
+      "id": "use.chapel-stwendel.bedroll-3",
+      "kind": "bedroll",
+      "at": [
+        3.5,
+        0.08,
+        -3.7
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    },
+    {
+      "id": "use.chapel-stwendel.stool-4",
+      "kind": "stool",
+      "at": [
+        3.5,
+        0.08,
+        -1.6
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stool (east 2)"
+    },
+    {
+      "id": "use.chapel-stwendel.bedroll-4",
+      "kind": "bedroll",
+      "at": [
+        3.3,
+        0.08,
+        1.35
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    }
+  ],
+  "id": "usespots.chapel-stwendel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel_StWendel use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

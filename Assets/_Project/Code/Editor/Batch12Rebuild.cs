@@ -37,6 +37,9 @@ namespace Crpg.Editor
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();
             report.Add("world objects placed (see Logs/world-objects-placed.txt)");
+            // FF-A: the benches, fires, anvils and graves townsfolk use, found from the furniture just placed.
+            World.UseSpotPlacer.ScanAndPlaceAll();
+            report.Add("use spots placed (see Logs/usespots.txt)");
             // EE-2: the ground cover goes in after everything that stands on the ground.
             Dressing.GroundCoverPlacer.PlaceAll();
             report.Add("ground cover placed (see Logs/ground-cover.txt)");

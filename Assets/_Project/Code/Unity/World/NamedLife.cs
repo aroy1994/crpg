@@ -24,6 +24,9 @@ namespace Crpg.Unity.World
     {
         public const float GreetRange = 3.5f;
 
+        /// <summary>FF-A: set when a townsperson sees the Mark.</summary>
+        public const string MarkSeenFlag = "flag.mark-seen";
+
         private static readonly Dictionary<string, ScheduleData> NoSchedules = new Dictionary<string, ScheduleData>();
 
         private ScheduleData _schedule;
@@ -134,6 +137,7 @@ namespace Crpg.Unity.World
                 }
             }
 
+            TickUse();
             if (_walking && _agent != null && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance + 0.3f)
             {
                 Arrive();
@@ -254,7 +258,10 @@ namespace Crpg.Unity.World
             return leader != null && Vector3.Distance(leader.position, transform.position) < 30f;
         }
 
-        private Vector3 PointOf(string spotId)
+        /// <summary>FF-A: the place, or a free spot to use near it (a bench, the anvil).</summary>
+        private Vector3 PointOf(string spotId) => UsePoint(spotId, PlaceOf(spotId));
+
+        private Vector3 PlaceOf(string spotId)
         {
             if (spotId == ScheduleData.Post)
             {
@@ -301,6 +308,7 @@ namespace Crpg.Unity.World
             transform.position = spotId == ScheduleData.Post ? _post : at;
             transform.rotation = spotId == ScheduleData.Post ? _postTurn : Quaternion.Euler(0f, (_seed * 47) % 360, 0f);
             _goingTo = spotId;
+            SettleIntoUse(true);
         }
 
         /// <summary>The ground under the post (the capsule's centre stands a metre up).</summary>
@@ -368,6 +376,8 @@ namespace Crpg.Unity.World
             {
                 Show(false);
             }
+
+            SettleIntoUse(false);
         }
 
         private void StopWalking()
@@ -419,6 +429,7 @@ namespace Crpg.Unity.World
             if (!shown)
             {
                 SetLantern(false);
+                ReleaseUse();
             }
         }
 
@@ -489,6 +500,8 @@ namespace Crpg.Unity.World
             FindAnyObjectByType<AmbientBarks>()?.Say(transform, LastSaid);
             if (greeting == Crpg.Game.World.Greeting.Fearful)
             {
+                // FF-A: the Mark has been seen; the street talks of it from now on.
+                GameSession.PartyForScene()?.Flags.Set(MarkSeenFlag, true);
                 StepAwayFrom(leader.position);
             }
         }

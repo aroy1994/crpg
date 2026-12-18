@@ -1,0 +1,35 @@
+{
+  "scene": "Mine_Breach",
+  "spots": [
+    {
+      "id": "use.mine-breach.bedroll-1",
+      "kind": "bedroll",
+      "at": [
+        74.93,
+        0.08,
+        10.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bedroll"
+    },
+    {
+      "id": "use.mine-breach.bedroll-2",
+      "kind": "bedroll",
+      "at": [
+        75.95,
+        0.08,
+        9.7
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bedroll"
+    }
+  ],
+  "id": "usespots.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine_Breach use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

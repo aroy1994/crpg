@@ -2907,8 +2907,45 @@ Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished.
 
 **Spec:** `docs/systems/batch-13.md`. Runs after Batch 12 and EE-1. Do FF-0 to FF-18 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.7 in FF-18) or the owner's saves, options or logs.
 
-## [ ] FF-A Animations for life (do first)
+## [x] FF-A Animations for life (do first)
 Spec `docs/systems/animations.md` (owner approved 2026-12-17, 20:29). Import the Mixamo clips from `Tools\Mixamo\_incoming\` (if empty, build the use-spot system with stand-ins and wire the clips in FF-17), use spots in every scene, townsfolk and party use them, Animation Rigging for the few Mixamo lacks, tests and screenshots. Also apply the spec's "Also approved" list (Batch 12's questions) and its version-number note (Batch 13 builds the next free number).
+
+**Result:** Done 2026-12-17, after FF-2 (I missed this task when FF-0 started; it came into TASKS.md with FF-0).
+- **No Mixamo clips yet:** `Tools\Mixamo\_incoming` is empty, so I followed the spec's empty-folder path. The use-spot system is built and every clip has a stand-in from the clips we have:
+  - sitting, sleeping, scrubbing and graves use **kneel**;
+  - the altar uses **pray**;
+  - stirring, bench work and talking use **talk**;
+  - leaning uses **idle**;
+  - hammering, the pickaxe, digging and chopping use the old overhead **strike**.
+
+  **FF-17 wires the real clips** once the PM puts them in `_incoming`. Until then the weapon-swing stand-in stays for hammering, so the "Done when" (no weapon-swing stand-ins left) is not met yet.
+- **Clip list:** 87 clips in `settings.world-life.json` (`animation.clips`), each with its spec group, Mixamo search words, Animator state (empty until imported) and stand-in.
+- **Poses:** each of the 15 spot kinds has enter, idle and exit clips and a "doing" phrase.
+- **Use spots** (new type `UseSpotSetData`, files `Data/UseSpots/usespots.<scene>.json`):
+  - The rebuild finds them from the furniture in all 7 story scenes: benches, fallen logs, chairs, stools, stumps, pews, beds, bedrolls, fires and hearths, anvils, rails, wells and troughs, workbenches, graves, altars, plus the chapel steps and the washing place.
+  - Each spot stands on the NavMesh, reachable from the scene's way in, faces the right way, and keeps its id across rebuilds.
+  - Counts: Silverdell 107, the Burnt Mill 11, the Chapel 13, the Gate 7, the Upper Workings 6, the Deep Works 9, the Breach 2.
+  - The anvil belongs to Durgan.
+- **Townsfolk:**
+  - Each takes a free spot that fits what they're doing near where their day sends them: meals and the tavern a seat or the fire; free time a bench, rail, well, fire or the steps; the grieving a grave; the smith his anvil; the washerwoman the washing place; guards and idle miners lean on a rail.
+  - They walk up, turn into it over 0.6 s (no snapping), play its clip, and let it go when they leave.
+  - Two people never hold one spot.
+  - Animators cull off screen, and beyond 40 m they stand idle.
+  - NamedLife also drives the kneel, talk and strike animations for slot tasks again (the extras lost them in FF-2), and neighbours talking move their hands.
+- **Not done here (later tasks):**
+  - The party using spots and the search, open and pick-up clips belong to FF-6, as the spec says.
+  - Animation Rigging poses wait for FF-17, once we know which clips Mixamo lacks.
+- **Also approved:**
+  - Owners added for the three homes: `individual.hester-coombs`, `individual.gerta-stone` and `individual.old-hamm` now own the 8 things in their homes.
+  - `flag.mark-seen` is set when a townsperson shrinks from the Mark, and a new bark `bark.silverdell-mark-seen` follows it (draft lines).
+  - Not done: the hen recording (a download; FF-9 will ask), Meshy Wave 5 (the PM's), and the banner and spears models (Blender queue, FF-17).
+- **Tests:**
+  - UseSpotDataTests 3/3 (clips set, spots well formed, Silverdell's anvil and seats). EditMode set 64/64.
+  - UseSpotSceneTests 3/3: every spot is in the scene and reachable; over 7 hours of a day at least 30 people sit, work, lean or kneel and no two share a spot; the smith strikes at his anvil.
+  - PlayMode town set 31/31.
+- **Screenshots:** `FF-A-1` the Lucky Strike in the evening, `FF-A-2` Durgan at the anvil, `FF-A-3` the green at noon, `FF-A-4` the Grey Company fire at night. They're .jpg like the rest; the spec asked for `ff-a-*.png`.
+- **Performance (0.1.8, Medium, 1080p):** Silverdell 222 fps average, 67 at the 1% low; every other scene is ≥266 on average. 0 errors.
+- **For the owner:** "sitting" looks like kneeling until the sit clips come; the Lucky Strike's front gets crowded in the evening, since its interior isn't walkable yet (FF-14).
 
 ## [x] FF-0 A bigger Silverdell: the Dell valley
 Spec "FF-0". **Result:** Silverdell is now one walkable valley of 210 × 165 m (about 3.6 times the old 120 × 80 outdoor area), in the same scene with no loading screen. The new builder is `GreyboxBuilder.DellValley.cs`. Around the town (which stays flat as it was) it adds:

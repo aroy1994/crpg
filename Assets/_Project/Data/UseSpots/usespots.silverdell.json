@@ -1,0 +1,1295 @@
+{
+  "scene": "Silverdell",
+  "spots": [
+    {
+      "id": "use.silverdell.well-1",
+      "kind": "well",
+      "at": [
+        -27.55,
+        0.08,
+        -12.5
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Well"
+    },
+    {
+      "id": "use.silverdell.bench-1",
+      "kind": "bench",
+      "at": [
+        -36.86,
+        0.53,
+        -7.95
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-2",
+      "kind": "bench",
+      "at": [
+        -36.86,
+        0.18,
+        -7.05
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-3",
+      "kind": "bench",
+      "at": [
+        -25.45,
+        0.08,
+        -15.14
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-4",
+      "kind": "bench",
+      "at": [
+        -24.55,
+        0.08,
+        -15.14
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.well-2",
+      "kind": "well",
+      "at": [
+        -17.5,
+        0.08,
+        -6.2
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Trough"
+    },
+    {
+      "id": "use.silverdell.bench-5",
+      "kind": "bench",
+      "at": [
+        14.31,
+        0.13,
+        7.15
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-6",
+      "kind": "bench",
+      "at": [
+        14.5,
+        0.16,
+        9.4
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-7",
+      "kind": "bench",
+      "at": [
+        19.5,
+        0.16,
+        7.1
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.bench-8",
+      "kind": "bench",
+      "at": [
+        19.5,
+        0.17,
+        8.9
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Bench"
+    },
+    {
+      "id": "use.silverdell.fire-1",
+      "kind": "fire",
+      "at": [
+        28.0,
+        0.6,
+        -30.75
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Campfire"
+    },
+    {
+      "id": "use.silverdell.workbench-3",
+      "kind": "workbench",
+      "at": [
+        12.19,
+        0.08,
+        -9.26
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM work_table"
+    },
+    {
+      "id": "use.silverdell.anvil-1",
+      "kind": "anvil",
+      "at": [
+        39.06,
+        0.1,
+        -5.12
+      ],
+      "yaw": 0.0,
+      "user": "person.durgan-ironvein",
+      "from": "BM anvil_on_stump"
+    },
+    {
+      "id": "use.silverdell.bench-9",
+      "kind": "bench",
+      "at": [
+        21.75,
+        0.08,
+        21.87
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM guild_bench"
+    },
+    {
+      "id": "use.silverdell.bench-10",
+      "kind": "bench",
+      "at": [
+        22.52,
+        0.11,
+        21.86
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM guild_bench"
+    },
+    {
+      "id": "use.silverdell.bench-11",
+      "kind": "bench",
+      "at": [
+        29.35,
+        0.34,
+        21.87
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM guild_bench"
+    },
+    {
+      "id": "use.silverdell.bench-12",
+      "kind": "bench",
+      "at": [
+        30.25,
+        0.09,
+        21.87
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM guild_bench"
+    },
+    {
+      "id": "use.silverdell.rail-1",
+      "kind": "rail",
+      "at": [
+        49.0,
+        0.08,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-2",
+      "kind": "rail",
+      "at": [
+        51.0,
+        0.08,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-3",
+      "kind": "rail",
+      "at": [
+        53.0,
+        0.08,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-4",
+      "kind": "rail",
+      "at": [
+        49.0,
+        0.08,
+        23.67
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-5",
+      "kind": "rail",
+      "at": [
+        51.0,
+        0.08,
+        25.17
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-6",
+      "kind": "rail",
+      "at": [
+        53.0,
+        0.08,
+        25.17
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.bedroll-1",
+      "kind": "bedroll",
+      "at": [
+        31.41,
+        0.12,
+        -32.1
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "camp-bedroll-unrolled"
+    },
+    {
+      "id": "use.silverdell.rail-7",
+      "kind": "rail",
+      "at": [
+        -44.12,
+        0.08,
+        5.0
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "BM bridge_foot_rail"
+    },
+    {
+      "id": "use.silverdell.rail-8",
+      "kind": "rail",
+      "at": [
+        -46.76,
+        0.08,
+        5.0
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "BM bridge_foot_rail"
+    },
+    {
+      "id": "use.silverdell.stool-1",
+      "kind": "stool",
+      "at": [
+        13.3,
+        0.09,
+        8.53
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM stool"
+    },
+    {
+      "id": "use.silverdell.stool-2",
+      "kind": "stool",
+      "at": [
+        20.7,
+        0.1,
+        8.03
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM stool"
+    },
+    {
+      "id": "use.silverdell.stool-3",
+      "kind": "stool",
+      "at": [
+        16.0,
+        0.11,
+        11.83
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM stool"
+    },
+    {
+      "id": "use.silverdell.stool-4",
+      "kind": "stool",
+      "at": [
+        18.0,
+        0.11,
+        11.83
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "BM stool"
+    },
+    {
+      "id": "use.silverdell.bedroll-3",
+      "kind": "bedroll",
+      "at": [
+        21.15,
+        0.08,
+        -14.7
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "BM bedroll"
+    },
+    {
+      "id": "use.silverdell.grave-7",
+      "kind": "grave",
+      "at": [
+        -25.98,
+        0.08,
+        46.26
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-8",
+      "kind": "grave",
+      "at": [
+        -24.0,
+        0.08,
+        45.69
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-9",
+      "kind": "grave",
+      "at": [
+        -22.0,
+        0.08,
+        46.38
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-10",
+      "kind": "grave",
+      "at": [
+        -26.2,
+        0.08,
+        43.19
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-11",
+      "kind": "grave",
+      "at": [
+        -24.1,
+        0.08,
+        42.78
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-12",
+      "kind": "grave",
+      "at": [
+        -17.04,
+        0.08,
+        46.33
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-13",
+      "kind": "grave",
+      "at": [
+        -15.2,
+        0.08,
+        45.58
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Old Gravestone"
+    },
+    {
+      "id": "use.silverdell.grave-1",
+      "kind": "grave",
+      "at": [
+        -24.05,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-14",
+      "kind": "grave",
+      "at": [
+        -24.44,
+        0.05,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.grave-2",
+      "kind": "grave",
+      "at": [
+        -22.35,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-15",
+      "kind": "grave",
+      "at": [
+        -22.74,
+        0.04,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.grave-3",
+      "kind": "grave",
+      "at": [
+        -20.65,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-16",
+      "kind": "grave",
+      "at": [
+        -21.04,
+        0.04,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.grave-4",
+      "kind": "grave",
+      "at": [
+        -18.95,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-17",
+      "kind": "grave",
+      "at": [
+        -19.34,
+        0.04,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.grave-5",
+      "kind": "grave",
+      "at": [
+        -17.25,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-18",
+      "kind": "grave",
+      "at": [
+        -17.64,
+        0.04,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.grave-6",
+      "kind": "grave",
+      "at": [
+        -15.55,
+        0.0,
+        40.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Fresh Grave"
+    },
+    {
+      "id": "use.silverdell.grave-19",
+      "kind": "grave",
+      "at": [
+        -15.94,
+        0.04,
+        41.75
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Grave Marker"
+    },
+    {
+      "id": "use.silverdell.rail-9",
+      "kind": "rail",
+      "at": [
+        91.04,
+        10.54,
+        16.0
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "SM_fence_rail_panel_LOD0"
+    },
+    {
+      "id": "use.silverdell.rail-10",
+      "kind": "rail",
+      "at": [
+        93.04,
+        10.83,
+        30.0
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "SM_fence_rail_panel_LOD0"
+    },
+    {
+      "id": "use.silverdell.bench-13",
+      "kind": "bench",
+      "at": [
+        -113.19,
+        1.92,
+        54.17
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-14",
+      "kind": "bench",
+      "at": [
+        -112.29,
+        1.91,
+        53.88
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-12",
+      "kind": "stool",
+      "at": [
+        -97.04,
+        2.16,
+        -77.02
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-13",
+      "kind": "stool",
+      "at": [
+        -111.52,
+        2.13,
+        -3.03
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-15",
+      "kind": "bench",
+      "at": [
+        -93.64,
+        1.03,
+        15.12
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-16",
+      "kind": "bench",
+      "at": [
+        -92.74,
+        0.88,
+        15.12
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-14",
+      "kind": "stool",
+      "at": [
+        -105.88,
+        2.17,
+        63.19
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-15",
+      "kind": "stool",
+      "at": [
+        -88.39,
+        0.55,
+        -51.23
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-16",
+      "kind": "stool",
+      "at": [
+        -90.05,
+        0.73,
+        -62.64
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-17",
+      "kind": "stool",
+      "at": [
+        -100.28,
+        1.6,
+        46.82
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-18",
+      "kind": "stool",
+      "at": [
+        -100.93,
+        1.48,
+        35.99
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-17",
+      "kind": "bench",
+      "at": [
+        -98.97,
+        1.59,
+        42.42
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-18",
+      "kind": "bench",
+      "at": [
+        -98.07,
+        1.51,
+        42.42
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-19",
+      "kind": "stool",
+      "at": [
+        -111.62,
+        2.51,
+        -50.71
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-19",
+      "kind": "bench",
+      "at": [
+        -90.03,
+        0.34,
+        26.25
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-20",
+      "kind": "bench",
+      "at": [
+        -89.13,
+        0.28,
+        26.25
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-20",
+      "kind": "stool",
+      "at": [
+        -87.74,
+        0.16,
+        40.03
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-21",
+      "kind": "stool",
+      "at": [
+        -91.64,
+        0.59,
+        -9.17
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-22",
+      "kind": "stool",
+      "at": [
+        -105.45,
+        1.63,
+        53.35
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-23",
+      "kind": "stool",
+      "at": [
+        -108.96,
+        1.77,
+        55.2
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-24",
+      "kind": "stool",
+      "at": [
+        -85.89,
+        -0.23,
+        6.87
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-21",
+      "kind": "bench",
+      "at": [
+        -103.35,
+        2.25,
+        3.84
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-22",
+      "kind": "bench",
+      "at": [
+        -102.45,
+        1.93,
+        3.84
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-25",
+      "kind": "stool",
+      "at": [
+        -108.04,
+        1.87,
+        11.1
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-26",
+      "kind": "stool",
+      "at": [
+        -103.89,
+        2.72,
+        -22.77
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.stool-27",
+      "kind": "stool",
+      "at": [
+        -109.64,
+        2.55,
+        -13.33
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-23",
+      "kind": "bench",
+      "at": [
+        -92.9,
+        0.8,
+        -5.15
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-24",
+      "kind": "bench",
+      "at": [
+        -92.9,
+        0.81,
+        -4.25
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-25",
+      "kind": "bench",
+      "at": [
+        -97.98,
+        1.48,
+        43.28
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-26",
+      "kind": "bench",
+      "at": [
+        -109.61,
+        1.87,
+        49.84
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-27",
+      "kind": "bench",
+      "at": [
+        -109.61,
+        1.83,
+        50.74
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-28",
+      "kind": "stool",
+      "at": [
+        -104.42,
+        1.62,
+        51.07
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.bench-28",
+      "kind": "bench",
+      "at": [
+        -104.47,
+        1.79,
+        61.36
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-29",
+      "kind": "bench",
+      "at": [
+        -103.57,
+        1.78,
+        61.36
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-30",
+      "kind": "bench",
+      "at": [
+        -95.28,
+        1.27,
+        55.51
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-31",
+      "kind": "bench",
+      "at": [
+        -94.38,
+        1.14,
+        55.51
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.bench-32",
+      "kind": "bench",
+      "at": [
+        -88.81,
+        0.19,
+        25.6
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Fallen Log"
+    },
+    {
+      "id": "use.silverdell.stool-29",
+      "kind": "stool",
+      "at": [
+        -93.35,
+        0.61,
+        34.87
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Stump"
+    },
+    {
+      "id": "use.silverdell.workbench-1",
+      "kind": "workbench",
+      "at": [
+        -43.9,
+        0.08,
+        -5.2
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "work_table"
+    },
+    {
+      "id": "use.silverdell.stool-5",
+      "kind": "stool",
+      "at": [
+        -42.98,
+        0.08,
+        -4.67
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.stool-6",
+      "kind": "stool",
+      "at": [
+        -17.26,
+        0.08,
+        4.4
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.stool-7",
+      "kind": "stool",
+      "at": [
+        -12.8,
+        0.08,
+        20.72
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.stool-8",
+      "kind": "stool",
+      "at": [
+        -12.33,
+        0.08,
+        -10.5
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.stool-9",
+      "kind": "stool",
+      "at": [
+        -27.3,
+        0.08,
+        -38.19
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.well-3",
+      "kind": "well",
+      "at": [
+        9.44,
+        0.08,
+        9.9
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "trough"
+    },
+    {
+      "id": "use.silverdell.stool-10",
+      "kind": "stool",
+      "at": [
+        -9.0,
+        0.08,
+        -20.0
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.well-4",
+      "kind": "well",
+      "at": [
+        49.3,
+        0.08,
+        3.86
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "trough"
+    },
+    {
+      "id": "use.silverdell.workbench-2",
+      "kind": "workbench",
+      "at": [
+        26.7,
+        0.17,
+        -29.6
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "work_table"
+    },
+    {
+      "id": "use.silverdell.well-5",
+      "kind": "well",
+      "at": [
+        20.38,
+        0.13,
+        -24.5
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "trough"
+    },
+    {
+      "id": "use.silverdell.stool-11",
+      "kind": "stool",
+      "at": [
+        20.56,
+        0.08,
+        -36.5
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.silverdell.bedroll-2",
+      "kind": "bedroll",
+      "at": [
+        9.22,
+        0.1,
+        -31.3
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bedroll"
+    },
+    {
+      "id": "use.silverdell.stool-30",
+      "kind": "stool",
+      "at": [
+        8.35,
+        0.1,
+        -30.18
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stump"
+    },
+    {
+      "id": "use.silverdell.steps-1",
+      "kind": "steps",
+      "at": [
+        -21.0,
+        0.08,
+        17.2
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "steps by silverdell.chapel-steps"
+    },
+    {
+      "id": "use.silverdell.steps-2",
+      "kind": "steps",
+      "at": [
+        -22.04,
+        0.08,
+        15.4
+      ],
+      "yaw": 60.0,
+      "user": "anyone",
+      "from": "steps by silverdell.chapel-steps"
+    },
+    {
+      "id": "use.silverdell.washing-stone-1",
+      "kind": "washing-stone",
+      "at": [
+        -88.0,
+        0.17,
+        41.0
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "washing place silverdell.washing-place"
+    }
+  ],
+  "id": "usespots.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

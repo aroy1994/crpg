@@ -1,0 +1,119 @@
+{
+  "scene": "Mine_DeepWorks",
+  "spots": [
+    {
+      "id": "use.mine-deepworks.bedroll-1",
+      "kind": "bedroll",
+      "at": [
+        67.3,
+        0.08,
+        -8.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Hideout Bedroll 1"
+    },
+    {
+      "id": "use.mine-deepworks.bedroll-2",
+      "kind": "bedroll",
+      "at": [
+        69.3,
+        0.08,
+        -8.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Hideout Bedroll 2"
+    },
+    {
+      "id": "use.mine-deepworks.bedroll-3",
+      "kind": "bedroll",
+      "at": [
+        71.3,
+        0.08,
+        -8.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Hideout Bedroll 3"
+    },
+    {
+      "id": "use.mine-deepworks.stool-1",
+      "kind": "stool",
+      "at": [
+        67.91,
+        0.08,
+        -5.32
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Mine Clutter: stool"
+    },
+    {
+      "id": "use.mine-deepworks.stool-2",
+      "kind": "stool",
+      "at": [
+        70.13,
+        0.08,
+        -5.6
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Mine Clutter: stool"
+    },
+    {
+      "id": "use.mine-deepworks.bedroll-4",
+      "kind": "bedroll",
+      "at": [
+        66.05,
+        0.08,
+        -7.2
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    },
+    {
+      "id": "use.mine-deepworks.bedroll-5",
+      "kind": "bedroll",
+      "at": [
+        71.5,
+        0.08,
+        -7.25
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "SM_bedroll_LOD0"
+    },
+    {
+      "id": "use.mine-deepworks.bench-1",
+      "kind": "bench",
+      "at": [
+        3.5,
+        0.08,
+        4.5
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bench"
+    },
+    {
+      "id": "use.mine-deepworks.stool-3",
+      "kind": "stool",
+      "at": [
+        43.0,
+        0.08,
+        9.76
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    }
+  ],
+  "id": "usespots.mine-deepworks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine_DeepWorks use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

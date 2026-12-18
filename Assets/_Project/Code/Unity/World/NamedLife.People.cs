@@ -38,7 +38,11 @@ namespace Crpg.Unity.World
 
         private void OnEnable() => Living.Add(this);
 
-        private void OnDisable() => Living.Remove(this);
+        private void OnDisable()
+        {
+            Living.Remove(this);
+            ReleaseUse();
+        }
 
         /// <summary>A fight is on within reach of them.</summary>
         /// <summary>Tests: as though a fight were on near everyone (null: look for one).</summary>
@@ -116,8 +120,18 @@ namespace Crpg.Unity.World
         private void Talk(NamedLife other, PeopleSettingsData settings)
         {
             var lines = Meetings.Lines(_person, other._person, Clock);
-            Face(other.transform.position);
-            other.Face(transform.position);
+            if (_using == null)
+            {
+                Face(other.transform.position);
+            }
+
+            if (other._using == null)
+            {
+                other.Face(transform.position);
+            }
+
+            TalkFor(4f);
+            other.TalkFor(4f);
             var barks = FindAnyObjectByType<AmbientBarks>();
             var (first, line) = lines[0];
             var speaker = first ? this : other;

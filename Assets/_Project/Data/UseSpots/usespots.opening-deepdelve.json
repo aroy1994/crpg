@@ -1,0 +1,95 @@
+{
+  "scene": "Opening_Deepdelve",
+  "spots": [
+    {
+      "id": "use.opening-deepdelve.fire-1",
+      "kind": "fire",
+      "at": [
+        -20.9,
+        0.08,
+        2.0
+      ],
+      "yaw": 270.0,
+      "user": "anyone",
+      "from": "Camp Fire"
+    },
+    {
+      "id": "use.opening-deepdelve.fire-2",
+      "kind": "fire",
+      "at": [
+        -22.0,
+        0.08,
+        1.25
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "Camp Fire"
+    },
+    {
+      "id": "use.opening-deepdelve.stool-1",
+      "kind": "stool",
+      "at": [
+        -26.93,
+        0.08,
+        4.04
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.opening-deepdelve.stool-2",
+      "kind": "stool",
+      "at": [
+        -25.59,
+        0.08,
+        4.72
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.opening-deepdelve.workbench-1",
+      "kind": "workbench",
+      "at": [
+        -19.5,
+        0.08,
+        11.78
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "work_table"
+    },
+    {
+      "id": "use.opening-deepdelve.stool-3",
+      "kind": "stool",
+      "at": [
+        -19.9,
+        0.08,
+        11.25
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.opening-deepdelve.stool-4",
+      "kind": "stool",
+      "at": [
+        -36.72,
+        0.08,
+        7.86
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "stump"
+    }
+  ],
+  "id": "usespots.opening-deepdelve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opening_Deepdelve use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

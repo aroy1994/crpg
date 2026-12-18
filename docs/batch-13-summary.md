@@ -31,3 +31,15 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - New text (all draft): tie words, greeting lines, meeting lines, journal lines, and the four new names Kit Varley, Dunstan Pole, Wenna Hollis and Ezra Coyle.
 - Silverdell on Medium: 225 fps average, 62 at the 1% low.
 - Version: Batch 13 builds 0.1.8, as `docs/systems/animations.md` says.
+
+## FF-A: Animations for life (stand-ins until the Mixamo clips arrive)
+- 87 life clips listed with stand-ins, and 15 kinds of use spot with enter, idle and exit clips.
+- 155 use spots found from the furniture in 7 scenes, each on the NavMesh and facing the right way.
+- Townsfolk take a free spot near where their day sends them, turn into it smoothly and play its clip. No two share a spot. Durgan works his anvil.
+- New IDs:
+  - `usespots.*` ×7 and `use.<scene>.<kind>-<n>` ×155.
+  - `individual.hester-coombs`, `individual.gerta-stone`, `individual.old-hamm`.
+  - `flag.mark-seen` and `bark.silverdell-mark-seen`.
+- New text (all draft): the Mark-seen bark lines, the three individuals' descriptions, and the poses' "doing" phrases.
+- FF-17 must wire the real Mixamo clips and remove the strike stand-in for hammering.
+- Silverdell on Medium: 222 fps average, 67 at the 1% low.

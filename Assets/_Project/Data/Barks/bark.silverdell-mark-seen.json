@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-mark-seen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark, seen",
+  "description": "FF-A draft: what the street says once someone has seen the Mark (overheard in passing).",
+  "lines": [
+    "Did you see the hand on that one? Black as a burn, and it moved.",
+    "My cousin says the stranger's hand is marked. Saints keep us.",
+    "Don't stand near them at the well. You saw the hand."
+  ],
+  "requiresFlags": [
+    "flag.mark-seen"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

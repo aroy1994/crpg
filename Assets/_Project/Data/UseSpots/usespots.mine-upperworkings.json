@@ -1,0 +1,83 @@
+{
+  "scene": "Mine_UpperWorkings",
+  "spots": [
+    {
+      "id": "use.mine-upperworkings.bedroll-1",
+      "kind": "bedroll",
+      "at": [
+        44.8,
+        0.08,
+        -31.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "Bedroll"
+    },
+    {
+      "id": "use.mine-upperworkings.bedroll-2",
+      "kind": "bedroll",
+      "at": [
+        68.5,
+        0.08,
+        4.91
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "camp-bedroll-unrolled"
+    },
+    {
+      "id": "use.mine-upperworkings.stool-1",
+      "kind": "stool",
+      "at": [
+        13.4,
+        0.08,
+        -5.23
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.mine-upperworkings.stool-2",
+      "kind": "stool",
+      "at": [
+        39.4,
+        0.08,
+        25.06
+      ],
+      "yaw": 180.0,
+      "user": "anyone",
+      "from": "stool"
+    },
+    {
+      "id": "use.mine-upperworkings.bedroll-3",
+      "kind": "bedroll",
+      "at": [
+        47.91,
+        0.08,
+        25.0
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bedroll"
+    },
+    {
+      "id": "use.mine-upperworkings.bedroll-4",
+      "kind": "bedroll",
+      "at": [
+        48.95,
+        0.08,
+        25.2
+      ],
+      "yaw": 90.0,
+      "user": "anyone",
+      "from": "bedroll"
+    }
+  ],
+  "id": "usespots.mine-upperworkings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine_UpperWorkings use spots",
+  "description": "FF-A: where a body can sit, lean, lie, warm up, work or kneel, found from the furniture by the editor (Crpg > World > Find And Place Use Spots).",
+  "traits": []
+}

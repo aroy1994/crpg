@@ -239,6 +239,729 @@
           "memory": "helped"
         }
       ]
+    },
+    "animation": {
+      "fullAnimationRange": 40,
+      "spotSearchRange": 6,
+      "settleSeconds": 0.6,
+      "poses": [
+        {
+          "kind": "bench",
+          "enter": "sit.chair.down",
+          "idle": "sit.chair.idle",
+          "exit": "sit.chair.up",
+          "doing": "sitting on a bench"
+        },
+        {
+          "kind": "chair",
+          "enter": "sit.chair.down",
+          "idle": "sit.chair.idle",
+          "exit": "sit.chair.up",
+          "doing": "sitting"
+        },
+        {
+          "kind": "stool",
+          "enter": "sit.chair.down",
+          "idle": "sit.chair.idle",
+          "exit": "sit.chair.up",
+          "doing": "sitting"
+        },
+        {
+          "kind": "pew",
+          "enter": "sit.chair.down",
+          "idle": "sit.chair.idle",
+          "exit": "sit.chair.up",
+          "doing": "sitting in a pew"
+        },
+        {
+          "kind": "bed",
+          "enter": "sleep.lie-down",
+          "idle": "sleep.idle",
+          "exit": "sleep.get-up",
+          "doing": "asleep"
+        },
+        {
+          "kind": "bedroll",
+          "enter": "sleep.lie-down",
+          "idle": "sleep.idle",
+          "exit": "sleep.get-up",
+          "doing": "asleep"
+        },
+        {
+          "kind": "fire",
+          "enter": "sit.ground.down",
+          "idle": "sit.warm-hands",
+          "exit": "sit.ground.up",
+          "doing": "warming up by the fire"
+        },
+        {
+          "kind": "anvil",
+          "enter": "small.rub-hands",
+          "idle": "work.hammer",
+          "exit": "small.stretch",
+          "doing": "at the anvil"
+        },
+        {
+          "kind": "rail",
+          "enter": "small.look-around",
+          "idle": "lean.rail",
+          "exit": "small.stretch",
+          "doing": "leaning on the rail"
+        },
+        {
+          "kind": "well",
+          "enter": "small.look-around",
+          "idle": "lean.wall",
+          "exit": "small.stretch",
+          "doing": "by the well"
+        },
+        {
+          "kind": "workbench",
+          "enter": "small.rub-hands",
+          "idle": "work.bench",
+          "exit": "small.stretch",
+          "doing": "at the workbench"
+        },
+        {
+          "kind": "washing-stone",
+          "enter": "sit.ground.down",
+          "idle": "work.scrub",
+          "exit": "sit.ground.up",
+          "doing": "scrubbing the washing"
+        },
+        {
+          "kind": "grave",
+          "enter": "party.kneel-grave",
+          "idle": "social.grieve",
+          "exit": "sit.ground.up",
+          "doing": "at a grave"
+        },
+        {
+          "kind": "altar",
+          "enter": "party.kneel-grave",
+          "idle": "pray.kneel",
+          "exit": "sit.ground.up",
+          "doing": "praying"
+        },
+        {
+          "kind": "steps",
+          "enter": "sit.ground.down",
+          "idle": "sit.ground.idle",
+          "exit": "sit.ground.up",
+          "doing": "sitting on the steps"
+        }
+      ],
+      "clips": [
+        {
+          "id": "sit.chair.down",
+          "group": "sit",
+          "mixamo": "stand to sit",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.chair.up",
+          "group": "sit",
+          "mixamo": "sit to stand",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "sit.chair.idle",
+          "group": "sit",
+          "mixamo": "sitting idle",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.ground.down",
+          "group": "sit",
+          "mixamo": "sitting ground",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.ground.up",
+          "group": "sit",
+          "mixamo": "sit to stand ground",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "sit.ground.idle",
+          "group": "sit",
+          "mixamo": "sitting idle ground",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.eat",
+          "group": "sit",
+          "mixamo": "sitting eating",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.drink",
+          "group": "sit",
+          "mixamo": "sitting drinking",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.talk",
+          "group": "sit",
+          "mixamo": "sitting talking",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "sit.laugh",
+          "group": "sit",
+          "mixamo": "sitting laughing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "sit.slumped",
+          "group": "sit",
+          "mixamo": "sitting disbelief",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.doze",
+          "group": "sit",
+          "mixamo": "sleeping sitting",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.warm-hands",
+          "group": "sit",
+          "mixamo": "warming hands",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.write",
+          "group": "sit",
+          "mixamo": "writing",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sit.ledge",
+          "group": "sit",
+          "mixamo": "sitting idle ledge",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sleep.lie-down",
+          "group": "sleep",
+          "mixamo": "lying down",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sleep.idle",
+          "group": "sleep",
+          "mixamo": "sleeping",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "sleep.get-up",
+          "group": "sleep",
+          "mixamo": "getting up",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "lean.wall",
+          "group": "lean",
+          "mixamo": "leaning",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "lean.rail",
+          "group": "lean",
+          "mixamo": "leaning rail",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "lean.arms-crossed",
+          "group": "lean",
+          "mixamo": "arms crossed",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "lean.hands-hips",
+          "group": "lean",
+          "mixamo": "hands on hips",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "lean.guard",
+          "group": "lean",
+          "mixamo": "standing guard",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.hammer",
+          "group": "work",
+          "mixamo": "hammering",
+          "state": "",
+          "standIn": "strike"
+        },
+        {
+          "id": "work.pickaxe",
+          "group": "work",
+          "mixamo": "mining",
+          "state": "",
+          "standIn": "strike"
+        },
+        {
+          "id": "work.shovel",
+          "group": "work",
+          "mixamo": "digging",
+          "state": "",
+          "standIn": "strike"
+        },
+        {
+          "id": "work.sweep",
+          "group": "work",
+          "mixamo": "sweeping",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.chop",
+          "group": "work",
+          "mixamo": "chopping",
+          "state": "",
+          "standIn": "strike"
+        },
+        {
+          "id": "work.stir",
+          "group": "work",
+          "mixamo": "stirring",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "work.scrub",
+          "group": "work",
+          "mixamo": "scrubbing",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "work.haul-rope",
+          "group": "work",
+          "mixamo": "pulling",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.push-cart",
+          "group": "work",
+          "mixamo": "pushing",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.plant",
+          "group": "work",
+          "mixamo": "gardening",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "work.fish-cast",
+          "group": "work",
+          "mixamo": "fishing cast",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.fish-idle",
+          "group": "work",
+          "mixamo": "fishing idle",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "work.bench",
+          "group": "work",
+          "mixamo": "kneading",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "work.write-standing",
+          "group": "work",
+          "mixamo": "writing standing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "carry.idle",
+          "group": "carry",
+          "mixamo": "box idle",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "carry.walk",
+          "group": "carry",
+          "mixamo": "walking carrying",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "carry.pick-ground",
+          "group": "carry",
+          "mixamo": "picking up",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "carry.pick-table",
+          "group": "carry",
+          "mixamo": "lifting",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "carry.put-down",
+          "group": "carry",
+          "mixamo": "put down",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "carry.shoulder",
+          "group": "carry",
+          "mixamo": "carry on shoulder",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "social.talk-1",
+          "group": "social",
+          "mixamo": "talking",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.talk-2",
+          "group": "social",
+          "mixamo": "talking 2",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.talk-3",
+          "group": "social",
+          "mixamo": "talking 3",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.talk-4",
+          "group": "social",
+          "mixamo": "talking 4",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.laugh",
+          "group": "social",
+          "mixamo": "laughing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.argue",
+          "group": "social",
+          "mixamo": "arguing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.wave",
+          "group": "social",
+          "mixamo": "waving",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.point",
+          "group": "social",
+          "mixamo": "pointing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.clap",
+          "group": "social",
+          "mixamo": "clapping",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.cheer",
+          "group": "social",
+          "mixamo": "cheering",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.toast",
+          "group": "social",
+          "mixamo": "toast",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.grieve",
+          "group": "social",
+          "mixamo": "crying",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "social.bow",
+          "group": "social",
+          "mixamo": "bowing",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "social.shrug",
+          "group": "social",
+          "mixamo": "shrugging",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.nod",
+          "group": "social",
+          "mixamo": "nodding yes",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.shake-head",
+          "group": "social",
+          "mixamo": "shaking head no",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.whisper",
+          "group": "social",
+          "mixamo": "whispering",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.dance-jig",
+          "group": "social",
+          "mixamo": "jig",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.dance-folk",
+          "group": "social",
+          "mixamo": "folk dance",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "social.fiddle",
+          "group": "social",
+          "mixamo": "playing violin",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "small.look-around",
+          "group": "small",
+          "mixamo": "looking around",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.stretch",
+          "group": "small",
+          "mixamo": "stretching",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.yawn",
+          "group": "small",
+          "mixamo": "yawn",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.shiver",
+          "group": "small",
+          "mixamo": "cold",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.cough",
+          "group": "small",
+          "mixamo": "coughing",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.scratch-head",
+          "group": "small",
+          "mixamo": "scratching head",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.check-pouch",
+          "group": "small",
+          "mixamo": "check pouch",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.rub-hands",
+          "group": "small",
+          "mixamo": "rub hands",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.tired",
+          "group": "small",
+          "mixamo": "tired idle",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "small.tap",
+          "group": "small",
+          "mixamo": "impatient",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.search-body",
+          "group": "party",
+          "mixamo": "searching",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "party.open-chest",
+          "group": "party",
+          "mixamo": "opening chest",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "party.open-door",
+          "group": "party",
+          "mixamo": "opening door",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.read",
+          "group": "party",
+          "mixamo": "reading",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "party.light-lamp",
+          "group": "party",
+          "mixamo": "lighting",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.lever",
+          "group": "party",
+          "mixamo": "lever",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.climb",
+          "group": "party",
+          "mixamo": "climbing ladder",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.drink-potion",
+          "group": "party",
+          "mixamo": "drinking",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "party.kneel-grave",
+          "group": "party",
+          "mixamo": "kneeling",
+          "state": "",
+          "standIn": "kneel"
+        },
+        {
+          "id": "party.dice",
+          "group": "party",
+          "mixamo": "throwing",
+          "state": "",
+          "standIn": "talk"
+        },
+        {
+          "id": "pray.kneel",
+          "group": "party",
+          "mixamo": "praying",
+          "state": "",
+          "standIn": "pray"
+        },
+        {
+          "id": "child.skip",
+          "group": "children",
+          "mixamo": "skipping",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "child.tag",
+          "group": "children",
+          "mixamo": "children playing",
+          "state": "",
+          "standIn": "idle"
+        },
+        {
+          "id": "child.cross-legged",
+          "group": "children",
+          "mixamo": "sitting cross legged",
+          "state": "",
+          "standIn": "kneel"
+        }
+      ]
     }
   }
 }

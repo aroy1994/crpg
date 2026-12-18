@@ -58,8 +58,16 @@ namespace Crpg.Data
         /// <summary>FF-2: the week, the townsfolk's needs, meetings, reactions and memory.</summary>
         public PeopleSettingsData People { get; set; } = new PeopleSettingsData();
 
+        /// <summary>FF-A: the clips at each kind of use spot, and the life clip list (stand-ins until Mixamo's arrive).</summary>
+        public AnimationLifeData Animation { get; set; } = new AnimationLifeData();
+
         public IEnumerable<string> Check()
         {
+            foreach (var problem in Animation?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
             foreach (var problem in People?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;

@@ -1,0 +1,10 @@
+{
+  "id": "flag.mark-seen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Someone has seen the Mark",
+  "description": "FF-A (owner-approved): set the first time a townsperson sees the party's Mark uncovered; the Mark barks follow it.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NamedLife greeting (a townsperson shrinks from the Mark)."
+}
