@@ -197,7 +197,7 @@ namespace Crpg.Game.World
             return lockData == null || lockData.IsOpen(Activities.Hour(party)) ? null : Closed(lockData);
         }
 
-        private static string Closed(HoursData hours) =>
+        public static string Closed(HoursData hours) =>
             (hours.ClosedLine ?? "Shut. It opens at {open}:00.").Replace("{open}", hours.Open.ToString("00"));
 
         /// <summary>Whether <paramref name="hour"/> is one of the mine's shift changes.</summary>

@@ -33,6 +33,9 @@ namespace Crpg.Editor
             report.Add("== Scenes ==");
             GreyboxBuilder.BuildAll();
             report.Add("all story scenes rebuilt");
+            // FF-14: the shops' and halls' rooms (they bake the NavMesh again with their floors).
+            GreyboxBuilder.PlaceInteriors();
+            report.Add("interiors placed (see Logs/interiors-placed.txt)");
             // DD-4: the scenes are rebuilt from scratch, so their world objects go back in from the data.
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();

@@ -1,0 +1,1577 @@
+{
+  "id": "interiors.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell interiors",
+  "description": "FF-14: every shop and key building the party can walk into (draft dressing, DD-7 rules: each room's reason in docs/world-objects.md).",
+  "scene": "Silverdell",
+  "rooms": [
+    {
+      "walls": "brick",
+      "floor": "stone",
+      "heat": "forge",
+      "things": [
+        [
+          "clutter",
+          "anvil_on_stump",
+          -1.2,
+          0.6,
+          20
+        ],
+        [
+          "clutter",
+          "quench_trough",
+          1.6,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "bellows",
+          1,
+          1.7,
+          180
+        ],
+        [
+          "clutter",
+          "grindstone",
+          2.4,
+          -0.6,
+          70
+        ],
+        [
+          "clutter",
+          "work_bench_vise",
+          -2.4,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "tongs_smith",
+          -2.3,
+          1.3,
+          20,
+          0.78
+        ],
+        [
+          "clutter",
+          "hammer_smith",
+          -2,
+          1.5,
+          70,
+          0.78
+        ],
+        [
+          "clutter",
+          "bar_stock",
+          2.4,
+          0.6,
+          90
+        ],
+        [
+          "clutter",
+          "ingot_stack",
+          -2.6,
+          -0.4,
+          10
+        ],
+        [
+          "clutter",
+          "coal_heap",
+          0.9,
+          0.9,
+          0
+        ],
+        [
+          "clutter",
+          "horseshoes_pair",
+          -1,
+          0.7,
+          30,
+          0.6
+        ],
+        [
+          "b2-dressing",
+          "tools_rack",
+          -2.7,
+          -1.4,
+          90
+        ]
+      ],
+      "id": "room.smithy",
+      "name": "Ironvein Smithy",
+      "door": [
+        42,
+        -3
+      ],
+      "at": [
+        202,
+        14
+      ],
+      "keeper": "person.durgan-ironvein",
+      "open": 7,
+      "close": 18,
+      "closedLine": "The forge is banked for the night. Durgan opens at {open}:00.",
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "brazier",
+      "things": [
+        [
+          "clutter",
+          "shelf_unit",
+          -2.6,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          2.6,
+          1.6,
+          0
+        ],
+        [
+          "b2-dressing",
+          "market_goods",
+          -1.6,
+          0.3,
+          90
+        ],
+        [
+          "clutter",
+          "work_table",
+          1.4,
+          0.2,
+          0
+        ],
+        [
+          "clutter",
+          "balance_scale",
+          1.3,
+          0.2,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "coin_box",
+          1.7,
+          0.1,
+          15,
+          0.78
+        ],
+        [
+          "clutter",
+          "rope_coil",
+          2.5,
+          -1.3,
+          0
+        ],
+        [
+          "clutter",
+          "backpack",
+          2.2,
+          -1.6,
+          40
+        ],
+        [
+          "clutter",
+          "satchel",
+          -2.5,
+          -1.4,
+          10
+        ],
+        [
+          "clutter",
+          "lantern_iron",
+          -2.4,
+          1.5,
+          0,
+          1.2
+        ],
+        [
+          "clutter",
+          "crate_large",
+          -2.4,
+          -0.4,
+          5
+        ],
+        [
+          "clutter",
+          "basket_open",
+          0.4,
+          -1.5,
+          0
+        ]
+      ],
+      "id": "room.hesketh",
+      "name": "Hesketh's Wares",
+      "door": [
+        -11,
+        -7
+      ],
+      "at": [
+        202,
+        30
+      ],
+      "keeper": "person.nell-hesketh",
+      "open": 8,
+      "close": 18,
+      "closedLine": "Hesketh's shutters are up. Open at {open}:00.",
+      "spot": true
+    },
+    {
+      "walls": "wattle",
+      "floor": "earth",
+      "heat": "brazier",
+      "things": [
+        [
+          "clutter",
+          "crate_large",
+          -2.4,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "crate_large",
+          -1.4,
+          1.5,
+          12
+        ],
+        [
+          "clutter",
+          "crate_open",
+          2.3,
+          1.3,
+          0
+        ],
+        [
+          "clutter",
+          "sledge",
+          2.6,
+          -0.4,
+          80
+        ],
+        [
+          "clutter",
+          "pickaxe",
+          2.5,
+          -1,
+          100
+        ],
+        [
+          "clutter",
+          "shovel",
+          2.2,
+          -1.4,
+          70
+        ],
+        [
+          "clutter",
+          "spikes_bundle",
+          -2.3,
+          -0.6,
+          20
+        ],
+        [
+          "clutter",
+          "rope_coil",
+          -2.5,
+          -1.3,
+          0
+        ],
+        [
+          "clutter",
+          "jar_powder",
+          -1.4,
+          1.5,
+          0,
+          1
+        ],
+        [
+          "clutter",
+          "coin_box",
+          1,
+          -0.4,
+          0
+        ],
+        [
+          "clutter",
+          "hay_bale",
+          -0.9,
+          -1.4,
+          90
+        ]
+      ],
+      "id": "room.pratt",
+      "name": "Pratt's Supply (back room)",
+      "door": [
+        8.2,
+        -7
+      ],
+      "at": [
+        218,
+        14
+      ],
+      "keeper": "person.j-pratt",
+      "open": 8,
+      "close": 18,
+      "closedLine": "Pratt's back room is padlocked. He opens up at {open}:00."
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "brazier",
+      "things": [
+        [
+          "clutter",
+          "drying_rack",
+          2.4,
+          1.3,
+          0
+        ],
+        [
+          "clutter",
+          "herbs_hanging",
+          -2.5,
+          1.6,
+          0,
+          1.6
+        ],
+        [
+          "clutter",
+          "herbs_hanging",
+          1,
+          1.7,
+          0,
+          1.6
+        ],
+        [
+          "clutter",
+          "work_table",
+          -1.3,
+          0.3,
+          90
+        ],
+        [
+          "clutter",
+          "mortar_pestle",
+          -1.4,
+          0.4,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "jar_herbs_glass",
+          -1.1,
+          0,
+          20,
+          0.78
+        ],
+        [
+          "clutter",
+          "roots_on_cloth",
+          -1.5,
+          0.8,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "cauldron_small",
+          0.9,
+          0.8,
+          0
+        ],
+        [
+          "clutter",
+          "jar_clay_lidded",
+          2.6,
+          -1.2,
+          0
+        ],
+        [
+          "clutter",
+          "jar_clay_tall",
+          2.3,
+          -1.5,
+          30
+        ],
+        [
+          "clutter",
+          "stool",
+          -0.6,
+          -0.4,
+          40
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          -2.6,
+          -1,
+          90
+        ]
+      ],
+      "id": "room.pike",
+      "name": "Pike's Remedies (back room)",
+      "door": [
+        8.2,
+        -10.2
+      ],
+      "at": [
+        218,
+        30
+      ],
+      "keeper": "person.agna-pike",
+      "open": 8,
+      "close": 19,
+      "closedLine": "A sign on the door: Gone to a birth. Back by {open}:00, if the baby allows.",
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "brazier",
+      "things": [
+        [
+          "clutter",
+          "writing_desk",
+          -2,
+          0.9,
+          0
+        ],
+        [
+          "clutter",
+          "inkpot_quill",
+          -2,
+          0.9,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "balance_scale",
+          1.2,
+          0.4,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "work_table",
+          1.2,
+          0.4,
+          0
+        ],
+        [
+          "clutter",
+          "crucible_tongs",
+          1.5,
+          0.6,
+          30,
+          0.78
+        ],
+        [
+          "clutter",
+          "ingot_stack",
+          2.6,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "strongbox_iron",
+          2.5,
+          -1.3,
+          90
+        ],
+        [
+          "clutter",
+          "alembic",
+          -2.5,
+          -0.6,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "work_table",
+          -2.3,
+          -0.6,
+          90
+        ],
+        [
+          "clutter",
+          "book_stack",
+          -1.7,
+          1.1,
+          10,
+          0.78
+        ],
+        [
+          "clutter",
+          "slate_tablet",
+          0.9,
+          0.2,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "scrolls_bundle",
+          -2.6,
+          1.5,
+          0
+        ]
+      ],
+      "id": "room.assay",
+      "name": "The Assay House",
+      "door": [
+        32,
+        5
+      ],
+      "at": [
+        234,
+        14
+      ],
+      "keeper": "person.ludo-brack",
+      "open": 8,
+      "close": 17,
+      "closedLine": "The assay house is locked. Master Brack opens at {open}:00, by the bell.",
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "table",
+          -1.2,
+          0.2,
+          90
+        ],
+        [
+          "clutter",
+          "loaf_round",
+          -1.4,
+          0.4,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "loaf_round",
+          -1,
+          0,
+          30,
+          0.78
+        ],
+        [
+          "clutter",
+          "loaf_round",
+          -1.1,
+          0.6,
+          60,
+          0.78
+        ],
+        [
+          "clutter",
+          "sack_tied",
+          2.4,
+          1.3,
+          0
+        ],
+        [
+          "b2-dressing",
+          "sacks",
+          2.3,
+          -0.6,
+          90
+        ],
+        [
+          "b2-dressing",
+          "firewood_stack",
+          -2.5,
+          1.5,
+          0
+        ],
+        [
+          "clutter",
+          "pan_iron",
+          1,
+          1.5,
+          0
+        ],
+        [
+          "clutter",
+          "bowl_wood",
+          -0.8,
+          0.2,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "basket_open",
+          -2.4,
+          -1.4,
+          0
+        ],
+        [
+          "clutter",
+          "jug_clay",
+          2.6,
+          -1.6,
+          0
+        ]
+      ],
+      "id": "room.bakery",
+      "name": "The Mill Bakehouse",
+      "door": [
+        -52,
+        -4
+      ],
+      "at": [
+        234,
+        30
+      ],
+      "keeper": "person.nicolas-coldwell",
+      "open": 5,
+      "close": 14,
+      "closedLine": "The bakehouse is cold. Nicolas fires the oven at {open}:00."
+    },
+    {
+      "walls": "brick",
+      "floor": "stone",
+      "heat": "hearth",
+      "things": [
+        [
+          "guild-interior",
+          "guild_trestle_table",
+          -0.6,
+          0,
+          90
+        ],
+        [
+          "guild-interior",
+          "guild_bench",
+          -1.6,
+          0,
+          90
+        ],
+        [
+          "guild-interior",
+          "guild_bench",
+          0.4,
+          0,
+          90
+        ],
+        [
+          "guild-interior",
+          "guild_master_chair",
+          -0.6,
+          1.4,
+          180
+        ],
+        [
+          "b2-dressing",
+          "banner_pole",
+          2.6,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "tankard_wood",
+          -0.5,
+          -0.3,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "tankard_wood",
+          -0.8,
+          0.4,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "slate_tablet",
+          -0.4,
+          0.6,
+          20,
+          0.78
+        ],
+        [
+          "clutter",
+          "book_stack",
+          2.5,
+          -1.4,
+          0
+        ],
+        [
+          "clutter",
+          "chest_wood",
+          -2.5,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "lantern_iron",
+          -0.6,
+          -0.8,
+          0,
+          0.78
+        ]
+      ],
+      "id": "room.compact-hall",
+      "name": "The Compact Hall",
+      "door": [
+        26,
+        20.5
+      ],
+      "at": [
+        250,
+        14
+      ],
+      "keeper": "person.brunna-ironvein",
+      "open": 6,
+      "close": 22,
+      "closedLine": "The Compact hall is barred. The clerk opens it at {open}:00.",
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "table",
+          -1.3,
+          0.2,
+          90
+        ],
+        [
+          "clutter",
+          "stool",
+          -1.3,
+          -0.6,
+          10
+        ],
+        [
+          "clutter",
+          "stool",
+          -0.5,
+          0.3,
+          80
+        ],
+        [
+          "clutter",
+          "tankard_wood",
+          -1.2,
+          0.3,
+          0,
+          0.78
+        ],
+        [
+          "b2-dressing",
+          "tools_rack",
+          -2.7,
+          1.2,
+          90
+        ],
+        [
+          "clutter",
+          "chest_wood",
+          2.4,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          0.1,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.4,
+          -1.1,
+          95
+        ],
+        [
+          "clutter",
+          "chain_length",
+          -2.6,
+          -1.3,
+          0
+        ],
+        [
+          "clutter",
+          "padlock_key",
+          -1.6,
+          0,
+          30,
+          0.78
+        ],
+        [
+          "b2-props",
+          "notice_sheet",
+          1,
+          1.9,
+          0,
+          1.4
+        ],
+        [
+          "clutter",
+          "torch_unlit",
+          2.7,
+          -1.7,
+          0
+        ]
+      ],
+      "id": "room.guardhouse",
+      "name": "The Guardhouse",
+      "door": [
+        -14,
+        5
+      ],
+      "at": [
+        250,
+        30
+      ],
+      "keeper": "person.ada-moss",
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "none",
+      "things": [
+        [
+          "clutter",
+          "writing_desk",
+          -2,
+          1,
+          0
+        ],
+        [
+          "clutter",
+          "book_clasped",
+          -2.1,
+          1,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "inkpot_quill",
+          -1.8,
+          1,
+          0,
+          0.78
+        ],
+        [
+          "chapel-interior",
+          "chapel_candle_stand",
+          0,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "chest_wood",
+          2.4,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "scroll_case",
+          2.4,
+          1.4,
+          0,
+          0.6
+        ],
+        [
+          "clutter",
+          "candelabra_iron",
+          2.6,
+          -1.4,
+          0
+        ],
+        [
+          "clutter",
+          "goblet_pewter",
+          -1.6,
+          0.8,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          -2.6,
+          -1,
+          90
+        ],
+        [
+          "clutter",
+          "candlestick_brass",
+          1.2,
+          1.6,
+          0
+        ]
+      ],
+      "id": "room.vestry",
+      "name": "The Chapel Vestry",
+      "door": [
+        -18,
+        26
+      ],
+      "at": [
+        170,
+        46
+      ],
+      "keeper": "person.father-tobin",
+      "open": 6,
+      "close": 22,
+      "closedLine": "The vestry door is locked. Father Tobin opens it at {open}:00."
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "none",
+      "things": [
+        [
+          "clutter",
+          "shelf_unit",
+          -2.6,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          2.6,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "crate_large",
+          -2.4,
+          -0.6,
+          0
+        ],
+        [
+          "clutter",
+          "sack_tied",
+          2.4,
+          -0.2,
+          0
+        ],
+        [
+          "clutter",
+          "barrel",
+          2.5,
+          -1.4,
+          0
+        ],
+        [
+          "clutter",
+          "candle_dish_clay",
+          -2.5,
+          1.5,
+          0,
+          1
+        ],
+        [
+          "clutter",
+          "oil_lamp_clay",
+          2.4,
+          1.5,
+          0,
+          1
+        ],
+        [
+          "clutter",
+          "jar_clay_tall",
+          -1.4,
+          1.5,
+          0
+        ],
+        [
+          "clutter",
+          "basket_lidded",
+          -1.2,
+          -1.5,
+          20
+        ],
+        [
+          "clutter",
+          "bedroll",
+          1,
+          1.4,
+          90
+        ]
+      ],
+      "id": "room.chapel-stores",
+      "name": "St. Wendel's Stores (store room)",
+      "door": [
+        -32,
+        16.5
+      ],
+      "at": [
+        186,
+        46
+      ],
+      "keeper": "person.lay-sister",
+      "open": 7,
+      "close": 20,
+      "closedLine": "The stores are locked. Brother Kell opens them at {open}:00."
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "table",
+          0,
+          0,
+          0
+        ],
+        [
+          "b2-dressing",
+          "bench",
+          0,
+          -0.8,
+          0
+        ],
+        [
+          "b2-dressing",
+          "banner_pole",
+          -2.6,
+          1.6,
+          0
+        ],
+        [
+          "b2-dressing",
+          "banner_pole",
+          2.6,
+          1.6,
+          0
+        ],
+        [
+          "clutter",
+          "candelabra_iron",
+          0,
+          0,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "chest_wood",
+          2.5,
+          -1.2,
+          90
+        ],
+        [
+          "b2-props",
+          "letter_seal_thorne",
+          0.4,
+          0.2,
+          20,
+          0.78
+        ],
+        [
+          "clutter",
+          "plate_pewter",
+          -0.4,
+          0.1,
+          0,
+          0.78
+        ]
+      ],
+      "id": "room.manor-hall",
+      "name": "Thorne Manor: the hall",
+      "door": [
+        -46,
+        18.5
+      ],
+      "at": [
+        202,
+        46
+      ],
+      "keeper": "person.prudence-eastley",
+      "open": 7,
+      "close": 21,
+      "closedLine": "The manor door is shut. Mistress Eastley answers it from {open}:00."
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "hearth",
+      "things": [
+        [
+          "clutter",
+          "writing_desk",
+          -2,
+          0.9,
+          0
+        ],
+        [
+          "clutter",
+          "inkpot_quill",
+          -2,
+          0.9,
+          0,
+          0.78
+        ],
+        [
+          "b2-props",
+          "letter_seal_thorne",
+          -1.7,
+          1,
+          30,
+          0.78
+        ],
+        [
+          "clutter",
+          "book_stack",
+          2.5,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          2.6,
+          -0.4,
+          270
+        ],
+        [
+          "clutter",
+          "candlestick_brass",
+          -2.4,
+          1,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "scroll_case",
+          2.3,
+          -1.5,
+          0
+        ],
+        [
+          "clutter",
+          "stool",
+          -2,
+          0.3,
+          0
+        ]
+      ],
+      "id": "room.manor-study",
+      "name": "Thorne Manor: the study",
+      "parent": "room.manor-hall",
+      "door": [
+        2.6,
+        -0.6
+      ],
+      "at": [
+        218,
+        46
+      ]
+    },
+    {
+      "walls": "plain",
+      "floor": "stone",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "table",
+          -1.2,
+          0,
+          90
+        ],
+        [
+          "clutter",
+          "tripod_pot",
+          0,
+          1.2,
+          0
+        ],
+        [
+          "clutter",
+          "kettle_copper",
+          0.6,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "loaf_round",
+          -1.3,
+          0.2,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "cabbage",
+          -1,
+          -0.2,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "carrots_bunch",
+          -1.4,
+          -0.3,
+          30,
+          0.78
+        ],
+        [
+          "clutter",
+          "sausages_string",
+          2.6,
+          1.6,
+          0,
+          1.5
+        ],
+        [
+          "clutter",
+          "bucket",
+          2.4,
+          -1.4,
+          0
+        ],
+        [
+          "clutter",
+          "pot_iron",
+          2.4,
+          0.4,
+          0
+        ],
+        [
+          "clutter",
+          "shelf_unit",
+          -2.6,
+          1.6,
+          0
+        ]
+      ],
+      "id": "room.manor-kitchen",
+      "name": "Thorne Manor: the kitchen",
+      "parent": "room.manor-hall",
+      "door": [
+        -2.6,
+        -0.6
+      ],
+      "at": [
+        234,
+        46
+      ],
+      "spot": true
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "hearth",
+      "things": [],
+      "id": "room.manor-private",
+      "name": "Thorne Manor: private rooms",
+      "parent": "room.manor-hall",
+      "door": [
+        -2.6,
+        1
+      ],
+      "locked": "Locked. Lady Thorne's own rooms are not for guests."
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "brazier",
+      "things": [
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          1.2,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          0,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          -1.2,
+          90
+        ],
+        [
+          "clutter",
+          "chest_wood",
+          -2.4,
+          1.4,
+          0
+        ],
+        [
+          "clutter",
+          "stool",
+          -1.6,
+          0.3,
+          30
+        ],
+        [
+          "clutter",
+          "basin_stone",
+          -2.5,
+          -0.4,
+          0
+        ],
+        [
+          "clutter",
+          "jug_clay",
+          -2.5,
+          -0.1,
+          0,
+          0.6
+        ],
+        [
+          "clutter",
+          "candle_dish_clay",
+          -1.6,
+          0.3,
+          0,
+          0.5
+        ],
+        [
+          "clutter",
+          "satchel",
+          1.4,
+          -1.5,
+          30
+        ],
+        [
+          "clutter",
+          "backpack",
+          -2.3,
+          -1.5,
+          60
+        ]
+      ],
+      "id": "room.lucky-upstairs",
+      "name": "The Lucky Strike, upstairs",
+      "door": [
+        21,
+        10
+      ],
+      "at": [
+        250,
+        46
+      ],
+      "keeper": "person.barnaby-crook",
+      "area": "area.lucky-strike"
+    },
+    {
+      "walls": "wattle",
+      "floor": "earth",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "laundry_line",
+          0,
+          1,
+          0
+        ],
+        [
+          "clutter",
+          "basket_open",
+          -2.4,
+          -1.3,
+          0
+        ],
+        [
+          "clutter",
+          "bucket",
+          -2,
+          -1.6,
+          0
+        ],
+        [
+          "b2-dressing",
+          "table",
+          -1.6,
+          0.4,
+          90
+        ],
+        [
+          "clutter",
+          "stool",
+          -1.6,
+          -0.3,
+          20
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.4,
+          0.8,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.4,
+          -0.4,
+          90
+        ],
+        [
+          "clutter",
+          "jug_clay",
+          -1.5,
+          0.5,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "bowl_wood",
+          -1.8,
+          0.2,
+          0,
+          0.78
+        ]
+      ],
+      "id": "room.larch-home",
+      "name": "The Larch Home",
+      "door": [
+        -9,
+        23
+      ],
+      "at": [
+        266,
+        14
+      ],
+      "keeper": "person.hettie-larch"
+    },
+    {
+      "walls": "plain",
+      "floor": "wood",
+      "heat": "hearth",
+      "things": [
+        [
+          "b2-dressing",
+          "table",
+          -1.2,
+          0.2,
+          90
+        ],
+        [
+          "b2-dressing",
+          "bench",
+          -1.2,
+          -0.6,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          1.2,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.3,
+          0,
+          90
+        ],
+        [
+          "clutter",
+          "bedroll",
+          2.4,
+          -1.2,
+          90
+        ],
+        [
+          "clutter",
+          "hoe",
+          -2.6,
+          -1.4,
+          60
+        ],
+        [
+          "clutter",
+          "pitchfork",
+          -2.4,
+          -1.6,
+          80
+        ],
+        [
+          "clutter",
+          "cheese_wheel",
+          -1.2,
+          0.4,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "jug_stoneware",
+          -1,
+          0,
+          0,
+          0.78
+        ],
+        [
+          "clutter",
+          "sack_seeds",
+          -2.5,
+          1.4,
+          0
+        ]
+      ],
+      "id": "room.thatcher-home",
+      "name": "Thatcher Farmhouse",
+      "door": [
+        -31,
+        32
+      ],
+      "at": [
+        266,
+        30
+      ],
+      "keeper": "person.will-thatcher"
+    }
+  ]
+}

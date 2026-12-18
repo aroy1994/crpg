@@ -169,3 +169,23 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - New IDs: Yarn function `pc_is`; 53 `topic.*` identity topics; 9 flags `flag.ff13-*` (coombs-lamp, assay-read, powder-mixed, drain-known, raven-badge, herb-names, raven-ring, grey-horse, dowsing).
 - New text (draft): the identity topic lines in `Data/Topics`, and 6 options in `M2.yarn` (line IDs `ff13_*`).
 - Not done: the world-building chat's identity doc hasn't arrived, so all of this is drafted per rule 4. Heritages are supported but have no options yet. Favour options are left for that doc.
+
+## FF-14: Every shop and key building enterable
+- The party can now walk into 16 rooms:
+  - shops: the smithy, Hesketh's Wares, the back rooms of Pratt's and Pike's stalls, the assay house, the mill bakehouse
+  - halls: the Compact hall, the guardhouse, the chapel vestry and stores
+  - the manor: hall, study and kitchen. The study and kitchen open from the hall. Lady Thorne's private rooms are a locked door.
+  - the Lucky Strike's rooms upstairs, and the Larch and Thatcher homes
+- Rooms are data (`Data/Interiors/interiors.silverdell.json`, new content type "Interiors"), with:
+  - door, keeper, hours and closed line
+  - walls, floor and heat
+  - furnishings by DD-7 rules (the reasons are in `docs/world-objects.md`)
+- `GreyboxBuilder.PlaceInteriors` (menu Crpg/World/Place Interiors) builds the rooms off to the east, like DD-10's homes, then bakes the NavMesh again. Batch12Rebuild now runs it too.
+- Shut doors say why: out of hours (the closed line), or locked for good. Each room counts as the district outside its door, so the HUD and resting match the street.
+- Owned things (DD-5): Agna's tincture box, the Compact strongbox, Lady Thorne's writing box, the vestry alms box.
+- New IDs: content type `interiors`; `interiors.silverdell`; 17 `room.*` IDs; 4 `wo.silverdell.*` containers; routine spots `room.<id>.inside`.
+- New text (draft): the room names and closed lines.
+- Models: none made. Every piece is from the existing sets, and there are no placeholders.
+- Not done:
+  - Nobody's schedule brings them indoors yet; the spots are ready.
+  - Rooms load with the town, not as additive scenes. They cost nothing to enter, but they always count toward the town's draw budget (checked in the FF-18 perf run).

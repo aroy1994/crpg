@@ -101,8 +101,11 @@ namespace Crpg.Unity.World
                 var spot = at + new Vector3((i % 2) * 0.7f, 0f, (i / 2) * 0.7f);
                 if (agents[i] != null && NavMesh.SamplePosition(spot, out var hit, 2f, NavMesh.AllAreas))
                 {
-                    agents[i].Warp(hit.position);
-                    agents[i].ResetPath();
+                    // FF-14: a member left off the NavMesh (disabled, or a warp that missed) is skipped, not an error.
+                    if (agents[i].isActiveAndEnabled && agents[i].Warp(hit.position) && agents[i].isOnNavMesh)
+                    {
+                        agents[i].ResetPath();
+                    }
                 }
             }
         }

@@ -1425,6 +1425,13 @@ namespace Crpg.UI.Party
             {
                 Search(interactable.GetComponent<Crpg.Unity.Exploration.Searchable>());
             }
+            else if (interactable.Kind == InteractableKind.Door && Party != null && interactable.GetComponent<Crpg.Unity.World.HomeDoor>() is Crpg.Unity.World.HomeDoor room
+                && !room.LeadsOut && Crpg.Game.World.Interiors.WhyShut(Party, room.HomeId) is string shutRoom)
+            {
+                // FF-14: a shop or hall out of hours, or a door locked for good (the manor's private rooms).
+                WalkBeside(interactable.transform.position);
+                _notes?.ShowText(shutRoom, Time.unscaledTime, 4f);
+            }
             else if (interactable.Kind == InteractableKind.Door && Party != null && interactable.GetComponent<Crpg.Unity.World.HomeDoor>() is Crpg.Unity.World.HomeDoor home
                 && !home.LeadsOut && Crpg.Game.World.Touch.HomeLocked(Party, home.HomeId) is string locked)
             {

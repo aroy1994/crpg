@@ -84,7 +84,7 @@ namespace Crpg.Editor
         private static void Walls(GameObject home, Vector3 room, string style)
         {
             // North and east face away from the camera (it looks from the south-west): full height. South and west: low.
-            var full = style == "shack" ? "house_wall_wattle" : "house_wall_plain";
+            var full = style == "shack" ? "house_wall_wattle" : style == "brick" ? "house_wall_brick" : "house_wall_plain";
             void Piece(string piece, float x, float z, float yaw) => TownPiece(home, TownHouseKit, piece, room + new Vector3(x, 0f, z), yaw);
             Piece(full, -2f, 2f, 0f);
             Piece(style == "shack" ? full : "house_wall_window", 0f, 2f, 0f);

@@ -516,6 +516,28 @@ Ten small stories in the Dell valley with no quest marker, found by looking (doc
 | `found.snare-line` | -110, 9 | **A hidden camp** (`Found_SnareLine`, sets `flag.found-snare-line`) | always | Opens Found_SnareLine: Rafe Cotterill's brass tag. Tell Sergeant Moss (topic "snares in the wood", flag.snares-reported) or keep quiet and tell Rafe (topic "your snares", his trust). |
 | `found.survey-stakes` | -40, -44 | **A stake with a paper tag** (`Found_SurveyStakes`, sets `flag.found-survey-stakes`) | until flag.m7-sale-cancelled | Opens Found_SurveyStakes: the tag (examine.survey-tag). Will Thatcher (topic "the stakes in the strips") and Lady Thorne (topic "the surveyor's stakes") react. The stakes are gone once the sale is cancelled and stay if it goes ahead. |
 
+## Interiors (FF-14)
+
+| Room | Door | Keeper | Hours | Why it looks like this (draft) |
+|---|---|---|---|---|
+| Ironvein Smithy | 42, -3 | durgan-ironvein | 7-18 | Durgan works the forge at the back; bar stock and ingots wait, the coal is in reach of the bellows, a quench trough by the fire. |
+| Hesketh's Wares | -11, -7 | nell-hesketh | 8-18 | Nell's stock on shelves and the counter: cloaks, packs, rope, lamps; the scales and the cash box on the counter where she can watch both. |
+| Pratt's Supply (back room) | 8.2, -7 | j-pratt | 8-18 | Pratt's stock behind the tool stall: picks and sledges for the miners, rope and spikes, and a jar of powder he shouldn't keep this near a brazier. |
+| Pike's Remedies (back room) | 8.2, -10.2 | agna-pike | 8-19 | Agna's still-room: herbs drying over the brazier, the mortar out on the table, roots laid on a cloth, the small cauldron for tinctures. |
+| The Assay House | 32, 5 | ludo-brack | 8-17 | Brack's scales at the bench, the crucible and tongs beside them, ingots stacked by weight, his ledgers and the strongbox where he can see it. |
+| The Mill Bakehouse | -52, -4 | nicolas-coldwell | 5-14 | Bread cooling on the table before the market, flour sacks from the mill next door, the wood for the oven stacked by the hearth. |
+| The Compact Hall | 26, 20.5 | brunna-ironvein | 6-22 | The moot table with the clan chief's chair at its head, the Compact banner, tankards from the last argument and the shift slate. |
+| The Guardhouse | -14, 5 | ada-moss | always | Sergeant Moss's watch-house: the rota pinned up, two cots for the night watch, the spears in their rack, a chain and padlock for whoever's drunk. |
+| The Chapel Vestry | -18, 26 | father-tobin | 6-22 | Father Tobin's vestry: the parish books on his desk, the vestment chest, the candle stand for the dead, the chalice set out for the morning. |
+| St. Wendel's Stores (store room) | -32, 16.5 | lay-sister | 7-20 | The chapel's stores: candles and lamp oil, sacks of meal for the poor box, spare bedding for the cots in the nave. |
+| Thorne Manor: the hall | -46, 18.5 | prudence-eastley | 7-21 | Lady Thorne's hall: the long table half bare (the silver is being sold), the Thorne banners either side of the hearth, a sealed letter waiting for a rider. |
+| Thorne Manor: the study | in Thorne Manor: the hall |  | always | Her study: letters to Fennimore and to the other Free Lords on the desk, the estate books, the strongbox she no longer needs a key for. |
+| Thorne Manor: the kitchen | in Thorne Manor: the hall |  | always | Prudence's kitchen: a plain supper for the household (meat only on feast days now), the pot over the fire, the water fetched. |
+| Thorne Manor: private rooms | in Thorne Manor: the hall |  | locked | The family's rooms upstairs stay private (the spec: private rooms locked). |
+| The Lucky Strike, upstairs | 21, 10 | barnaby-crook | always | The rooms Barnaby lets: straw beds for travellers, a basin and jug, a chest that locks, someone's pack left by the door. |
+| The Larch Home | -9, 23 | hettie-larch | always | Hettie's washing hung indoors to dry, baskets of other folk's linen, a table for the gossip. |
+| Thatcher Farmhouse | -31, 32 | will-thatcher | always | The Thatchers: beds for the family and the children, the farm tools by the door, the cheese from Faith's dairy, the seed sack kept dry for spring. |
+
 ## Model queue
 
 Owner decision (2026-12-18): feature batches no longer make their own 3D models. A batch that needs a model uses the Blender 2 pieces (`Art/Generated/Blender/b2-*`) or a pack, or places a sized placeholder named `PH_<what>`, and queues the model here. A separate art session builds the queue at the Blender 2 standard into `C:\Users\antho\CRPG-blender-out\r3\` (see `r3\SUMMARY.md`), and each batch build imports what is finished, keeping names, sizes and pivots. Material names are from the Blender 2 library (`CRPG-blender-out\materials\library.json`).

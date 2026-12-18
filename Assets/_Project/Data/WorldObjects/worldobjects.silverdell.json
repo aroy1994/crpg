@@ -1754,6 +1754,76 @@
       "owner": "faction.deepdelve-compact",
       "why": "DD-10: a Diggings shack. Two miners' savings in a box with a cheap lock.",
       "id": "wo.silverdell.shack-strongbox"
+    },
+    {
+      "id": "wo.silverdell.pike-tincture-box",
+      "kind": "container",
+      "model": "jar_clay_lidded",
+      "name": "Agna's Tincture Box",
+      "offset": [
+        220.6,
+        28.8
+      ],
+      "yaw": 0,
+      "items": [
+        "item.herb-feverfew"
+      ],
+      "copper": 12,
+      "lock": "",
+      "key": "",
+      "owner": "individual.agna-pike",
+      "why": "FF-14: Pike's back room. Her tinctures and a few coins from the last birth."
+    },
+    {
+      "id": "wo.silverdell.compact-strongbox",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Compact Strongbox",
+      "offset": [
+        247.5,
+        15.4
+      ],
+      "yaw": 0,
+      "items": [],
+      "copper": 250,
+      "lock": "average",
+      "key": "",
+      "owner": "individual.brunna-ironvein",
+      "why": "FF-14: the Compact hall. The clan's dues, kept against the day the mine stays shut."
+    },
+    {
+      "id": "wo.silverdell.thorne-writing-box",
+      "kind": "container",
+      "model": "scroll_case",
+      "name": "Lady Thorne's Writing Box",
+      "offset": [
+        220.3,
+        44.5
+      ],
+      "yaw": 0,
+      "items": [],
+      "copper": 120,
+      "lock": "simple",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "FF-14: the manor study. What's left of the household money, and her seal."
+    },
+    {
+      "id": "wo.silverdell.vestry-alms",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Vestry Alms Box",
+      "offset": [
+        168.2,
+        46.6
+      ],
+      "yaw": 0,
+      "items": [],
+      "copper": 45,
+      "lock": "poor",
+      "key": "",
+      "owner": "individual.father-tobin",
+      "why": "FF-14: the vestry. The alms for the blast's widows, counted every evening."
     }
   ]
 }
