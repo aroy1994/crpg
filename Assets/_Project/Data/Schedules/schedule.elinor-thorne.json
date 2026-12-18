@@ -1,0 +1,81 @@
+{
+  "id": "schedule.elinor-thorne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lady Elinor Thorne",
+  "description": "EE-3 (draft): hears petitions at the manor gate, walks the green at evening.",
+  "person": "Lady Elinor Thorne",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "post"
+      ],
+      "where": "at home in Thorne Manor"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "post"
+      ],
+      "where": "at the manor gate, early",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the manor gate, seeing petitioners",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "at dinner in the manor"
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the manor gate, seeing petitioners",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 20,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ],
+      "where": "walking on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 20,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "post"
+      ],
+      "where": "at supper in the manor"
+    }
+  ]
+}

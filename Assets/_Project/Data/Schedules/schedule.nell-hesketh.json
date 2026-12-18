@@ -1,0 +1,82 @@
+{
+  "id": "schedule.nell-hesketh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nell Hesketh",
+  "description": "EE-3 (draft): keeps Hesketh's Wares in the market.",
+  "person": "Nell Hesketh (Hesketh's Wares)",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "asleep at home in Old Dell"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at her stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating bread at the stall between customers"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at her stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.well",
+        "silverdell.green"
+      ],
+      "where": "at the well with the Old Dell wives",
+      "outdoors": true,
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

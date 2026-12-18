@@ -14,7 +14,9 @@
         "silverdell.main-street-mid",
         "silverdell.assay",
         "silverdell.counting-house"
-      ]
+      ],
+      "task": "buy",
+      "shelter": "silverdell.lucky-strike"
     },
     {
       "from": 17,
@@ -24,7 +26,8 @@
         "silverdell.main-street-mid",
         "silverdell.chapel-steps",
         "silverdell.green"
-      ]
+      ],
+      "shelter": "silverdell.chapel-steps"
     },
     {
       "from": 20,

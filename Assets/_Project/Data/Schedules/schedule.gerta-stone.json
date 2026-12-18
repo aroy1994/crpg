@@ -1,0 +1,82 @@
+{
+  "id": "schedule.gerta-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gerta Stone",
+  "description": "EE-3 (draft): a widow who works at the mill and mourns at the chapel.",
+  "person": "Gerta Stone",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the mill",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at the midday meal on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the mill",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "lighting a candle at the chapel",
+      "outdoors": true,
+      "task": "kneel"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

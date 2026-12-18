@@ -1,0 +1,81 @@
+{
+  "id": "schedule.agna-pike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goodwife Agna Pike",
+  "description": "EE-3 (draft): sells at the market, talks on the green at evening.",
+  "person": "Goodwife Agna Pike",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "asleep at home in Old Dell"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at her stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating bread at the stall between customers"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at her stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "on the village green",
+      "outdoors": true,
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-4"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

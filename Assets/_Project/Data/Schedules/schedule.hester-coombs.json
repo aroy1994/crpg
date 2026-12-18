@@ -1,0 +1,82 @@
+{
+  "id": "schedule.hester-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hester Coombs",
+  "description": "EE-3 (draft): a miner's widow, home early with her boy.",
+  "person": "Hester Coombs",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "at home with Pip"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the Old Dell street",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at the midday meal on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the Old Dell street",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "activity": "wander",
+      "spots": [
+        "silverdell.well"
+      ],
+      "where": "drawing water at the well",
+      "outdoors": true,
+      "task": "carry"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

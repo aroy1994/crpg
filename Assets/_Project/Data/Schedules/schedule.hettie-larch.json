@@ -1,0 +1,83 @@
+{
+  "id": "schedule.hettie-larch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hettie Larch",
+  "description": "EE-3 (draft): works about Old Dell, gossips at the well at evening.",
+  "person": "Hettie Larch",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "asleep at home in Old Dell"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the trough in Old Dell",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at the midday meal on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the trough in Old Dell",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.well",
+        "silverdell.green"
+      ],
+      "where": "gossiping at the well",
+      "outdoors": true,
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

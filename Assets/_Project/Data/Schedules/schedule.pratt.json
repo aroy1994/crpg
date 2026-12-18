@@ -1,0 +1,81 @@
+{
+  "id": "schedule.pratt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pratt",
+  "description": "EE-3 (draft): a market seller with a loud voice.",
+  "person": "Pratt",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-diggings-3"
+      ],
+      "where": "asleep at home in the Diggings"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-diggings-3"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at his stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating bread at the stall between customers"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at his stall in the market",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-3"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

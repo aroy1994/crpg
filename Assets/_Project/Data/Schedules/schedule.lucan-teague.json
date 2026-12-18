@@ -1,0 +1,90 @@
+{
+  "id": "schedule.lucan-teague",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Factor Lucan Teague",
+  "description": "EE-3 (draft): comes for the council: stays at his post while it runs.",
+  "person": "Factor Lucan Teague",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "asleep in a rented room at the Lucky Strike"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the chapel green, watching the claimants",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "dining at the Lucky Strike"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the chapel green, watching the claimants",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at home for supper"
+    }
+  ],
+  "pinWhile": [
+    "flag.m7-started"
+  ],
+  "shownWhen": [
+    "flag.m7-started"
+  ],
+  "goneWhen": [
+    "flag.m7-done"
+  ]
+}

@@ -40,6 +40,20 @@ namespace Crpg.UI.Story
             _hintsTab = true;
             _howToTab = false;
             _libraryTab = false;
+            _peopleTab = false;
+        }
+
+        private bool _peopleTab;
+
+        /// <summary>EE-3: the People tab: where each townsperson usually is at this hour.</summary>
+        public bool PeopleTab => _peopleTab;
+
+        public void ShowPeople()
+        {
+            _peopleTab = true;
+            _hintsTab = false;
+            _howToTab = false;
+            _libraryTab = false;
         }
 
         private bool _libraryTab;
@@ -56,6 +70,7 @@ namespace Crpg.UI.Story
             _libraryTab = true;
             _hintsTab = false;
             _howToTab = false;
+            _peopleTab = false;
         }
 
         public void SelectText(string id) => _selectedText = id;
@@ -70,6 +85,7 @@ namespace Crpg.UI.Story
             _howToTab = true;
             _hintsTab = false;
             _libraryTab = false;
+            _peopleTab = false;
         }
 
         public void ShowTab(QuestStatus tab)
@@ -77,6 +93,7 @@ namespace Crpg.UI.Story
             _hintsTab = false;
             _howToTab = false;
             _libraryTab = false;
+            _peopleTab = false;
             _tab = tab;
             _selected = null;
         }
@@ -91,7 +108,7 @@ namespace Crpg.UI.Story
             {
                 var count = party.Quests.WithStatus(tab).Count();
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab);
                 tabs.Add(button);
             }
 
@@ -99,6 +116,12 @@ namespace Crpg.UI.Story
             var library = UiKit.Button($"Library ({party.Library.Count})", () => { ShowLibrary(); Refresh(party); }, "journal-tab");
             library.EnableInClassList("journal-tab--selected", _libraryTab);
             tabs.Add(library);
+
+            // EE-3: People, after the Library.
+            var people = Crpg.Game.Exploration.DailyLife.Known(party.Registry.OfType<ScheduleData>(), party).ToList();
+            var peopleButton = UiKit.Button($"People ({people.Count})", () => { ShowPeople(); Refresh(party); }, "journal-tab");
+            peopleButton.EnableInClassList("journal-tab--selected", _peopleTab);
+            tabs.Add(peopleButton);
 
             var seen = Crpg.Unity.Settings.OptionsService.Hints.Seen();
             var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
@@ -108,6 +131,12 @@ namespace Crpg.UI.Story
             howTo.EnableInClassList("journal-tab--selected", _howToTab);
             tabs.Add(howTo);
             _body.Add(tabs);
+            if (_peopleTab)
+            {
+                _body.Add(PeoplePage(people, party));
+                return;
+            }
+
             if (_libraryTab)
             {
                 _selectedText = LibraryPage.Build(_body, party, _selectedText, id => { _selectedText = id; Refresh(party); });
@@ -235,6 +264,29 @@ namespace Crpg.UI.Story
             {
                 detail.Add(UiKit.Label($"Day {entry.GameSeconds / 86400 + 1}: {entry.Text}", "journal-entry"));
             }
+        }
+
+        /// <summary>EE-3: one line a person: where they usually are at this hour (rain sends some in).</summary>
+        private static VisualElement PeoplePage(System.Collections.Generic.List<ScheduleData> people, PartyState party)
+        {
+            var scroll = new ScrollView();
+            scroll.AddToClassList("journal-detail");
+            if (people.Count == 0)
+            {
+                scroll.Add(UiKit.Label("Nobody you know yet.", "journal-empty"));
+                return scroll;
+            }
+
+            var weather = Object.FindAnyObjectByType<Crpg.Unity.World.WeatherDirector>();
+            var raining = weather != null && weather.Showing == Crpg.Game.World.WeatherKind.Rain;
+            scroll.Add(UiKit.Label("Where people usually are at this hour", "journal-title"));
+            foreach (var schedule in people)
+            {
+                var step = Crpg.Game.Exploration.DailyLife.Now(schedule, party.Clock.Minutes, raining, f => party.Flags.GetBool(f));
+                scroll.Add(UiKit.Label(Crpg.Game.Exploration.DailyLife.JournalLine(schedule.Name, step), "journal-entry", "journal-person"));
+            }
+
+            return scroll;
         }
     }
 }

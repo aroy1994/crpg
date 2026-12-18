@@ -1,0 +1,85 @@
+{
+  "id": "schedule.gil-haddow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gil Haddow",
+  "description": "EE-3 (draft): a rescued miner, not yet back underground.",
+  "person": "Gil Haddow",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-diggings-1"
+      ],
+      "where": "asleep at home in the Diggings"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-diggings-1"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "outside the guildhall",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.tavern-front"
+      ],
+      "where": "at the midday meal outside the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "outside the guildhall",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-1"
+      ],
+      "where": "at home for supper"
+    }
+  ],
+  "shownWhen": [
+    "flag.m3-gil-saved"
+  ]
+}

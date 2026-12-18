@@ -1,0 +1,76 @@
+{
+  "id": "schedule.nab-fletch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nab Fletch",
+  "description": "EE-3 (draft): a layabout: up late, at the tavern all evening.",
+  "person": "Nab Fletch",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 9,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-tent"
+      ],
+      "where": "asleep in a borrowed tent"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-tent"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 10,
+      "to": 13,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "loitering by the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "activity": "meal",
+      "spots": [
+        "silverdell.tavern-front"
+      ],
+      "where": "at the midday meal outside the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 14,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "loitering by the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    }
+  ],
+  "goneWhen": [
+    "flag.c2-done"
+  ]
+}

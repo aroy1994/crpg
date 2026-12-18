@@ -12,7 +12,8 @@
       "spots": [
         "silverdell.chapel-steps"
       ],
-      "task": "sweep"
+      "task": "sweep",
+      "shelter": "silverdell.chapel-steps"
     },
     {
       "from": 11,
@@ -22,7 +23,8 @@
         "silverdell.green",
         "silverdell.well",
         "silverdell.chapel-steps"
-      ]
+      ],
+      "shelter": "silverdell.chapel-steps"
     },
     {
       "from": 17,

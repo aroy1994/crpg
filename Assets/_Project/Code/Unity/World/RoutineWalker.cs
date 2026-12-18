@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Exploration;
@@ -28,6 +29,38 @@ namespace Crpg.Unity.World
         private Animator _animator;
         private float _nextStrike;
         private float _nextCall;
+
+        // EE-3: everyone out and about, for greetings in passing; the rain's stand-in slots, made once per slot.
+        private static readonly List<RoutineWalker> Out = new List<RoutineWalker>();
+        private readonly Dictionary<RoutineSlotData, RoutineSlotData> _rainSlots = new Dictionary<RoutineSlotData, RoutineSlotData>();
+        private float _nextGreet;
+        private float _nextHaggle;
+
+        /// <summary>EE-3: forced rain for tests (null: the weather decides).</summary>
+        public static bool? RainOverride { get; set; }
+
+        /// <summary>EE-3: the last word said to someone passing in the street, and when (for tests).</summary>
+        public string LastGreeting { get; private set; }
+
+        /// <summary>EE-3: the last thing a shopper said at a stall (for tests).</summary>
+        public string LastHaggle { get; private set; }
+
+        private static readonly string[] Haggles = { "How much for that?", "Two coppers? For that?", "I'll take three.", "Is it fresh?", "Put it by for me." };
+
+        private void OnEnable() => Out.Add(this);
+
+        private void OnDisable() => Out.Remove(this);
+
+        private static bool Raining()
+        {
+            if (RainOverride.HasValue)
+            {
+                return RainOverride.Value;
+            }
+
+            var weather = FindAnyObjectByType<WeatherDirector>();
+            return weather != null && weather.Showing == Crpg.Game.World.WeatherKind.Rain;
+        }
 
         private NavMeshAgent _agent;
         private RoutineData _routine;
@@ -93,6 +126,7 @@ namespace Crpg.Unity.World
             }
 
             DoTask();
+            Greet();
             if (_slot == null || !_agent.isOnNavMesh || _agent.pathPending)
             {
                 return;
@@ -109,6 +143,39 @@ namespace Crpg.Unity.World
             }
         }
 
+        /// <summary>EE-3: two townsfolk passing in the street exchange a word (heard when the party is near).</summary>
+        private void Greet()
+        {
+            if (!_shown || Time.time < _nextGreet || _agent == null || !_agent.hasPath)
+            {
+                return;
+            }
+
+            foreach (var other in Out)
+            {
+                if (other == this || !other._shown || (other.transform.position - transform.position).sqrMagnitude > 2.2f * 2.2f)
+                {
+                    continue;
+                }
+
+                _nextGreet = Time.time + Random.Range(35f, 60f);
+                other._nextGreet = _nextGreet;
+                var lines = DailyLife.PassingLines(Clock);
+                LastGreeting = lines[Random.Range(0, lines.Count)];
+                SayIfHeard(LastGreeting);
+                return;
+            }
+        }
+
+        private void SayIfHeard(string line)
+        {
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            if (leader != null && Vector3.Distance(leader.transform.position, transform.position) <= AmbientBarks.HearingRange)
+            {
+                FindAnyObjectByType<AmbientBarks>()?.Say(transform, line);
+            }
+        }
+
         /// <summary>DD-9: the visible part of the job, done while at the spot.</summary>
         private void DoTask()
         {
@@ -116,7 +183,27 @@ namespace Crpg.Unity.World
             if (_animator != null && _animator.runtimeAnimatorController != null)
             {
                 SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Kneel, task == "kneel");
-                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Talk, task == "talk" || (task == "call" && Time.time < _nextCall - 6f));
+                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Talk, task == "talk" || task == "buy" || (task == "call" && Time.time < _nextCall - 6f));
+            }
+
+            // EE-3: a shopper at a stall faces the nearest seller and haggles now and then.
+            if (task == "buy" && Time.time >= _nextHaggle)
+            {
+                _nextHaggle = Time.time + Random.Range(10f, 20f);
+                var seller = Out.Where(o => o != this && o._shown && o.DoingTask == "call")
+                    .OrderBy(o => (o.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
+                if (seller != null && (seller.transform.position - transform.position).sqrMagnitude < 6f * 6f)
+                {
+                    var look = seller.transform.position - transform.position;
+                    look.y = 0f;
+                    if (look.sqrMagnitude > 0.01f)
+                    {
+                        transform.rotation = Quaternion.LookRotation(look);
+                    }
+
+                    LastHaggle = Haggles[Random.Range(0, Haggles.Length)];
+                    SayIfHeard(LastHaggle);
+                }
             }
 
             if (task == "hammer" && Time.time >= _nextStrike)
@@ -157,6 +244,18 @@ namespace Crpg.Unity.World
         private void Choose(bool onLoad)
         {
             var slot = Routines.SlotAt(_routine, Clock);
+            if (slot != null && Raining())
+            {
+                // EE-3: wanderers go in out of the rain (to the slot's shelter, or home); work goes on.
+                if (!_rainSlots.TryGetValue(slot, out var dry))
+                {
+                    dry = DailyLife.RoutineInRain(slot);
+                    _rainSlots[slot] = dry;
+                }
+
+                slot = dry;
+            }
+
             if (slot == _slot && !onLoad)
             {
                 return;
@@ -187,6 +286,8 @@ namespace Crpg.Unity.World
             }
 
             Show(true);
+            // EE-3: children at play run.
+            _agent.speed = slot.Task == "play" ? walkSpeed * 2f : walkSpeed;
             GoTo(true);
         }
 
@@ -211,7 +312,8 @@ namespace Crpg.Unity.World
         {
             _arrived = true;
             _agent.ResetPath();
-            _waitUntil = Time.time + (_slot.Activity == RoutineData.Patrol || _slot.Task == "sweep" ? Random.Range(2f, 5f) : Random.Range(5f, 14f));
+            _waitUntil = Time.time + (_slot.Task == "play" ? Random.Range(0.5f, 2f)
+                : _slot.Activity == RoutineData.Patrol || _slot.Task == "sweep" ? Random.Range(2f, 5f) : Random.Range(5f, 14f));
             if (_slot.Activity == RoutineData.Home)
             {
                 Show(false);

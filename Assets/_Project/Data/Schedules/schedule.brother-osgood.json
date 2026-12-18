@@ -1,0 +1,82 @@
+{
+  "id": "schedule.brother-osgood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Osgood",
+  "description": "EE-3 (draft): the Bishop's steward, lodging at the tavern.",
+  "person": "Brother Osgood",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "asleep in a rented room at the Lucky Strike"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at the midday meal on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the village green",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at evening prayers",
+      "outdoors": true,
+      "task": "kneel"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

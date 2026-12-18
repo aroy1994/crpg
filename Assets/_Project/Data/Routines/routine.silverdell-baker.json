@@ -13,7 +13,8 @@
         "silverdell.mill",
         "silverdell.market"
       ],
-      "task": "carry"
+      "task": "carry",
+      "shelter": "silverdell.chapel-steps"
     },
     {
       "from": 14,
@@ -22,7 +23,8 @@
       "spots": [
         "silverdell.market",
         "silverdell.well"
-      ]
+      ],
+      "shelter": "silverdell.chapel-steps"
     },
     {
       "from": 19,

@@ -2862,7 +2862,41 @@ Owner addition approved 2026-12-17 for DD-7; it arrived after DD-7 was finished.
   1. Should the fields have a crop the owner prefers (barley, oats, a vegetable plot)? (Recommend: keep wheat and kale until GD's farm doc says otherwise.)
   2. Clumps cast no shadows, to save frame time. Should High turn grass shadows on? (Recommend: no; at this camera distance they barely show.)
 
-## [ ] EE-3 Full daily lives for named townsfolk (owner addition to DD-9)
+## [x] EE-3 Full daily lives for named townsfolk (owner addition to DD-9)
 Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished. Every named NPC gets a full daily schedule (wake, work, meals, tavern, home, sleep) driven by the day clock (building on DD-9's routines and DD-10's homes), with reactions to rain, night, the party and crimes; small interactions between townsfolk (buying at stalls, greetings, children playing, the watch patrolling); and a journal line saying where each person usually is at this hour.
 **Done when:** every named NPC follows a full schedule with those reactions and interactions, and the journal line is shown. Tests cover the schedules and reactions.
+**Result (2026-12-17):** done. All text is draft.
+- **Schedules** (`Data/Schedules`, a new content type, `schedule.*`): one for each of Silverdell's 30 named people. The shopkeepers are listed under their shop's name: the smith, the chapel's storekeeper, Fennick and Nell Hesketh.
+  - Each day covers all 24 hours, and content validation refuses a gap or an overlap.
+  - Every day has a time to wake, work, eat and sleep. Most also have the tavern or an evening walk, then home.
+  - Work is the person's own place in the scene (their shop, door or post), so quests and shops are where they always were by day.
+  - Shopkeepers eat at their stall, so shops stay open from 7:00 to 19:00 (the smith and Father Tobin from 6:00). At night they are home, out of sight, so a shop can't be used then.
+- **Rules** (`DailyLife`, plain C#):
+  - Rain sends anyone out of doors and not at work to their shelter (the chapel porch, the Lucky Strike or a tent). Work goes on.
+  - Out of doors after dusk, a person carries a lantern (a small warm light).
+  - A story flag can keep someone at their post at any hour: the Bishop and the Factor during the council, Harrow during his quarrel, Elsa during her quest.
+  - After a theft is seen in a scene, its folk are wary of the party there: "Hands where I can see them."
+  - Otherwise, when the party comes within 3.5 m, they turn to it with a word for the hour ("Morning.", "Evening.", "Late to be about.").
+- **In the scene** (`NamedLife`, added to the scene's people when a scene loads):
+  - When the scene opens, everyone starts where the hour puts them.
+  - Within 30 m of the party they walk to their next place, and evening walks and tavern evenings move between spots. Farther away they are simply there.
+  - Indoors means no body and no click target.
+  - Nothing changes during a fight, a conversation, a story scene or the Night Before.
+- **Townsfolk interactions** (DD-9's routines):
+  - Two townsfolk passing in the street exchange a word.
+  - Shoppers face the nearest seller and haggle ("Two coppers? For that?").
+  - Children at play run about the green and the market.
+  - The watch patrols as before.
+  - Rain sends wanderers to shelter, children go home, and stalls keep working.
+- **Journal:** a new **People** tab lists, one line each, where each person usually is at this hour ("Durgan Ironvein: usually at the forge at this hour."), or that they are out of the rain. It shows people of areas the party has been to, once the story has brought them (`shownWhen`) and until it takes them away (`goneWhen`).
+- **Tests:**
+  - `DailyLifeTests` (EditMode, 12): everyone has a schedule; every day covers the hours with the required parts; validation catches gaps and overlaps; the smith's day; rain; lanterns; the story pin; wariness after a theft; greetings by hour; the journal line and who it lists; rain on routines.
+  - `DailyLivesSceneTests` (PlayMode, 3): every person is found and every spot exists; the smith is at the forge in the afternoon and out of sight at 01:00; rain puts Father Tobin's evening walk in the porch.
+  - Also run: TownLife, LivedInWorld, MainQuestTown and NightBefore scene tests, all passing.
+- Screenshots: `docs/screenshots/EE-3-1..4.jpg` (the Diggings at 10:00, the assay house at noon, the Lucky Strike at 20:00 with lanterns, the People tab).
+- **Questions:**
+  1. Shops close at night because their keepers go home. Keep that, or leave shopkeepers at their stalls around the clock? (Recommend: keep, it's what a daily life means, and resting until morning is quick.)
+  2. Pip Coombs and the nameless townsfolk keep their DD-9 routines (now with rain, greetings, haggling and play). Should Pip also be in the journal? (Recommend: yes, a later small data change.)
+  3. The schedules are invented from the world docs (who lives where). GD may want to set each person's home and habits. (Recommend: send `Data/Schedules` to GD for a pass.)
+  4. The Lucky Strike is crowded at 20:00 (most of the Diggings drinks there). Fine as it is, or spread evenings out (some at home, some on the green)? (Recommend: fine; it's the only tavern.)
 

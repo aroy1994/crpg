@@ -1,0 +1,85 @@
+{
+  "id": "schedule.rook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inquisitor Rook",
+  "description": "EE-3 (draft): keeps his watch on the chapel by day and the tavern by night.",
+  "person": "Inquisitor Rook",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "asleep in a rented room at the Lucky Strike"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at prayer before the day",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "outside the chapel, watching who comes and goes",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "eating alone at the Lucky Strike"
+    },
+    {
+      "from": 13,
+      "to": 20,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "outside the chapel, watching who comes and goes",
+      "outdoors": true
+    },
+    {
+      "from": 20,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at a corner table in the Lucky Strike, listening"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "activity": "home",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "in his room at the Lucky Strike"
+    }
+  ],
+  "shownWhen": [
+    "flag.rook-arrived"
+  ],
+  "goneWhen": [
+    "flag.m7-rook-cleared"
+  ]
+}

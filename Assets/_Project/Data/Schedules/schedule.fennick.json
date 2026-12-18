@@ -1,0 +1,81 @@
+{
+  "id": "schedule.fennick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fennick",
+  "description": "EE-3 (draft): the alchemist: works late, drinks later.",
+  "person": "Fennick's Alchemicals",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-tent"
+      ],
+      "where": "asleep in his tent"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-tent"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at his alchemist's bench",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating over his bench"
+    },
+    {
+      "from": 13,
+      "to": 20,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at his alchemist's bench",
+      "outdoors": true
+    },
+    {
+      "from": 20,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-tent"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "schedule.osric-penn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Osric Penn",
+  "description": "EE-3 (draft): keeps the counting house's books, often late.",
+  "person": "Master Osric Penn",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "asleep above the counting house"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the counting house",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "dining at the Lucky Strike"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the counting house",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "work",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "working late over the ledgers",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "at home for supper"
+    }
+  ],
+  "goneWhen": [
+    "flag.s2-penn-exposed"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "schedule.bishop-anselm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bishop Anselm",
+  "description": "EE-3 (draft): comes for the council: stays at his post while it runs.",
+  "person": "Bishop Anselm",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "post"
+      ],
+      "where": "at prayer, then asleep, in the chapel house"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "post"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the chapel green, with his steward",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "at a plain meal by the chapel"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the chapel green, with his steward",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at evening prayers",
+      "outdoors": true,
+      "task": "kneel"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "post"
+      ],
+      "where": "at home for supper"
+    }
+  ],
+  "pinWhile": [
+    "flag.m7-started"
+  ],
+  "shownWhen": [
+    "flag.m7-started"
+  ],
+  "goneWhen": [
+    "flag.m7-done"
+  ]
+}

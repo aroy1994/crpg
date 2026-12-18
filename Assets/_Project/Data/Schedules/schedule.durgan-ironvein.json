@@ -1,0 +1,81 @@
+{
+  "id": "schedule.durgan-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Durgan Ironvein",
+  "description": "EE-3 (draft): the smith: at the forge from early, a drink after.",
+  "person": "Ironvein Smithy",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-diggings-2"
+      ],
+      "where": "asleep at home in the Diggings"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-diggings-2"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the forge",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating at the forge"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the forge",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-2"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

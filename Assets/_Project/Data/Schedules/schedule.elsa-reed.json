@@ -1,0 +1,90 @@
+{
+  "id": "schedule.elsa-reed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elsa Reed",
+  "description": "EE-3 (draft): a stranger on the south road: stays put while her quest runs.",
+  "person": "Elsa Reed",
+  "areaId": "area.silverdell-outskirts",
+  "shelter": "silverdell.road-south",
+  "shelterWhere": "under a hedge by the south road",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "sleeping rough by the south road"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the south road",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating by the road",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the south road",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "on the south road",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "at home for supper"
+    }
+  ],
+  "pinWhile": [
+    "flag.s5-offered"
+  ],
+  "shownWhen": [
+    "flag.s5-offered"
+  ],
+  "goneWhen": [
+    "flag.s5-done"
+  ]
+}

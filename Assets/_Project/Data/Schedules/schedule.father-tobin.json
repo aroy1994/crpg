@@ -1,0 +1,81 @@
+{
+  "id": "schedule.father-tobin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Father Tobin",
+  "description": "EE-3 (draft): keeps the chapel from dawn, visits the sick at evening.",
+  "person": "Father Tobin",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "post"
+      ],
+      "where": "asleep in the chapel house"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "post"
+      ],
+      "where": "at dawn prayers on the chapel step",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the chapel door",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "taking bread on the chapel step"
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the chapel door",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps",
+        "silverdell.green"
+      ],
+      "where": "visiting the sick about Old Dell",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "post"
+      ],
+      "where": "at supper in the chapel house"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "schedule.aurelian-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magister Aurelian Vance",
+  "description": "EE-3 (draft): a visitor: walks the Diggings by day, lodges at the tavern.",
+  "person": "Magister Aurelian Vance",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "asleep in a rented room at the Lucky Strike"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "activity": "wake",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "taking the air outside the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 9,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the Diggings road, making notes",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "dining at the Lucky Strike"
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "on the Diggings road, making notes",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 23,
+      "activity": "home",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "writing letters in his room"
+    }
+  ],
+  "shownWhen": [
+    "flag.vance-arrived"
+  ],
+  "goneWhen": [
+    "flag.vance-refused"
+  ]
+}

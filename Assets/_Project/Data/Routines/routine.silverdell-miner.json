@@ -24,7 +24,8 @@
         "silverdell.mine-track",
         "silverdell.gate-yard",
         "silverdell.assay"
-      ]
+      ],
+      "shelter": "silverdell.lucky-strike"
     },
     {
       "from": 17,
@@ -34,7 +35,8 @@
         "silverdell.lucky-strike",
         "silverdell.tavern-front"
       ],
-      "lantern": true
+      "lantern": true,
+      "shelter": "silverdell.lucky-strike"
     },
     {
       "from": 23,

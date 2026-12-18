@@ -22,3 +22,13 @@
 - Medium in the outdoor scenes: 221–290 fps clear, 217–280 fps with rain forced on.
 - Tests: 3 EditMode, 3 PlayMode (all pass).
 - Screenshots: `docs/screenshots/EE-2-*-before/after.jpg`.
+
+## EE-3 Full daily lives for named townsfolk
+
+- 30 schedules, one for each named person in Silverdell: wake, work at their own post (shops open 7–19), a meal, the tavern or a walk, home, and sleep out of sight.
+- They walk between places when the party can see, and on loading a scene they start where the hour puts them.
+- Rain sends people to shelter, a lantern comes out after dusk, story flags pin people to their posts, and folk are wary after a seen theft. They greet the party with a word for the hour.
+- Townsfolk greet each other in passing, shoppers haggle at stalls, and children run at play.
+- The journal has a new People tab: where each person usually is at this hour.
+- Tests: 12 EditMode, 3 PlayMode (all pass).
+- Screenshots: `docs/screenshots/EE-3-1..4.jpg`.

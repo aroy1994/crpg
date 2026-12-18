@@ -1,0 +1,82 @@
+{
+  "id": "schedule.captain-hale",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Captain Hale",
+  "description": "EE-3 (draft): commands the Grey Company's camp.",
+  "person": "Captain Hale",
+  "areaId": "area.grey-company-camp",
+  "shelter": "silverdell.camp",
+  "shelterWhere": "in his tent, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "asleep in his tent"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the Grey Company's camp",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.camp-north"
+      ],
+      "where": "eating with the Company",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "at the Grey Company's camp",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.camp-north",
+        "silverdell.camp-east"
+      ],
+      "where": "walking the camp's watch",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "schedule.chapel-storekeeper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The chapel's storekeeper",
+  "description": "EE-3 (draft): minds the chapel's stores, prays at evening.",
+  "person": "St. Wendel's Stores",
+  "areaId": "area.silverdell-old-dell",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "asleep at home in Old Dell"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "just up, at their door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "minding St. Wendel's stores",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "post"
+      ],
+      "where": "eating at the stores"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "minding St. Wendel's stores",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at evening prayers",
+      "outdoors": true,
+      "task": "kneel"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "at home for supper"
+    }
+  ]
+}

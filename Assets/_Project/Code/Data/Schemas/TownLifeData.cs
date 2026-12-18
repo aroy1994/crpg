@@ -24,8 +24,8 @@ namespace Crpg.Data
 
         public static readonly IReadOnlyCollection<string> Activities = new[] { Work, Wander, Patrol, Home };
 
-        /// <summary>DD-9: the tasks a slot may name.</summary>
-        public static readonly IReadOnlyCollection<string> Tasks = new[] { "hammer", "carry", "sweep", "kneel", "talk", "call" };
+        /// <summary>DD-9: the tasks a slot may name. EE-3: "buy" (haggles at the nearest stall), "play" (children running about).</summary>
+        public static readonly IReadOnlyCollection<string> Tasks = new[] { "hammer", "carry", "sweep", "kneel", "talk", "call", "buy", "play" };
 
         public List<RoutineSlotData> Slots { get; set; } = new List<RoutineSlotData>();
 
@@ -88,6 +88,9 @@ namespace Crpg.Data
         /// wares). Empty: just stands or walks.
         /// </summary>
         public string Task { get; set; }
+
+        /// <summary>EE-3: where a wander slot goes when it rains (a spot ID); empty: home.</summary>
+        public string Shelter { get; set; }
 
         /// <summary>DD-9: what a "call" task cries out now and then (short lines).</summary>
         public List<string> Calls { get; set; } = new List<string>();

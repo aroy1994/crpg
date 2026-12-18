@@ -1,0 +1,402 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Exploration;
+using Crpg.Unity.Art;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Content;
+using Crpg.Unity.Session;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.SceneManagement;
+
+namespace Crpg.Unity.World
+{
+    /// <summary>
+    /// EE-3: a named townsperson living their day (<see cref="ScheduleData"/>): up at their door, at work at their post
+    /// (where the scene put them: their shop, their door), a midday meal, the tavern or a walk at evening, home and asleep
+    /// out of sight. The plan is plain C# (<see cref="DailyLife"/>, with the rain, the night and the story); this walks the
+    /// figure there. Added to the scene's people when a scene loads; on load everyone starts where the hour puts them.
+    /// Nothing changes during a fight, a conversation, a story scene or the Night Before.
+    /// </summary>
+    public sealed class NamedLife : MonoBehaviour
+    {
+        public const float GreetRange = 3.5f;
+
+        private static readonly Dictionary<string, ScheduleData> NoSchedules = new Dictionary<string, ScheduleData>();
+
+        private ScheduleData _schedule;
+        private Vector3 _post;
+        private Quaternion _postTurn;
+        private NavMeshAgent _agent;
+        private NavMeshObstacle _obstacle;
+        private Light _lantern;
+        private int _seed;
+        private string _goingTo;
+        private bool _walking;
+        private bool _shown = true;
+        private bool _greeted;
+        private float _nextCheck;
+        private float _nextWander;
+
+        public ScheduleData Schedule => _schedule;
+
+        /// <summary>What they're doing now (null before the first check).</summary>
+        public LifeStep Step { get; private set; }
+
+        public bool IsShown => _shown;
+
+        public bool IsWalking => _walking;
+
+        /// <summary>The last thing said to the party (for tests).</summary>
+        public string LastSaid { get; private set; }
+
+        public Vector3 Post => _post;
+
+        /// <summary>Forced rain for tests (null: the weather decides).</summary>
+        public static bool? RainOverride { get; set; }
+
+        /// <summary>Tests turn the lives off to keep people at their posts.</summary>
+        public static bool Off { get; set; }
+
+        private static long Clock => GameSession.PartyForScene()?.Clock.Minutes ?? RoutineWalker.NoClockMinutes;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Hook()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => Attach(scene);
+
+        /// <summary>Gives each person in the scene with a schedule their day (once).</summary>
+        public static int Attach(Scene scene)
+        {
+            var schedules = ContentSource.Registry?.OfType<ScheduleData>().ToDictionary(s => s.Person) ?? NoSchedules;
+            if (schedules.Count == 0 || !scene.IsValid())
+            {
+                return 0;
+            }
+
+            var attached = 0;
+            foreach (var root in scene.GetRootGameObjects().Where(r => r.name == "People"))
+            {
+                foreach (var person in root.GetComponentsInChildren<Interactable>(true))
+                {
+                    if (schedules.TryGetValue(person.gameObject.name, out var schedule) && person.GetComponent<NamedLife>() == null)
+                    {
+                        person.gameObject.AddComponent<NamedLife>()._schedule = schedule;
+                        attached++;
+                    }
+                }
+            }
+
+            return attached;
+        }
+
+        private void Start()
+        {
+            _post = transform.position;
+            _postTurn = transform.rotation;
+            _seed = Mathf.Abs(_schedule?.Id.GetHashCode() ?? 0);
+            _obstacle = GetComponent<NavMeshObstacle>();
+            Choose(true);
+        }
+
+        private void Update()
+        {
+            if (_schedule == null)
+            {
+                return;
+            }
+
+            if (Time.time >= _nextCheck)
+            {
+                _nextCheck = Time.time + 1f;
+                if (!Busy())
+                {
+                    Choose(false);
+                }
+            }
+
+            if (_walking && _agent != null && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance + 0.3f)
+            {
+                Arrive();
+            }
+            else if (!_walking && _shown && Step != null && Step.Spots.Count > 1 && Time.time >= _nextWander && !Busy())
+            {
+                // A walk on the green, a round of the camp: on to another of the slot's spots now and then.
+                _nextWander = Time.time + Random.Range(12f, 25f);
+                WalkTo(Step.Spots[Random.Range(0, Step.Spots.Count)]);
+            }
+
+            React();
+        }
+
+        /// <summary>A fight, a conversation, a story scene, the Night Before: everyone stays as they are.</summary>
+        private static bool Busy()
+        {
+            if (Off || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen || Story.Stage.PendingTravel != null || Story.Stage.FadeAmount > 0.01f)
+            {
+                return true;
+            }
+
+            var night = Story.NightBeforeDirector.Instance;
+            if (night != null && night.Roster != null)
+            {
+                return true;
+            }
+
+            var combat = FindAnyObjectByType<CombatController>();
+            return combat != null && combat.InCombat;
+        }
+
+        private static bool Raining()
+        {
+            if (RainOverride.HasValue)
+            {
+                return RainOverride.Value;
+            }
+
+            var weather = FindAnyObjectByType<WeatherDirector>();
+            return weather != null && weather.Showing == Crpg.Game.World.WeatherKind.Rain;
+        }
+
+        /// <summary>Picks up what the hour asks; something new sends them off (or puts them there on load).</summary>
+        private void Choose(bool onLoad)
+        {
+            var party = GameSession.PartyForScene();
+            var step = DailyLife.Now(_schedule, Clock, Raining(), f => party != null && party.Flags.GetBool(f));
+            if (step == null)
+            {
+                return;
+            }
+
+            var changed = Step == null || Step.Spot != step.Spot || Step.Indoors != step.Indoors || Step.Activity != step.Activity;
+            Step = step;
+            SetLantern(step.Lantern);
+            if (!changed && !onLoad)
+            {
+                return;
+            }
+
+            if (onLoad || !Visible())
+            {
+                // Out of the party's sight (or just arrived in the scene): they're simply there.
+                Place(step.Spot);
+                Show(!step.Indoors);
+                return;
+            }
+
+            Show(true);
+            WalkTo(step.Spot);
+        }
+
+        /// <summary>Near enough to the party to be watched walking.</summary>
+        private bool Visible()
+        {
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            return leader != null && Vector3.Distance(leader.transform.position, transform.position) < 30f;
+        }
+
+        private Vector3 PointOf(string spotId)
+        {
+            if (spotId == ScheduleData.Post)
+            {
+                return _post;
+            }
+
+            var spot = RoutineSpot.Find(spotId);
+            return spot != null ? spot.PointFor(_seed) : _post;
+        }
+
+        private void Place(string spotId)
+        {
+            StopWalking();
+            var at = PointOf(spotId);
+            if (spotId != ScheduleData.Post && NavMesh.SamplePosition(at, out var hit, 3f, NavMesh.AllAreas))
+            {
+                at = hit.position + (Vector3.up * (_post.y - FeetHeight()));
+            }
+
+            transform.position = spotId == ScheduleData.Post ? _post : at;
+            transform.rotation = spotId == ScheduleData.Post ? _postTurn : Quaternion.Euler(0f, (_seed * 47) % 360, 0f);
+            _goingTo = spotId;
+        }
+
+        /// <summary>The ground under the post (the capsule's centre stands a metre up).</summary>
+        private float FeetHeight() => NavMesh.SamplePosition(_post, out var hit, 3f, NavMesh.AllAreas) ? hit.position.y : _post.y - 1f;
+
+        private void WalkTo(string spotId)
+        {
+            var at = PointOf(spotId);
+            if (!NavMesh.SamplePosition(at, out var hit, 3f, NavMesh.AllAreas))
+            {
+                Place(spotId);
+                Show(!Step.Indoors);
+                return;
+            }
+
+            if (_agent == null)
+            {
+                // People stand still with an obstacle; to walk they need an agent (and the figure its walk).
+                _agent = gameObject.AddComponent<NavMeshAgent>();
+                _agent.enabled = false;
+                _agent.speed = 1.3f;
+                _agent.radius = 0.3f;
+                _agent.height = 1.8f;
+                _agent.baseOffset = _post.y - FeetHeight();
+                _agent.avoidancePriority = 70 + (_seed % 20);
+                var figure = transform.Find("Figure");
+                if (figure != null && figure.GetComponent<FigureMotion>() == null && figure.GetComponent<FigureAnimator>() == null)
+                {
+                    figure.gameObject.AddComponent<FigureMotion>();
+                }
+            }
+
+            if (_obstacle != null)
+            {
+                _obstacle.enabled = false;
+            }
+
+            _agent.enabled = true;
+            if (!_agent.isOnNavMesh)
+            {
+                _agent.enabled = false;
+                Place(spotId);
+                Show(!Step.Indoors);
+                return;
+            }
+
+            _agent.SetDestination(hit.position);
+            _goingTo = spotId;
+            _walking = true;
+        }
+
+        private void Arrive()
+        {
+            StopWalking();
+            if (_goingTo == ScheduleData.Post)
+            {
+                transform.rotation = _postTurn;
+            }
+
+            if (Step != null && Step.Indoors)
+            {
+                Show(false);
+            }
+        }
+
+        private void StopWalking()
+        {
+            _walking = false;
+            if (_agent != null && _agent.enabled)
+            {
+                if (_agent.isOnNavMesh)
+                {
+                    _agent.ResetPath();
+                }
+
+                _agent.enabled = false;
+            }
+
+            if (_obstacle != null)
+            {
+                _obstacle.enabled = _shown;
+            }
+        }
+
+        /// <summary>Indoors: no body, no click target.</summary>
+        private void Show(bool shown)
+        {
+            if (_shown == shown)
+            {
+                return;
+            }
+
+            _shown = shown;
+            foreach (var renderer in GetComponentsInChildren<Renderer>(true))
+            {
+                if (_lantern == null || !renderer.transform.IsChildOf(_lantern.transform))
+                {
+                    renderer.enabled = shown;
+                }
+            }
+
+            foreach (var collider in GetComponentsInChildren<Collider>(true))
+            {
+                collider.enabled = shown;
+            }
+
+            if (_obstacle != null)
+            {
+                _obstacle.enabled = shown && !_walking;
+            }
+
+            if (!shown)
+            {
+                SetLantern(false);
+            }
+        }
+
+        /// <summary>Out at night: a small warm light in hand.</summary>
+        private void SetLantern(bool on)
+        {
+            on &= _shown;
+            if (_lantern == null)
+            {
+                if (!on)
+                {
+                    return;
+                }
+
+                var go = new GameObject("Lantern (EE-3)");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(0.35f, -0.1f, 0.2f);
+                _lantern = go.AddComponent<Light>();
+                _lantern.type = LightType.Point;
+                _lantern.range = 4f;
+                _lantern.intensity = 1.2f;
+                _lantern.color = new Color(1f, 0.72f, 0.4f);
+                _lantern.shadows = LightShadows.None;
+            }
+
+            _lantern.enabled = on;
+        }
+
+        /// <summary>The party close by: they turn to it and say a word for the hour (or a wary one after a seen theft).</summary>
+        private void React()
+        {
+            if (!_shown || _walking || _greeted || Busy())
+            {
+                return;
+            }
+
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            if (leader == null)
+            {
+                return;
+            }
+
+            var toParty = leader.transform.position - transform.position;
+            toParty.y = 0f;
+            if (toParty.sqrMagnitude > GreetRange * GreetRange)
+            {
+                return;
+            }
+
+            _greeted = true;
+            if (toParty.sqrMagnitude > 0.01f)
+            {
+                transform.rotation = Quaternion.LookRotation(toParty);
+            }
+
+            var reaction = DailyLife.ReactionTo(GameSession.PartyForScene(), gameObject.scene.name);
+            var lines = DailyLife.LinesFor(reaction, Clock);
+            LastSaid = lines[Mathf.Abs(_seed + (int)Time.time) % lines.Count];
+            FindAnyObjectByType<AmbientBarks>()?.Say(transform, LastSaid);
+        }
+    }
+}

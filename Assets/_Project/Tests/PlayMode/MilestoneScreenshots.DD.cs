@@ -144,6 +144,21 @@ namespace Crpg.Tests.PlayMode
                         yield return new WaitForSecondsRealtime(0.5f);
                     }
 
+                    // EE-3: "people" opens the journal's People tab; "rain" forces rain on the townsfolk too.
+                    if (actions.Contains("people"))
+                    {
+                        for (var i = 0; i < 10 && Crpg.Unity.Dialogue.DialogueController.IsAnyOpen; i++)
+                        {
+                            Crpg.Unity.Dialogue.DialogueController.Active.Runner.Stop();
+                            yield return new WaitForSecondsRealtime(0.3f);
+                        }
+
+                        var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                        screens.Journal.ShowPeople();
+                        screens.OpenJournal(true);
+                        yield return new WaitForSecondsRealtime(0.5f);
+                    }
+
                     yield return ShadersReady();
                     yield return Cc4Capture(folder, name, 85);
                     var shownScreens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();

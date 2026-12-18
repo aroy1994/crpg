@@ -1,0 +1,81 @@
+{
+  "id": "schedule.garrick-vane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sir Garrick Vane",
+  "description": "EE-3 (draft): Blackwood's man at the mine gate, lodges at the tavern.",
+  "person": "Sir Garrick Vane",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.lucky-strike",
+  "shelterWhere": "inside the Lucky Strike, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "asleep in a rented room at the Lucky Strike"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "outside the Lucky Strike, seeing to his horse",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the mine gate",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "dining at the Lucky Strike"
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "post"
+      ],
+      "where": "by the mine gate",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "task": "talk"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "activity": "home",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "in his rooms at the Lucky Strike"
+    }
+  ]
+}
