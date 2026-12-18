@@ -2907,8 +2907,30 @@ Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished.
 
 **Spec:** `docs/systems/batch-13.md`. Runs after Batch 12 and EE-1. Do FF-0 to FF-18 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.7 in FF-18) or the owner's saves, options or logs.
 
-## [ ] FF-0 A bigger Silverdell: the Dell valley
-Spec "FF-0". **Result:**
+## [ ] FF-A Animations for life (do first)
+Spec `docs/systems/animations.md` (owner approved 2026-12-17, 20:29). Import the Mixamo clips from `Tools\Mixamo\_incoming\` (if empty, build the use-spot system with stand-ins and wire the clips in FF-17), use spots in every scene, townsfolk and party use them, Animation Rigging for the few Mixamo lacks, tests and screenshots. Also apply the spec's "Also approved" list (Batch 12's questions) and its version-number note (Batch 13 builds the next free number).
+
+## [x] FF-0 A bigger Silverdell: the Dell valley
+Spec "FF-0". **Result:** Silverdell is now one walkable valley of 210 × 165 m (about 3.6 times the old 120 × 80 outdoor area), in the same scene with no loading screen. The new builder is `GreyboxBuilder.DellValley.cs`. Around the town (which stays flat as it was) it adds:
+- the Silverrun, round the north and west sides, with three footbridges, its banks and a washing place on the Clearspring;
+- the Dell graveyard behind the chapel;
+- the Dellwood on the west side, with the Hoar Stone, a charcoal hearth and Reed's Hollow (Elsa's hideout, moved there from the town's south-west corner);
+- the field strips (baulks, stubble, ploughing) and the orchard to the south-west;
+- the south road to the Burnt Mill (the exit moved to the valley's south edge, by a milestone);
+- the mine hill east of the Diggings, about 10 m high, with spoil-heap ridges shaped into the ground and two tailings ponds.
+
+Ground: a height-mapped valley mesh (paths levelled, river channels carved), vertex-painted. Ground cover is about 80,000 clumps (it was 28,000). Five new areas: `area.dell-graveyard`, `area.silverrun`, `area.dellwood`, `area.mine-hill`, `area.dell-fields`. All valley models come from the Blender and bot kits; none is stood in for.
+
+Performance: a new `ValleyStreamer` draws each of the 7 outer sections only near the camera. Colliders and state stay, so it's one NavMesh and nothing reloads. The perftest on Medium at 1080p gives Silverdell 216 fps average and 117 at the 1% low (unchanged from 0.1.7; High 197, Low 243), with 0 errors. The map is rebaked.
+
+Tests: new `DellValleySceneTests` (4) checks paths from the chapel to 13 places plus end to end, the areas, the pan bounds and the streamer. With the Silverdell scene tests, 49 of 51 passed on the first run; the 2 failures were the test's own height probe, now fixed. The rerun gave 25/25.
+
+Screenshots: `docs/screenshots/FF-0-1` (top-down overview) to `FF-0-13`. The screenshot harness has a new `overview` action, and warps land on the ground height.
+
+**For the owner:**
+1. The walk end to end, from Reed's Hollow to the old workings, is 242 m, about 1 to 1.5 minutes; the doc's 4–6 minutes would need a valley about 3 times bigger again. Is this size right?
+2. The existing town layout leaves no room for the Silverrun between Old Dell and the Diggings, so the river goes round the north and west. Is that OK?
+3. The graveyard's shrine and lychgate are placeholders (the old kit's walls and a gate) until models are made.
 
 ## [ ] FF-1 Nature that lives
 Spec "FF-1". **Result:**

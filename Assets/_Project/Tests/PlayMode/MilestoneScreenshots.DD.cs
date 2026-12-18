@@ -87,7 +87,16 @@ namespace Crpg.Tests.PlayMode
                     if (f[3] != "-")
                     {
                         var xz = f[3].Split(',');
-                        OpeningSceneTests.Warp(new Vector3(float.Parse(xz[0], CultureInfo.InvariantCulture), 0f, float.Parse(xz[1], CultureInfo.InvariantCulture)));
+                        var to = new Vector3(float.Parse(xz[0], CultureInfo.InvariantCulture), 0f, float.Parse(xz[1], CultureInfo.InvariantCulture));
+                        // FF-0: the valley has hills; stand on the ground under the point.
+                        // The lowest thing under the point is the ground (not a hedge's or a tree's top).
+                        var hits = Physics.RaycastAll(to + (Vector3.up * 60f), Vector3.down, 120f, ~0, QueryTriggerInteraction.Ignore);
+                        if (hits.Length > 0)
+                        {
+                            to.y = System.Linq.Enumerable.Min(hits, h => h.point.y);
+                        }
+
+                        OpeningSceneTests.Warp(to);
                     }
 
                     yield return VirtualInput.Point(new Vector2(Screen.width * 0.25f, Screen.height * 0.75f));
@@ -95,6 +104,50 @@ namespace Crpg.Tests.PlayMode
                     Assert.IsNotNull(rig, scene + " has the game camera");
                     rig.Distance = zoom;
                     yield return new WaitForSeconds(6f);
+                    // FF-0: "overview" looks straight down on the whole Dell valley, every part of it drawn.
+                    if (actions.Contains("overview"))
+                    {
+                        var streamer = Crpg.Unity.World.ValleyStreamer.Instance;
+                        if (streamer != null)
+                        {
+                            streamer.enabled = false;
+                            foreach (var section in streamer.Sections)
+                            {
+                                section.Show(true);
+                            }
+                        }
+
+                        rig.enabled = false;
+                        var view = rig.GetComponentInChildren<Camera>();
+                        // Nothing fades for the party seen from above, and no haze over 300 m of height.
+                        foreach (var fader in view.GetComponents<MonoBehaviour>())
+                        {
+                            if (fader.GetType().Name == "WallFader")
+                            {
+                                fader.enabled = false;
+                            }
+                        }
+
+                        foreach (var fade in Crpg.Unity.World.Fadeable.All)
+                        {
+                            fade.TargetFade = 0f;
+                            fade.StepTowardsTarget(1f);
+                        }
+
+                        // The area look keeps setting the fog each frame: switch it off, then the fog.
+                        foreach (var look in Object.FindObjectsByType<Crpg.Unity.Art.AreaLookDirector>(FindObjectsSortMode.None))
+                        {
+                            look.enabled = false;
+                        }
+
+                        RenderSettings.fog = false;
+                        view.orthographic = true;
+                        view.orthographicSize = 88f;
+                        view.farClipPlane = 800f;
+                        view.transform.SetPositionAndRotation(new Vector3(-10f, 300f, -12.5f), Quaternion.Euler(90f, 0f, 0f));
+                        yield return new WaitForSeconds(2f);
+                    }
+
                     // Optional 9th field "alt": the Alt overlay is shown.
                     if (actions.Contains("alt"))
                     {

@@ -3,27 +3,27 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Elsa Reed",
-  "description": "EE-3 (draft): a stranger on the south road: stays put while her quest runs.",
+  "description": "EE-3 (draft): hiding at Reed's Hollow, at the Dellwood's edge (FF-0): stays put while her quest runs.",
   "person": "Elsa Reed",
-  "areaId": "area.silverdell-outskirts",
-  "shelter": "silverdell.road-south",
-  "shelterWhere": "under a hedge by the south road",
+  "areaId": "area.dellwood",
+  "shelter": "post",
+  "shelterWhere": "in her hut at Reed's Hollow",
   "slots": [
     {
       "from": 22,
       "to": 6,
       "activity": "sleep",
       "spots": [
-        "silverdell.road-south"
+        "post"
       ],
-      "where": "sleeping rough by the south road"
+      "where": "asleep in her hut at Reed's Hollow"
     },
     {
       "from": 6,
       "to": 7,
       "activity": "wake",
       "spots": [
-        "silverdell.road-south"
+        "post"
       ],
       "where": "just up, at their door",
       "outdoors": true
@@ -35,7 +35,7 @@
       "spots": [
         "post"
       ],
-      "where": "on the south road",
+      "where": "at Reed's Hollow",
       "outdoors": true
     },
     {
@@ -45,7 +45,7 @@
       "spots": [
         "post"
       ],
-      "where": "eating by the road",
+      "where": "eating by her hut",
       "outdoors": true
     },
     {
@@ -55,7 +55,7 @@
       "spots": [
         "post"
       ],
-      "where": "on the south road",
+      "where": "at Reed's Hollow",
       "outdoors": true
     },
     {
@@ -63,9 +63,9 @@
       "to": 21,
       "activity": "wander",
       "spots": [
-        "silverdell.road-south"
+        "post"
       ],
-      "where": "on the south road",
+      "where": "at Reed's Hollow",
       "outdoors": true
     },
     {
@@ -73,7 +73,7 @@
       "to": 22,
       "activity": "home",
       "spots": [
-        "silverdell.road-south"
+        "post"
       ],
       "where": "at home for supper"
     }

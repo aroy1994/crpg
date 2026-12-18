@@ -249,6 +249,26 @@ namespace Crpg.Editor.Dressing
                 var material = renderer.sharedMaterial;
                 if (material != null && material.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
+                    // FF-0: a river is one long ribbon; its whole box would cover the valley, so it counts piece by piece.
+                    var filter = renderer.GetComponent<MeshFilter>();
+                    if (bounds.size.x * bounds.size.z > 300f && filter != null && filter.sharedMesh != null)
+                    {
+                        var mesh = filter.sharedMesh;
+                        var vertices = mesh.vertices;
+                        var triangles = mesh.triangles;
+                        for (var i = 0; i < triangles.Length; i += 3)
+                        {
+                            var a = renderer.transform.TransformPoint(vertices[triangles[i]]);
+                            var b = renderer.transform.TransformPoint(vertices[triangles[i + 1]]);
+                            var c = renderer.transform.TransformPoint(vertices[triangles[i + 2]]);
+                            var minX = Mathf.Min(a.x, b.x, c.x);
+                            var minZ = Mathf.Min(a.z, b.z, c.z);
+                            around.Water.Add(new Rect(minX, minZ, Mathf.Max(a.x, b.x, c.x) - minX, Mathf.Max(a.z, b.z, c.z) - minZ));
+                        }
+
+                        continue;
+                    }
+
                     around.Water.Add(new Rect(bounds.min.x, bounds.min.z, bounds.size.x, bounds.size.z));
                     continue;
                 }
@@ -307,8 +327,11 @@ namespace Crpg.Editor.Dressing
                     var px = x + ((Next() - 0.5f) * Spacing * 0.9f);
                     var pz = z + ((Next() - 0.5f) * Spacing * 0.9f);
                     var (height, grass) = grid.At(px, pz);
-                    // Up on the hills the ground turns to rock, and past the margin nobody sees it.
-                    if (height > 2.5f || Outside(px, pz, lo, hi) < EdgeGap)
+                    // Up on the hills the ground turns to rock, and past the margin nobody sees it. FF-0: the Dell valley
+                    // is walkable on its hills too, so there the cover climbs with the land, up to the valley's edge.
+                    var valley = fields && GreyboxBuilder.ValleyBounds.Contains(ValleyPoint(px, pz));
+                    if ((valley ? height > 13f : height > 2.5f) || Outside(px, pz, lo, hi) < EdgeGap
+                        || (fields && Distance(GreyboxBuilder.ValleyBounds, ValleyPoint(px, pz)) > 6f))
                     {
                         continue;
                     }
@@ -335,6 +358,13 @@ namespace Crpg.Editor.Dressing
                             Add("gc_grass_short", px, pz, height, 0.7f + (Next() * 0.3f));
                         }
 
+                        continue;
+                    }
+
+                    // FF-0: the strips' stubble and ploughing are the fields' own (below); the baulks between are meadow.
+                    var stripKind = fields ? GreyboxBuilder.StripAt(px, pz) : GreyboxBuilder.StripKind.None;
+                    if (stripKind == GreyboxBuilder.StripKind.Stubble || stripKind == GreyboxBuilder.StripKind.Ploughed)
+                    {
                         continue;
                     }
 
@@ -384,6 +414,8 @@ namespace Crpg.Editor.Dressing
             return bake;
         }
 
+        private static Vector2 ValleyPoint(float x, float z) => new Vector2(x, z);
+
         /// <summary>Meadow: mostly grass, drier where feet wear it, and wildflowers in patches (one colour to a patch).</summary>
         private static string Meadow(float x, float z, float grass, float roll, float second)
         {
@@ -414,40 +446,33 @@ namespace Crpg.Editor.Dressing
         }
 
         /// <summary>
-        /// Silverdell's fields: beyond the fences to the north and south (Z-4), in plots along the fence, each plot wheat
-        /// or kale, planted in rows; not on the roads, the hills or under anything.
+        /// FF-0: Old Dell's strips after the harvest (Leaffall): rows of short stubble on the stubble strips, a few weeds
+        /// on the fresh ploughing; not under anything or in the water.
         /// </summary>
         private static void Fields(GroundGrid grid, Dictionary<Vector2Int, List<Rect>> solid, Surroundings around, Action<string, float, float, float, float> add, Func<float> next)
         {
-            foreach (var (from, to) in new[] { (41f, 53f), (-53f, -41f) })
+            var strips = GreyboxBuilder.FieldStrips;
+            for (var z = strips.yMin + 0.4f; z <= strips.yMax - 0.4f; z += 0.7f)
             {
-                for (var z = from; z <= to; z += 0.85f)
+                for (var x = strips.xMin + 0.3f; x <= strips.xMax - 0.3f; x += 0.4f)
                 {
-                    for (var x = -57f; x <= 57f; x += 0.45f)
+                    var px = x + ((next() - 0.5f) * 0.12f);
+                    var pz = z + ((next() - 0.5f) * 0.12f);
+                    var kind = GreyboxBuilder.StripAt(px, pz);
+                    var (height, grass) = grid.At(px, pz);
+                    var spot = new Vector2(px, pz);
+                    if (Blocked(solid, spot) || around.Water.Any(w => w.Contains(spot)) || Roofed(px, pz, height))
                     {
-                        var plot = Mathf.FloorToInt((x + 60f) / 14f);
-                        var kale = ((plot * 7) + (from > 0f ? 3 : 0)) % 4 == 1;
-                        // Grass between the plots, a path along the fence.
-                        if (Mathf.Repeat(x + 60f, 14f) < 1.2f)
-                        {
-                            continue;
-                        }
+                        continue;
+                    }
 
-                        var px = x + ((next() - 0.5f) * 0.12f);
-                        var pz = z + ((next() - 0.5f) * 0.12f);
-                        var (height, grass) = grid.At(px, pz);
-                        var spot = new Vector2(px, pz);
-                        if (height > 1.2f || grass < 0.45f || Blocked(solid, spot) || around.Water.Any(w => w.Contains(spot)) || Roofed(px, pz, height))
-                        {
-                            continue;
-                        }
-
-                        if (kale && next() > 0.55f)
-                        {
-                            continue;
-                        }
-
-                        add(kale ? "gc_kale" : "gc_wheat", px, pz, height, kale ? 0.9f + (next() * 0.4f) : 0.85f + (next() * 0.3f));
+                    if (kind == GreyboxBuilder.StripKind.Stubble && next() < 0.8f)
+                    {
+                        add("gc_grass_dry", px, pz, height, 0.45f + (next() * 0.2f));
+                    }
+                    else if (kind == GreyboxBuilder.StripKind.Ploughed && next() < 0.03f)
+                    {
+                        add("gc_weeds", px, pz, height, 0.6f + (next() * 0.3f));
                     }
                 }
             }

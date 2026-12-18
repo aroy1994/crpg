@@ -66,7 +66,8 @@ namespace Crpg.Editor
             // The flat floor still carries the collider and NavMesh; the painted ground over it is what you see.
             HideRenderer(Floor(env, "Ground", SilverdellBounds, grass));
             var dressing = Root("Dressing");
-            PaintedGround(dressing, "Ground-Silverdell", SilverdellBounds, 30f, SilverdellGround, (x, z) => MineHillLift(x, z) + GroundRise(x, z, PathCoverage(x, z)));
+            // FF-0: the painted ground now covers the whole Dell valley (the town's own lift inside the town, as before).
+            PaintedGround(dressing, "Ground-Silverdell", ValleyBounds, 30f, ValleyPaint, ValleyLift);
             // X-3: cobbles in Old Dell: its stretch of the main street and the chapel's forecourt.
             Cobbles(dressing, "Cobbles-OldDell-Street", new Rect(-60f, -2.9f, 51f, 5.8f));
             Cobbles(dressing, "Cobbles-Chapel-Forecourt", new Rect(-28.5f, 14.5f, 10f, 5f));
@@ -350,7 +351,7 @@ namespace Crpg.Editor
             Area(areas, "area.grey-company-camp", new Vector3(28f, 1f, -30f), new Vector3(18f, 6f, 18f));
             Area(areas, "area.silverdell-outskirts", Vector3.zero, Vector3.zero);
 
-            SilverdellEdges(env);
+            // FF-0: the town's old edge (fences and brush round the town) gives way to the valley's (BuildDellValley).
             SilverdellClutter(env, dressing);
             SilverdellBlenderTown(env, dressing); // AA-2: the Blender sets (GreyboxBuilder.BlenderTown.cs)
 
@@ -430,12 +431,12 @@ namespace Crpg.Editor
             ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim", "notice_sheet", 3f);
             Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
             Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
+            // FF-0: Reed's Hollow is at the Dellwood's south-western edge now (its hut, spring and screen: BuildDellValley).
             var elsa = Gate(Gate(people, "Elsa (until S5 ends)", "flag.s5-done", false), "Elsa (until hidden)", "flag.s5-elsa-hidden", false);
-            LatePerson(elsa, "Elsa Reed", new Vector3(-30f, 0f, -31f), "S5_Elsa", new Color(0.36f, 0.4f, 0.3f), "flag.s5-offered");
-            Kit(env, "lean_to", "Elsa's Hut", new Vector3(-31f, 0f, -35f), 10f);
-            Kit(env, "sack_pile", "Herb Sacks", new Vector3(-27.5f, 0f, -33.5f), 60f);
-            PlaceLabel(labels, "Reed's Hollow", new Vector3(-30f, 6f, -34f), 1f);
-            RoadEndArt(Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", new Vector3(8f, 1f, -39f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber), new Vector3(10.8f, 0f, -38.6f), 0f); // DD-1
+            LatePerson(elsa, "Elsa Reed", new Vector3(ElsaHideout.x, GroundAt(ElsaHideout.x, ElsaHideout.z), ElsaHideout.z), "S5_Elsa", new Color(0.36f, 0.4f, 0.3f), "flag.s5-offered");
+            // FF-0: the Burnt Mill road leaves from the valley's southern edge.
+            var millRoad = new Vector3(8f, GroundAt(8f, -93f), -93f);
+            RoadEndArt(Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", millRoad + new Vector3(0f, 1f, 0f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber), millRoad + new Vector3(2.8f, 0f, 0.4f), 0f); // DD-1
 
             var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);
             foreach (var at in new[] { new Vector3(-30f, 1.2f, 8f), new Vector3(-18f, 1.2f, 8f), new Vector3(-30f, 1.2f, 16f), new Vector3(-18f, 1.2f, 16f) })
@@ -443,9 +444,10 @@ namespace Crpg.Editor
                 Lamp(lamps, "Corvin's Night Lamp", at, new Color(1f, 0.75f, 0.42f), 7f);
             }
 
+            BuildDellValley(env, dressing, labels, spawns, areas);
             SilverdellBooks();
             SilverdellNightBefore(spawns); // BB-2: the night before the council, in Lady Thorne's yard
-            FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
+            FinishScene(scene, SceneNames.Silverdell, env, ValleyBounds, start);
         }
 
         /// <summary>The town's colors: grass in two greens with dry patches, and the paths worn into it.</summary>
