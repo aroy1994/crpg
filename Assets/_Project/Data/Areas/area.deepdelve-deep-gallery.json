@@ -14,5 +14,16 @@
   "maxLevel": 1,
   "music": "audio.music.mine",
   "ambience": "audio.ambience.mine",
-  "surface": "mine"
+  "surface": "mine",
+  "travel": {
+    "place": "deepdelve-mine",
+    "destination": true,
+    "spawn": "opening.gallery",
+    "depthMinutes": 60,
+    "visitedFlags": [
+      "flag.m1-blast"
+    ],
+    "closed": true,
+    "closedReason": "The deep gallery collapsed behind you. There is no way back down."
+  }
 }

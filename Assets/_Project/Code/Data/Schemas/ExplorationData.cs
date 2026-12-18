@@ -54,6 +54,12 @@ namespace Crpg.Data
         /// </summary>
         public string Surface { get; set; }
 
+        /// <summary>
+        /// EE-1: how the area takes part in free travel (where it is on the travel map, where travel arrives, and the
+        /// story locks). Null: not a place the travel map knows.
+        /// </summary>
+        public AreaTravelData Travel { get; set; }
+
         public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt", "mud", "straw", "cobble", "mine" };
 
         public override IEnumerable<string> CheckFields()
@@ -82,6 +88,14 @@ namespace Crpg.Data
             {
                 yield return "maxLevel must be at least minLevel";
             }
+
+            if (Travel != null)
+            {
+                foreach (var problem in Travel.Check())
+                {
+                    yield return "travel: " + problem;
+                }
+            }
         }
 
         public override IEnumerable<ContentReference> References()
@@ -96,12 +110,88 @@ namespace Crpg.Data
                 yield return new ContentReference("interruptEncounters", id, typeof(EncounterData));
             }
 
+            if (Travel != null)
+            {
+                foreach (var id in Travel.VisitedFlags.Concat(new[] { Travel.OpenFlag, Travel.ClosedFlag }).Where(id => !string.IsNullOrEmpty(id)))
+                {
+                    yield return new ContentReference("travel", id, typeof(FlagData));
+                }
+            }
+
             foreach (var (field, id) in new[] { ("music", Music), ("musicDusk", MusicDusk), ("ambience", Ambience) })
             {
                 if (!string.IsNullOrEmpty(id))
                 {
                     yield return new ContentReference(field, id, typeof(AudioCueData));
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// EE-1: an area's part in free travel. Every lock is data here, never code: an area can be closed for good (the
+    /// opening's one-time prologue), closed once a flag is set, or not yet open until a flag is set.
+    /// </summary>
+    public sealed class AreaTravelData
+    {
+        /// <summary>The atlas place (atlas.world places[].id) the area's marker stands on. Areas can share a place.</summary>
+        public string Place { get; set; }
+
+        /// <summary>False: the area is known to the travel map (for the distance from it) but isn't a destination.</summary>
+        public bool Destination { get; set; } = true;
+
+        /// <summary>The spawn point in the area's scene where travel arrives.</summary>
+        public string Spawn { get; set; }
+
+        /// <summary>
+        /// Minutes below (or beyond) the place's marker, such as down the mine: travel between two areas at the same
+        /// place takes the difference, and from elsewhere it adds this.
+        /// </summary>
+        public int DepthMinutes { get; set; }
+
+        /// <summary>Old saves (from before visited areas were saved) count the area as visited if any of these is set.</summary>
+        public List<string> VisitedFlags { get; set; } = new List<string>();
+
+        /// <summary>Not open to travel until this flag is set (empty: open once visited).</summary>
+        public string OpenFlag { get; set; }
+
+        /// <summary>Shown while <see cref="OpenFlag"/> isn't set.</summary>
+        public string OpenReason { get; set; }
+
+        /// <summary>Never a travel destination (a one-time place such as the prologue).</summary>
+        public bool Closed { get; set; }
+
+        /// <summary>Closed to travel once this flag is set (empty: never).</summary>
+        public string ClosedFlag { get; set; }
+
+        /// <summary>Shown when the area is closed.</summary>
+        public string ClosedReason { get; set; }
+
+        public IEnumerable<string> Check()
+        {
+            if (string.IsNullOrEmpty(Place))
+            {
+                yield return "place is required";
+            }
+
+            if (Destination && !Closed && string.IsNullOrEmpty(Spawn))
+            {
+                yield return "a destination needs a spawn";
+            }
+
+            if (DepthMinutes < 0)
+            {
+                yield return "depthMinutes can't be negative";
+            }
+
+            if (!string.IsNullOrEmpty(OpenFlag) && string.IsNullOrEmpty(OpenReason))
+            {
+                yield return "openFlag needs an openReason";
+            }
+
+            if ((Closed || !string.IsNullOrEmpty(ClosedFlag)) && string.IsNullOrEmpty(ClosedReason))
+            {
+                yield return "a closed area needs a closedReason";
             }
         }
     }

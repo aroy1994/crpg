@@ -1355,6 +1355,16 @@ namespace Crpg.UI.Party
                 // Z-1 (R5-4): the words stay up a while, for reading without holding the pointer still.
                 _notes?.ShowText(interactable.DisplayName + ": " + interactable.SignText, Time.unscaledTime, 8f);
             }
+            else if (interactable.Kind == InteractableKind.Exit && Crpg.Unity.Session.TravelService.WhyNotLeave() is string cannotLeave)
+            {
+                // EE-1: no leaving in a fight, a conversation or a scene that's playing.
+                _notes?.ShowText(cannotLeave, Time.unscaledTime, 3f);
+            }
+            else if (interactable.Kind == InteractableKind.Exit && Keyboard.current != null && Keyboard.current.shiftKey.isPressed)
+            {
+                // EE-1: shift-click on a way out opens the travel map instead.
+                AreaMap.OpenTravel();
+            }
             else if (interactable.Kind == InteractableKind.Exit && WarnedAboutGoingAlone(interactable))
             {
                 // The warning is up; the next click goes in.

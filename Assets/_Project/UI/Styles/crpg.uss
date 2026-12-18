@@ -2853,6 +2853,74 @@
     top: 40%;
 }
 
+/* ---- EE-1: the travel map over the Thornvale. ---- */
+
+.travel-marker {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    translate: -50% 70%;
+    border-radius: 6px;
+    border-width: 2px;
+    border-color: rgb(80, 64, 44);
+    background-color: rgba(120, 110, 96, 0.55);
+}
+
+.travel-marker--open {
+    border-color: rgb(46, 30, 16);
+    background-color: rgb(196, 150, 60);
+}
+
+.travel-marker--here {
+    border-color: rgb(150, 44, 30);
+    background-color: rgb(214, 120, 60);
+}
+
+.travel-panel {
+    width: 340px;
+    padding: 12px 14px;
+    background-color: rgb(236, 224, 196);
+    border-width: 2px;
+    border-color: rgb(110, 84, 52);
+    border-radius: 3px;
+}
+
+.travel-title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(46, 30, 16);
+    margin-bottom: 8px;
+}
+
+.travel-row {
+    margin-bottom: 6px;
+}
+
+.travel-option {
+    -unity-text-align: middle-left;
+}
+
+.travel-time {
+    color: rgb(70, 52, 30);
+    font-size: 13px;
+}
+
+.travel-reason {
+    color: rgb(120, 60, 40);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.travel-buttons {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.travel-dev {
+    margin-top: 6px;
+    color: rgb(90, 70, 50);
+}
+
 .journal-follow {
     align-self: flex-start;
     margin-bottom: 6px;

@@ -76,6 +76,12 @@ namespace Crpg.Tests.PlayMode
                     party.WeatherOverride = weather == null ? (Crpg.Game.World.WeatherKind?)null : (Crpg.Game.World.WeatherKind)Enum.Parse(typeof(Crpg.Game.World.WeatherKind), weather.Substring(8), true);
                     // Optional 9th field "dev": the developer switch on (DD-10's placeholder animals).
                     DeveloperMode.Override = actions.Contains("dev");
+                    // EE-1: "visit:<area id>" (repeatable) marks an area visited; the party's flags count too, as for an old save.
+                    Crpg.Game.Travel.TravelPlanner.MarkVisitedFromFlags(party, party.Registry);
+                    foreach (var visit in actions.FindAll(a => a.StartsWith("visit:")))
+                    {
+                        party.VisitedAreas.Add(visit.Substring(6));
+                    }
 
                     yield return MainQuestTownSceneTests.Go(scene, spawn);
                     if (f[3] != "-")
@@ -110,6 +116,32 @@ namespace Crpg.Tests.PlayMode
 
                         Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().OpenSearch(thing.Searchable);
                         yield return new WaitForSecondsRealtime(1f);
+                    }
+
+                    // EE-1: "travel" opens the travel map; "travel:<place id>" also lists that place; "ask:<area id>" shows the confirm.
+                    if (actions.Exists(a => a == "travel" || a.StartsWith("travel:") || a.StartsWith("ask:")))
+                    {
+                        // A conversation the arrival started (Sir Garrick in the street) would close the map: end it first.
+                        for (var i = 0; i < 10 && Crpg.Unity.Dialogue.DialogueController.IsAnyOpen; i++)
+                        {
+                            Crpg.Unity.Dialogue.DialogueController.Active.Runner.Stop();
+                            yield return new WaitForSecondsRealtime(0.3f);
+                        }
+
+                        var map = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().AreaMap;
+                        map.OpenTravel();
+                        yield return new WaitForSecondsRealtime(1f);
+                        if (actions.Find(a => a.StartsWith("travel:")) is string place)
+                        {
+                            map.World.Travel.OpenList(place.Substring(7));
+                        }
+
+                        if (actions.Find(a => a.StartsWith("ask:")) is string ask)
+                        {
+                            map.World.Travel.Ask(ask.Substring(4));
+                        }
+
+                        yield return new WaitForSecondsRealtime(0.5f);
                     }
 
                     yield return ShadersReady();

@@ -2790,7 +2790,7 @@ Spec "DD-13". **Result:** done. Tests: EditMode 2,184 (2,182 passed, 0 failed, 2
 ---
 # After Batch 12 (owner, 2026-12-17)
 
-## [ ] EE-1 Free travel between visited areas (release 1)
+## [x] EE-1 Free travel between visited areas (release 1)
 Owner decision 2026-12-17: the player can travel freely between any area they have already visited, Owlcat-style. Release 1, not release 2.
 1. **Travel map:** the World tab's Thornvale level (DD-2's atlas and its miles coordinate system) becomes a travel map. Click a visited area's marker to travel there. Travel time comes from the distance in miles and passes on the game clock. Unvisited areas are hidden or greyed out. Areas the story hasn't opened can't be picked, with a short reason on hover. No random road encounters yet.
 2. **Exits both ways:** every area exit in every story scene works in both directions, with a spawn point on each side. Add a test that walks every exit pair.
@@ -2798,6 +2798,31 @@ Owner decision 2026-12-17: the player can travel freely between any area they ha
 4. **Saves:** visited areas are saved, and old saves mark the areas they have flags for as visited (migration). Travel autosaves like an exit does.
 5. **UI:** travel opens from the map screen (M) and from a "Travel" option at area exits. A short confirm shows the destination and travel time. The developer switch can unlock every area for testing.
 **Done when:** you can travel from Silverdell to every visited area and back, by map and by exits. Tests cover visited tracking, locks, the time cost, the save round trip and the migration. Include screenshots of the travel map.
+**Result (2026-12-17):** done.
+- **Travel map:** the World tab's Thornvale level is the travel map (`TravelLayer`). A marker stands under each atlas place with destinations (gold: you can go, orange: you're here, grey: not yet). Clicking it lists that place's areas; one that can't be picked is greyed out, with its reason under it and on hover. Picking one asks once, with the destination and the time: "About 1 hour 25 minutes on the road."
+  - Travel time is the straight-line miles between the atlas places at the party's pace: a tenth of the slowest member's Speed in miles an hour (Player Core travel speed table, checked on the Archives of Nethys: 25 ft = 2.5 mph = 20 miles a day). Down the mine, a depth in minutes is added. The minimum is 10 minutes, rounded up to 5. The time passes on the game clock.
+  - Unvisited areas are greyed out ("You haven't been there yet."). No road encounters.
+- **Exits both ways:** all 9 exits between the six story scenes already had a way back. A new test checks every pair and walks through each one: the party lands at the spawn point on the other side. The opening (the Deepdelve Gate) has no exit back, which is deliberate (see the locks below).
+- **Story locks are data**, a new `travel` block on each area (`area.*.json`), never code:
+  - The Deepdelve Gate and the Deep Gallery are closed for good, as a one-time prologue: the way collapsed.
+  - The Upper Workings stay shut until `flag.m2-leads-done` ("The mine gate stays barred until the town lets you in.").
+  - The Deep Works stay shut until `flag.m4-done` ("The shaft down is still being shored.").
+  - The Breach stays shut until `flag.m5-done`.
+  - The Burnt Mill stays shut until `flag.s4-offered`.
+  - These are the same flags that already gate the exits in the scenes.
+  - The Grey Company camp and the Lucky Strike are part of Silverdell: they count for distance but aren't destinations.
+  - Leaving by map or by exit is refused in a fight, a conversation or while a scene plays (`TravelService.WhyNotLeave`).
+- **Saves:** visited areas are saved (`visitedAreas`). A save from before this change counts the areas its flags show (each area lists its `visitedFlags`), with no version bump, the same approach as the Library. Arriving autosaves as an exit does.
+- **UI:** the map (M), World tab, or shift-click on any way out ("Shift-click: Travel" under its name). With the developer switch on, the list has "Unlock every area (developer)". It opens everything except the prologue.
+- **Tests:**
+  - `TravelTests` (EditMode, 18): the pace at 10–60 ft, data, closed prologue, not visited, open after the flag, unlock, road time, mine depth, slowest member, save round trip, migration without a version bump, the v1 fixture.
+  - `TravelSceneTests` (PlayMode, 4): every exit pair walked; the map from Old Dell to all 9 destinations and back, with the clock checked; visited tracking; refusal in a conversation.
+  - Also run: Content validation, Atlas, Library, Map, Greybox: 87 passed, 0 failed.
+- Screenshots: `docs/screenshots/EE-1-1..3.jpg`.
+- **Questions:**
+  1. GD's map puts the Deepdelve mine about 1.2 miles from the Diggings, so the Upper Workings are about 1½ hours from Old Dell by map, while the mine gate is a short walk in the scene. Keep the atlas distances, or put the mine levels on the Diggings marker? (Recommend: keep, and have GD move the mine marker closer, since the gate is at the Diggings.)
+  2. Should the Breach close once M6 is done (`flag.m6-done`)? It's open now, as its exit is.
+  3. Should all travel close after "Go to the council" (`flag.m7-council-begun`)? (Recommend: yes, it's the point of no return.)
 
 ## [ ] EE-2 Ground cover in every outdoor scene (owner addition to DD-7)
 Owner addition approved 2026-12-17 for DD-7; it arrived after DD-7 was finished. A full ground-cover pass in every outdoor scene: grass, wildflowers, ferns, weeds at wall bases, moss, reeds by water, crops in fields; wind sway; thinned on paths; distance fade and density by Quality level.

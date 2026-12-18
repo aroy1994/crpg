@@ -108,6 +108,17 @@ namespace Crpg.Game.Saves
             party.BeatenEncounters.Clear();
             party.BeatenEncounters.UnionWith(file.BeatenEncounters ?? new List<string>());
             party.Library.Import(file.Library);
+            // EE-1: kept as saved (an area from a pack that's gone comes back with it); older saves count the areas their flags show.
+            party.VisitedAreas.Clear();
+            if (file.VisitedAreas != null)
+            {
+                party.VisitedAreas.UnionWith(file.VisitedAreas);
+            }
+            else
+            {
+                Travel.TravelPlanner.MarkVisitedFromFlags(party, registry);
+            }
+
             ReadWorldObjects(party.WorldObjects, file.WorldObjects, registry, missing);
             party.Thefts.Import(file.Thefts);
             party.WeatherOverride = Enum.TryParse<Crpg.Game.World.WeatherKind>(file.WeatherOverride ?? string.Empty, true, out var weather) ? weather : (Crpg.Game.World.WeatherKind?)null;

@@ -13,7 +13,8 @@ namespace Crpg.UI.Exploration
     /// DD-2: the World tab of the map screen, a read-only atlas. Four painted layers (the known world, Western Eruvia,
     /// Westerland, the Thornvale), each zooming smoothly into the next: click the marked area, use the wheel, or the
     /// row of level names. Drag pans a zoomed-in layer. The game writes the names (the paintings have no lettering)
-    /// from the atlas content, and a "You are here" marker stands at Silverdell. No travel yet (release 2).
+    /// from the atlas content, and a "You are here" marker stands at Silverdell. EE-1: the Thornvale level is also the
+    /// travel map (<see cref="TravelLayer"/>).
     /// The maths is in <see cref="WorldAtlas"/>; this only draws and animates it.
     /// </summary>
     public sealed class AtlasView
@@ -46,16 +47,22 @@ namespace Crpg.UI.Exploration
         private Vector2 _dragFrom;
         private Vector2 _pressAt;
 
-        public AtlasView(VisualElement frame, VisualElement crumbs)
+        private readonly TravelLayer _travel;
+
+        public AtlasView(VisualElement frame, VisualElement crumbs, TravelLayer travel = null)
         {
             _frame = frame;
             _crumbs = crumbs;
+            _travel = travel;
             var data = ContentSource.Registry?.OfType<AtlasData>().FirstOrDefault();
             Atlas = data != null && data.Layers.Count > 0 ? new WorldAtlas(data) : null;
             Draw();
         }
 
         public WorldAtlas Atlas { get; }
+
+        /// <summary>EE-1: the travel markers and panel (null when the atlas is only for reading).</summary>
+        public TravelLayer Travel => _travel;
 
         public int Level { get; private set; }
 
@@ -223,6 +230,7 @@ namespace Crpg.UI.Exploration
                 _sheet.Add(_here);
             }
 
+            _travel?.Draw(Atlas, _sheet, level);
             DrawCrumbs();
             Layout();
         }
@@ -425,6 +433,12 @@ namespace Crpg.UI.Exploration
             if (((Vector2)e.localPosition - _pressAt).sqrMagnitude < 9f)
             {
                 var at = ToPicture(e.localPosition);
+                var radius = 22f / Mathf.Max(1f, _sheet.resolvedStyle.width); // the marker sits just under the name
+                if (_travel != null && _travel.ClickAt(Atlas, Level, at.x, at.y, radius))
+                {
+                    return;
+                }
+
                 if (Atlas.ZoomTargetAt(Level, at.x, at.y) > Level)
                 {
                     ZoomIn();

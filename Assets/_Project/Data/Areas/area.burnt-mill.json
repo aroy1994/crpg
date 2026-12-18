@@ -15,5 +15,14 @@
   "music": "audio.music.town-day",
   "musicDusk": "audio.music.town-dusk",
   "ambience": "audio.ambience.road",
-  "surface": "dirt"
+  "surface": "dirt",
+  "travel": {
+    "place": "burnt-mill",
+    "spawn": "burntmill.road",
+    "visitedFlags": [
+      "flag.s4-fight"
+    ],
+    "openFlag": "flag.s4-offered",
+    "openReason": "You have no reason to go down the Ravensmoor road yet."
+  }
 }

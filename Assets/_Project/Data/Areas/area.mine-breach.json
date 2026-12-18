@@ -16,5 +16,15 @@
   "maxLevel": 3,
   "music": "audio.music.breach",
   "ambience": "audio.ambience.breach",
-  "surface": "mine"
+  "surface": "mine",
+  "travel": {
+    "place": "deepdelve-mine",
+    "spawn": "breach.from-deep",
+    "depthMinutes": 50,
+    "visitedFlags": [
+      "flag.m6-entered"
+    ],
+    "openFlag": "flag.m5-done",
+    "openReason": "Nobody has found the way down yet."
+  }
 }

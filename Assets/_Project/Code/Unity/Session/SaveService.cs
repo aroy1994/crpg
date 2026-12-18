@@ -367,6 +367,7 @@ namespace Crpg.Unity.Session
         {
             yield return null;
             yield return null;
+            MarkVisited(CurrentArea());
             RequestAutosave("arrived");
         }
 
@@ -617,6 +618,7 @@ namespace Crpg.Unity.Session
 
             _nextAreaCheck = Time.unscaledTime + 1f;
             var area = CurrentArea();
+            MarkVisited(area);
             if (area == null || area.Id == _area)
             {
                 return;
@@ -627,6 +629,15 @@ namespace Crpg.Unity.Session
             if (!first && !GameSession.IsRestoringScene)
             {
                 RequestAutosave("entered " + area.Name);
+            }
+        }
+
+        /// <summary>EE-1: free travel goes only to areas the party has stood in.</summary>
+        private static void MarkVisited(Crpg.Data.AreaData area)
+        {
+            if (area != null && GameSession.Party != null)
+            {
+                GameSession.Party.VisitedAreas.Add(area.Id);
             }
         }
 

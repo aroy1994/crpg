@@ -122,6 +122,17 @@ namespace Crpg.UI.Exploration
             _screen.style.display = DisplayStyle.Flex;
         }
 
+        /// <summary>EE-1: opens the World tab on the travel map (from an exit or the map key).</summary>
+        public void OpenTravel()
+        {
+            _worldTab = true;
+            Open();
+            if (World?.Atlas != null)
+            {
+                World.GoTo(TravelLayer.TravelLevel(World.Atlas), false);
+            }
+        }
+
         public void Close()
         {
             _screen.style.display = DisplayStyle.None;
@@ -177,7 +188,9 @@ namespace Crpg.UI.Exploration
                 var crumbs = UiKit.Box("atlas-crumbs");
                 body.Add(crumbs);
                 body.Add(_frame);
-                World = new AtlasView(_frame, crumbs);
+                var travel = new TravelLayer(body);
+                travel.Travelled += Close;
+                World = new AtlasView(_frame, crumbs, travel);
                 Message = World.Message;
                 return;
             }

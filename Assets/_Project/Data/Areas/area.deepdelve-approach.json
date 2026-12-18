@@ -14,5 +14,15 @@
   "maxLevel": 1,
   "music": "audio.music.town-day",
   "ambience": "audio.ambience.road",
-  "surface": "dirt"
+  "surface": "dirt",
+  "travel": {
+    "place": "deepdelve-mine",
+    "destination": true,
+    "spawn": "opening.track",
+    "visitedFlags": [
+      "flag.m1-start"
+    ],
+    "closed": true,
+    "closedReason": "The prologue's road up to the old workings can't be walked again: the way in fell when the blast went off."
+  }
 }

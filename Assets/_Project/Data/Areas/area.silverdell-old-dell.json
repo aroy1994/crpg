@@ -16,5 +16,12 @@
   "music": "audio.music.town-day",
   "musicDusk": "audio.music.town-dusk",
   "ambience": "audio.ambience.town",
-  "surface": "dirt"
+  "surface": "dirt",
+  "travel": {
+    "place": "old-dell",
+    "spawn": "silverdell.chapel",
+    "visitedFlags": [
+      "flag.m1-woke"
+    ]
+  }
 }

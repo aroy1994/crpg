@@ -46,6 +46,9 @@ namespace Crpg.Game.Party
         /// </summary>
         public HashSet<string> BeatenEncounters { get; } = new HashSet<string>();
 
+        /// <summary>EE-1: the areas the party has walked into (area IDs); free travel goes only to these.</summary>
+        public HashSet<string> VisitedAreas { get; } = new HashSet<string>();
+
         /// <summary>
         /// Z-5: the Journal's Library: every lore book and readable the party has found, to reread, and which books have
         /// given their first-read reward. Saved (an additive list: older saves load with it empty).

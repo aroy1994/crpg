@@ -16,5 +16,15 @@
   "maxLevel": 2,
   "music": "audio.music.mine",
   "ambience": "audio.ambience.mine",
-  "surface": "mine"
+  "surface": "mine",
+  "travel": {
+    "place": "deepdelve-mine",
+    "spawn": "deep.from-upper",
+    "depthMinutes": 30,
+    "visitedFlags": [
+      "flag.m5-done"
+    ],
+    "openFlag": "flag.m4-done",
+    "openReason": "The shaft down is still being shored."
+  }
 }
