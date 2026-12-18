@@ -1,0 +1,18 @@
+{
+  "id": "banter.camp-wren-saw-theft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren, after a theft",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenSawTheft",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [
+    "flag.theft-seen-day"
+  ],
+  "priority": 9
+}

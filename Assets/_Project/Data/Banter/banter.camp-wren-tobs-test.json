@@ -1,0 +1,19 @@
+{
+  "id": "banter.camp-wren-tobs-test",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren and Tobs size each other up",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenTobsTest",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [
+    "flag.m3-tobs-joined"
+  ],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 3
+}

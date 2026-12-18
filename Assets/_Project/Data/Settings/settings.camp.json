@@ -1,0 +1,34 @@
+{
+  "id": "settings.camp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp scene",
+  "description": "FF-12: the rest as a short scene at a fire: where it happens and its few numbers.",
+  "camp": {
+    "node": "Camp_Scene",
+    "fireRange": 14,
+    "ringRadius": 2.2,
+    "watchApproval": 1,
+    "places": [
+      {
+        "kind": "inn",
+        "areaIds": [
+          "area.lucky-strike"
+        ],
+        "lightsFire": false
+      },
+      {
+        "kind": "company",
+        "areaIds": [
+          "area.grey-company-camp"
+        ],
+        "lightsFire": false
+      },
+      {
+        "kind": "outdoors",
+        "areaIds": [],
+        "lightsFire": true
+      }
+    ]
+  }
+}

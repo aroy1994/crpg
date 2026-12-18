@@ -1,0 +1,20 @@
+{
+  "id": "banter.camp-wren-before-council",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren, before the council",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenBeforeCouncil",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [
+    "flag.m7-started"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ],
+  "todayFlags": [],
+  "priority": 7
+}

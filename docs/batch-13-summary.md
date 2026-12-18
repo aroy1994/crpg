@@ -140,3 +140,19 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - Low approval keeps a companion away from the party; Tobs hides while Rook is in town; companions out in the valley who see a theft react through approval.
 - New IDs: `settings.companion-lives`; Yarn nodes `World_Wren`, `World_Tobs`, `World_Vance`; Yarn command `join_from_world`.
 - New text (draft): `Dialogue/Companions/World.yarn`, the schedule "where" words.
+
+## FF-12: Camp and rest scenes
+- "Rest 8 hours" now opens a short camp scene first. The party gathers at the nearest fire and sits in a ring facing it: the Grey Company's fire, the Lucky Strike's hearth, or, out in the field, a fire they light themselves. A short Yarn scene follows:
+  - cook what's in the pot (the meal is eaten hot on waking, so being well fed lasts the next day);
+  - choose who takes the first watch (the companion you trust gets +1 approval);
+  - tend wounds first (the usual Treat Wounds by your best healer);
+  - then one camp conversation, if one is due.
+- "Just sleep" skips the evening. After the scene the usual rest fade, clock and dreams follow.
+- 24 camp conversations in data. They unlock by story step (first night out, after the Deep Works, before the council), by approval (a talk with Wren only at Loyal, a strained one when approval falls to Uneasy) and by what happened that day (a fight won, a theft seen). Pairs test each other (Wren and Tobs, Wren and Vance, Tobs and Vance, all three). Every talk has choices that move approval. There is no romance.
+- New IDs:
+  - `settings.camp`, `flag.fought-day`, and 24 `banter.camp-*`.
+  - Banter trigger `camp`, with new banter fields `todayFlags` and `maxApproval`.
+  - Yarn nodes `Camp_Scene`, `Camp_Sleep` and 24 `Camp_*` talks.
+  - Yarn commands `camp_cook`, `camp_watch`, `camp_tend`, `camp_talk_played`, `camp_sleep`; functions `camp_kind`, `camp_talk`.
+- New text (draft): `Dialogue/Camp/Camp.yarn`.
+- Placeholder: until real sitting clips arrive, the party kneels at the fire.

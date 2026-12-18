@@ -1,0 +1,20 @@
+{
+  "id": "banter.camp-vance-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Vance, after the Deep Works",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_VanceDeepWorks",
+  "trigger": "camp",
+  "companions": [
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.m6-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-started"
+  ],
+  "todayFlags": [],
+  "priority": 6
+}

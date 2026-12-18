@@ -228,6 +228,9 @@ namespace Crpg.Data
         /// <summary>FF-6: the party sat down together at a fire.</summary>
         public const string FireTrigger = "fire";
 
+        /// <summary>FF-12: a camp conversation, at the fire before the party sleeps (the camp scene).</summary>
+        public const string CampTrigger = "camp";
+
         [JsonProperty(Required = Required.Always)]
         public string YarnNode { get; set; }
 
@@ -247,6 +250,12 @@ namespace Crpg.Data
 
         public List<string> RequiresNotFlags { get; set; } = new List<string>();
 
+        /// <summary>FF-12: "what happened today": whole-number flags that hold a day (flag.theft-seen-day) and must hold today.</summary>
+        public List<string> TodayFlags { get; set; } = new List<string>();
+
+        /// <summary>FF-12: approval every named companion must be at or below (a strained talk), or null for none.</summary>
+        public int? MaxApproval { get; set; }
+
         public int Priority { get; set; }
 
         public override IEnumerable<string> CheckFields()
@@ -256,9 +265,9 @@ namespace Crpg.Data
                 yield return "banter needs a yarnNode";
             }
 
-            if (Trigger != AreaTrigger && Trigger != FlagTrigger && Trigger != RestTrigger && Trigger != FireTrigger)
+            if (Trigger != AreaTrigger && Trigger != FlagTrigger && Trigger != RestTrigger && Trigger != FireTrigger && Trigger != CampTrigger)
             {
-                yield return "trigger must be area, flag, rest or fire";
+                yield return "trigger must be area, flag, rest, fire or camp";
             }
 
             if (Trigger == AreaTrigger && Checks.IsBlank(AreaId))
@@ -284,7 +293,7 @@ namespace Crpg.Data
                 yield return r;
             }
 
-            foreach (var id in RequiresFlags.Concat(RequiresNotFlags))
+            foreach (var id in RequiresFlags.Concat(RequiresNotFlags).Concat(TodayFlags))
             {
                 yield return new ContentReference("requiresFlags", id, typeof(FlagData));
             }

@@ -1,0 +1,17 @@
+{
+  "id": "banter.camp-wren-strained",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren, when things are strained",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenStrained",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 9,
+  "maxApproval": -10
+}

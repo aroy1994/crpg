@@ -15,6 +15,8 @@ namespace Crpg.Game.Story
                 && (trigger != BanterData.AreaTrigger || banter.AreaId == areaId)
                 && banter.Companions.All(c => party.Members.Any(m => m.Build.CompanionId == c))
                 && (banter.MinApproval == null || banter.Companions.All(c => party.Standing.Get(c) >= banter.MinApproval.Value))
+                && (banter.MaxApproval == null || banter.Companions.All(c => party.Standing.Get(c) <= banter.MaxApproval.Value))
+                && banter.TodayFlags.All(f => party.Flags.IsSet(f) && party.Flags.GetInt(f) == (int)party.Clock.Day)
                 && banter.RequiresFlags.All(f => party.Flags.GetBool(f))
                 && !banter.RequiresNotFlags.Any(f => party.Flags.GetBool(f));
         }

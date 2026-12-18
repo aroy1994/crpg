@@ -126,6 +126,43 @@ namespace Crpg.Game.Dialogue
             HintEvents.Raise(Crpg.Data.HintData.CompanionJoined);
         }
 
+        // ---- FF-12: the camp scene ----
+
+        /// <summary>camp_kind(): "outdoors", "company" or "inn" (the scene words the place by it).</summary>
+        public string CampKind() => Crpg.Game.World.CampScene.Current?.Kind ?? "outdoors";
+
+        /// <summary>camp_talk(): tonight's camp conversation node, or "".</summary>
+        public string CampTalk() => Crpg.Game.World.CampScene.Current?.Talk ?? string.Empty;
+
+        public void CampCook()
+        {
+            if (Crpg.Game.World.CampScene.Current != null)
+            {
+                Crpg.Game.World.CampScene.Current.Cook = true;
+            }
+        }
+
+        public void CampWatch(string companionId) => Report(Crpg.Game.World.CampScene.SetWatch(Party, companionId));
+
+        public void CampTend()
+        {
+            foreach (var line in Crpg.Game.World.CampScene.Tend(Party, Dice))
+            {
+                Report(line);
+            }
+        }
+
+        public void CampTalkPlayed() => Crpg.Game.World.CampScene.TalkPlayed(Party);
+
+        /// <summary>&lt;&lt;camp_sleep&gt;&gt;: the scene ends with the party going to sleep (the camp director rests them).</summary>
+        public void CampSleep()
+        {
+            if (Crpg.Game.World.CampScene.Current != null)
+            {
+                Crpg.Game.World.CampScene.Current.Sleep = true;
+            }
+        }
+
         /// <summary>FF-11: &lt;&lt;join_from_world&gt;&gt;: a companion met in the valley comes along now.</summary>
         public void JoinFromWorld(string companionId)
         {

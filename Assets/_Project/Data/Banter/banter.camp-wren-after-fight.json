@@ -1,0 +1,18 @@
+{
+  "id": "banter.camp-wren-after-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren, after a fight",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenAfterFight",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [
+    "flag.fought-day"
+  ],
+  "priority": 8
+}

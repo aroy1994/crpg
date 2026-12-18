@@ -1,0 +1,19 @@
+{
+  "id": "banter.camp-wren-village",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren speaks of her village",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenVillage",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [
+    "flag.m3-done"
+  ],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 5,
+  "minApproval": 30
+}

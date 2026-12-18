@@ -1,0 +1,22 @@
+{
+  "id": "banter.camp-all-three-what-now",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: All three, what now",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_AllThreeWhatNow",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.m6-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-started"
+  ],
+  "todayFlags": [],
+  "priority": 4
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.fought-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Day of the last fight won",
+  "description": "FF-12: the day the party last won a fight; camp talks about a day with a fight in it.",
+  "type": "int",
+  "default": 0,
+  "setBy": "CombatController on a victory."
+}

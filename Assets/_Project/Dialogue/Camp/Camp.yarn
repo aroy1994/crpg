@@ -1,0 +1,418 @@
+// FF-12: the camp scene before a rest (settings.camp). Drafts. Camp_Scene runs at the fire: skip, the meal, the
+// watch, wounds, then tonight's camp conversation (banter with trigger "camp"; each ends in Camp_Sleep).
+
+title: Camp_Scene
+---
+<<if camp_kind() == "inn">>
+The Lucky Strike's hearth has burned down to a red glow. The common room is nearly empty, and the party pulls stools close to the warmth.
+<<elseif camp_kind() == "company">>
+The Grey Company's fire crackles. A sentry nods to you and goes back to watching the dark.
+<<else>>
+You find a sheltered spot and get a small fire going. The party settles around it.
+<<endif>>
+-> Settle in for the evening.
+-> Just sleep. (Skip the evening.)
+    <<camp_sleep>>
+    <<stop>>
+<<if can_cook() > 0>>
+What's for supper?
+-> Cook what we caught and gathered. (Eaten hot at first light.)
+    <<camp_cook>>
+    The pot goes on the coals. By morning it will smell like something worth getting up for.
+-> Save it. Cold rations tonight.
+<<endif>>
+Who takes the first watch?
+-> I'll take it myself.
+    <<camp_watch you>>
+-> Wren. <<if in_party("companion.wren-ashby")>>
+    <<camp_watch companion.wren-ashby>>
+-> Tobs. <<if in_party("companion.tobias-underhill")>>
+    <<camp_watch companion.tobias-underhill>>
+-> Vance. <<if in_party("companion.aurelian-vance")>>
+    <<camp_watch companion.aurelian-vance>>
+-> Tend everyone's wounds before we sleep.
+    <<camp_tend>>
+-> Sleep now. Wounds can wait for morning.
+<<if camp_talk() != "">>
+    <<camp_talk_played>>
+    <<jump {camp_talk()}>>
+<<endif>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_Sleep
+---
+The fire burns low. One by one, the party sleeps.
+<<camp_sleep>>
+===
+
+title: Camp_WrenFirstNight
+---
+// Wren, the first night out
+Wren checks the edge of her sword by the firelight, then sets it down.
+Wren: You were in the hill when it went. I've seen men walk away from a blast like that. They don't sleep well for a while.
+Wren: If you wake up shouting, I won't mention it.
+-> I'm fine. Really.
+    Wren: Course you are. Offer stands.
+-> Thank you. I might.
+    Wren: Good. Saying so is half of it.
+    <<standing companion.wren-ashby 2>>
+-> Worry about yourself.
+    Wren: I always do. Someone has to worry about the rest of you too.
+    <<standing companion.wren-ashby -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenAfterFight
+---
+// Wren, after a fight
+Wren is cleaning blood off her shield rim with a handful of grass.
+Wren: You did well today. Kept your head. Most don't, the first few times.
+-> It doesn't get easier, does it?
+    Wren: It gets quieter. That's not the same thing.
+    <<standing companion.wren-ashby 1>>
+-> They had it coming.
+    Wren: Maybe. I'd rather not decide that too quickly.
+    <<standing companion.wren-ashby -1>>
+-> I learned from watching you.
+    Wren: Then learn the next part too. Rest when you can.
+    <<standing companion.wren-ashby 2>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenSawTheft
+---
+// Wren, after a theft
+Wren doesn't look up from the fire.
+Wren: I saw what you took today. These people have little enough.
+-> You're right. I'll put it back.
+    Wren: Then we'll say no more about it.
+    <<standing companion.wren-ashby 2>>
+-> We need it more than they do.
+    Wren: That's what Blackwood's men said in my village.
+    <<standing companion.wren-ashby -2>>
+-> Keep your eyes on the road, soldier.
+    Wren: I keep them where they're needed.
+    <<standing companion.wren-ashby -2>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenStrained
+---
+// Wren, when things are strained
+Wren sits a little apart from the others tonight.
+Wren: I'll be straight with you. I don't like where we're headed, or how we're getting there.
+-> Tell me what's wrong.
+    Wren: You know what's wrong. But I'll give you credit for asking.
+    <<standing companion.wren-ashby 2>>
+-> You're free to leave.
+    Wren: I know. That's what worries me.
+    <<standing companion.wren-ashby -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenVillage
+---
+// Wren speaks of her village
+Wren watches the sparks go up.
+Wren: My village burned on a night like this. Clear and cold. Blackwood's riders came up the lane with torches and nobody thought to ring the bell till it was too late.
+Wren: I joined the Company so somebody would ring it next time.
+-> Someone did, this time. You did.
+    Wren: ...Yes. Maybe I did.
+    <<standing companion.wren-ashby 2>>
+-> Do you still want revenge?
+    Wren: Some nights. Not tonight.
+    <<standing companion.wren-ashby 1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenDeepWorks
+---
+// Wren, after the Deep Works
+Wren: I've been under siege. I've been in a mine that fell. I've never been anywhere like that.
+Wren: Whatever built it didn't think like us. I keep seeing those doors.
+-> We got out. That's what matters.
+    Wren: It is. Tell my hands that.
+    <<standing companion.wren-ashby 1>>
+-> I felt at home down there.
+    Wren looks at you a long moment.
+    Wren: Don't say that where Rook can hear.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenBeforeCouncil
+---
+// Wren, before the council
+Wren: Tomorrow they decide what happens to this town. Lords and bankers and priests at one table.
+Wren: Whatever you say in there, say it like you mean it. They can smell doubt.
+-> I'll speak for the miners.
+    Wren: Good. Someone should.
+    <<standing companion.wren-ashby 2>>
+-> I'll say whatever gets us paid.
+    Wren: Then I'll be standing at the back.
+    <<standing companion.wren-ashby -2>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsFirstNight
+---
+// Tobs, the first night out
+Tobs has a stolen apple in each hand and offers you one.
+Tobs: Don't ask where it's from. Don't ask where I'm from either, it's a long and mostly untrue story.
+-> I'll take the apple.
+    Tobs: A person of taste. We'll get on.
+    <<standing companion.tobias-underhill 1>>
+-> Where's it from, Tobs?
+    Tobs: A tree. Before that, a seed. Before that, mystery.
+-> Put it back tomorrow.
+    Tobs: You sound like a magistrate. I hate magistrates.
+    <<standing companion.tobias-underhill -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsAfterFight
+---
+// Tobs, after a fight
+Tobs is counting the coins from the day, twice.
+Tobs: Did you see me today? Under that table? Strategic. Very strategic.
+-> You did well, actually.
+    Tobs: I know. But it's nice to hear.
+    <<standing companion.tobias-underhill 2>>
+-> Next time, stand with us.
+    Tobs: Next time, give me a bigger table.
+    <<standing companion.tobias-underhill -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsSawTheft
+---
+// Tobs, after a theft
+Tobs grins at you across the fire.
+Tobs: Saw your hands today. Not bad. Clumsy on the lift, but the nerve's there.
+-> Teach me, then.
+    Tobs: First lesson. Never get seen. You failed that one.
+    <<standing companion.tobias-underhill 2>>
+-> I'm not proud of it.
+    Tobs: You don't have to be proud. Just quicker.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsStrained
+---
+// Tobs, when things are strained
+Tobs isn't joking tonight, which is how you know.
+Tobs: I've walked out on crews before. Never felt bad about it. Don't make this the first time.
+-> What do you need from me?
+    Tobs: Honesty. Then money. In that order, mostly.
+    <<standing companion.tobias-underhill 2>>
+-> Walk out, then.
+    Tobs: Maybe I will.
+    <<standing companion.tobias-underhill -2>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsSecret
+---
+// Tobs, after the truth came out
+Tobs: So now you know. I ran with the Banners. Not proud. Not ashamed either, most days. It was that or the river.
+Tobs: I just want you to know I didn't know about the powder. I'd have said.
+-> I believe you.
+    Tobs: ...Huh. Thanks.
+    <<standing companion.tobias-underhill 2>>
+-> I'll decide that myself.
+    Tobs: Fair. I'd do the same.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsDeepWorks
+---
+// Tobs, after the Deep Works
+Tobs: I've robbed tombs. Well. One tomb. Small tomb. Nothing like that place.
+Tobs: Did you notice nothing down there had any dust on it? Who dusts?
+-> Keep that thought to yourself.
+    Tobs: Gladly. It's not a nice thought.
+-> You held your nerve.
+    Tobs: I held something. Let's call it nerve.
+    <<standing companion.tobias-underhill 1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsBeforeCouncil
+---
+// Tobs, before the council
+Tobs: A council. Rich folk deciding where poor folk sleep. I've been on the wrong end of a few.
+-> Then help me get it right.
+    Tobs: Never been asked that before. All right.
+    <<standing companion.tobias-underhill 2>>
+-> Stay quiet in there, Tobs.
+    Tobs: I'm always quiet. Ask anyone I've robbed.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_VanceFirstNight
+---
+// Vance, the first night out
+Vance has a small book open on his knee and is writing by firelight.
+Vance: Forgive me. I take notes on everything. You'll be in them, I'm afraid. Favourably, so far.
+-> What have you written about me?
+    Vance: That you ask good questions. Like that one.
+    <<standing companion.aurelian-vance 1>>
+-> Burn the book when we're done.
+    Vance: I would sooner burn my hand.
+    <<standing companion.aurelian-vance -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_VanceTheMark
+---
+// Vance asks about the mark
+Vance: May I see it? The mark. In good light, I mean. I've only had glimpses.
+Vance: Does it feel warm? Cold? Does it hurt when you sleep near the hill?
+-> Look, then. Carefully.
+    He studies it for a long while without touching it.
+    Vance: Thank you. That was generous.
+    <<standing companion.aurelian-vance 2>>
+-> It's not a curiosity.
+    Vance: No. Of course. Forgive me. It's also not nothing.
+    <<standing companion.aurelian-vance -1>>
+-> It's cold, mostly.
+    Vance: Cold. Interesting. I'll remember that.
+    <<standing companion.aurelian-vance 1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_VanceDeepWorks
+---
+// Vance, after the Deep Works
+Vance hasn't written a word tonight. The book sits closed beside him.
+Vance: I have spent my life wanting to see a place like that. I didn't expect to be afraid in it.
+-> Being afraid isn't failing.
+    Vance: No. It's data, of a kind.
+    <<standing companion.aurelian-vance 1>>
+-> We should seal it forever.
+    Vance: We should understand it first. Sealing is easy. Opening again is not.
+    <<standing companion.aurelian-vance -1>>
+-> What did you learn?
+    Vance: More than I can say, and less than I want.
+    <<standing companion.aurelian-vance 2>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_VanceStrained
+---
+// Vance, when things are strained
+Vance: I'll be candid. I'm not sure our purposes still run together.
+-> Then let's find where they meet.
+    Vance: A diplomatic answer. I'll take it.
+    <<standing companion.aurelian-vance 2>>
+-> They don't have to.
+    Vance: No. I suppose they don't.
+    <<standing companion.aurelian-vance -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_VanceBeforeCouncil
+---
+// Vance, before the council
+Vance: The Collegium will want a report on whatever is decided tomorrow. I'd like it to be a report I can be proud of.
+-> Help me make the case, then.
+    Vance: I'll be at your elbow.
+    <<standing companion.aurelian-vance 2>>
+-> The Collegium can wait.
+    Vance: It's very good at waiting. It's terrible at forgiving.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenTobsTest
+---
+// Wren and Tobs size each other up
+Tobs: So, Captain. How many people have you killed?
+Wren: Enough to know it's not a number you ask about.
+Tobs: Fair. How many have you robbed?
+Wren: None.
+Tobs: Then I'm ahead somewhere.
+-> Leave her be, Tobs.
+    Tobs: Leaving. Look at me, leaving.
+    <<standing companion.wren-ashby 1>>
+    <<standing companion.tobias-underhill -1>>
+-> Let them sort it out.
+    Wren: He's harmless.
+    Tobs: I'm extremely harmful, thank you.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenTobsTrust
+---
+// Wren and Tobs, a test of trust
+Wren tosses Tobs her coin purse across the fire.
+Wren: Hold that for me till morning.
+Tobs: Is this a test?
+Wren: Yes.
+-> Hold it, Tobs.
+    In the morning the purse comes back with every coin and one extra.
+    Tobs: Interest.
+    <<standing companion.wren-ashby 1>>
+    <<standing companion.tobias-underhill 1>>
+-> That's not fair to him, Wren.
+    Wren: Life isn't. He knows that better than either of us.
+    <<standing companion.tobias-underhill 2>>
+    <<standing companion.wren-ashby -1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_WrenVanceSoldierScholar
+---
+// Wren and Vance, soldier and scholar
+Vance: Captain, do you ever wonder what the old builders of these hills wanted?
+Wren: No. I wonder whether whatever's down there wants us dead.
+Vance: Those may be the same question.
+-> Wren has a point.
+    Wren: Thank you.
+    <<standing companion.wren-ashby 1>>
+    <<standing companion.aurelian-vance -1>>
+-> So does Vance.
+    Vance: At last, a reasonable ear.
+    <<standing companion.aurelian-vance 1>>
+    <<standing companion.wren-ashby -1>>
+-> You're both right.
+    Wren: That's a coward's answer.
+    Vance: It's also correct.
+<<jump Camp_Sleep>>
+===
+
+title: Camp_TobsVanceDice
+---
+// Tobs teaches Vance dice
+Tobs: Magister, you know probability. So why do you keep losing?
+Vance: Because you're cheating, Tobias.
+Tobs: That's also probability.
+-> Give him his money back, Tobs.
+    Tobs: Fine. This once.
+    <<standing companion.aurelian-vance 1>>
+    <<standing companion.tobias-underhill -1>>
+-> Learn faster, Vance.
+    Vance: I'm learning that I hate this game.
+    <<standing companion.tobias-underhill 1>>
+<<jump Camp_Sleep>>
+===
+
+title: Camp_AllThreeWhatNow
+---
+// All three, what now
+For once nobody is talking. Then Tobs breaks it.
+Tobs: So. We went down a hole older than anybody, and came back up. What now?
+Wren: Now we keep this town standing.
+Vance: Now we find out what we've woken.
+-> Both. We do both.
+    Wren: Then we'll need sleep.
+    Tobs: Finally, a plan I like.
+    <<standing companion.wren-ashby 1>>
+    <<standing companion.aurelian-vance 1>>
+    <<standing companion.tobias-underhill 1>>
+-> First, we get paid.
+    Tobs: Ha. Now you're talking.
+    Wren sighs.
+    <<standing companion.tobias-underhill 2>>
+    <<standing companion.wren-ashby -1>>
+<<jump Camp_Sleep>>
+===

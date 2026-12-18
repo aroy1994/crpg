@@ -729,6 +729,47 @@
           "documentation": ""
         }
       ]
+    },
+    {
+      "yarnName": "camp_cook",
+      "definitionName": "camp_cook",
+      "language": "csharp",
+      "documentation": "FF-12: the party will cook from the pot (eaten on waking).",
+      "parameters": []
+    },
+    {
+      "yarnName": "camp_watch",
+      "definitionName": "camp_watch",
+      "language": "csharp",
+      "documentation": "FF-12: who keeps the first watch.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "companion.* or you"
+        }
+      ]
+    },
+    {
+      "yarnName": "camp_tend",
+      "definitionName": "camp_tend",
+      "language": "csharp",
+      "documentation": "FF-12: tend wounds before sleeping (Treat Wounds by the best healer).",
+      "parameters": []
+    },
+    {
+      "yarnName": "camp_talk_played",
+      "definitionName": "camp_talk_played",
+      "language": "csharp",
+      "documentation": "FF-12: tonight's camp conversation has been heard.",
+      "parameters": []
+    },
+    {
+      "yarnName": "camp_sleep",
+      "definitionName": "camp_sleep",
+      "language": "csharp",
+      "documentation": "FF-12: the camp scene ends with the party going to sleep.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -1684,6 +1725,26 @@
       "definitionName": "well_drink",
       "language": "csharp",
       "documentation": "FF-6: a drink from the town well (a line)",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "camp_kind",
+      "definitionName": "camp_kind",
+      "language": "csharp",
+      "documentation": "FF-12: outdoors, company or inn.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "camp_talk",
+      "definitionName": "camp_talk",
+      "language": "csharp",
+      "documentation": "FF-12: tonight's camp conversation node, or empty.",
       "parameters": [],
       "return": {
         "type": "string"

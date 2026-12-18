@@ -91,14 +91,17 @@ namespace Crpg.Data
         /// <summary>FF-11: companions' days in the valley when not in the party (settings.companion-lives).</summary>
         public CompanionLivesSettingsData CompanionLives { get; set; }
 
+        /// <summary>FF-12: the camp scene before a rest (settings.camp).</summary>
+        public CampSettingsData Camp { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape or companionLives)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives or camp)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -117,6 +120,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in CompanionLives?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in Camp?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }
@@ -177,6 +185,11 @@ namespace Crpg.Data
             if (Ending?.LastCard != null)
             {
                 yield return new ContentReference("ending.lastCard", Ending.LastCard, typeof(ReadableData));
+            }
+
+            foreach (var area in Camp?.Places.SelectMany(c => c.AreaIds) ?? Enumerable.Empty<string>())
+            {
+                yield return new ContentReference("camp.places", area, typeof(AreaData));
             }
 
             foreach (var life in CompanionLives?.Companions ?? new List<CompanionLifeData>())

@@ -187,8 +187,22 @@ namespace Crpg.UI.Exploration
                 return;
             }
 
+            if (_fade.IsRunning)
+            {
+                return;
+            }
+
+            // FF-12: the camp scene first (the fire, the meal, the watch, a talk); it calls back here when the party sleeps.
+            var camp = Crpg.Unity.World.CampSceneDirector.Instance
+                ?? new GameObject("Camp Scene").AddComponent<Crpg.Unity.World.CampSceneDirector>();
+            if (Crpg.Game.World.CampScene.Current == null && camp.Begin(BeginRest))
+            {
+                return;
+            }
+
             if (!_fade.Begin())
             {
+                Crpg.Game.World.CampScene.End();
                 return;
             }
 

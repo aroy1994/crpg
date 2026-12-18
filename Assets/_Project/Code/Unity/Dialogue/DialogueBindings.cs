@@ -62,6 +62,14 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "quest_fail", (Action<string>)(id => api().QuestFail(id)));
             Command(runner, "join_party", (Action<string>)(id => api().JoinParty(id)));
             Command(runner, "join_from_world", (Action<string>)(id => api().JoinFromWorld(id)));
+            // FF-12: the camp scene.
+            Command(runner, "camp_cook", (Action)(() => api().CampCook()));
+            Command(runner, "camp_watch", (Action<string>)(id => api().CampWatch(id)));
+            Command(runner, "camp_tend", (Action)(() => api().CampTend()));
+            Command(runner, "camp_talk_played", (Action)(() => api().CampTalkPlayed()));
+            Command(runner, "camp_sleep", (Action)(() => api().CampSleep()));
+            Function(runner, "camp_kind", (Func<string>)(() => api().CampKind()));
+            Function(runner, "camp_talk", (Func<string>)(() => api().CampTalk()));
             Command(runner, "leave_party", (Action<string>)(id => api().LeaveParty(id)));
             Command(runner, "suspicion", (Action<int>)(amount => api().ChangeSuspicion(amount)));
             Command(runner, "hide_mark", (Action<bool>)(hidden => api().HideMark(hidden)));

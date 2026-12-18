@@ -106,6 +106,12 @@ namespace Crpg.Tests.PlayMode
                         party.Swap(party.FindCompanion(id), null, true);
                     }
 
+                    // FF-12: "join:<companion slug>" (repeatable): the companion is in the party.
+                    foreach (var join in actions.FindAll(a => a.StartsWith("join:")))
+                    {
+                        party.JoinParty("companion." + join.Substring(5));
+                    }
+
                     foreach (var visit in actions.FindAll(a => a.StartsWith("visit:")))
                     {
                         party.VisitedAreas.Add(visit.Substring(6));
@@ -320,6 +326,38 @@ namespace Crpg.Tests.PlayMode
                         }
 
                         // FF-8: long enough for the camera to ease in on the speaker.
+                        yield return new WaitForSecondsRealtime(1.2f);
+                    }
+
+                    // FF-12: "rest" opens the camp scene (the party round the fire); "rest:talk" goes on to tonight's camp talk.
+                    if (actions.Find(a => a == "rest" || a.StartsWith("rest:")) is string rest)
+                    {
+                        Object.FindAnyObjectByType<Crpg.UI.Exploration.ExplorationHud>().BeginRest();
+                        var panel = Object.FindAnyObjectByType<Crpg.UI.Dialogue.DialoguePanel>();
+                        for (var i = 0; i < 300; i++)
+                        {
+                            if (rest == "rest:talk" && panel.IsWaitingOnLine && !string.IsNullOrEmpty(panel.Speaker))
+                            {
+                                break;
+                            }
+
+                            if (panel.IsWaitingOnOptions)
+                            {
+                                if (rest != "rest:talk")
+                                {
+                                    break;
+                                }
+
+                                panel.Choose(1);
+                            }
+                            else if (panel.IsWaitingOnLine && rest == "rest:talk")
+                            {
+                                panel.Continue();
+                            }
+
+                            yield return null;
+                        }
+
                         yield return new WaitForSecondsRealtime(1.2f);
                     }
 

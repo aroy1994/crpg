@@ -1,0 +1,18 @@
+{
+  "id": "banter.camp-tobs-saw-theft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Tobs, after a theft",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_TobsSawTheft",
+  "trigger": "camp",
+  "companions": [
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [
+    "flag.theft-seen-day"
+  ],
+  "priority": 9
+}

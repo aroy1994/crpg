@@ -1,0 +1,20 @@
+{
+  "id": "banter.camp-wren-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren, after the Deep Works",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenDeepWorks",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [
+    "flag.m6-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-started"
+  ],
+  "todayFlags": [],
+  "priority": 6
+}

@@ -1,0 +1,19 @@
+{
+  "id": "banter.camp-tobs-vance-dice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Tobs teaches Vance dice",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_TobsVanceDice",
+  "trigger": "camp",
+  "companions": [
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.m4-vance-joined"
+  ],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 3
+}

@@ -1,0 +1,17 @@
+{
+  "id": "banter.camp-vance-strained",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Vance, when things are strained",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_VanceStrained",
+  "trigger": "camp",
+  "companions": [
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 9,
+  "maxApproval": -10
+}

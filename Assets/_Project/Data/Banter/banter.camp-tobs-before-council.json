@@ -1,0 +1,20 @@
+{
+  "id": "banter.camp-tobs-before-council",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Tobs, before the council",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_TobsBeforeCouncil",
+  "trigger": "camp",
+  "companions": [
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [
+    "flag.m7-started"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ],
+  "todayFlags": [],
+  "priority": 7
+}

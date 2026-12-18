@@ -1,0 +1,19 @@
+{
+  "id": "banter.camp-wren-tobs-trust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Wren and Tobs, a test of trust",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_WrenTobsTrust",
+  "trigger": "camp",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [
+    "flag.m5-done"
+  ],
+  "requiresNotFlags": [],
+  "todayFlags": [],
+  "priority": 3
+}

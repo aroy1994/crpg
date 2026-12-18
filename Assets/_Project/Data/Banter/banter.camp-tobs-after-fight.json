@@ -1,0 +1,18 @@
+{
+  "id": "banter.camp-tobs-after-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camp: Tobs, after a fight",
+  "description": "FF-12 draft: a camp conversation at the fire before sleep.",
+  "yarnNode": "Camp_TobsAfterFight",
+  "trigger": "camp",
+  "companions": [
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "todayFlags": [
+    "flag.fought-day"
+  ],
+  "priority": 8
+}

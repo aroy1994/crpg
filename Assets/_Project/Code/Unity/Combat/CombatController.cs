@@ -1126,10 +1126,18 @@ namespace Crpg.Unity.Combat
         /// <summary>U-6: the encounter being fought (for the music's threat), or null.</summary>
         public string FightingEncounterId => _fighting?.EncounterId;
 
+        /// <summary>FF-12: the day of the last fight won.</summary>
+        public const string FoughtDayFlag = "flag.fought-day";
+
         /// <summary>T-5: a won encounter with a victoryFlag sets it, so the story can follow the fight.</summary>
         private void MarkVictory()
         {
             var party = GameSession.PartyForScene();
+            if (party != null && party.Flags.IsDeclared(FoughtDayFlag))
+            {
+                party.Flags.Set(FoughtDayFlag, (int)party.Clock.Day); // FF-12: the camp talks of a day with a fight in it
+            }
+
             if (_fighting == null || party == null)
             {
                 return;

@@ -646,6 +646,17 @@ namespace Crpg.Unity.Exploration
                 Log(line);
             }
 
+            // FF-12: after a camp scene, breakfast from the pot if the party chose to cook (an interrupted night has none).
+            if (Crpg.Game.World.CampScene.Current != null)
+            {
+                var ate = outcome.Completed ? Crpg.Game.World.CampScene.Woke(Party) : 0;
+                Crpg.Game.World.CampScene.End();
+                if (ate > 0)
+                {
+                    Log(ate == 1 ? "One of you eats a hot breakfast from the pot." : $"{ate} of you eat a hot breakfast from the pot.");
+                }
+            }
+
             if (outcome.InterruptedBy != null)
             {
                 var marker = FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).FirstOrDefault(m => m.Dormant && m.EncounterId == outcome.InterruptedBy);
