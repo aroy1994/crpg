@@ -1,0 +1,41 @@
+{
+  "id": "person.caelith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caelith",
+  "description": "FF-2 (draft): Osric Penn's clerk, an elf from the city. From docs/world/dell-valley.md P35.",
+  "scene": "Silverdell",
+  "sceneName": "Caelith",
+  "role": "Osric Penn's clerk, an elf from the city",
+  "home": "the counting-house garret",
+  "work": "the counting-house",
+  "household": "lodges in the garret",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.osric-penn",
+      "kind": "employer",
+      "words": "his clerk"
+    },
+    {
+      "person": "person.agna-pike",
+      "kind": "friend",
+      "words": "she gives him tea"
+    },
+    {
+      "person": "person.lark",
+      "kind": "friend",
+      "words": "teaching her letters in secret"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "kind"
+  ],
+  "scheduleId": "schedule.caelith",
+  "individualId": null,
+  "factionId": "faction.house-fennimore",
+  "source": "P35",
+  "absent": false,
+  "look": "extra-10"
+}

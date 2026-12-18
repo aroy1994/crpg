@@ -1,0 +1,43 @@
+{
+  "id": "person.marrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marrow",
+  "description": "FF-2 (draft): a miner, Pell's partner on the pick. From docs/world/dell-valley.md P19.",
+  "scene": "Silverdell",
+  "sceneName": "Marrow",
+  "role": "a miner, Pell's partner on the pick",
+  "home": "a Shack Lane lodging-house",
+  "work": "the shut gate",
+  "household": "shares a room with Pell",
+  "householdMembers": [
+    "person.pell"
+  ],
+  "ties": [
+    {
+      "person": "person.pell",
+      "kind": "friend",
+      "words": "partners on one pick for six years"
+    },
+    {
+      "person": "person.bodvar-flintwell",
+      "kind": "employer",
+      "words": "on Bodvar's shift"
+    },
+    {
+      "person": "person.old-hamm",
+      "kind": "friend",
+      "words": "listens to his stories"
+    }
+  ],
+  "traits": [
+    "gossip",
+    "drinker"
+  ],
+  "scheduleId": "schedule.marrow",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P19",
+  "absent": false,
+  "look": "extra-1"
+}

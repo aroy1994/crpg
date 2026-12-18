@@ -1,0 +1,36 @@
+{
+  "id": "person.brother-osgood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Osgood",
+  "description": "FF-2 (draft): the Church's steward. From docs/world/dell-valley.md P57.",
+  "scene": "Silverdell",
+  "sceneName": "Brother Osgood",
+  "role": "the Church's steward",
+  "home": "the room over the tithe barn",
+  "work": "the tithe barn and the mill",
+  "household": "alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.nicolas-coldwell",
+      "kind": "rival",
+      "words": "collects his mill-toll"
+    },
+    {
+      "person": "person.will-thatcher",
+      "kind": "rival",
+      "words": "presses the Bishop's claim on his land"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "devout"
+  ],
+  "scheduleId": "schedule.brother-osgood",
+  "individualId": null,
+  "factionId": "faction.church",
+  "source": "P57",
+  "absent": false,
+  "look": null
+}

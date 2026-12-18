@@ -1,0 +1,41 @@
+{
+  "id": "person.brother-kell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Kell",
+  "description": "FF-2 (draft): Father Tobin's assistant. From docs/world/dell-valley.md P9.",
+  "scene": "Silverdell",
+  "sceneName": "Brother Kell",
+  "role": "Father Tobin's assistant",
+  "home": "the chapel",
+  "work": "the chapel",
+  "household": "lives at the chapel",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.father-tobin",
+      "kind": "employer",
+      "words": "his priest"
+    },
+    {
+      "person": "person.matthias-rook",
+      "kind": "friend",
+      "words": "admires him"
+    },
+    {
+      "person": "person.lark",
+      "kind": "rival",
+      "words": "she teases him"
+    }
+  ],
+  "traits": [
+    "devout",
+    "fearful"
+  ],
+  "scheduleId": "schedule.brother-kell",
+  "individualId": null,
+  "factionId": null,
+  "source": "P9",
+  "absent": false,
+  "look": null
+}

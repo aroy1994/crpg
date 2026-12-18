@@ -117,6 +117,8 @@ namespace Crpg.Unity.Dialogue
             }
 
             Partner = partner;
+            // FF-2: talking with a townsperson is meeting them (the People tab lists them from now on).
+            Crpg.Unity.World.PeopleBook.Meet(partner);
             Active = this;
             ConversationNumber++;
             DialogueBindings.Current = Api;

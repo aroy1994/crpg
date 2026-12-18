@@ -1,0 +1,41 @@
+{
+  "id": "person.nell-hesketh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nell Hesketh",
+  "description": "FF-2 (draft): keeper of Hesketh's Wares. From docs/world/dell-valley.md P29.",
+  "scene": "Silverdell",
+  "sceneName": "Nell Hesketh (Hesketh's Wares)",
+  "role": "keeper of Hesketh's Wares",
+  "home": "the rooms above her shop",
+  "work": "Hesketh's Wares",
+  "household": "lives over the shop",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.barnaby-crook",
+      "kind": "friend",
+      "words": "an old friend"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "debt",
+      "words": "owes him for stock"
+    },
+    {
+      "person": "person.jennet-carrow",
+      "kind": "debt",
+      "words": "Jennet owes her for soap"
+    }
+  ],
+  "traits": [
+    "honest",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.nell-hesketh",
+  "individualId": null,
+  "factionId": null,
+  "source": "P29",
+  "absent": false,
+  "look": null
+}

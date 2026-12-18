@@ -1,0 +1,43 @@
+{
+  "id": "person.quince-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quince Hayward",
+  "description": "FF-2 (draft): an old orchardman. From docs/world/dell-valley.md P49.",
+  "scene": "Silverdell",
+  "sceneName": "Quince Hayward",
+  "role": "an old orchardman",
+  "home": "Hayward's",
+  "work": "the orchard and the cider press",
+  "household": "with his granddaughter Poppy",
+  "householdMembers": [
+    "person.poppy-hayward"
+  ],
+  "ties": [
+    {
+      "person": "person.poppy-hayward",
+      "kind": "parent",
+      "words": "her grandfather"
+    },
+    {
+      "person": "person.faith-thatcher",
+      "kind": "friend",
+      "words": "his cider partner"
+    },
+    {
+      "person": "person.wilber-tumblebank",
+      "kind": "kin",
+      "words": "a second cousin"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "gossip"
+  ],
+  "scheduleId": "schedule.quince-hayward",
+  "individualId": null,
+  "factionId": null,
+  "source": "P49",
+  "absent": false,
+  "look": "extra-7"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "person.jennet-carrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jennet Carrow",
+  "description": "FF-2 (draft): a washerwoman, young Carrow's mother. From docs/world/dell-valley.md P21.",
+  "scene": "Silverdell",
+  "sceneName": "Jennet Carrow",
+  "role": "a washerwoman, young Carrow's mother",
+  "home": "a shack on Shack Lane",
+  "work": "the washing place",
+  "household": "alone while her son sleeps",
+  "householdMembers": [
+    "person.carrow"
+  ],
+  "ties": [
+    {
+      "person": "person.hettie-larch",
+      "kind": "rival",
+      "words": "they fight over the washing place"
+    },
+    {
+      "person": "person.lay-sister",
+      "kind": "friend",
+      "words": "sits with her at her son's bed"
+    },
+    {
+      "person": "person.nell-hesketh",
+      "kind": "debt",
+      "words": "owes her for soap"
+    }
+  ],
+  "traits": [
+    "quick-tempered",
+    "devout"
+  ],
+  "scheduleId": "schedule.jennet-carrow",
+  "individualId": null,
+  "factionId": null,
+  "source": "P21",
+  "absent": false,
+  "look": "extra-20"
+}

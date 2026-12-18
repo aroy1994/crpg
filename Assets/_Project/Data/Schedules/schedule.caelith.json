@@ -1,0 +1,82 @@
+{
+  "id": "schedule.caelith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caelith",
+  "description": "FF-2 (draft): Caelith's day, from docs/world/dell-valley.md (P35).",
+  "person": "Caelith",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "asleep in the garret"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "at the counting-house",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "at a meal at his desk",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "at the counting-house",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.footbridge-north"
+      ],
+      "where": "at the footbridge with a book",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 23,
+      "activity": "home",
+      "spots": [
+        "silverdell.counting-house"
+      ],
+      "where": "writing in the garret"
+    }
+  ],
+  "days": []
+}

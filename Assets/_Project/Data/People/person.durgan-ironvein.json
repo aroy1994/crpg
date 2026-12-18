@@ -1,0 +1,41 @@
+{
+  "id": "person.durgan-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Durgan Ironvein",
+  "description": "FF-2 (draft): the Compact's smith. From docs/world/dell-valley.md P13.",
+  "scene": "Silverdell",
+  "sceneName": "Ironvein Smithy",
+  "role": "the Compact's smith",
+  "home": "the smithy",
+  "work": "the forge",
+  "household": "lives behind the forge",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.brunna-ironvein",
+      "kind": "kin",
+      "words": "his cousin"
+    },
+    {
+      "person": "person.j-pratt",
+      "kind": "rival",
+      "words": "they argue about powder near a forge"
+    },
+    {
+      "person": "person.barnaby-crook",
+      "kind": "friend",
+      "words": "drinks with him"
+    }
+  ],
+  "traits": [
+    "proud",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.durgan-ironvein",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P13",
+  "absent": false,
+  "look": null
+}

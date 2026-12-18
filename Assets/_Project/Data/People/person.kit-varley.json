@@ -1,0 +1,36 @@
+{
+  "id": "person.kit-varley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kit Varley",
+  "description": "FF-2 (draft): an archer of the Grey Company. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Kit Varley",
+  "role": "an archer of the Grey Company",
+  "home": "the camp",
+  "work": "the drill",
+  "household": "the company",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.wilmot-gorse",
+      "kind": "employer",
+      "words": "his sergeant"
+    },
+    {
+      "person": "person.orrin-shaw",
+      "kind": "friend",
+      "words": "lets him watch the drill"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "drinker"
+  ],
+  "scheduleId": "schedule.kit-varley",
+  "individualId": null,
+  "factionId": "faction.grey-company",
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-29"
+}

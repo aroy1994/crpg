@@ -1,0 +1,43 @@
+{
+  "id": "person.wilmot-gorse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Wilmot Gorse",
+  "description": "FF-2 (draft): sergeant of the Grey Company. From docs/world/dell-valley.md P59.",
+  "scene": "Silverdell",
+  "sceneName": "Sergeant Wilmot Gorse",
+  "role": "sergeant of the Grey Company",
+  "home": "the camp",
+  "work": "the drill",
+  "household": "the company",
+  "householdMembers": [
+    "person.captain-hale"
+  ],
+  "ties": [
+    {
+      "person": "person.ursel-gill",
+      "kind": "friend",
+      "words": "trained her"
+    },
+    {
+      "person": "person.captain-hale",
+      "kind": "worker",
+      "words": "Hale's oldest sergeant"
+    },
+    {
+      "person": "person.humphrey-raine",
+      "kind": "grudge",
+      "words": "thinks he's seen that fiddler's face before"
+    }
+  ],
+  "traits": [
+    "proud",
+    "kind"
+  ],
+  "scheduleId": "schedule.wilmot-gorse",
+  "individualId": null,
+  "factionId": "faction.grey-company",
+  "source": "P59",
+  "absent": false,
+  "look": "extra-27"
+}

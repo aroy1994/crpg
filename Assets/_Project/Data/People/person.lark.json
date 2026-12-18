@@ -1,0 +1,41 @@
+{
+  "id": "person.lark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lark",
+  "description": "FF-2 (draft): a street girl who runs errands. From docs/world/dell-valley.md P44.",
+  "scene": "Silverdell",
+  "sceneName": "Lark",
+  "role": "a street girl who runs errands",
+  "home": "the hay at the stables, or under the Lucky Strike's back stair",
+  "work": "everywhere",
+  "household": "alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.dewberry-goodbody",
+      "kind": "friend",
+      "words": "feeds her"
+    },
+    {
+      "person": "person.caelith",
+      "kind": "friend",
+      "words": "learning letters from him"
+    },
+    {
+      "person": "person.pip-coombs",
+      "kind": "friend",
+      "words": "leads Pip and Poppy into trouble"
+    }
+  ],
+  "traits": [
+    "child",
+    "sharp"
+  ],
+  "scheduleId": "schedule.lark",
+  "individualId": null,
+  "factionId": null,
+  "source": "P44",
+  "absent": false,
+  "look": "extra-19"
+}

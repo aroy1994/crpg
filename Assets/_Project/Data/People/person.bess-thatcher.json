@@ -1,0 +1,40 @@
+{
+  "id": "person.bess-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bess Thatcher",
+  "description": "FF-2 (draft): the Thatchers' daughter, five. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Bess Thatcher",
+  "role": "the Thatchers' daughter, five",
+  "home": "Thatcher's farm",
+  "work": "following Ned",
+  "household": "with her parents and brother",
+  "householdMembers": [
+    "person.will-thatcher",
+    "person.faith-thatcher",
+    "person.ned-thatcher"
+  ],
+  "ties": [
+    {
+      "person": "person.ned-thatcher",
+      "kind": "sibling",
+      "words": "her big brother"
+    },
+    {
+      "person": "person.faith-thatcher",
+      "kind": "child",
+      "words": "her daughter"
+    }
+  ],
+  "traits": [
+    "child",
+    "cheerful"
+  ],
+  "scheduleId": "schedule.bess-thatcher",
+  "individualId": null,
+  "factionId": null,
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-18"
+}

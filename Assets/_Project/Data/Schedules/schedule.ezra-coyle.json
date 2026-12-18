@@ -1,0 +1,74 @@
+{
+  "id": "schedule.ezra-coyle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ezra Coyle",
+  "description": "FF-2 (draft): Ezra Coyle's day, from docs/world/dell-valley.md (new).",
+  "person": "Ezra Coyle",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.in-shack"
+      ],
+      "where": "asleep in the shack"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.diggings",
+        "silverdell.forge"
+      ],
+      "where": "at odd jobs in the Diggings",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at a meal on the green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.diggings",
+        "silverdell.stables"
+      ],
+      "where": "at odd jobs",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "home",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "home on Shack Lane"
+    }
+  ],
+  "days": []
+}

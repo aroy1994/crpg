@@ -1,0 +1,43 @@
+{
+  "id": "person.wilber-tumblebank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wilber Tumblebank",
+  "description": "FF-2 (draft): a guard, night warden of the Diggings gate. From docs/world/dell-valley.md P7.",
+  "scene": "Silverdell",
+  "sceneName": "Wilber Tumblebank",
+  "role": "a guard, night warden of the Diggings gate",
+  "home": "a halfling cottage by the stables",
+  "work": "the Diggings gate by night",
+  "household": "with his wife Nettle and their two small children",
+  "householdMembers": [
+    "person.nettle-tumblebank"
+  ],
+  "ties": [
+    {
+      "person": "person.nettle-tumblebank",
+      "kind": "spouse",
+      "words": "his wife"
+    },
+    {
+      "person": "person.wat-cobb",
+      "kind": "friend",
+      "words": "a friend"
+    },
+    {
+      "person": "person.quince-hayward",
+      "kind": "kin",
+      "words": "a second cousin"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "lazy"
+  ],
+  "scheduleId": "schedule.wilber-tumblebank",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P7",
+  "absent": false,
+  "look": "extra-36"
+}

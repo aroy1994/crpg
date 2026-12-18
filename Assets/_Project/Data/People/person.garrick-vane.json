@@ -1,0 +1,43 @@
+{
+  "id": "person.garrick-vane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sir Garrick Vane",
+  "description": "FF-2 (draft): Blackwood's man in Silverdell. From docs/world/dell-valley.md P51.",
+  "scene": "Silverdell",
+  "sceneName": "Sir Garrick Vane",
+  "role": "Blackwood's man in Silverdell",
+  "home": "the rented surveyor's house on Gate Street",
+  "work": "calls on the counting-house and the manor",
+  "household": "with Edwin Harrow and two men",
+  "householdMembers": [
+    "person.edwin-harrow"
+  ],
+  "ties": [
+    {
+      "person": "person.edwin-harrow",
+      "kind": "employer",
+      "words": "his captain"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "friend",
+      "words": "deals with him"
+    },
+    {
+      "person": "person.hettie-larch",
+      "kind": "employer",
+      "words": "she washes his shirts"
+    }
+  ],
+  "traits": [
+    "proud",
+    "sharp"
+  ],
+  "scheduleId": "schedule.garrick-vane",
+  "individualId": "individual.garrick-vane",
+  "factionId": "faction.house-blackwood",
+  "source": "P51",
+  "absent": false,
+  "look": null
+}

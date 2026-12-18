@@ -55,8 +55,16 @@ namespace Crpg.Data
         /// <summary>FF-1: sun and moon, wind, cloud shadows, mist, frost, autumn leaves and wildlife hours.</summary>
         public NatureSettingsData Nature { get; set; } = new NatureSettingsData();
 
+        /// <summary>FF-2: the week, the townsfolk's needs, meetings, reactions and memory.</summary>
+        public PeopleSettingsData People { get; set; } = new PeopleSettingsData();
+
         public IEnumerable<string> Check()
         {
+            foreach (var problem in People?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
             foreach (var problem in Nature?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;

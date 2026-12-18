@@ -1,0 +1,41 @@
+{
+  "id": "person.hettie-larch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hettie Larch",
+  "description": "FF-2 (draft): a washerwoman and the town's ears. From docs/world/dell-valley.md P38.",
+  "scene": "Silverdell",
+  "sceneName": "Hettie Larch",
+  "role": "a washerwoman and the town's ears",
+  "home": "her cottage in Old Dell",
+  "work": "the washing lines",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.jennet-carrow",
+      "kind": "rival",
+      "words": "they fight over the washing place"
+    },
+    {
+      "person": "person.garrick-vane",
+      "kind": "employer",
+      "words": "washes his linen"
+    },
+    {
+      "person": "person.jem-tarrow",
+      "kind": "friend",
+      "words": "sells him gossip"
+    }
+  ],
+  "traits": [
+    "gossip",
+    "sharp"
+  ],
+  "scheduleId": "schedule.hettie-larch",
+  "individualId": null,
+  "factionId": null,
+  "source": "P38",
+  "absent": false,
+  "look": null
+}

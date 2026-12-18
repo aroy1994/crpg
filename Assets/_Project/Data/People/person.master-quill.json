@@ -1,0 +1,36 @@
+{
+  "id": "person.master-quill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Quill",
+  "description": "FF-2 (draft): a travelling clerk. From docs/world/dell-valley.md P54.",
+  "scene": "Silverdell",
+  "sceneName": "Master Quill",
+  "role": "a travelling clerk",
+  "home": "the Lucky Strike when in town",
+  "work": "the Market Rows with a ledger",
+  "household": "on the road",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.barnaby-crook",
+      "kind": "friend",
+      "words": "lodges with him"
+    },
+    {
+      "person": "person.fenwick-tully",
+      "kind": "rival",
+      "words": "checks his measures"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "honest"
+  ],
+  "scheduleId": "schedule.master-quill",
+  "individualId": null,
+  "factionId": null,
+  "source": "P54",
+  "absent": false,
+  "look": "extra-35"
+}

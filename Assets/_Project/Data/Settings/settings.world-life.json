@@ -151,6 +151,94 @@
           19
         ]
       }
+    },
+    "people": {
+      "weekdays": [
+        "Aldricsday",
+        "Marasday",
+        "Corvinsday",
+        "Wendelsday",
+        "Isoldesday",
+        "Gerardsday",
+        "Hildesday"
+      ],
+      "firstWeekday": "Marasday",
+      "hungerPerHour": 0.14,
+      "tirednessPerHour": 0.06,
+      "faithPerHour": 0.02,
+      "companyPerHour": 0.05,
+      "needPressing": 0.6,
+      "devoutFaithScale": 3,
+      "gossipCompanyScale": 2,
+      "drinkerTavernFrom": 19,
+      "idleMinerTavernFrom": 14,
+      "eveningBellHour": 18,
+      "graveDay": "Corvinsday",
+      "graveHour": 10,
+      "mineOpenFlag": "",
+      "soldOutFlag": "flag.m7-proof-blackwood",
+      "meetRange": 3.5,
+      "meetAgainMinutes": 120,
+      "argueSeconds": 6,
+      "moveDrunksFrom": 23,
+      "fleeFightRange": 30,
+      "bodyRange": 6,
+      "warmStanding": 10,
+      "coldStanding": -10,
+      "fearMarkStage": 1,
+      "memories": [
+        {
+          "id": "helped",
+          "priceFactor": 0.9,
+          "warmth": 1,
+          "words": "Remembers the help you gave."
+        },
+        {
+          "id": "saved-kin",
+          "priceFactor": 0.8,
+          "warmth": 2,
+          "words": "Owes you for someone close to them."
+        },
+        {
+          "id": "stole",
+          "priceFactor": 1.25,
+          "warmth": -2,
+          "words": "Saw you steal, or knows you did."
+        },
+        {
+          "id": "rude",
+          "priceFactor": 1.1,
+          "warmth": -1,
+          "words": "Hasn't forgotten how you spoke to them."
+        }
+      ],
+      "rememberWhen": [
+        {
+          "flag": "flag.m3-gil-saved",
+          "person": "person.gil-haddow",
+          "memory": "saved-kin"
+        },
+        {
+          "flag": "flag.m3-gil-saved",
+          "person": "person.brunna-ironvein",
+          "memory": "helped"
+        },
+        {
+          "flag": "flag.m1-miner-saved",
+          "person": "person.brunna-ironvein",
+          "memory": "helped"
+        },
+        {
+          "flag": "flag.s3-done",
+          "person": "person.jennet-carrow",
+          "memory": "saved-kin"
+        },
+        {
+          "flag": "flag.s3-cure-wakeroot",
+          "person": "person.elsa-reed",
+          "memory": "helped"
+        }
+      ]
     }
   }
 }

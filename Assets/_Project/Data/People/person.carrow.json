@@ -1,0 +1,37 @@
+{
+  "id": "person.carrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Carrow",
+  "description": "FF-2 (draft): a young miner in the Quiet Sleep. New minor townsperson.",
+  "scene": "Chapel_StWendel",
+  "sceneName": "Carrow",
+  "role": "a young miner in the Quiet Sleep",
+  "home": "the chapel infirmary",
+  "work": "none while he sleeps",
+  "household": "his mother Jennet's shack",
+  "householdMembers": [
+    "person.jennet-carrow"
+  ],
+  "ties": [
+    {
+      "person": "person.jennet-carrow",
+      "kind": "parent",
+      "words": "his mother"
+    },
+    {
+      "person": "person.dace-hollin",
+      "kind": "friend",
+      "words": "a friend"
+    }
+  ],
+  "traits": [
+    "quiet"
+  ],
+  "scheduleId": null,
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

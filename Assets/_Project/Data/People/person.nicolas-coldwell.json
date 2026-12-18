@@ -1,0 +1,36 @@
+{
+  "id": "person.nicolas-coldwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nicolas Coldwell",
+  "description": "FF-2 (draft): the miller. From docs/world/dell-valley.md P48.",
+  "scene": "Silverdell",
+  "sceneName": "Nicolas Coldwell",
+  "role": "the miller",
+  "home": "the mill house",
+  "work": "the mill",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.will-thatcher",
+      "kind": "friend",
+      "words": "his ally in the tithe dispute"
+    },
+    {
+      "person": "person.brother-osgood",
+      "kind": "grudge",
+      "words": "pays mill-toll to the Church's steward and resents it"
+    }
+  ],
+  "traits": [
+    "greedy",
+    "quiet"
+  ],
+  "scheduleId": "schedule.nicolas-coldwell",
+  "individualId": null,
+  "factionId": null,
+  "source": "P48",
+  "absent": false,
+  "look": "extra-32"
+}

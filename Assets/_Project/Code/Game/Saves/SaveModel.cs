@@ -69,6 +69,9 @@ namespace Crpg.Game.Saves
         /// <summary>DD-5: thefts seen and still to be noticed (missing in older saves: none).</summary>
         public Crpg.Game.Theft.TheftState Thefts { get; set; }
 
+        /// <summary>FF-2: whom the party has met and what townsfolk remember (missing in older saves: nobody met).</summary>
+        public Crpg.Game.World.PeopleMemoryState People { get; set; }
+
         /// <summary>DD-8: a weather override ("rain"; null: the weather turns by itself, from the clock).</summary>
         public string WeatherOverride { get; set; }
         /// <summary>DD-12 (release 2): the player's holding; left out of the file when there is none, so older saves are unchanged.</summary>

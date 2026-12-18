@@ -1,0 +1,89 @@
+{
+  "id": "schedule.wilber-tumblebank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wilber Tumblebank",
+  "description": "FF-2 (draft): Wilber Tumblebank's day, from docs/world/dell-valley.md (P7).",
+  "person": "Wilber Tumblebank",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 5,
+      "to": 12,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "wake",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "just up, at noon",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "activity": "meal",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "eating"
+    },
+    {
+      "from": 14,
+      "to": 18,
+      "activity": "home",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at home"
+    },
+    {
+      "from": 18,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at dice in the Lucky Strike",
+      "outdoors": true
+    },
+    {
+      "from": 22,
+      "to": 5,
+      "activity": "work",
+      "spots": [
+        "silverdell.diggings"
+      ],
+      "where": "on the Diggings gate",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 12,
+          "to": 17,
+          "activity": "wander",
+          "spots": [
+            "silverdell.market"
+          ],
+          "where": "at the market with the children",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

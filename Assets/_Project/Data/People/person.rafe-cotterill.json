@@ -1,0 +1,41 @@
+{
+  "id": "person.rafe-cotterill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rafe Cotterill",
+  "description": "FF-2 (draft): a miner without a shift. From docs/world/dell-valley.md P18.",
+  "scene": "Silverdell",
+  "sceneName": "Rafe Cotterill",
+  "role": "a miner without a shift",
+  "home": "a tent in the Tent Field",
+  "work": "none, since the blast",
+  "household": "alone; sends money to his mother in Merrow",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.rab-grieve",
+      "kind": "friend",
+      "words": "drinks with him"
+    },
+    {
+      "person": "person.tibby-yeadon",
+      "kind": "grudge",
+      "words": "picks quarrels with him"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "debt",
+      "words": "owes House Fennimore"
+    }
+  ],
+  "traits": [
+    "drinker",
+    "quick-tempered"
+  ],
+  "scheduleId": "schedule.rafe-cotterill",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P18",
+  "absent": false,
+  "look": "extra-3"
+}

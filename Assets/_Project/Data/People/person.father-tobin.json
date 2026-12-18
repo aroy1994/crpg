@@ -1,0 +1,41 @@
+{
+  "id": "person.father-tobin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Father Tobin",
+  "description": "FF-2 (draft): priest of St. Wendel's. From docs/world/dell-valley.md P8.",
+  "scene": "Silverdell",
+  "sceneName": "Father Tobin",
+  "role": "priest of St. Wendel's",
+  "home": "the chapel house",
+  "work": "the chapel and its infirmary",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.elinor-thorne",
+      "kind": "friend",
+      "words": "an old friend"
+    },
+    {
+      "person": "person.brother-kell",
+      "kind": "worker",
+      "words": "his assistant"
+    },
+    {
+      "person": "person.old-hamm",
+      "kind": "friend",
+      "words": "looks in on him daily"
+    }
+  ],
+  "traits": [
+    "kind",
+    "devout"
+  ],
+  "scheduleId": "schedule.father-tobin",
+  "individualId": "individual.father-tobin",
+  "factionId": null,
+  "source": "P8",
+  "absent": false,
+  "look": null
+}

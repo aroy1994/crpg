@@ -1,0 +1,41 @@
+{
+  "id": "person.hobb-twins",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hobb twins",
+  "description": "FF-2 (draft): travelling tinkers, twins. From docs/world/dell-valley.md P56.",
+  "scene": "Silverdell",
+  "sceneName": "The Hobb twins",
+  "role": "travelling tinkers, twins",
+  "home": "with their cousin Quince Hayward when in town",
+  "work": "the market",
+  "household": "on the road",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.quince-hayward",
+      "kind": "kin",
+      "words": "his cousins"
+    },
+    {
+      "person": "person.old-hamm",
+      "kind": "kin",
+      "words": "their great-uncle"
+    },
+    {
+      "person": "person.fenwick-tully",
+      "kind": "rival",
+      "words": "call him a cheat"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "gossip"
+  ],
+  "scheduleId": "schedule.hobb-twins",
+  "individualId": null,
+  "factionId": null,
+  "source": "P56",
+  "absent": false,
+  "look": "extra-34"
+}

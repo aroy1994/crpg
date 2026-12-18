@@ -2972,8 +2972,41 @@ Spec "FF-1". **Result:** The Dell valley now lives through the day, in Leaffall.
 2. Frost starts on day 18 of the story. Is that the right feel for Leaffall in the Dell?
 3. Would you like reference pictures for the wildlife? Silhouettes of a Dell heron and a Dellwood owl would help most.
 
-## [ ] FF-2 People with lives (deep NPC simulation)
-Spec "FF-2". **Result:**
+## [x] FF-2 People with lives (deep NPC simulation)
+Spec "FF-2". **Result:** Done 2026-12-17.
+- **People are data:** 76 `person.*` files (`Data/People`, new type `PersonData`). 73 live in the valley; Bell, Carrow and Ossie are asleep in the chapel; Nan Grieve is dead (absent).
+- **What each person has:** a home, work, household, 2–3 ties (friend, rival, spouse, kin, debt, grudge, employer and so on, each with a few words) and 1–3 traits (devout, gossip, drinker, grieving and others), drawn from `docs/world/dell-valley.md`.
+- **No nameless clones:** all 42 old extras are now named valley people (their look is "extra-N"), with a NamedLife day of their own instead of a shared routine.
+- **Schedules by weekday:** 42 new schedules, and weekday changes (`days`) on 4 existing ones. Weekday changes cover market days, Master Quill's one day in town, the Hobb twins and travellers' days. A new "away" activity covers someone out of the valley.
+- **Needs and nature:** hunger, tiredness, faith and company are worked out from each person's own day. On free time:
+  - drinkers go to the Lucky Strike (idle miners from 14:00 while the mine is shut);
+  - the devout go to the chapel for the 18:00 bell;
+  - the grieving visit the graves on Corvinsday at 10:00;
+  - whoever is hungry eats, and whoever is lonely goes to the green.
+- **In the street:**
+  - Two people who meet say something that fits how they're tied, and rivals stop and argue.
+  - After 23:00 the watch sends drinkers home.
+  - People step back from a body and say a word for the dead.
+  - A fight within 30 m sends everyone indoors.
+- **Greetings** depend on standing, what they remember of the party, the Mark (they back away) and the valley sold to Blackwood (they spit). Prices in shops follow the same memories.
+- **Memory:** a theft someone sees, a new Yarn command `<<remember person memory>>`, and story flags (Gil saved, the sleepers cured) all become memories. Memories and who you've met are saved; older saves load with no one met.
+- **Journal People tab:** lists everyone you've met, with their role, home, where they usually are morning, midday, evening and night today, the ties you know of and what they remember.
+- **Settings:** every number is in `settings.world-life.json` under `people`.
+- **Fixes along the way:**
+  - The in-coombs and in-shack spots now follow FF-1's moved home rooms.
+  - GroundCoverBakeTests now expects FF-0's harvested stubble instead of wheat (it had failed since FF-0).
+  - Townsfolk built from the Meshy extras reuse their walk agent.
+- **Version:** `docs/systems/animations.md` settles it: EE keeps 0.1.7, Batch 13 builds 0.1.8, and later batches move up one. bundleVersion is now 0.1.8. FF-A ("do first") came into TASKS.md with FF-0 and I missed it; it runs next.
+- **Tests:**
+  - EditMode: 2240 run, 2239 pass. The one failure was the stale wheat check, since fixed; PeopleTests 16/16.
+  - PlayMode: PeopleSceneTests 4/4 (everyone present, every place walkable, People tab, fight) and a 54-test town sweep with 53 passing. The one failure is M5_JournalAndDream, a screenshot test that can't run without graphics.
+- **Screenshots:** `FF-2-1`..`8` are a day in the Market Rows every 3 hours, `FF-2-9` is the green at 17:00, `FF-2-10` is the People tab.
+- **Performance (0.1.8 build, Medium, 1080p):** Silverdell 225 fps average, 62 at the 1% low (it was 95 before; 42 more people now live their days). Every other scene is ≥268. Worst frame 26 ms. 0 errors.
+- **For the owner:**
+  - Is day 1 (3 Leaffall) a Marasday? This is a draft.
+  - Four new minor names: Kit Varley, Dunstan Pole, Wenna Hollis, Ezra Coyle.
+  - Some extras' Meshy models don't match the gender or ancestry of the person they now are. They need new models or a recast.
+  - All the new words (ties, greetings, meeting lines, journal lines) are draft.
 
 ## [ ] FF-3 Conversations with depth
 Spec "FF-3". **Result:**

@@ -1,0 +1,43 @@
+{
+  "id": "person.sybil-yeadon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sybil Yeadon",
+  "description": "FF-2 (draft): a moor woman who sells at market. From docs/world/dell-valley.md P40.",
+  "scene": "Silverdell",
+  "sceneName": "Sybil Yeadon",
+  "role": "a moor woman who sells at market",
+  "home": "the Yeadons' croft on the road south",
+  "work": "the Market Rows",
+  "household": "with her brother Tibby",
+  "householdMembers": [
+    "person.tibby-yeadon"
+  ],
+  "ties": [
+    {
+      "person": "person.tibby-yeadon",
+      "kind": "sibling",
+      "words": "her brother"
+    },
+    {
+      "person": "person.dewberry-goodbody",
+      "kind": "friend",
+      "words": "sells to her every morning"
+    },
+    {
+      "person": "person.col-beckett",
+      "kind": "friend",
+      "words": "moor folk, like her"
+    }
+  ],
+  "traits": [
+    "hard-working",
+    "proud"
+  ],
+  "scheduleId": "schedule.sybil-yeadon",
+  "individualId": null,
+  "factionId": null,
+  "source": "P40",
+  "absent": false,
+  "look": "extra-14"
+}

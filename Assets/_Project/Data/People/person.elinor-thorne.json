@@ -1,0 +1,43 @@
+{
+  "id": "person.elinor-thorne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lady Elinor Thorne",
+  "description": "FF-2 (draft): Lady of Silverdell, a Free Lord. From docs/world/dell-valley.md P1.",
+  "scene": "Silverdell",
+  "sceneName": "Lady Elinor Thorne",
+  "role": "Lady of Silverdell, a Free Lord",
+  "home": "Thorne Manor",
+  "work": "the manor and her study",
+  "household": "with Prudence Eastley, a kitchen girl and two old dogs",
+  "householdMembers": [
+    "person.prudence-eastley"
+  ],
+  "ties": [
+    {
+      "person": "person.ada-moss",
+      "kind": "friend",
+      "words": "trusts her with her life"
+    },
+    {
+      "person": "person.father-tobin",
+      "kind": "friend",
+      "words": "an old friend"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "debt",
+      "words": "owes House Fennimore 1,840 crowns through him"
+    }
+  ],
+  "traits": [
+    "proud",
+    "grieving"
+  ],
+  "scheduleId": "schedule.elinor-thorne",
+  "individualId": "individual.elinor-thorne",
+  "factionId": null,
+  "source": "P1",
+  "absent": false,
+  "look": null
+}

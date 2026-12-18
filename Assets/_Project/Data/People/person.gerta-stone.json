@@ -1,0 +1,36 @@
+{
+  "id": "person.gerta-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gerta Stone",
+  "description": "FF-2 (draft): a dwarf widow of the blast. From docs/world/dell-valley.md P14.",
+  "scene": "Silverdell",
+  "sceneName": "Gerta Stone",
+  "role": "a dwarf widow of the blast",
+  "home": "her house in Old Dell",
+  "work": "the mill",
+  "household": "alone since the blast",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.edda-orefast",
+      "kind": "friend",
+      "words": "a friend"
+    },
+    {
+      "person": "person.hester-coombs",
+      "kind": "rival",
+      "words": "avoids her, too alike in grief"
+    }
+  ],
+  "traits": [
+    "grieving",
+    "proud"
+  ],
+  "scheduleId": "schedule.gerta-stone",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P14",
+  "absent": false,
+  "look": null
+}

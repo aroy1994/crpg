@@ -1,0 +1,41 @@
+{
+  "id": "person.fenwick-tully",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fenwick Tully",
+  "description": "FF-2 (draft): a pedlar with a cart. From docs/world/dell-valley.md P39.",
+  "scene": "Silverdell",
+  "sceneName": "Fenwick Tully",
+  "role": "a pedlar with a cart",
+  "home": "his cart in the Tent Field",
+  "work": "the Market Rows",
+  "household": "alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.fennick",
+      "kind": "friend",
+      "words": "mistaken for him, and delighted"
+    },
+    {
+      "person": "person.hobb-twins",
+      "kind": "rival",
+      "words": "they call him a cheat"
+    },
+    {
+      "person": "person.lark",
+      "kind": "friend",
+      "words": "pretends not to see her steal"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "greedy"
+  ],
+  "scheduleId": "schedule.fenwick-tully",
+  "individualId": null,
+  "factionId": null,
+  "source": "P39",
+  "absent": false,
+  "look": "extra-6"
+}

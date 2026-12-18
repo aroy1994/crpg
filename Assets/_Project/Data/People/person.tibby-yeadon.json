@@ -1,0 +1,43 @@
+{
+  "id": "person.tibby-yeadon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tibby Yeadon",
+  "description": "FF-2 (draft): a moor carter. From docs/world/dell-valley.md P41.",
+  "scene": "Silverdell",
+  "sceneName": "Tibby Yeadon",
+  "role": "a moor carter",
+  "home": "the Yeadons' croft",
+  "work": "the road with his cart",
+  "household": "with his sister Sybil",
+  "householdMembers": [
+    "person.sybil-yeadon"
+  ],
+  "ties": [
+    {
+      "person": "person.sybil-yeadon",
+      "kind": "sibling",
+      "words": "his sister"
+    },
+    {
+      "person": "person.rafe-cotterill",
+      "kind": "grudge",
+      "words": "Rafe picks fights with him"
+    },
+    {
+      "person": "person.rab-grieve",
+      "kind": "rival",
+      "words": "they compete for carting"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.tibby-yeadon",
+  "individualId": null,
+  "factionId": null,
+  "source": "P41",
+  "absent": false,
+  "look": "extra-23"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "person.ursel-gill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ursel Gill",
+  "description": "FF-2 (draft): a guard of the watch, once of the Grey Company. From docs/world/dell-valley.md P5.",
+  "scene": "Silverdell",
+  "sceneName": "Ursel Gill",
+  "role": "a guard of the watch, once of the Grey Company",
+  "home": "a rented room above Hesketh's Wares",
+  "work": "the Diggings gate and the Market Rows",
+  "household": "lives alone; sends half her pay to a sister in the Eastmarch",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.ada-moss",
+      "kind": "friend",
+      "words": "her closest friend"
+    },
+    {
+      "person": "person.wilmot-gorse",
+      "kind": "friend",
+      "words": "an old comrade from the Grey Company"
+    },
+    {
+      "person": "person.orrin-shaw",
+      "kind": "worker",
+      "words": "the stable lad idolises her"
+    }
+  ],
+  "traits": [
+    "kind",
+    "quiet"
+  ],
+  "scheduleId": "schedule.ursel-gill",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P5",
+  "absent": false,
+  "look": "extra-22"
+}

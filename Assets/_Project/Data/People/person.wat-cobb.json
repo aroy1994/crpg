@@ -1,0 +1,43 @@
+{
+  "id": "person.wat-cobb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wat Cobb",
+  "description": "FF-2 (draft): keeper of the stables. From docs/world/dell-valley.md P36.",
+  "scene": "Silverdell",
+  "sceneName": "Wat Cobb",
+  "role": "keeper of the stables",
+  "home": "the stable house",
+  "work": "the stables",
+  "household": "his stable hand Orrin sleeps in the hayloft",
+  "householdMembers": [
+    "person.orrin-shaw"
+  ],
+  "ties": [
+    {
+      "person": "person.wilber-tumblebank",
+      "kind": "friend",
+      "words": "a friend"
+    },
+    {
+      "person": "person.orrin-shaw",
+      "kind": "employer",
+      "words": "his stable hand"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "debt",
+      "words": "owes him for the stables"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.wat-cobb",
+  "individualId": null,
+  "factionId": null,
+  "source": "P36",
+  "absent": false,
+  "look": "extra-30"
+}

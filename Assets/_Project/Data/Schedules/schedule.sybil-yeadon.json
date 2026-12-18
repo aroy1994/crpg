@@ -1,0 +1,117 @@
+{
+  "id": "schedule.sybil-yeadon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sybil Yeadon",
+  "description": "FF-2 (draft): Sybil Yeadon's day, from docs/world/dell-valley.md (P40).",
+  "person": "Sybil Yeadon",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 20,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.yeadon-croft"
+      ],
+      "where": "asleep at the croft"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "silverdell.yeadon-croft"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "wander",
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "walking in with her barrow",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.stall-2"
+      ],
+      "where": "at her stall in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.market"
+      ],
+      "where": "at a meal in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 17,
+      "activity": "work",
+      "spots": [
+        "silverdell.stall-2"
+      ],
+      "where": "at her stall in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 17,
+      "to": 20,
+      "activity": "home",
+      "spots": [
+        "silverdell.yeadon-croft"
+      ],
+      "where": "home at the croft"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 10,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at chapel, at the back",
+          "outdoors": true
+        }
+      ]
+    },
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 19,
+          "activity": "work",
+          "spots": [
+            "silverdell.stall-2"
+          ],
+          "where": "at the market till dusk",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

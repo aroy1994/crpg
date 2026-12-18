@@ -119,7 +119,7 @@ namespace Crpg.UI.Story
 
             // EE-3: People, after the Library.
             var people = Crpg.Game.Exploration.DailyLife.Known(party.Registry.OfType<ScheduleData>(), party).ToList();
-            var peopleButton = UiKit.Button($"People ({people.Count})", () => { ShowPeople(); Refresh(party); }, "journal-tab");
+            var peopleButton = UiKit.Button($"People ({System.Math.Max(people.Count, PeopleMet(party).Count())})", () => { ShowPeople(); Refresh(party); }, "journal-tab");
             peopleButton.EnableInClassList("journal-tab--selected", _peopleTab);
             tabs.Add(peopleButton);
 
@@ -279,6 +279,7 @@ namespace Crpg.UI.Story
 
             var weather = Object.FindAnyObjectByType<Crpg.Unity.World.WeatherDirector>();
             var raining = weather != null && weather.Showing == Crpg.Game.World.WeatherKind.Rain;
+            AddMet(scroll, party);
             scroll.Add(UiKit.Label("Where people usually are at this hour", "journal-title"));
             foreach (var schedule in people)
             {
@@ -287,6 +288,68 @@ namespace Crpg.UI.Story
             }
 
             return scroll;
+        }
+
+        /// <summary>FF-2: the people the party has met: who they are, where they usually are by hour, their household,
+        /// the ties the party knows of (to others it has met), and what they remember of the party.</summary>
+        private static void AddMet(ScrollView scroll, PartyState party)
+        {
+            Crpg.Game.World.PeopleReactions.RememberStory(party, Crpg.Game.World.Week.Settings(party.Registry));
+            var met = PeopleMet(party).ToList();
+            scroll.Add(UiKit.Label($"People you've met ({met.Count})", "journal-title"));
+            if (met.Count == 0)
+            {
+                scroll.Add(UiKit.Label("Talk to people to learn who they are.", "journal-empty"));
+                return;
+            }
+
+            var settings = Crpg.Game.World.Week.Settings(party.Registry);
+            var today = Crpg.Game.World.Week.Weekday(party.Clock.Minutes, settings);
+            scroll.Add(UiKit.Label($"Today is {today}.", "journal-entry"));
+            foreach (var person in met)
+            {
+                scroll.Add(UiKit.Label($"{person.Name}, {person.Role}", "journal-entry", "journal-person-name"));
+                foreach (var line in PersonLines(person, party, today))
+                {
+                    scroll.Add(UiKit.Label(line, "journal-entry", "journal-person"));
+                }
+            }
+        }
+
+        public static System.Collections.Generic.IEnumerable<PersonData> PeopleMet(PartyState party) =>
+            party.Registry.OfType<PersonData>().Where(p => party.People.HasMet(p.Id)).OrderBy(p => p.Name);
+
+        /// <summary>The journal's lines for one person the party has met (also read by tests).</summary>
+        public static System.Collections.Generic.IEnumerable<string> PersonLines(PersonData person, PartyState party, string today)
+        {
+            // The household often says where they live already ("lives at the guildhall"): say it once.
+            var household = person.Household ?? string.Empty;
+            yield return household.Length == 0 || household.IndexOf(person.Home, System.StringComparison.OrdinalIgnoreCase) >= 0
+                ? $"Lives at {person.Home}."
+                : $"Lives at {person.Home} ({household}).";
+            var schedule = string.IsNullOrEmpty(person.ScheduleId) ? null : party.Registry.Get<ScheduleData>(person.ScheduleId);
+            if (schedule != null)
+            {
+                var dayStart = party.Clock.Minutes - Crpg.Game.Exploration.TimeOfDay.MinuteOfDay(party.Clock.Minutes);
+                string At(int hour) => Crpg.Game.Exploration.DailyLife.SlotAt(schedule, dayStart + (hour * 60), today)?.Where ?? "nobody knows";
+                yield return $"Usually: mornings {At(9)}; midday {At(13)}; evenings {At(19)}; at night {At(23)}.";
+            }
+
+            var known = person.Ties.Where(t => party.People.HasMet(t.Person)).Select(t => $"{party.Registry.Get<PersonData>(t.Person)?.Name}: {t.Words}").ToList();
+            if (known.Count > 0)
+            {
+                yield return "Ties: " + string.Join("; ", known) + ".";
+            }
+
+            var settings = Crpg.Game.World.Week.Settings(party.Registry);
+            foreach (var memory in party.People.Memories(person.Id))
+            {
+                var words = settings.Memory(memory)?.Words;
+                if (!string.IsNullOrEmpty(words))
+                {
+                    yield return words;
+                }
+            }
         }
     }
 }

@@ -1,0 +1,43 @@
+{
+  "id": "person.barnaby-crook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barnaby Crook",
+  "description": "FF-2 (draft): landlord of the Lucky Strike. From docs/world/dell-valley.md P26.",
+  "scene": "Silverdell",
+  "sceneName": "Barnaby Crook",
+  "role": "landlord of the Lucky Strike",
+  "home": "rooms behind the bar",
+  "work": "the Lucky Strike",
+  "household": "his cousin Dewberry cooks; lodgers upstairs",
+  "householdMembers": [
+    "person.dewberry-goodbody"
+  ],
+  "ties": [
+    {
+      "person": "person.nell-hesketh",
+      "kind": "friend",
+      "words": "an old friend"
+    },
+    {
+      "person": "person.rab-grieve",
+      "kind": "debt",
+      "words": "carries his tab"
+    },
+    {
+      "person": "person.dewberry-goodbody",
+      "kind": "kin",
+      "words": "his cousin"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "greedy"
+  ],
+  "scheduleId": "schedule.barnaby-crook",
+  "individualId": null,
+  "factionId": null,
+  "source": "P26",
+  "absent": false,
+  "look": "extra-25"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "person.osric-penn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Osric Penn",
+  "description": "FF-2 (draft): House Fennimore's factor. From docs/world/dell-valley.md P34.",
+  "scene": "Silverdell",
+  "sceneName": "Master Osric Penn",
+  "role": "House Fennimore's factor",
+  "home": "the counting-house",
+  "work": "the counting-house",
+  "household": "lives alone; his clerk Caelith in the garret",
+  "householdMembers": [
+    "person.caelith"
+  ],
+  "ties": [
+    {
+      "person": "person.garrick-vane",
+      "kind": "friend",
+      "words": "deals with him"
+    },
+    {
+      "person": "person.ludo-brack",
+      "kind": "rival",
+      "words": "frightens him"
+    },
+    {
+      "person": "person.caelith",
+      "kind": "employer",
+      "words": "his clerk"
+    }
+  ],
+  "traits": [
+    "greedy",
+    "sharp"
+  ],
+  "scheduleId": "schedule.osric-penn",
+  "individualId": "individual.osric-penn",
+  "factionId": "faction.house-fennimore",
+  "source": "P34",
+  "absent": false,
+  "look": null
+}

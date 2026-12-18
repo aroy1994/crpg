@@ -1,0 +1,92 @@
+{
+  "id": "schedule.orrin-shaw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orrin Shaw",
+  "description": "FF-2 (draft): Orrin Shaw's day, from docs/world/dell-valley.md (P37).",
+  "person": "Orrin Shaw",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "asleep in the hayloft"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at a meal at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.camp-north",
+        "silverdell.camp-west"
+      ],
+      "where": "at the Grey Company camp, watching the drill",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 16,
+          "activity": "work",
+          "spots": [
+            "silverdell.market"
+          ],
+          "where": "holding horses at the market",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "person.captain-hale",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Captain Hale",
+  "description": "FF-2 (draft): captain of the Grey Company. From docs/world/dell-valley.md P58.",
+  "scene": "Silverdell",
+  "sceneName": "Captain Hale",
+  "role": "captain of the Grey Company",
+  "home": "his tent at the camp",
+  "work": "the camp",
+  "household": "his company",
+  "householdMembers": [
+    "person.wilmot-gorse"
+  ],
+  "ties": [
+    {
+      "person": "person.wilmot-gorse",
+      "kind": "employer",
+      "words": "his oldest sergeant"
+    },
+    {
+      "person": "person.ursel-gill",
+      "kind": "friend",
+      "words": "an old comrade"
+    },
+    {
+      "person": "person.edwin-harrow",
+      "kind": "grudge",
+      "words": "no friend of Blackwood's captain"
+    }
+  ],
+  "traits": [
+    "proud",
+    "honest"
+  ],
+  "scheduleId": "schedule.captain-hale",
+  "individualId": "individual.captain-hale",
+  "factionId": "faction.grey-company",
+  "source": "P58",
+  "absent": false,
+  "look": null
+}

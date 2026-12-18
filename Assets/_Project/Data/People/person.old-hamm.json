@@ -1,0 +1,41 @@
+{
+  "id": "person.old-hamm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Hamm",
+  "description": "FF-2 (draft): an old miner, retired. From docs/world/dell-valley.md P11.",
+  "scene": "Silverdell",
+  "sceneName": "Old Hamm",
+  "role": "an old miner, retired",
+  "home": "his cottage in Old Dell",
+  "work": "his door and the green",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.bodvar-flintwell",
+      "kind": "friend",
+      "words": "an old friend from the lead workings"
+    },
+    {
+      "person": "person.father-tobin",
+      "kind": "friend",
+      "words": "looks in on him"
+    },
+    {
+      "person": "person.hobb-twins",
+      "kind": "kin",
+      "words": "their great-uncle"
+    }
+  ],
+  "traits": [
+    "proud",
+    "gossip"
+  ],
+  "scheduleId": "schedule.old-hamm",
+  "individualId": null,
+  "factionId": null,
+  "source": "P11",
+  "absent": false,
+  "look": null
+}

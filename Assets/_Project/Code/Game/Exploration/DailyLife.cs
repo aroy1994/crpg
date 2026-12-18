@@ -32,6 +32,9 @@ namespace Crpg.Game.Exploration
 
         /// <summary>A story scene keeps them at their post.</summary>
         public bool Pinned { get; set; }
+
+        /// <summary>FF-2: why the day changed ("need", "fight"), or null for the schedule as written.</summary>
+        public string Reason { get; set; }
     }
 
     /// <summary>EE-3: how a townsperson takes the party passing close by.</summary>
@@ -51,14 +54,35 @@ namespace Crpg.Game.Exploration
     /// </summary>
     public static class DailyLife
     {
-        public static ScheduleSlotData SlotAt(ScheduleData schedule, long clockMinutes)
+        public static ScheduleSlotData SlotAt(ScheduleData schedule, long clockMinutes) => SlotAt(schedule, clockMinutes, null);
+
+        /// <summary>FF-2: the slot for the hour, from the weekday's changes first (Hildesday at chapel).</summary>
+        public static ScheduleSlotData SlotAt(ScheduleData schedule, long clockMinutes, string weekday)
         {
             var hour = TimeOfDay.HourOfDay(clockMinutes);
-            return schedule?.Slots.FirstOrDefault(s => s.From < s.To ? hour >= s.From && hour < s.To : hour >= s.From || hour < s.To);
+            bool Covers(ScheduleSlotData s) => s.From < s.To ? hour >= s.From && hour < s.To : hour >= s.From || hour < s.To;
+            if (schedule == null)
+            {
+                return null;
+            }
+
+            if (!string.IsNullOrEmpty(weekday))
+            {
+                var changed = schedule.Days.Where(d => d.On.Contains(weekday)).SelectMany(d => d.Slots).FirstOrDefault(Covers);
+                if (changed != null)
+                {
+                    return changed;
+                }
+            }
+
+            return schedule.Slots.FirstOrDefault(Covers);
         }
 
         /// <summary>What they're doing now. Null only for a schedule with a gap (content validation refuses those).</summary>
-        public static LifeStep Now(ScheduleData schedule, long clockMinutes, bool raining, System.Func<string, bool> flagSet)
+        public static LifeStep Now(ScheduleData schedule, long clockMinutes, bool raining, System.Func<string, bool> flagSet) =>
+            Now(schedule, clockMinutes, raining, flagSet, null);
+
+        public static LifeStep Now(ScheduleData schedule, long clockMinutes, bool raining, System.Func<string, bool> flagSet, string weekday)
         {
             if (schedule.PinWhile.Any(f => flagSet != null && flagSet(f)))
             {
@@ -70,7 +94,7 @@ namespace Crpg.Game.Exploration
                 };
             }
 
-            var slot = SlotAt(schedule, clockMinutes);
+            var slot = SlotAt(schedule, clockMinutes, weekday);
             if (slot == null)
             {
                 return null;

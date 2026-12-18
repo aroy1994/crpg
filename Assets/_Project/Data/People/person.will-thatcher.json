@@ -1,0 +1,45 @@
+{
+  "id": "person.will-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Will Thatcher",
+  "description": "FF-2 (draft): farmer of Thatcher's farm. From docs/world/dell-valley.md P46.",
+  "scene": "Silverdell",
+  "sceneName": "Will Thatcher",
+  "role": "farmer of Thatcher's farm",
+  "home": "Thatcher's farm",
+  "work": "his fields",
+  "household": "with his wife Faith and their children",
+  "householdMembers": [
+    "person.faith-thatcher",
+    "person.ned-thatcher",
+    "person.bess-thatcher"
+  ],
+  "ties": [
+    {
+      "person": "person.faith-thatcher",
+      "kind": "spouse",
+      "words": "his wife"
+    },
+    {
+      "person": "person.jago-brightwell",
+      "kind": "friend",
+      "words": "they grew up together"
+    },
+    {
+      "person": "person.nicolas-coldwell",
+      "kind": "friend",
+      "words": "his ally against the Bishop's claim"
+    }
+  ],
+  "traits": [
+    "honest",
+    "proud"
+  ],
+  "scheduleId": "schedule.will-thatcher",
+  "individualId": null,
+  "factionId": null,
+  "source": "P46",
+  "absent": false,
+  "look": null
+}

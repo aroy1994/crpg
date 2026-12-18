@@ -57,10 +57,64 @@ namespace Crpg.Editor
             ("silverdell.home-tent", new Vector3(18.5f, 0f, -11.5f), 0.5f),
             // DD-9: where the smith's striker works, beside the forge hearth.
             ("silverdell.forge", new Vector3(37.6f, 0f, -6.2f), 0.4f),
-            // DD-10: inside two of the enterable homes (rooms built east of the town).
-            ("silverdell.in-coombs", new Vector3(89f, 0f, 30.2f), 0.8f),
-            ("silverdell.in-shack", new Vector3(89.5f, 0f, 14.4f), 0.8f),
+            // DD-10: inside two of the enterable homes (rooms built east of the town; FF-1 moved them 80 m further east,
+            // off FF-0's Mine Hill).
+            ("silverdell.in-coombs", new Vector3(169f, 0f, 30.2f), 0.8f),
+            ("silverdell.in-shack", new Vector3(169.5f, 0f, 14.4f), 0.8f),
+            // FF-2: the places the townsfolk's days take them in the Dell valley.
+            ("silverdell.graveyard", new Vector3(-20.5f, 0f, 43f), 3f),
+            ("silverdell.footbridge-north", new Vector3(-30f, 0f, 52f), 1f),
+            ("silverdell.washing-place", new Vector3(-88f, 0f, 41f), 1.5f),
+            ("silverdell.orchard", new Vector3(-48f, 0f, -79f), 4f),
+            ("silverdell.thatcher-farm", new Vector3(-30f, 0f, -76.5f), 1f),
+            ("silverdell.hayward", new Vector3(-61.5f, 0f, -84f), 0.8f),
+            ("silverdell.yeadon-croft", new Vector3(15.5f, 0f, -82f), 0.8f),
+            ("silverdell.brindle", new Vector3(11f, 0f, -62f), 1f),
+            ("silverdell.manor", new Vector3(-46f, 0f, 13f), 2f),
+            ("silverdell.guildhall", new Vector3(26f, 0f, 20.5f), 1.5f),
+            ("silverdell.watch-post", new Vector3(-6f, 0f, 3f), 1f),
+            ("silverdell.stables", new Vector3(47f, 0f, -5f), 1.5f),
+            ("silverdell.shack-lane", new Vector3(39f, 0f, -12f), 2f),
+            ("silverdell.tent-field", new Vector3(14f, 0f, -16f), 2.5f),
+            ("silverdell.tithe-barn", new Vector3(-34f, 0f, -6.5f), 1f),
+            ("silverdell.dellwood-edge", new Vector3(-72f, 0f, -30f), 3f),
         };
+
+        /// <summary>
+        /// FF-2: an extra built as a named townsperson: their figure stands at their first place of work (their post),
+        /// they talk as townsfolk do until they have words of their own, and NamedLife gives them their day.
+        /// </summary>
+        private static void NamedExtra(GameObject life, int number, Crpg.Data.PersonData named, Crpg.Data.ScheduleData day, bool female,
+            string[] parts, Dictionary<string, Color> colors, float scale)
+        {
+            var work = day.Slots.Concat(day.Days.SelectMany(d => d.Slots)).FirstOrDefault(s => s.Activity == Crpg.Data.ScheduleData.Work)?.Spots.FirstOrDefault();
+            var post = SilverdellSpots.FirstOrDefault(s => s.Item1 == work).Item2;
+            var name = named.FigureName;
+            var person = MeshyExtra(number, name, post, out var modelHeight)
+                ?? ArtLookTestBuilder.BuildTownsperson(name, female, parts, colors, post, 0f);
+            if (person == null)
+            {
+                return;
+            }
+
+            person.name = name;
+            var meshy = modelHeight > 0f;
+            var tall = meshy ? modelHeight : 1.8f;
+            person.transform.SetParent(life.transform, true);
+            person.transform.position = post;
+            person.transform.localScale = Vector3.one * (meshy ? Mathf.Clamp(scale, 0.96f, 1.04f) : scale);
+            var body = person.AddComponent<CapsuleCollider>();
+            body.isTrigger = true;
+            body.center = new Vector3(0f, tall * 0.5f, 0f);
+            body.height = tall;
+            body.radius = 0.4f;
+            TestMovementSceneBuilder.Interactable(person, Crpg.Unity.World.InteractableKind.Talk, name, new string[0], "Silverdell_Townsfolk");
+            // NamedLife places them and switches the agent on only to walk (an agent left on fights the placing).
+            if (person.TryGetComponent<UnityEngine.AI.NavMeshAgent>(out var agent))
+            {
+                agent.enabled = false;
+            }
+        }
 
         /// <summary>Kit buildings whose windows light up from dusk.</summary>
         private static readonly HashSet<string> LitBuildings = new HashSet<string>
@@ -364,9 +418,22 @@ namespace Crpg.Editor
             };
 
             var lanternGlass = Mat("Lantern Glow", new Color(0.4f, 0.3f, 0.15f), 0.1f, new Color(2f, 1.2f, 0.5f));
+            // FF-2: no nameless clones: each extra is one of the valley's people (person.*, "look": "extra-N"), with a day
+            // of their own (NamedLife) in place of a shared routine.
+            var registry = Crpg.Data.ContentLoader.LoadFolder(Crpg.Unity.Content.ContentSource.DataRoot).Registry;
+            var people = registry.OfType<Crpg.Data.PersonData>().Where(p => !string.IsNullOrEmpty(p.Look)).ToDictionary(p => p.Look);
+            var schedules = registry.OfType<Crpg.Data.ScheduleData>().ToDictionary(s => s.Person);
             for (var i = 0; i < extras.Length; i++)
             {
                 var (name, female, parts, colors, routine, scale, carriesLantern) = extras[i];
+                people.TryGetValue("extra-" + (i + 1), out var named);
+                var day = named != null && schedules.TryGetValue(named.FigureName, out var s) ? s : null;
+                if (named != null && day != null)
+                {
+                    NamedExtra(life, i + 1, named, day, female, parts, colors, scale);
+                    continue;
+                }
+
                 // AA-1: the extra's Meshy model and clothes tint from the cast table; the Polytope outfit above stays
                 // for the children (no child model) and for a computer where the models aren't built.
                 var person = MeshyExtra(i + 1, $"{name} {i + 1}", new Vector3(i, 0f, -30f), out var modelHeight)

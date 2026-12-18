@@ -1,0 +1,41 @@
+{
+  "id": "person.humphrey-raine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humphrey Raine",
+  "description": "FF-2 (draft): a fiddler and card cheat. From docs/world/dell-valley.md P28.",
+  "scene": "Silverdell",
+  "sceneName": "Humphrey Raine",
+  "role": "a fiddler and card cheat",
+  "home": "a bed upstairs at the Lucky Strike",
+  "work": "the fiddle",
+  "household": "lodges at the inn",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.rab-grieve",
+      "kind": "rival",
+      "words": "cheats him at cards"
+    },
+    {
+      "person": "person.barnaby-crook",
+      "kind": "employer",
+      "words": "kept for the music"
+    },
+    {
+      "person": "person.wilmot-gorse",
+      "kind": "grudge",
+      "words": "avoids the man who thinks he knows his face"
+    }
+  ],
+  "traits": [
+    "drinker",
+    "sharp"
+  ],
+  "scheduleId": "schedule.humphrey-raine",
+  "individualId": null,
+  "factionId": null,
+  "source": "P28",
+  "absent": false,
+  "look": "extra-31"
+}

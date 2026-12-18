@@ -1,0 +1,43 @@
+{
+  "id": "person.hester-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hester Coombs",
+  "description": "FF-2 (draft): the foreman's widow. From docs/world/dell-valley.md P22.",
+  "scene": "Silverdell",
+  "sceneName": "Hester Coombs",
+  "role": "the foreman's widow",
+  "home": "the foreman's house",
+  "work": "her house and the green",
+  "household": "with her son Pip",
+  "householdMembers": [
+    "person.pip-coombs"
+  ],
+  "ties": [
+    {
+      "person": "person.pip-coombs",
+      "kind": "parent",
+      "words": "his mother"
+    },
+    {
+      "person": "person.lettice-ashworth",
+      "kind": "friend",
+      "words": "sits with her"
+    },
+    {
+      "person": "person.brunna-ironvein",
+      "kind": "friend",
+      "words": "Brunna pays her from the widows' fund"
+    }
+  ],
+  "traits": [
+    "grieving",
+    "honest"
+  ],
+  "scheduleId": "schedule.hester-coombs",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P22",
+  "absent": false,
+  "look": null
+}

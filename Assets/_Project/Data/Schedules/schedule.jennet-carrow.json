@@ -1,0 +1,63 @@
+{
+  "id": "schedule.jennet-carrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jennet Carrow",
+  "description": "FF-2 (draft): Jennet Carrow's day, from docs/world/dell-valley.md (P21).",
+  "person": "Jennet Carrow",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "asleep on the chapel floor by her son"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "just up, at the chapel",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.washing-place"
+      ],
+      "where": "at the washing place",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at the chapel steps with a crust",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 21,
+      "activity": "work",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "by her son's bed in the chapel",
+      "outdoors": true
+    }
+  ],
+  "days": []
+}

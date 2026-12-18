@@ -1,0 +1,36 @@
+{
+  "id": "person.wenna-hollis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wenna Hollis",
+  "description": "FF-2 (draft): a seamstress who mends for the Diggings. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Wenna Hollis",
+  "role": "a seamstress who mends for the Diggings",
+  "home": "a room on Shack Lane",
+  "work": "mending at her door",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.hettie-larch",
+      "kind": "friend",
+      "words": "swaps gossip with her"
+    },
+    {
+      "person": "person.nell-hesketh",
+      "kind": "worker",
+      "words": "takes in Nell's mending"
+    }
+  ],
+  "traits": [
+    "gossip",
+    "cheerful"
+  ],
+  "scheduleId": "schedule.wenna-hollis",
+  "individualId": null,
+  "factionId": null,
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-40"
+}

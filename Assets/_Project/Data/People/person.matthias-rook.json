@@ -1,0 +1,41 @@
+{
+  "id": "person.matthias-rook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inquisitor Matthias Rook",
+  "description": "FF-2 (draft): an Ashen inquisitor. From docs/world/dell-valley.md P55.",
+  "scene": "Silverdell",
+  "sceneName": "Inquisitor Rook",
+  "role": "an Ashen inquisitor",
+  "home": "the chapel's guest room",
+  "work": "questions in the chapel",
+  "household": "a guest of Father Tobin",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.father-tobin",
+      "kind": "rival",
+      "words": "Tobin's unwelcome guest"
+    },
+    {
+      "person": "person.brother-kell",
+      "kind": "worker",
+      "words": "Kell admires him"
+    },
+    {
+      "person": "person.agna-pike",
+      "kind": "grudge",
+      "words": "watches her"
+    }
+  ],
+  "traits": [
+    "devout",
+    "sharp"
+  ],
+  "scheduleId": "schedule.rook",
+  "individualId": "individual.matthias-rook",
+  "factionId": "faction.church",
+  "source": "P55",
+  "absent": false,
+  "look": null
+}

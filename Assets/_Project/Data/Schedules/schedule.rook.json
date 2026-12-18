@@ -81,5 +81,24 @@
   ],
   "goneWhen": [
     "flag.m7-rook-cleared"
+  ],
+  "days": [
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "preaching the Ashen sermon",
+          "outdoors": true
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "id": "schedule.prudence-eastley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prudence Eastley",
+  "description": "FF-2 (draft): Prudence Eastley's day, from docs/world/dell-valley.md (P2).",
+  "person": "Prudence Eastley",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "asleep at the manor"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "just up, at the manor door",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "in the manor kitchen and stores",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "at the manor table",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "about the manor",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at the chapel for the evening bell",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 21,
+      "activity": "home",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "locking the manor gate"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.market"
+          ],
+          "where": "at the market with a basket",
+          "outdoors": true
+        }
+      ]
+    },
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at chapel, two pews behind the Lady",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

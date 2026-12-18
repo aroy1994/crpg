@@ -1,0 +1,100 @@
+{
+  "id": "schedule.lettice-ashworth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lettice Ashworth",
+  "description": "FF-2 (draft): Lettice Ashworth's day, from docs/world/dell-valley.md (P24).",
+  "person": "Lettice Ashworth",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 10,
+      "activity": "work",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "where": "at morning chapel",
+      "outdoors": true
+    },
+    {
+      "from": 10,
+      "to": 12,
+      "activity": "wander",
+      "spots": [
+        "silverdell.graveyard"
+      ],
+      "where": "at her boys' graves",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "at a meal at home",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "spinning at her door",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-2"
+      ],
+      "where": "at home"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 7,
+          "to": 13,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at chapel all morning",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

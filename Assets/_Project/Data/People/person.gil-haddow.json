@@ -1,0 +1,36 @@
+{
+  "id": "person.gil-haddow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gil Haddow",
+  "description": "FF-2 (draft): a miner brought out of the mine. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Gil Haddow",
+  "role": "a miner brought out of the mine",
+  "home": "Shack Lane",
+  "work": "the shut gate",
+  "household": "lodges on Shack Lane",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.brunna-ironvein",
+      "kind": "employer",
+      "words": "on her books"
+    },
+    {
+      "person": "person.tobs",
+      "kind": "friend",
+      "words": "a friend from the shift"
+    }
+  ],
+  "traits": [
+    "kind",
+    "fearful"
+  ],
+  "scheduleId": "schedule.gil-haddow",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

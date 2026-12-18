@@ -1,0 +1,73 @@
+{
+  "id": "schedule.fenwick-tully",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fenwick Tully",
+  "description": "FF-2 (draft): Fenwick Tully's day, from docs/world/dell-valley.md (P39).",
+  "person": "Fenwick Tully",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.tent-field"
+      ],
+      "where": "asleep in his cart"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.tent-field"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.stall-6"
+      ],
+      "where": "at his stall in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.market"
+      ],
+      "where": "at a meal in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.stall-6"
+      ],
+      "where": "at his stall in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike",
+      "outdoors": true
+    }
+  ],
+  "days": []
+}

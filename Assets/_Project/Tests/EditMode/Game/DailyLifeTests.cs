@@ -51,9 +51,11 @@ namespace Crpg.Tests.EditMode.Game
                     Assert.That(DailyLife.SlotAt(schedule, At(hour, 30)), Is.Not.Null, $"{schedule.Id} at {hour}:30");
                 }
 
+                // FF-2: a visitor away all the ordinary week lives their whole day on their weekday.
+                var slots = schedule.Slots.All(s => s.Activity == ScheduleData.Away) ? schedule.Days.SelectMany(d => d.Slots).ToList() : schedule.Slots;
                 foreach (var activity in ScheduleData.Required)
                 {
-                    Assert.That(schedule.Slots.Any(s => s.Activity == activity), Is.True, $"{schedule.Id}: no {activity}");
+                    Assert.That(slots.Any(s => s.Activity == activity), Is.True, $"{schedule.Id}: no {activity}");
                 }
             }
         }

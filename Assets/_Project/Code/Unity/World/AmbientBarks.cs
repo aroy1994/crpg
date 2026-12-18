@@ -155,10 +155,24 @@ namespace Crpg.Unity.World
         /// <summary>Townsfolk out in the street (routines and the older walking rounds).</summary>
         public static IEnumerable<Transform> Speakers() =>
             FindObjectsByType<RoutineWalker>(FindObjectsInactive.Exclude).Where(w => w.IsOut).Select(w => w.transform)
-                .Concat(FindObjectsByType<TownsfolkRound>(FindObjectsInactive.Exclude).Select(t => t.transform));
+                .Concat(FindObjectsByType<TownsfolkRound>(FindObjectsInactive.Exclude).Select(t => t.transform))
+                // FF-2: the named townsfolk out of doors (once nameless extras).
+                .Concat(NamedLife.Everyone.Where(n => n != null && n.IsShown && n.Person != null && n.Step != null && !n.Step.Indoors).Select(n => n.transform));
 
         /// <summary>DD-5: someone says a line now (a theft seen, a theft missed).</summary>
         public void Say(Transform speaker, string line) => Show(speaker, line);
+
+        /// <summary>FF-2: a reply a moment later (two townsfolk talking).</summary>
+        public void SayLater(Transform speaker, string line, float seconds) => StartCoroutine(Later(speaker, line, seconds));
+
+        private System.Collections.IEnumerator Later(Transform speaker, string line, float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+            if (speaker != null)
+            {
+                Show(speaker, line);
+            }
+        }
 
         private void Show(Transform speaker, string line)
         {

@@ -15,3 +15,19 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - Fixed FF-0's buried home rooms; old saves made inside one still load there.
 - Silverdell on Medium: 185 fps average, 95 at the 1% low.
 - Questions: the full moon date (day 5); frost from day 18; reference pictures for heron and owl. Missing models: fox, deer, dog, cat, horse, goat.
+
+## FF-2: People with lives
+- 76 people as data (`person.*`). No nameless townsfolk are left: the 42 extras are named valley people with days of their own.
+- Each person has a home, work, household, 2–3 ties and 1–3 traits.
+- Schedules change by weekday. Needs and nature (drink, prayer, graves, food, company) shape free time.
+- Neighbours talk by tie and rivals argue. The watch sends drunks home, a body makes people step back, and a fight sends everyone indoors.
+- Greetings and prices follow standing, memories, the Mark and the sale to Blackwood. Memories are saved.
+- The journal's People tab lists everyone you've met.
+- New IDs:
+  - `person.*` ×76 and `schedule.*` ×42 (one per new person: the ids match the person slugs).
+  - New schedule activity "away".
+  - Memories: helped, saved-kin, stole, rude.
+  - Yarn command `remember`.
+- New text (all draft): tie words, greeting lines, meeting lines, journal lines, and the four new names Kit Varley, Dunstan Pole, Wenna Hollis and Ezra Coyle.
+- Silverdell on Medium: 225 fps average, 62 at the 1% low.
+- Version: Batch 13 builds 0.1.8, as `docs/systems/animations.md` says.

@@ -1,0 +1,41 @@
+{
+  "id": "person.dorcas-heron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dorcas Heron",
+  "description": "FF-2 (draft): a weaver. From docs/world/dell-valley.md P42.",
+  "scene": "Silverdell",
+  "sceneName": "Dorcas Heron",
+  "role": "a weaver",
+  "home": "a cottage with a loom at the Old Dell end of Gate Street",
+  "work": "her loom",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.prudence-eastley",
+      "kind": "friend",
+      "words": "sells her cloth"
+    },
+    {
+      "person": "person.sybil-yeadon",
+      "kind": "friend",
+      "words": "the next stall on market day"
+    },
+    {
+      "person": "person.poppy-hayward",
+      "kind": "friend",
+      "words": "teaching her to spin"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.dorcas-heron",
+  "individualId": null,
+  "factionId": null,
+  "source": "P42",
+  "absent": false,
+  "look": "extra-9"
+}

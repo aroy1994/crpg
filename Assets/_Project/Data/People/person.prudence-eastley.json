@@ -1,0 +1,41 @@
+{
+  "id": "person.prudence-eastley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prudence Eastley",
+  "description": "FF-2 (draft): housekeeper of Thorne Manor. From docs/world/dell-valley.md P2.",
+  "scene": "Silverdell",
+  "sceneName": "Prudence Eastley",
+  "role": "housekeeper of Thorne Manor",
+  "home": "a room off the manor kitchen",
+  "work": "the manor kitchen and stores",
+  "household": "unmarried; her nephew Jago eats in her kitchen",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.jago-brightwell",
+      "kind": "kin",
+      "words": "her nephew"
+    },
+    {
+      "person": "person.dorcas-heron",
+      "kind": "friend",
+      "words": "buys her cloth"
+    },
+    {
+      "person": "person.barnaby-crook",
+      "kind": "grudge",
+      "words": "disapproves of him and his tavern"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "devout"
+  ],
+  "scheduleId": "schedule.prudence-eastley",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P2",
+  "absent": false,
+  "look": "extra-33"
+}

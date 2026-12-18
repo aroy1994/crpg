@@ -1,0 +1,41 @@
+{
+  "id": "person.lettice-ashworth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lettice Ashworth",
+  "description": "FF-2 (draft): an Old Dell widow who lost two sons in the blast. From docs/world/dell-valley.md P24.",
+  "scene": "Silverdell",
+  "sceneName": "Lettice Ashworth",
+  "role": "an Old Dell widow who lost two sons in the blast",
+  "home": "the Ashworth cottage in Old Dell",
+  "work": "her spinning at her door",
+  "household": "alone now",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.faith-thatcher",
+      "kind": "friend",
+      "words": "a friend since girlhood"
+    },
+    {
+      "person": "person.hester-coombs",
+      "kind": "friend",
+      "words": "sits with her"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "grudge",
+      "words": "sent his man away from her door"
+    }
+  ],
+  "traits": [
+    "devout",
+    "grieving"
+  ],
+  "scheduleId": "schedule.lettice-ashworth",
+  "individualId": null,
+  "factionId": null,
+  "source": "P24",
+  "absent": false,
+  "look": "extra-13"
+}

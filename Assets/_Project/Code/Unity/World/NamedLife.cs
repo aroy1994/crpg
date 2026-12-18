@@ -20,7 +20,7 @@ namespace Crpg.Unity.World
     /// Nothing changes during a fight, a conversation, a story scene or the Night Before. With no game running (the
     /// editor, scene tests without a party) everyone stays at their post.
     /// </summary>
-    public sealed class NamedLife : MonoBehaviour
+    public sealed partial class NamedLife : MonoBehaviour
     {
         public const float GreetRange = 3.5f;
 
@@ -41,6 +41,9 @@ namespace Crpg.Unity.World
         private float _nextWander;
 
         public ScheduleData Schedule => _schedule;
+
+        /// <summary>FF-2: who they are (null for a figure with a schedule but no person entry).</summary>
+        public PersonData Person => _person;
 
         /// <summary>What they're doing now (null before the first check).</summary>
         public LifeStep Step { get; private set; }
@@ -82,13 +85,16 @@ namespace Crpg.Unity.World
             }
 
             var attached = 0;
-            foreach (var root in scene.GetRootGameObjects().Where(r => r.name == "People"))
+            // FF-2: the named townsfolk of "Life" (once nameless extras) live their days too.
+            foreach (var root in scene.GetRootGameObjects().Where(r => r.name == "People" || r.name == "Life"))
             {
                 foreach (var person in root.GetComponentsInChildren<Interactable>(true))
                 {
                     if (schedules.TryGetValue(person.gameObject.name, out var schedule) && person.GetComponent<NamedLife>() == null)
                     {
-                        person.gameObject.AddComponent<NamedLife>()._schedule = schedule;
+                        var life = person.gameObject.AddComponent<NamedLife>();
+                        life._schedule = schedule;
+                        life._person = PeopleBook.Find(person.gameObject.name);
                         attached++;
                     }
                 }
@@ -116,9 +122,15 @@ namespace Crpg.Unity.World
             if (Time.time >= _nextCheck)
             {
                 _nextCheck = Time.time + 1f;
-                if (!Busy())
+                // FF-2: a fight is the one busy time that still moves people: those near it go indoors.
+                if (!Busy() || FightNear())
                 {
                     Choose(false);
+                }
+
+                if (!Busy())
+                {
+                    Mingle();
                 }
             }
 
@@ -205,7 +217,11 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            var step = DailyLife.Now(_schedule, Clock, Raining(), f => party != null && party.Flags.GetBool(f));
+            var context = new Crpg.Game.World.PeopleContext
+            {
+                Raining = Raining(), FlagSet = f => party != null && party.Flags.GetBool(f), FightNear = FightNear(),
+            };
+            var step = SentHome(Crpg.Game.World.TownPeople.Now(_person, _schedule, Clock, context, PeopleBook.Settings));
             if (step == null)
             {
                 return;
@@ -303,7 +319,11 @@ namespace Crpg.Unity.World
             if (_agent == null)
             {
                 // People stand still with an obstacle; to walk they need an agent (and the figure its walk).
-                _agent = gameObject.AddComponent<NavMeshAgent>();
+                if (!TryGetComponent(out _agent))
+                {
+                    _agent = gameObject.AddComponent<NavMeshAgent>();
+                }
+
                 _agent.enabled = false;
                 _agent.speed = 1.3f;
                 _agent.radius = 0.3f;
@@ -456,8 +476,21 @@ namespace Crpg.Unity.World
 
             var reaction = DailyLife.ReactionTo(GameSession.PartyForScene(), gameObject.scene.name);
             var lines = DailyLife.LinesFor(reaction, Clock);
+            // FF-2: who they are colours it: standing, what they remember, the Mark, the valley sold to Blackwood.
+            var greeting = _person == null ? Crpg.Game.World.Greeting.Polite
+                : Crpg.Game.World.PeopleReactions.GreetingFor(_person, GameSession.PartyForScene(), PeopleBook.Settings);
+            Greeting = greeting;
+            if (reaction == PartyReaction.Greet && greeting != Crpg.Game.World.Greeting.Polite)
+            {
+                lines = Crpg.Game.World.PeopleReactions.Lines(greeting);
+            }
+
             LastSaid = lines[Mathf.Abs(_seed + (int)Time.time) % lines.Count];
             FindAnyObjectByType<AmbientBarks>()?.Say(transform, LastSaid);
+            if (greeting == Crpg.Game.World.Greeting.Fearful)
+            {
+                StepAwayFrom(leader.position);
+            }
         }
     }
 }

@@ -77,5 +77,23 @@
       ],
       "where": "at home for supper"
     }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 18,
+          "activity": "home",
+          "spots": [
+            "silverdell.main-street-east"
+          ],
+          "where": "shut up in his shop, \"stocktaking\""
+        }
+      ]
+    }
   ]
 }

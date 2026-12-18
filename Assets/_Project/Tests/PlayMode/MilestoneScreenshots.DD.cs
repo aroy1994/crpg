@@ -214,6 +214,15 @@ namespace Crpg.Tests.PlayMode
                             yield return new WaitForSecondsRealtime(0.3f);
                         }
 
+                        // FF-2: "meet:<slug> <slug>..." has the party already know those people.
+                        if (actions.Find(a => a.StartsWith("meet:")) is string meet)
+                        {
+                            foreach (var slug in meet.Substring(5).Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                party.People.Meet("person." + slug);
+                            }
+                        }
+
                         var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
                         screens.Journal.ShowPeople();
                         screens.OpenJournal(true);

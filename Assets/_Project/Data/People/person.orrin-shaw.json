@@ -1,0 +1,41 @@
+{
+  "id": "person.orrin-shaw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orrin Shaw",
+  "description": "FF-2 (draft): stable hand. From docs/world/dell-valley.md P37.",
+  "scene": "Silverdell",
+  "sceneName": "Orrin Shaw",
+  "role": "stable hand",
+  "home": "the stables' hayloft",
+  "work": "the stables",
+  "household": "lives in Wat Cobb's hayloft",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.wat-cobb",
+      "kind": "worker",
+      "words": "works for him"
+    },
+    {
+      "person": "person.lark",
+      "kind": "rival",
+      "words": "races her for message pennies"
+    },
+    {
+      "person": "person.ursel-gill",
+      "kind": "friend",
+      "words": "idolises her"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.orrin-shaw",
+  "individualId": null,
+  "factionId": null,
+  "source": "P37",
+  "absent": false,
+  "look": "extra-24"
+}

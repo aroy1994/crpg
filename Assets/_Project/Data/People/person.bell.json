@@ -1,0 +1,35 @@
+{
+  "id": "person.bell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bell",
+  "description": "FF-2 (draft): a miner in the Quiet Sleep. From docs/world/dell-valley.md P20.",
+  "scene": "Chapel_StWendel",
+  "sceneName": "Bell",
+  "role": "a miner in the Quiet Sleep",
+  "home": "the chapel infirmary",
+  "work": "none while he sleeps",
+  "household": "lodges on Shack Lane",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.ossie",
+      "kind": "friend",
+      "words": "on the same shift"
+    },
+    {
+      "person": "person.tobs",
+      "kind": "friend",
+      "words": "Tobs knows him"
+    }
+  ],
+  "traits": [
+    "quiet"
+  ],
+  "scheduleId": null,
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P20",
+  "absent": false,
+  "look": null
+}

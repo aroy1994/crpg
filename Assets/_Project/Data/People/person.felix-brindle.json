@@ -1,0 +1,41 @@
+{
+  "id": "person.felix-brindle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felix Brindle",
+  "description": "FF-2 (draft): a courier. From docs/world/dell-valley.md P43.",
+  "scene": "Silverdell",
+  "sceneName": "Felix Brindle",
+  "role": "a courier",
+  "home": "his parents' farmstead on the road south",
+  "work": "the road",
+  "household": "with his parents at Brindle's",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.elinor-thorne",
+      "kind": "employer",
+      "words": "carries her letters"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "employer",
+      "words": "carries his letters too"
+    },
+    {
+      "person": "person.orrin-shaw",
+      "kind": "rival",
+      "words": "races him for errands"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "quiet"
+  ],
+  "scheduleId": "schedule.felix-brindle",
+  "individualId": null,
+  "factionId": null,
+  "source": "P43",
+  "absent": false,
+  "look": "extra-12"
+}

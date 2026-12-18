@@ -1,0 +1,41 @@
+{
+  "id": "person.bodvar-flintwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bodvar Flintwell",
+  "description": "FF-2 (draft): the Compact's shift-captain, a dwarf miner. From docs/world/dell-valley.md P15.",
+  "scene": "Silverdell",
+  "sceneName": "Bodvar Flintwell",
+  "role": "the Compact's shift-captain, a dwarf miner",
+  "home": "the Compact bunkhouse",
+  "work": "the guildhall and the shut gate",
+  "household": "lives in the bunkhouse",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.brunna-ironvein",
+      "kind": "employer",
+      "words": "her right hand"
+    },
+    {
+      "person": "person.old-hamm",
+      "kind": "debt",
+      "words": "owes him his life"
+    },
+    {
+      "person": "person.dace-hollin",
+      "kind": "employer",
+      "words": "mentor to him"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "drinker"
+  ],
+  "scheduleId": "schedule.bodvar-flintwell",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P15",
+  "absent": false,
+  "look": "extra-2"
+}

@@ -111,10 +111,10 @@ namespace Crpg.UI.Party
                 var row = UiKit.Box("item-row");
                 row.AddToClassList("item--" + item.ItemType.ToString().ToLowerInvariant());
                 row.Add(UiKit.Label(offer.Name, "item-name"));
-                var price = Crpg.Game.Inventory.Merchant.BuyPrice(item);
+                var price = _merchant.PriceOf(item);
                 row.Add(UiKit.Label(price == 0 ? "free" : Purse.Format(price), "item-extra"));
                 var buy = UiKit.Button("Buy", () => Take(ItemSource.InShop(offer)));
-                buy.SetEnabled(_screens.Party.Purse.CanAfford(Crpg.Game.Inventory.Merchant.BuyPrice(item)));
+                buy.SetEnabled(_screens.Party.Purse.CanAfford(_merchant.PriceOf(item)));
                 row.Add(buy);
                 _screens.Tip.Attach(row, () => InventoryView.Describe(item));
                 _screens.Drag.MakeDraggable(row, () => ItemSource.InShop(offer));

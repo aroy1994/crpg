@@ -1,0 +1,91 @@
+{
+  "id": "schedule.wat-cobb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wat Cobb",
+  "description": "FF-2 (draft): Wat Cobb's day, from docs/world/dell-valley.md (P36).",
+  "person": "Wat Cobb",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "asleep at the stable house"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at a meal at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "activity": "work",
+      "spots": [
+        "silverdell.stables"
+      ],
+      "where": "at the stables",
+      "outdoors": true
+    },
+    {
+      "from": 19,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 10,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at chapel, then back to the horses",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

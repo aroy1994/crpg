@@ -77,5 +77,41 @@
       ],
       "where": "at supper in the manor"
     }
+  ],
+  "days": [
+    {
+      "on": [
+        "Isoldesday"
+      ],
+      "slots": [
+        {
+          "from": 10,
+          "to": 13,
+          "activity": "work",
+          "spots": [
+            "silverdell.manor"
+          ],
+          "where": "hearing complaints in the manor hall",
+          "outdoors": true
+        }
+      ]
+    },
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "in the front pew at chapel",
+          "outdoors": true
+        }
+      ]
+    }
   ]
 }

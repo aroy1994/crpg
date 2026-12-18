@@ -1,0 +1,43 @@
+{
+  "id": "person.pip-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Coombs",
+  "description": "FF-2 (draft): the foreman's son, a boy of nine. From docs/world/dell-valley.md P23.",
+  "scene": "Silverdell",
+  "sceneName": "Pip Coombs",
+  "role": "the foreman's son, a boy of nine",
+  "home": "the foreman's house",
+  "work": "chores",
+  "household": "with his mother Hester",
+  "householdMembers": [
+    "person.hester-coombs"
+  ],
+  "ties": [
+    {
+      "person": "person.hester-coombs",
+      "kind": "child",
+      "words": "her son"
+    },
+    {
+      "person": "person.poppy-hayward",
+      "kind": "friend",
+      "words": "his best friend"
+    },
+    {
+      "person": "person.lark",
+      "kind": "friend",
+      "words": "follows her into trouble"
+    }
+  ],
+  "traits": [
+    "child",
+    "quiet"
+  ],
+  "scheduleId": "schedule.pip-coombs",
+  "individualId": null,
+  "factionId": null,
+  "source": "P23",
+  "absent": false,
+  "look": "extra-41"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "person.bishop-anselm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bishop Anselm",
+  "description": "FF-2 (draft): a bishop pressing the Church's claim. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Bishop Anselm",
+  "role": "a bishop pressing the Church's claim",
+  "home": "the chapel house when in town",
+  "work": "the Church's claim",
+  "household": "travels with his clerk",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.brother-osgood",
+      "kind": "employer",
+      "words": "his steward"
+    },
+    {
+      "person": "person.father-tobin",
+      "kind": "rival",
+      "words": "presses the claim over Tobin's head"
+    }
+  ],
+  "traits": [
+    "proud",
+    "devout"
+  ],
+  "scheduleId": "schedule.bishop-anselm",
+  "individualId": "individual.anselm",
+  "factionId": null,
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

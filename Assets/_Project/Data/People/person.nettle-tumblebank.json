@@ -1,0 +1,43 @@
+{
+  "id": "person.nettle-tumblebank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nettle Tumblebank",
+  "description": "FF-2 (draft): Wilber's wife; keeps hens. From docs/world/dell-valley.md P61.",
+  "scene": "Silverdell",
+  "sceneName": "Nettle Tumblebank",
+  "role": "Wilber's wife; keeps hens",
+  "home": "the cottage by the stables",
+  "work": "home and the hens",
+  "household": "with Wilber and their two small children",
+  "householdMembers": [
+    "person.wilber-tumblebank"
+  ],
+  "ties": [
+    {
+      "person": "person.wilber-tumblebank",
+      "kind": "spouse",
+      "words": "her husband"
+    },
+    {
+      "person": "person.quince-hayward",
+      "kind": "kin",
+      "words": "Wilber's cousin"
+    },
+    {
+      "person": "person.dewberry-goodbody",
+      "kind": "friend",
+      "words": "Dewberry buys her eggs"
+    }
+  ],
+  "traits": [
+    "hard-working",
+    "kind"
+  ],
+  "scheduleId": "schedule.nettle-tumblebank",
+  "individualId": null,
+  "factionId": null,
+  "source": "P61",
+  "absent": false,
+  "look": "extra-26"
+}

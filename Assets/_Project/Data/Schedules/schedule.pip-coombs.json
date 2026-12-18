@@ -1,0 +1,92 @@
+{
+  "id": "schedule.pip-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Coombs",
+  "description": "FF-2 (draft): Pip Coombs's day, from docs/world/dell-valley.md (P23).",
+  "person": "Pip Coombs",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 20,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "at his chores",
+      "outdoors": true
+    },
+    {
+      "from": 9,
+      "to": 12,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ],
+      "where": "playing on the green",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "at dinner at home",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.green",
+        "silverdell.footbridge-north"
+      ],
+      "where": "playing by the green and the footbridge",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 20,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-3"
+      ],
+      "where": "home for supper"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Marasday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at letters with Father Tobin",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

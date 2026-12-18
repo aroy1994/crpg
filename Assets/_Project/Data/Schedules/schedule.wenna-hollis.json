@@ -1,0 +1,73 @@
+{
+  "id": "schedule.wenna-hollis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wenna Hollis",
+  "description": "FF-2 (draft): Wenna Hollis's day, from docs/world/dell-valley.md (new).",
+  "person": "Wenna Hollis",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "asleep on Shack Lane"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "mending at her door",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.market"
+      ],
+      "where": "at a meal in the Market Rows",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.laundry-diggings"
+      ],
+      "where": "at the washing line",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike, hearing the news",
+      "outdoors": true
+    }
+  ],
+  "days": []
+}

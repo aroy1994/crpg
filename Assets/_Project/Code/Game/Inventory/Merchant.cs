@@ -59,6 +59,12 @@ namespace Crpg.Game.Inventory
 
         public static int BuyPrice(ItemData item, int quantity = 1) => item.PriceCopper * quantity;
 
+        /// <summary>FF-2: what the keeper remembers of the party bends their prices (a factor; 1 for most).</summary>
+        public double PriceFactor { get; set; } = 1;
+
+        /// <summary>This keeper's price for the party.</summary>
+        public int PriceOf(ItemData item, int quantity = 1) => (int)Math.Round(BuyPrice(item, quantity) * PriceFactor);
+
         /// <summary>What the merchant pays, rounded down to the copper.</summary>
         public static int SellPrice(ItemData item, int quantity = 1)
         {
@@ -83,9 +89,9 @@ namespace Crpg.Game.Inventory
 
             var item = offer.Item;
 
-            if (!purse.CanAfford(BuyPrice(item)))
+            if (!purse.CanAfford(PriceOf(item)))
             {
-                return $"Not enough money: {offer.Name} costs {Purse.Format(BuyPrice(item))}.";
+                return $"Not enough money: {offer.Name} costs {Purse.Format(PriceOf(item))}.";
             }
 
             var bought = new InventoryItem(item) { Spell = offer.Spell };
@@ -94,7 +100,7 @@ namespace Crpg.Game.Inventory
                 return "There's no room in the pack.";
             }
 
-            purse.TrySpend(BuyPrice(item));
+            purse.TrySpend(PriceOf(item));
             return null;
         }
 

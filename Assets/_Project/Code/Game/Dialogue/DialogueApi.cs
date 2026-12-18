@@ -180,6 +180,9 @@ namespace Crpg.Game.Dialogue
 
         public void Meet(string id) => Party.Standing.Meet(id);
 
+        /// <summary>FF-2: a townsperson remembers something of the party ("rude", "helped"); "person.x", "memory".</summary>
+        public void Remember(string personId, string memory) => Party.People.Remember(personId, memory);
+
         public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");
 
         /// <summary>

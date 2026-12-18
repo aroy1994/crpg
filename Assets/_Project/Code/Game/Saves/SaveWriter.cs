@@ -57,6 +57,7 @@ namespace Crpg.Game.Saves
                 Library = party.Library.Export(),
                 WorldObjects = WriteWorldObjects(party.WorldObjects),
                 Thefts = party.Thefts.Export(),
+                People = party.People.Export(),
                 WeatherOverride = party.WeatherOverride?.ToString().ToLowerInvariant(),
                 Holdings = Holdings.HoldingSave.Export(party),
                 Quests = party.Quests.Export(),

@@ -1,0 +1,41 @@
+{
+  "id": "person.brunna-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brunna Ironvein",
+  "description": "FF-2 (draft): chief of the Deepdelve Compact in Silverdell. From docs/world/dell-valley.md P12.",
+  "scene": "Silverdell",
+  "sceneName": "Brunna Ironvein",
+  "role": "chief of the Deepdelve Compact in Silverdell",
+  "home": "the guildhall",
+  "work": "the guildhall",
+  "household": "lives at the guildhall",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.durgan-ironvein",
+      "kind": "kin",
+      "words": "her cousin"
+    },
+    {
+      "person": "person.bodvar-flintwell",
+      "kind": "worker",
+      "words": "her shift-captain"
+    },
+    {
+      "person": "person.osric-penn",
+      "kind": "grudge",
+      "words": "distrusts him"
+    }
+  ],
+  "traits": [
+    "honest",
+    "grieving"
+  ],
+  "scheduleId": "schedule.brunna-ironvein",
+  "individualId": "individual.brunna-ironvein",
+  "factionId": "faction.deepdelve-compact",
+  "source": "P12",
+  "absent": false,
+  "look": null
+}

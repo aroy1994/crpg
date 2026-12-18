@@ -1,0 +1,41 @@
+{
+  "id": "person.col-beckett",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Col Beckett",
+  "description": "FF-2 (draft): the youngest guard, from Scarsby in Ravensmoor. From docs/world/dell-valley.md P6.",
+  "scene": "Silverdell",
+  "sceneName": "Col Beckett",
+  "role": "the youngest guard, from Scarsby in Ravensmoor",
+  "home": "the watch-house loft",
+  "work": "the night watch on Gate Street",
+  "household": "lives at the watch-house",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.sybil-yeadon",
+      "kind": "friend",
+      "words": "moor folk, like him"
+    },
+    {
+      "person": "person.jago-brightwell",
+      "kind": "rival",
+      "words": "needles him"
+    },
+    {
+      "person": "person.ada-moss",
+      "kind": "employer",
+      "words": "looks up to her"
+    }
+  ],
+  "traits": [
+    "kind",
+    "fearful"
+  ],
+  "scheduleId": "schedule.col-beckett",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P6",
+  "absent": false,
+  "look": "extra-28"
+}

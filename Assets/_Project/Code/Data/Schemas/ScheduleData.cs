@@ -23,13 +23,16 @@ namespace Crpg.Data
         public const string Home = "home";
         public const string Sleep = "sleep";
 
-        public static readonly IReadOnlyCollection<string> Activities = new[] { Wake, Work, Meal, Tavern, Wander, Patrol, Home, Sleep };
+        /// <summary>FF-2: out of the valley (a travelling clerk between market days): out of sight.</summary>
+        public const string Away = "away";
+
+        public static readonly IReadOnlyCollection<string> Activities = new[] { Wake, Work, Meal, Tavern, Wander, Patrol, Home, Sleep, Away };
 
         /// <summary>Every day has these at least once.</summary>
         public static readonly IReadOnlyCollection<string> Required = new[] { Wake, Work, Meal, Sleep };
 
         /// <summary>Indoors and out of sight (no body, no click target).</summary>
-        public static bool IsIndoors(string activity) => activity == Home || activity == Sleep;
+        public static bool IsIndoors(string activity) => activity == Home || activity == Sleep || activity == Away;
 
         /// <summary>The scene object's name (the person under the scene's People, such as "Father Tobin").</summary>
         public string Person { get; set; }
@@ -53,6 +56,12 @@ namespace Crpg.Data
         public List<string> GoneWhen { get; set; } = new List<string>();
 
         public List<ScheduleSlotData> Slots { get; set; } = new List<ScheduleSlotData>();
+
+        /// <summary>
+        /// FF-2: the week's changes (Hildesday at chapel, Wendelsday at market): on the named days each of these slots
+        /// takes its hours from the everyday ones.
+        /// </summary>
+        public List<ScheduleDayData> Days { get; set; } = new List<ScheduleDayData>();
 
         public override IEnumerable<string> CheckFields()
         {
@@ -110,7 +119,27 @@ namespace Crpg.Data
                 }
             }
 
-            foreach (var activity in Required.Where(a => Slots.All(s => s.Activity != a)))
+            foreach (var day in Days)
+            {
+                if (day == null || day.On.Count == 0 || day.Slots.Count == 0)
+                {
+                    yield return "a weekday change needs its days and slots";
+                    continue;
+                }
+
+                foreach (var slot in day.Slots)
+                {
+                    if (slot.From < 0 || slot.From > 23 || slot.To < 0 || slot.To > 24 || slot.From == slot.To || !Activities.Contains(slot.Activity)
+                        || slot.Spots.Count == 0 || string.IsNullOrWhiteSpace(slot.Where))
+                    {
+                        yield return $"{string.Join("/", day.On)} slot {slot.From}-{slot.To}: needs hours 0-24, an activity, a spot and words";
+                    }
+                }
+            }
+
+            // A visitor who is away all the ordinary week has their whole day in a weekday change instead.
+            var whole = Slots.All(s => s.Activity == Away) ? Days.SelectMany(d => d.Slots).ToList() : Slots;
+            foreach (var activity in Required.Where(a => whole.All(s => s.Activity != a)))
             {
                 yield return $"the day has no {activity} slot";
             }
@@ -143,6 +172,15 @@ namespace Crpg.Data
                 yield return new ContentReference("areaId", AreaId, typeof(AreaData));
             }
         }
+    }
+
+    /// <summary>FF-2: slots that replace the everyday ones on some weekdays.</summary>
+    public sealed class ScheduleDayData
+    {
+        /// <summary>The weekdays ("Hildesday").</summary>
+        public List<string> On { get; set; } = new List<string>();
+
+        public List<ScheduleSlotData> Slots { get; set; } = new List<ScheduleSlotData>();
     }
 
     public sealed class ScheduleSlotData

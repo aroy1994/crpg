@@ -1,0 +1,36 @@
+{
+  "id": "person.ludo-brack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Ludo Brack",
+  "description": "FF-2 (draft): the assayer. From docs/world/dell-valley.md P30.",
+  "scene": "Silverdell",
+  "sceneName": "Master Ludo Brack",
+  "role": "the assayer",
+  "home": "the assay house",
+  "work": "the assay house",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.osric-penn",
+      "kind": "grudge",
+      "words": "frightened of him"
+    },
+    {
+      "person": "person.edda-orefast",
+      "kind": "rival",
+      "words": "she checks his weights"
+    }
+  ],
+  "traits": [
+    "fearful",
+    "devout"
+  ],
+  "scheduleId": "schedule.ludo-brack",
+  "individualId": null,
+  "factionId": null,
+  "source": "P30",
+  "absent": false,
+  "look": null
+}

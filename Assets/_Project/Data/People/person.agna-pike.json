@@ -1,0 +1,41 @@
+{
+  "id": "person.agna-pike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goodwife Agna Pike",
+  "description": "FF-2 (draft): herbalist and midwife. From docs/world/dell-valley.md P45.",
+  "scene": "Silverdell",
+  "sceneName": "Goodwife Agna Pike",
+  "role": "herbalist and midwife",
+  "home": "Pike's Remedies",
+  "work": "her stall in the Market Rows",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.faith-thatcher",
+      "kind": "friend",
+      "words": "delivered her children"
+    },
+    {
+      "person": "person.caelith",
+      "kind": "friend",
+      "words": "gives him tea"
+    },
+    {
+      "person": "person.fennick",
+      "kind": "rival",
+      "words": "thinks his remedies loud"
+    }
+  ],
+  "traits": [
+    "kind",
+    "quiet"
+  ],
+  "scheduleId": "schedule.agna-pike",
+  "individualId": "individual.agna-pike",
+  "factionId": null,
+  "source": "P45",
+  "absent": false,
+  "look": null
+}

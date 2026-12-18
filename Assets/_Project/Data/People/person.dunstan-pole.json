@@ -1,0 +1,36 @@
+{
+  "id": "person.dunstan-pole",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dunstan Pole",
+  "description": "FF-2 (draft): a prospector waiting for the mine to open. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Dunstan Pole",
+  "role": "a prospector waiting for the mine to open",
+  "home": "a tent in the Tent Field",
+  "work": "prospecting the hill",
+  "household": "alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.rafe-cotterill",
+      "kind": "friend",
+      "words": "drinks with him"
+    },
+    {
+      "person": "person.fenwick-tully",
+      "kind": "debt",
+      "words": "owes him for a pick"
+    }
+  ],
+  "traits": [
+    "drinker",
+    "gossip"
+  ],
+  "scheduleId": "schedule.dunstan-pole",
+  "individualId": null,
+  "factionId": null,
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-39"
+}

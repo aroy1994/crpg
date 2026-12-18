@@ -1,0 +1,43 @@
+{
+  "id": "person.edwin-harrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Edwin Harrow",
+  "description": "FF-2 (draft): Sir Garrick's captain. From docs/world/dell-valley.md P52.",
+  "scene": "Silverdell",
+  "sceneName": "Captain Edwin Harrow",
+  "role": "Sir Garrick's captain",
+  "home": "the surveyor's house",
+  "work": "drilling Vane's men",
+  "household": "with Sir Garrick",
+  "householdMembers": [
+    "person.garrick-vane"
+  ],
+  "ties": [
+    {
+      "person": "person.garrick-vane",
+      "kind": "worker",
+      "words": "his captain"
+    },
+    {
+      "person": "person.jem-tarrow",
+      "kind": "employer",
+      "words": "Tarrow buys for him"
+    },
+    {
+      "person": "person.captain-hale",
+      "kind": "grudge",
+      "words": "keeps clear of the Grey Company"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "sharp"
+  ],
+  "scheduleId": "schedule.edwin-harrow",
+  "individualId": null,
+  "factionId": "faction.house-blackwood",
+  "source": "P52",
+  "absent": false,
+  "look": null
+}

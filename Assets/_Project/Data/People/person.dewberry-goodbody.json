@@ -1,0 +1,43 @@
+{
+  "id": "person.dewberry-goodbody",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dewberry Goodbody",
+  "description": "FF-2 (draft): cook at the Lucky Strike, a halfling. From docs/world/dell-valley.md P27.",
+  "scene": "Silverdell",
+  "sceneName": "Dewberry Goodbody",
+  "role": "cook at the Lucky Strike, a halfling",
+  "home": "a room off the inn's kitchen",
+  "work": "the inn's kitchen",
+  "household": "with her cousin Barnaby",
+  "householdMembers": [
+    "person.barnaby-crook"
+  ],
+  "ties": [
+    {
+      "person": "person.barnaby-crook",
+      "kind": "kin",
+      "words": "her cousin"
+    },
+    {
+      "person": "person.sybil-yeadon",
+      "kind": "friend",
+      "words": "buys from her every morning"
+    },
+    {
+      "person": "person.lark",
+      "kind": "friend",
+      "words": "feeds her scraps"
+    }
+  ],
+  "traits": [
+    "cheerful",
+    "kind"
+  ],
+  "scheduleId": "schedule.dewberry-goodbody",
+  "individualId": null,
+  "factionId": null,
+  "source": "P27",
+  "absent": false,
+  "look": "extra-8"
+}

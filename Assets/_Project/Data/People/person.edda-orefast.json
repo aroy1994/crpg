@@ -1,0 +1,41 @@
+{
+  "id": "person.edda-orefast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Edda Orefast",
+  "description": "FF-2 (draft): the Compact's clerk, a dwarf. From docs/world/dell-valley.md P16.",
+  "scene": "Silverdell",
+  "sceneName": "Edda Orefast",
+  "role": "the Compact's clerk, a dwarf",
+  "home": "the guildhall loft",
+  "work": "the guildhall",
+  "household": "lives in the guildhall loft",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.gerta-stone",
+      "kind": "friend",
+      "words": "eats supper with her"
+    },
+    {
+      "person": "person.ludo-brack",
+      "kind": "rival",
+      "words": "checks his weights every week"
+    },
+    {
+      "person": "person.pip-coombs",
+      "kind": "friend",
+      "words": "fond of him; gave him a brass tag"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "cheerful"
+  ],
+  "scheduleId": "schedule.edda-orefast",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P16",
+  "absent": false,
+  "look": "extra-5"
+}

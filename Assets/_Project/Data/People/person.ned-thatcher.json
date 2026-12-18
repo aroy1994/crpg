@@ -1,0 +1,40 @@
+{
+  "id": "person.ned-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ned Thatcher",
+  "description": "FF-2 (draft): the Thatchers' son, seven. From docs/world/dell-valley.md P62.",
+  "scene": "Silverdell",
+  "sceneName": "Ned Thatcher",
+  "role": "the Thatchers' son, seven",
+  "home": "Thatcher's farm",
+  "work": "chores",
+  "household": "with his parents and sister",
+  "householdMembers": [
+    "person.will-thatcher",
+    "person.faith-thatcher",
+    "person.bess-thatcher"
+  ],
+  "ties": [
+    {
+      "person": "person.bess-thatcher",
+      "kind": "sibling",
+      "words": "his little sister"
+    },
+    {
+      "person": "person.faith-thatcher",
+      "kind": "child",
+      "words": "her son"
+    }
+  ],
+  "traits": [
+    "child",
+    "cheerful"
+  ],
+  "scheduleId": "schedule.ned-thatcher",
+  "individualId": null,
+  "factionId": null,
+  "source": "P62",
+  "absent": false,
+  "look": "extra-16"
+}

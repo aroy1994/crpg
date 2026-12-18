@@ -1,0 +1,41 @@
+{
+  "id": "person.lay-sister",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lay sister",
+  "description": "FF-2 (draft): the chapel's lay sister and storekeeper. From docs/world/dell-valley.md P10.",
+  "scene": "Silverdell",
+  "sceneName": "St. Wendel's Stores",
+  "role": "the chapel's lay sister and storekeeper",
+  "home": "a room off the chapel",
+  "work": "the chapel stores and infirmary",
+  "household": "lives at the chapel",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.father-tobin",
+      "kind": "employer",
+      "words": "his right hand"
+    },
+    {
+      "person": "person.agna-pike",
+      "kind": "friend",
+      "words": "buys her herbs, and doesn't ask"
+    },
+    {
+      "person": "person.jennet-carrow",
+      "kind": "friend",
+      "words": "sits with her at her son's bed"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "devout"
+  ],
+  "scheduleId": "schedule.chapel-storekeeper",
+  "individualId": null,
+  "factionId": null,
+  "source": "P10",
+  "absent": false,
+  "look": null
+}

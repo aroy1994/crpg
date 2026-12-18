@@ -1,0 +1,92 @@
+{
+  "id": "schedule.poppy-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poppy Hayward",
+  "description": "FF-2 (draft): Poppy Hayward's day, from docs/world/dell-valley.md (P50).",
+  "person": "Poppy Hayward",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 20,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "activity": "wake",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "at her chores",
+      "outdoors": true
+    },
+    {
+      "from": 9,
+      "to": 12,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ],
+      "where": "on the green",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "at dinner at home",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.footbridge-north",
+        "silverdell.green"
+      ],
+      "where": "at the footbridge, after the geese",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 20,
+      "activity": "home",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "home"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Marasday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 12,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at letters with Father Tobin",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

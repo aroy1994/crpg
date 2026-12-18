@@ -1,0 +1,41 @@
+{
+  "id": "person.fennick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fennick",
+  "description": "FF-2 (draft): the alchemist. From docs/world/dell-valley.md P31.",
+  "scene": "Silverdell",
+  "sceneName": "Fennick's Alchemicals",
+  "role": "the alchemist",
+  "home": "behind his shop",
+  "work": "Fennick's Alchemicals",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.j-pratt",
+      "kind": "rival",
+      "words": "complains about him"
+    },
+    {
+      "person": "person.fenwick-tully",
+      "kind": "grudge",
+      "words": "mistaken for him daily, and furious"
+    },
+    {
+      "person": "person.agna-pike",
+      "kind": "rival",
+      "words": "she thinks his remedies loud"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "greedy"
+  ],
+  "scheduleId": "schedule.fennick",
+  "individualId": null,
+  "factionId": null,
+  "source": "P31",
+  "absent": false,
+  "look": null
+}

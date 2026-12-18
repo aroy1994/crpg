@@ -1,0 +1,43 @@
+{
+  "id": "person.poppy-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poppy Hayward",
+  "description": "FF-2 (draft): Quince Hayward's granddaughter. From docs/world/dell-valley.md P50.",
+  "scene": "Silverdell",
+  "sceneName": "Poppy Hayward",
+  "role": "Quince Hayward's granddaughter",
+  "home": "Hayward's",
+  "work": "chores",
+  "household": "with her grandfather Quince",
+  "householdMembers": [
+    "person.quince-hayward"
+  ],
+  "ties": [
+    {
+      "person": "person.pip-coombs",
+      "kind": "friend",
+      "words": "her best friend"
+    },
+    {
+      "person": "person.lark",
+      "kind": "friend",
+      "words": "follows her everywhere"
+    },
+    {
+      "person": "person.dorcas-heron",
+      "kind": "friend",
+      "words": "learning to spin with her"
+    }
+  ],
+  "traits": [
+    "child",
+    "cheerful"
+  ],
+  "scheduleId": "schedule.poppy-hayward",
+  "individualId": null,
+  "factionId": null,
+  "source": "P50",
+  "absent": false,
+  "look": "extra-17"
+}

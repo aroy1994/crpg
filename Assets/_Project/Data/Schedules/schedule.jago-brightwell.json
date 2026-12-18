@@ -1,0 +1,103 @@
+{
+  "id": "schedule.jago-brightwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jago Brightwell",
+  "description": "FF-2 (draft): Jago Brightwell's day, from docs/world/dell-valley.md (P4).",
+  "person": "Jago Brightwell",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.watch-post"
+      ],
+      "where": "asleep in the watch-house loft"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.watch-post"
+      ],
+      "where": "at muster",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.gate-yard",
+        "silverdell.mine-track"
+      ],
+      "where": "on the mine gate",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.tavern-front"
+      ],
+      "where": "at a meal on Gate Street",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "patrol",
+      "spots": [
+        "silverdell.gate-yard",
+        "silverdell.mine-track"
+      ],
+      "where": "on the mine gate",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "meal",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "at supper in the manor kitchen",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Hildesday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 11,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "at chapel",
+          "outdoors": true
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "activity": "wander",
+          "spots": [
+            "silverdell.green"
+          ],
+          "where": "on the green",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

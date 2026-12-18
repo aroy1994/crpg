@@ -142,6 +142,9 @@ namespace Crpg.Game.Party
         /// <summary>DD-5: what the party has stolen and who knows.</summary>
         public Crpg.Game.Theft.TheftLedger Thefts { get; } = new Crpg.Game.Theft.TheftLedger();
 
+        /// <summary>FF-2: whom the party has met, and what each townsperson remembers of them.</summary>
+        public Crpg.Game.World.PeopleMemory People { get; } = new Crpg.Game.World.PeopleMemory();
+
         /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
         public PartyClock Clock { get; } = new PartyClock();
 

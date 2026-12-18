@@ -1,0 +1,36 @@
+{
+  "id": "person.lucan-teague",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Factor Lucan Teague",
+  "description": "FF-2 (draft): a factor of House Fennimore. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Factor Lucan Teague",
+  "role": "a factor of House Fennimore",
+  "home": "the counting-house when in town",
+  "work": "House Fennimore's business",
+  "household": "travels alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.osric-penn",
+      "kind": "employer",
+      "words": "Penn's master"
+    },
+    {
+      "person": "person.elinor-thorne",
+      "kind": "debt",
+      "words": "holds the Lady's paper"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "greedy"
+  ],
+  "scheduleId": "schedule.lucan-teague",
+  "individualId": "individual.lucan-teague",
+  "factionId": "faction.house-fennimore",
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

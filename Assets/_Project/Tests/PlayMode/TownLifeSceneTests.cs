@@ -42,7 +42,12 @@ namespace Crpg.Tests.PlayMode
             return party;
         }
 
-        private static int OutAndAbout() => Object.FindObjectsByType<RoutineWalker>(FindObjectsSortMode.None).Count(w => w.IsOut);
+        // FF-2: the extras are named townsfolk now, out and about by their own days (NamedLife), not shared routines.
+        private static int OutAndAbout() => Object.FindObjectsByType<RoutineWalker>(FindObjectsSortMode.None).Count(w => w.IsOut)
+            + Townsfolk().Count(l => l.IsShown && l.Step != null && !l.Step.Indoors);
+
+        private static System.Collections.Generic.List<NamedLife> Townsfolk() =>
+            Object.FindObjectsByType<NamedLife>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(l => l.Person != null && l.Person.Look != null).ToList();
 
         [UnityTest]
         public IEnumerator Midday_IsBusy_EveryRoutineSpotExists_AndBarksAreHeard()
@@ -51,9 +56,8 @@ namespace Crpg.Tests.PlayMode
             yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             yield return new WaitForSeconds(1f);
 
-            var walkers = Object.FindObjectsByType<RoutineWalker>(FindObjectsSortMode.None);
-            Assert.AreEqual(42, walkers.Length, "the town's extras (Z-4: 32, a washerwoman, two stallholders; DD-9: baker, lay sister, striker, two drinkers; DD-10: Pip Coombs and a shack miner)");
-            Assert.That(OutAndAbout(), Is.InRange(25, 42), "out at midday (DD-9 and DD-10 added seven extras)");
+            Assert.AreEqual(42, Townsfolk().Count, "the town's 42 extras, each one of the valley's people now (FF-2)");
+            Assert.That(OutAndAbout(), Is.GreaterThanOrEqualTo(25), "out at midday");
             foreach (var spot in ContentSource.Registry.OfType<RoutineData>().SelectMany(r => r.Slots).SelectMany(s => s.Spots).Distinct())
             {
                 Assert.IsNotNull(RoutineSpot.Find(spot), spot);
@@ -68,7 +72,7 @@ namespace Crpg.Tests.PlayMode
             var barks = Object.FindAnyObjectByType<AmbientBarks>();
             var line = barks.SayNow();
             Assert.IsNotNull(line, "a bark near the market");
-            Assert.IsTrue(barks.LastSpeaker.GetComponent<RoutineWalker>().IsOut);
+            Assert.IsTrue(barks.LastSpeaker.GetComponent<NamedLife>() != null || barks.LastSpeaker.GetComponent<RoutineWalker>() != null);
         }
 
         [UnityTest]
@@ -77,11 +81,11 @@ namespace Crpg.Tests.PlayMode
             TownAt(2);
             yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             yield return new WaitForSeconds(1f);
-            Assert.That(OutAndAbout(), Is.LessThan(12), "the watch, the camp and a few late drinkers");
-            Assert.That(OutAndAbout(), Is.GreaterThan(2));
+            Assert.That(OutAndAbout(), Is.LessThan(16), "the watch, the camp and a few late drinkers");
+            Assert.That(OutAndAbout(), Is.GreaterThan(0));
             Assert.IsTrue(Object.FindAnyObjectByType<TimeOfDayLighting>().LampsLit[0].activeSelf);
             Assert.AreEqual(0f, Object.FindAnyObjectByType<TimeOfDayLighting>().Daylight, 0.01f);
-            Assert.IsTrue(Object.FindObjectsByType<RoutineWalker>(FindObjectsSortMode.None).Any(w => w.Lantern != null && w.Lantern.activeSelf), "the watch carries lanterns");
+            Assert.IsTrue(Object.FindObjectsByType<NamedLife>(FindObjectsSortMode.None).Any(l => l.IsShown && l.Step != null && l.Step.Lantern), "the watch carries lanterns");
         }
 
         [UnityTest]

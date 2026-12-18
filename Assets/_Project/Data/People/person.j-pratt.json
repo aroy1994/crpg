@@ -1,0 +1,36 @@
+{
+  "id": "person.j-pratt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "J. Pratt",
+  "description": "FF-2 (draft): keeper of Pratt's Supply. From docs/world/dell-valley.md P32.",
+  "scene": "Silverdell",
+  "sceneName": "Pratt",
+  "role": "keeper of Pratt's Supply",
+  "home": "rooms behind Pratt's Supply",
+  "work": "Pratt's Supply",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.jem-tarrow",
+      "kind": "debt",
+      "words": "sold him four kegs off the books"
+    },
+    {
+      "person": "person.durgan-ironvein",
+      "kind": "rival",
+      "words": "feuds about the forge"
+    }
+  ],
+  "traits": [
+    "fearful",
+    "drinker"
+  ],
+  "scheduleId": "schedule.pratt",
+  "individualId": null,
+  "factionId": null,
+  "source": "P32",
+  "absent": false,
+  "look": null
+}

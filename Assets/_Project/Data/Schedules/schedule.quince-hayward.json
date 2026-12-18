@@ -1,0 +1,91 @@
+{
+  "id": "schedule.quince-hayward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quince Hayward",
+  "description": "FF-2 (draft): Quince Hayward's day, from docs/world/dell-valley.md (P49).",
+  "person": "Quince Hayward",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.orchard"
+      ],
+      "where": "in the orchard",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "at a meal at home",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 17,
+      "activity": "work",
+      "spots": [
+        "silverdell.orchard"
+      ],
+      "where": "at the cider press",
+      "outdoors": true
+    },
+    {
+      "from": 17,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.hayward"
+      ],
+      "where": "at his round door with a pipe",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 16,
+          "activity": "work",
+          "spots": [
+            "silverdell.stall-5"
+          ],
+          "where": "selling apples at the market",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

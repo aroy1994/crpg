@@ -1,0 +1,36 @@
+{
+  "id": "person.dace-hollin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dace Hollin",
+  "description": "FF-2 (draft): a young miner the party pulled out of the mine. From docs/world/dell-valley.md P17.",
+  "scene": "Silverdell",
+  "sceneName": "Dace Hollin",
+  "role": "a young miner the party pulled out of the mine",
+  "home": "a Shack Lane lodging-house",
+  "work": "the shut mine gate",
+  "household": "lodges on Shack Lane",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.bodvar-flintwell",
+      "kind": "worker",
+      "words": "his apprentice on the shift"
+    },
+    {
+      "person": "person.carrow",
+      "kind": "friend",
+      "words": "a friend"
+    }
+  ],
+  "traits": [
+    "fearful",
+    "kind"
+  ],
+  "scheduleId": "schedule.dace-hollin",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "P17",
+  "absent": false,
+  "look": "extra-38"
+}

@@ -1,0 +1,91 @@
+{
+  "id": "schedule.dorcas-heron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dorcas Heron",
+  "description": "FF-2 (draft): Dorcas Heron's day, from docs/world/dell-valley.md (P42).",
+  "person": "Dorcas Heron",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "asleep at home"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "at her loom",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "at a meal at home",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ],
+      "where": "at her loom",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.main-street-west"
+      ],
+      "where": "sitting at her door",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 17,
+          "activity": "work",
+          "spots": [
+            "silverdell.stall-3"
+          ],
+          "where": "at the cloth stall",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

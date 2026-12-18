@@ -1,0 +1,74 @@
+{
+  "id": "schedule.dunstan-pole",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dunstan Pole",
+  "description": "FF-2 (draft): Dunstan Pole's day, from docs/world/dell-valley.md (new).",
+  "person": "Dunstan Pole",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 0,
+      "to": 8,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.tent-field"
+      ],
+      "where": "asleep in his tent"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "activity": "wake",
+      "spots": [
+        "silverdell.tent-field"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 9,
+      "to": 13,
+      "activity": "work",
+      "spots": [
+        "silverdell.mine-track",
+        "silverdell.gate-yard"
+      ],
+      "where": "prospecting on the hill",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "activity": "meal",
+      "spots": [
+        "silverdell.tavern-front"
+      ],
+      "where": "at a meal",
+      "outdoors": true
+    },
+    {
+      "from": 14,
+      "to": 17,
+      "activity": "work",
+      "spots": [
+        "silverdell.mine-track"
+      ],
+      "where": "prospecting on the hill",
+      "outdoors": true
+    },
+    {
+      "from": 17,
+      "to": 24,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike",
+      "outdoors": true
+    }
+  ],
+  "days": []
+}

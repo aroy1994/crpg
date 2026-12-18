@@ -121,6 +121,7 @@ namespace Crpg.Game.Saves
 
             ReadWorldObjects(party.WorldObjects, file.WorldObjects, registry, missing);
             party.Thefts.Import(file.Thefts);
+            party.People.Import(file.People);
             party.WeatherOverride = Enum.TryParse<Crpg.Game.World.WeatherKind>(file.WeatherOverride ?? string.Empty, true, out var weather) ? weather : (Crpg.Game.World.WeatherKind?)null;
             Holdings.HoldingSave.Import(party, file.Holdings, missing);
             missing.UnionWith(party.Flags.Undeclared.Keys);

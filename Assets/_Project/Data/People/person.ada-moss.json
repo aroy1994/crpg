@@ -1,0 +1,41 @@
+{
+  "id": "person.ada-moss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Ada Moss",
+  "description": "FF-2 (draft): sergeant of Lady Thorne's guard. From docs/world/dell-valley.md P3.",
+  "scene": "Silverdell",
+  "sceneName": "Sergeant Ada Moss",
+  "role": "sergeant of Lady Thorne's guard",
+  "home": "the watch-house",
+  "work": "the mine gate, the Market Rows and Gate Street",
+  "household": "lives alone; her mother keeps a shop in Merrow",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.ursel-gill",
+      "kind": "friend",
+      "words": "trusts her most"
+    },
+    {
+      "person": "person.jago-brightwell",
+      "kind": "employer",
+      "words": "commands him"
+    },
+    {
+      "person": "person.garrick-vane",
+      "kind": "grudge",
+      "words": "distrusts him and his captain"
+    }
+  ],
+  "traits": [
+    "honest",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.ada-moss",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P3",
+  "absent": false,
+  "look": "extra-37"
+}

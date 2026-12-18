@@ -1,0 +1,36 @@
+{
+  "id": "person.ezra-coyle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ezra Coyle",
+  "description": "FF-2 (draft): a miner without a shift, lodging on Shack Lane. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Ezra Coyle",
+  "role": "a miner without a shift, lodging on Shack Lane",
+  "home": "a shack on Shack Lane",
+  "work": "odd jobs",
+  "household": "lodges with two others",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.marrow",
+      "kind": "friend",
+      "words": "lodges near him"
+    },
+    {
+      "person": "person.dace-hollin",
+      "kind": "friend",
+      "words": "on the same shift before the blast"
+    }
+  ],
+  "traits": [
+    "hard-working",
+    "quiet"
+  ],
+  "scheduleId": "schedule.ezra-coyle",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-42"
+}

@@ -553,6 +553,9 @@ namespace Crpg.UI.Party
 
             var buysTouched = !string.IsNullOrEmpty(merchantId) && registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var shop) && shop.BuysTouched;
             Places.Merchant = new Merchant(merchantName, Merchant.OffersFrom(stockIds, registry)) { BuysTouched = buysTouched };
+            // FF-2: a keeper who remembers the party kindly (or not) prices accordingly.
+            var keeper = Crpg.Unity.World.PeopleBook.Find(merchantName);
+            Places.Merchant.PriceFactor = Crpg.Game.World.PeopleReactions.PriceFactor(keeper, Party, Crpg.Unity.World.PeopleBook.Settings);
             _side.ShowMerchant(Places.Merchant);
             OpenSide();
         }
@@ -1156,6 +1159,19 @@ namespace Crpg.UI.Party
                 var line = settings.SeenLines.Count == 0 ? "Thief!" : settings.SeenLines[UnityEngine.Random.Range(0, settings.SeenLines.Count)];
                 FindAnyObjectByType<AmbientBarks>()?.Say(witness, line);
                 Say($"{witness.name} saw that.");
+                // FF-2: the one who saw remembers it.
+                var seenBy = Crpg.Unity.World.PeopleBook.Find(witness.name);
+                if (seenBy != null)
+                {
+                    Party.People.Remember(seenBy.Id, "stole");
+                }
+            }
+
+            // FF-2: a townsperson who owns what was taken remembers it once they notice (seen or not).
+            var ownerPerson = Crpg.Unity.World.PeopleBook.All().FirstOrDefault(p => !string.IsNullOrEmpty(owner) && p.IndividualId == owner);
+            if (ownerPerson != null && witness != null)
+            {
+                Party.People.Remember(ownerPerson.Id, "stole");
             }
 
             if (outcome.Confront)

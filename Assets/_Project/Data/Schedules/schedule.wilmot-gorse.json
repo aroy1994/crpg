@@ -1,0 +1,86 @@
+{
+  "id": "schedule.wilmot-gorse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Wilmot Gorse",
+  "description": "FF-2 (draft): Sergeant Wilmot Gorse's day, from docs/world/dell-valley.md (P59).",
+  "person": "Sergeant Wilmot Gorse",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 0,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "asleep at the camp"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "at muster",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.camp",
+        "silverdell.camp-east"
+      ],
+      "where": "drilling the company",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "at a meal at the fire",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.camp",
+        "silverdell.camp-west"
+      ],
+      "where": "drilling the company",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.camp"
+      ],
+      "where": "at the fire",
+      "outdoors": true
+    },
+    {
+      "from": 21,
+      "to": 24,
+      "activity": "patrol",
+      "spots": [
+        "silverdell.camp-north",
+        "silverdell.camp-south"
+      ],
+      "where": "on the camp gate",
+      "outdoors": true
+    }
+  ],
+  "days": []
+}

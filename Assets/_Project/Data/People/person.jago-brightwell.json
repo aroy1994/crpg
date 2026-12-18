@@ -1,0 +1,41 @@
+{
+  "id": "person.jago-brightwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jago Brightwell",
+  "description": "FF-2 (draft): a guard of the watch, Old Dell born. From docs/world/dell-valley.md P4.",
+  "scene": "Silverdell",
+  "sceneName": "Jago Brightwell",
+  "role": "a guard of the watch, Old Dell born",
+  "home": "the watch-house loft",
+  "work": "the mine gate",
+  "household": "lives at the watch-house; eats in his aunt Prudence's kitchen",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.prudence-eastley",
+      "kind": "kin",
+      "words": "his aunt"
+    },
+    {
+      "person": "person.will-thatcher",
+      "kind": "friend",
+      "words": "they grew up together"
+    },
+    {
+      "person": "person.col-beckett",
+      "kind": "rival",
+      "words": "suspects him of being a Raven spy"
+    }
+  ],
+  "traits": [
+    "proud",
+    "quick-tempered"
+  ],
+  "scheduleId": "schedule.jago-brightwell",
+  "individualId": null,
+  "factionId": "faction.free-lords",
+  "source": "P4",
+  "absent": false,
+  "look": "extra-21"
+}

@@ -28,6 +28,7 @@ namespace Crpg.Unity.Dialogue
             Func<Crpg.Game.Dialogue.DialogueApi> api = () => Current ?? throw new InvalidOperationException("No conversation is running.");
             Command(runner, "standing", (Action<string, int>)((id, amount) => api().ChangeStanding(id, amount)));
             Command(runner, "meet", (Action<string>)(id => api().Meet(id)));
+            Command(runner, "remember", (Action<string, string>)((person, memory) => api().Remember(person, memory)));
             Command(runner, "mark", (Action<string>)(amount => api().Mark(amount)));
             Command(runner, "fight", (Action<string>)(id => { if (Story.StoryDirector.Instance != null) { Story.StoryDirector.Instance.PendingFight = id; } }));
             Command(runner, "pass_time", (Action<int>)(minutes => api().PassTime(minutes)));

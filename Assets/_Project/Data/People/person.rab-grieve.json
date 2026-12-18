@@ -1,0 +1,43 @@
+{
+  "id": "person.rab-grieve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rab Grieve",
+  "description": "FF-2 (draft): a carter, widowed by the grey water. From docs/world/dell-valley.md P25.",
+  "scene": "Silverdell",
+  "sceneName": "Rab Grieve",
+  "role": "a carter, widowed by the grey water",
+  "home": "a shack on Shack Lane",
+  "work": "his idle cart",
+  "household": "alone; his daughter Nan has gone to her aunt in Merrow",
+  "householdMembers": [
+    "person.nan-grieve"
+  ],
+  "ties": [
+    {
+      "person": "person.rafe-cotterill",
+      "kind": "friend",
+      "words": "drinks with him"
+    },
+    {
+      "person": "person.barnaby-crook",
+      "kind": "debt",
+      "words": "owes him a long tab"
+    },
+    {
+      "person": "person.humphrey-raine",
+      "kind": "grudge",
+      "words": "cheats him at cards"
+    }
+  ],
+  "traits": [
+    "drinker",
+    "grieving"
+  ],
+  "scheduleId": "schedule.rab-grieve",
+  "individualId": null,
+  "factionId": null,
+  "source": "P25",
+  "absent": false,
+  "look": "extra-11"
+}

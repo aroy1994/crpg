@@ -1,0 +1,41 @@
+{
+  "id": "person.jem-tarrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jem Tarrow",
+  "description": "FF-2 (draft): a dealer in whatever sells. From docs/world/dell-valley.md P33.",
+  "scene": "Silverdell",
+  "sceneName": "Jem Tarrow",
+  "role": "a dealer in whatever sells",
+  "home": "his rooms in the Diggings",
+  "work": "the Diggings",
+  "household": "lives alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.j-pratt",
+      "kind": "debt",
+      "words": "bought his kegs"
+    },
+    {
+      "person": "person.lark",
+      "kind": "employer",
+      "words": "Lark runs his messages"
+    },
+    {
+      "person": "person.hettie-larch",
+      "kind": "friend",
+      "words": "buys anything she hears"
+    }
+  ],
+  "traits": [
+    "sharp",
+    "greedy"
+  ],
+  "scheduleId": "schedule.jem-tarrow",
+  "individualId": null,
+  "factionId": null,
+  "source": "P33",
+  "absent": false,
+  "look": null
+}

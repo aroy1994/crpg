@@ -1,0 +1,36 @@
+{
+  "id": "person.aurelian-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magister Aurelian Vance",
+  "description": "FF-2 (draft): a magister from the city. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Magister Aurelian Vance",
+  "role": "a magister from the city",
+  "home": "the Lucky Strike's best room",
+  "work": "asking questions",
+  "household": "travels alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.father-tobin",
+      "kind": "friend",
+      "words": "a guest at his table"
+    },
+    {
+      "person": "person.matthias-rook",
+      "kind": "rival",
+      "words": "no friend to the Ashen"
+    }
+  ],
+  "traits": [
+    "curious",
+    "proud"
+  ],
+  "scheduleId": "schedule.aurelian-vance",
+  "individualId": null,
+  "factionId": null,
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

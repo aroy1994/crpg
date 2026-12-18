@@ -1,0 +1,101 @@
+{
+  "id": "schedule.bodvar-flintwell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bodvar Flintwell",
+  "description": "FF-2 (draft): Bodvar Flintwell's day, from docs/world/dell-valley.md (P15).",
+  "person": "Bodvar Flintwell",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 5,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.guildhall"
+      ],
+      "where": "asleep in the Compact bunkhouse"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "activity": "wake",
+      "spots": [
+        "silverdell.guildhall"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "work",
+      "spots": [
+        "silverdell.gate-yard"
+      ],
+      "where": "inspecting the shut gate",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.guildhall"
+      ],
+      "where": "at the guildhall",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "at a meal on the green",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.guildhall"
+      ],
+      "where": "at the guildhall",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike, silent, one cup",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 13,
+          "to": 18,
+          "activity": "wander",
+          "spots": [
+            "silverdell.green"
+          ],
+          "where": "whittling on the green",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

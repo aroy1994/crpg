@@ -47,7 +47,8 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             var silverdell = GroundCoverBake.Read(File.ReadAllBytes("Assets/_Project/Art/Generated/GroundCover/Bakes/Silverdell.bytes"));
-            Assert.That(silverdell.Kinds.ContainsKey("gc_wheat"), Is.True, "Silverdell's fields have crops");
+            // FF-0: Leaffall, so the fields are harvested: stubble strips and ploughland, not standing wheat.
+            Assert.That(silverdell.Kinds.ContainsKey("gc_grass_dry"), Is.True, "Silverdell's fields have stubble");
             var mill = GroundCoverBake.Read(File.ReadAllBytes("Assets/_Project/Art/Generated/GroundCover/Bakes/Road_BurntMill.bytes"));
             Assert.That(mill.Kinds.ContainsKey("gc_reeds"), Is.True, "reeds along the mill stream");
         }

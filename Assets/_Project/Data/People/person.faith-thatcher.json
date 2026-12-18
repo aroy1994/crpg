@@ -1,0 +1,45 @@
+{
+  "id": "person.faith-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Faith Thatcher",
+  "description": "FF-2 (draft): Will Thatcher's wife; byre and dairy. From docs/world/dell-valley.md P47.",
+  "scene": "Silverdell",
+  "sceneName": "Faith Thatcher",
+  "role": "Will Thatcher's wife; byre and dairy",
+  "home": "Thatcher's farm",
+  "work": "the byre, the dairy and the orchard",
+  "household": "with Will and their children",
+  "householdMembers": [
+    "person.will-thatcher",
+    "person.ned-thatcher",
+    "person.bess-thatcher"
+  ],
+  "ties": [
+    {
+      "person": "person.will-thatcher",
+      "kind": "spouse",
+      "words": "her husband"
+    },
+    {
+      "person": "person.lettice-ashworth",
+      "kind": "friend",
+      "words": "a friend since girlhood"
+    },
+    {
+      "person": "person.quince-hayward",
+      "kind": "friend",
+      "words": "makes cider with him"
+    }
+  ],
+  "traits": [
+    "kind",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.faith-thatcher",
+  "individualId": null,
+  "factionId": null,
+  "source": "P47",
+  "absent": false,
+  "look": "extra-15"
+}

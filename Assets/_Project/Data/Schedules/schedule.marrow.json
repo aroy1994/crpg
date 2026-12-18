@@ -1,0 +1,81 @@
+{
+  "id": "schedule.marrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marrow",
+  "description": "FF-2 (draft): Marrow's day, from docs/world/dell-valley.md (P19).",
+  "person": "Marrow",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "asleep at the lodging-house"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.gate-yard"
+      ],
+      "where": "at dawn at the gate",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.diggings",
+        "silverdell.green"
+      ],
+      "where": "about the Diggings",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 15,
+      "activity": "meal",
+      "spots": [
+        "silverdell.green"
+      ],
+      "where": "on the green",
+      "outdoors": true
+    },
+    {
+      "from": 15,
+      "to": 21,
+      "activity": "home",
+      "spots": [
+        "silverdell.shack-lane"
+      ],
+      "where": "home on Shack Lane"
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 8,
+          "to": 16,
+          "activity": "work",
+          "spots": [
+            "silverdell.footbridge-north"
+          ],
+          "where": "fishing the clean Silverrun",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

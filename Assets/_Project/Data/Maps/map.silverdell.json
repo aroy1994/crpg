@@ -375,6 +375,12 @@
       "z": -82.5
     },
     {
+      "id": "person.jennet-carrow",
+      "name": "Jennet Carrow",
+      "x": -88.0,
+      "z": 41.0
+    },
+    {
       "id": "walk.gerta-stones-house",
       "name": "Gerta Stone's House",
       "x": -52.0,
@@ -399,10 +405,22 @@
       "z": 12.0
     },
     {
+      "id": "person.quince-hayward",
+      "name": "Quince Hayward",
+      "x": -48.0,
+      "z": -79.0
+    },
+    {
       "id": "walk.spilled-meal",
       "name": "Spilled Meal",
       "x": -46.8,
       "z": -6.0
+    },
+    {
+      "id": "person.nicolas-coldwell",
+      "name": "Nicolas Coldwell",
+      "x": -46.0,
+      "z": -2.0
     },
     {
       "id": "encounter.night-before",
@@ -427,6 +445,12 @@
       "name": "night-before.yard",
       "x": -46.0,
       "z": 12.5
+    },
+    {
+      "id": "person.prudence-eastley",
+      "name": "Prudence Eastley",
+      "x": -46.0,
+      "z": 13.0
     },
     {
       "id": "person.lady-elinor-thorne",
@@ -483,6 +507,24 @@
       "z": -6.0
     },
     {
+      "id": "person.bess-thatcher",
+      "name": "Bess Thatcher",
+      "x": -32.0,
+      "z": -9.5
+    },
+    {
+      "id": "person.ned-thatcher",
+      "name": "Ned Thatcher",
+      "x": -32.0,
+      "z": -9.5
+    },
+    {
+      "id": "person.pip-coombs",
+      "name": "Pip Coombs",
+      "x": -32.0,
+      "z": -9.5
+    },
+    {
       "id": "person.tithe-claim",
       "name": "Tithe Claim",
       "x": -32.0,
@@ -507,10 +549,28 @@
       "z": 17.6
     },
     {
+      "id": "person.faith-thatcher",
+      "name": "Faith Thatcher",
+      "x": -30.0,
+      "z": -76.5
+    },
+    {
+      "id": "person.dorcas-heron",
+      "name": "Dorcas Heron",
+      "x": -30.0,
+      "z": 5.0
+    },
+    {
       "id": "walk.old-hamms-cottage",
       "name": "Old Hamm's Cottage",
       "x": -30.0,
       "z": 5.0
+    },
+    {
+      "id": "person.poppy-hayward",
+      "name": "Poppy Hayward",
+      "x": -30.0,
+      "z": 52.0
     },
     {
       "id": "walk.thatchers-tool-crate",
@@ -625,6 +685,12 @@
       "name": "silverdell.chapel",
       "x": -22.0,
       "z": 17.2
+    },
+    {
+      "id": "person.lettice-ashworth",
+      "name": "Lettice Ashworth",
+      "x": -21.0,
+      "z": 16.0
     },
     {
       "id": "walk.hetties-pennies",
@@ -753,6 +819,12 @@
       "z": 6.0
     },
     {
+      "id": "person.sybil-yeadon",
+      "name": "Sybil Yeadon",
+      "x": -5.8,
+      "z": -10.2
+    },
+    {
       "id": "merchant.heskeths-wares",
       "name": "Hesketh's Wares",
       "x": -5.8,
@@ -807,16 +879,22 @@
       "z": -86.0
     },
     {
-      "id": "person.townsperson",
-      "name": "Townsperson",
-      "x": 0.0,
-      "z": -30.0
-    },
-    {
       "id": "spawn.silverdell-road",
       "name": "silverdell.road",
       "x": 0.0,
       "z": -30.0
+    },
+    {
+      "id": "person.felix-brindle",
+      "name": "Felix Brindle",
+      "x": 0.0,
+      "z": -22.0
+    },
+    {
+      "id": "person.tibby-yeadon",
+      "name": "Tibby Yeadon",
+      "x": 0.0,
+      "z": -22.0
     },
     {
       "id": "walk.dropped-copper",
@@ -825,28 +903,34 @@
       "z": -12.0
     },
     {
-      "id": "person.townsperson-2",
-      "name": "Townsperson",
-      "x": 1.0,
-      "z": -30.0
+      "id": "person.col-beckett",
+      "name": "Col Beckett",
+      "x": 0.0,
+      "z": 0.0
     },
     {
-      "id": "person.townsperson-3",
-      "name": "Townsperson",
-      "x": 2.0,
-      "z": -30.0
+      "id": "person.dewberry-goodbody",
+      "name": "Dewberry Goodbody",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.lark",
+      "name": "Lark",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.master-quill",
+      "name": "Master Quill",
+      "x": 0.0,
+      "z": 0.0
     },
     {
       "id": "walk.stallholders-change",
       "name": "Stallholder's Change",
       "x": 2.6,
       "z": -14.6
-    },
-    {
-      "id": "person.townsperson-4",
-      "name": "Townsperson",
-      "x": 3.0,
-      "z": -30.0
     },
     {
       "id": "person.the-seven-rules-of-the-house",
@@ -861,22 +945,10 @@
       "z": -34.0
     },
     {
-      "id": "person.townsperson-5",
-      "name": "Townsperson",
-      "x": 4.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.dropped-copper-2",
       "name": "Dropped Copper",
       "x": 4.6,
       "z": 18.6
-    },
-    {
-      "id": "person.townsperson-6",
-      "name": "Townsperson",
-      "x": 5.0,
-      "z": -30.0
     },
     {
       "id": "walk.dropped-copper-3",
@@ -891,6 +963,18 @@
       "z": -12.8
     },
     {
+      "id": "person.fenwick-tully",
+      "name": "Fenwick Tully",
+      "x": 5.8,
+      "z": -16.6
+    },
+    {
+      "id": "person.the-hobb-twins",
+      "name": "The Hobb twins",
+      "x": 5.8,
+      "z": -16.6
+    },
+    {
       "id": "person.goodwife-agna-pike",
       "name": "Goodwife Agna Pike",
       "x": 5.8,
@@ -903,10 +987,10 @@
       "z": -7.0
     },
     {
-      "id": "person.townsperson-7",
-      "name": "Townsperson",
+      "id": "person.caelith",
+      "name": "Caelith",
       "x": 6.0,
-      "z": -30.0
+      "z": 17.5
     },
     {
       "id": "person.master-osric-penn",
@@ -933,40 +1017,16 @@
       "z": -6.0
     },
     {
-      "id": "person.townsperson-8",
-      "name": "Townsperson",
-      "x": 7.0,
-      "z": -30.0
-    },
-    {
       "id": "person.the-hedge-rhyme",
       "name": "The Hedge-Rhyme",
       "x": 7.1,
       "z": -8.9
     },
     {
-      "id": "person.townsperson-9",
-      "name": "Townsperson",
-      "x": 8.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.money-changers-strongbox",
       "name": "Money-Changer's Strongbox",
       "x": 8.6,
       "z": 19.6
-    },
-    {
-      "id": "person.townsperson-10",
-      "name": "Townsperson",
-      "x": 9.0,
-      "z": -30.0
-    },
-    {
-      "id": "person.townsperson-11",
-      "name": "Townsperson",
-      "x": 10.0,
-      "z": -30.0
     },
     {
       "id": "walk.dropped-copper-4",
@@ -981,34 +1041,16 @@
       "z": 21.0
     },
     {
-      "id": "person.townsperson-12",
-      "name": "Townsperson",
-      "x": 11.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.unlabelled-flask",
       "name": "Unlabelled Flask",
       "x": 11.2,
       "z": -9.2
     },
     {
-      "id": "person.townsperson-13",
-      "name": "Townsperson",
-      "x": 12.0,
-      "z": -30.0
-    },
-    {
       "id": "merchant.fennicks-alchemicals",
       "name": "Fennick's Alchemicals",
       "x": 12.0,
       "z": -7.0
-    },
-    {
-      "id": "person.townsperson-14",
-      "name": "Townsperson",
-      "x": 13.0,
-      "z": -30.0
     },
     {
       "id": "walk.clay-pipe",
@@ -1029,10 +1071,10 @@
       "z": -6.6
     },
     {
-      "id": "person.townsperson-15",
-      "name": "Townsperson",
+      "id": "person.rafe-cotterill",
+      "name": "Rafe Cotterill",
       "x": 14.0,
-      "z": -30.0
+      "z": -16.0
     },
     {
       "id": "person.nab-fletch",
@@ -1047,22 +1089,16 @@
       "z": 12.5
     },
     {
-      "id": "person.townsperson-16",
-      "name": "Townsperson",
+      "id": "person.barnaby-crook",
+      "name": "Barnaby Crook",
       "x": 15.0,
-      "z": -30.0
+      "z": 3.5
     },
     {
       "id": "walk.coin-under-the-bench",
       "name": "Coin under the Bench",
       "x": 15.6,
       "z": 7.0
-    },
-    {
-      "id": "person.townsperson-17",
-      "name": "Townsperson",
-      "x": 16.0,
-      "z": -30.0
     },
     {
       "id": "walk.silver-piece-in-the-mud",
@@ -1077,10 +1113,10 @@
       "z": 11.6
     },
     {
-      "id": "person.townsperson-18",
-      "name": "Townsperson",
+      "id": "person.humphrey-raine",
+      "name": "Humphrey Raine",
       "x": 17.0,
-      "z": -30.0
+      "z": 9.0
     },
     {
       "id": "walk.prospectors-waterskin",
@@ -1089,28 +1125,10 @@
       "z": -11.0
     },
     {
-      "id": "person.townsperson-19",
-      "name": "Townsperson",
-      "x": 18.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.bone-dice",
       "name": "Bone Dice",
       "x": 18.2,
       "z": 10.6
-    },
-    {
-      "id": "person.townsperson-20",
-      "name": "Townsperson",
-      "x": 19.0,
-      "z": -30.0
-    },
-    {
-      "id": "person.townsperson-21",
-      "name": "Townsperson",
-      "x": 20.0,
-      "z": -30.0
     },
     {
       "id": "walk.cheese-rind",
@@ -1137,12 +1155,6 @@
       "z": 21.8
     },
     {
-      "id": "person.townsperson-22",
-      "name": "Townsperson",
-      "x": 21.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.coffer-under-the-bedroll",
       "name": "Coffer under the Bedroll",
       "x": 21.2,
@@ -1161,12 +1173,6 @@
       "z": 4.4
     },
     {
-      "id": "person.townsperson-23",
-      "name": "Townsperson",
-      "x": 22.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.letter-home",
       "name": "Letter Home",
       "x": 22.1,
@@ -1179,22 +1185,40 @@
       "z": -9.0
     },
     {
-      "id": "person.townsperson-24",
-      "name": "Townsperson",
-      "x": 23.0,
-      "z": -30.0
-    },
-    {
       "id": "person.captain-hale",
       "name": "Captain Hale",
       "x": 23.0,
       "z": -20.5
     },
     {
-      "id": "person.townsperson-25",
-      "name": "Townsperson",
+      "id": "person.ezra-coyle",
+      "name": "Ezra Coyle",
       "x": 24.0,
-      "z": -30.0
+      "z": -9.0
+    },
+    {
+      "id": "person.marrow",
+      "name": "Marrow",
+      "x": 24.0,
+      "z": -9.0
+    },
+    {
+      "id": "person.pell",
+      "name": "Pell",
+      "x": 24.0,
+      "z": -9.0
+    },
+    {
+      "id": "person.rab-grieve",
+      "name": "Rab Grieve",
+      "x": 24.0,
+      "z": -9.0
+    },
+    {
+      "id": "person.wilber-tumblebank",
+      "name": "Wilber Tumblebank",
+      "x": 24.0,
+      "z": -9.0
     },
     {
       "id": "person.magister-aurelian-vance",
@@ -1221,22 +1245,16 @@
       "z": -20.1
     },
     {
-      "id": "person.townsperson-26",
-      "name": "Townsperson",
-      "x": 25.0,
-      "z": -30.0
-    },
-    {
       "id": "person.tobs",
       "name": "Tobs",
       "x": 25.5,
       "z": -27.0
     },
     {
-      "id": "person.townsperson-27",
-      "name": "Townsperson",
+      "id": "person.edda-orefast",
+      "name": "Edda Orefast",
       "x": 26.0,
-      "z": -30.0
+      "z": 20.5
     },
     {
       "id": "person.brunna-ironvein",
@@ -1257,12 +1275,6 @@
       "z": -9.6
     },
     {
-      "id": "person.townsperson-28",
-      "name": "Townsperson",
-      "x": 27.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.hidden-pennies",
       "name": "Hidden Pennies",
       "x": 27.4,
@@ -1275,22 +1287,16 @@
       "z": -30.0
     },
     {
-      "id": "person.townsperson-29",
-      "name": "Townsperson",
+      "id": "person.sergeant-wilmot-gorse",
+      "name": "Sergeant Wilmot Gorse",
       "x": 28.0,
-      "z": -30.0
+      "z": -26.0
     },
     {
       "id": "person.gil-haddow",
       "name": "Gil Haddow",
       "x": 28.5,
       "z": 19.5
-    },
-    {
-      "id": "person.townsperson-30",
-      "name": "Townsperson",
-      "x": 29.0,
-      "z": -30.0
     },
     {
       "id": "walk.camp-mug",
@@ -1311,12 +1317,6 @@
       "z": -10.5
     },
     {
-      "id": "person.townsperson-31",
-      "name": "Townsperson",
-      "x": 30.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.bone-dice-2",
       "name": "Bone Dice",
       "x": 30.5,
@@ -1329,34 +1329,16 @@
       "z": 5.1
     },
     {
-      "id": "person.townsperson-32",
-      "name": "Townsperson",
-      "x": 31.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.compact-tool-chest",
       "name": "Compact Tool Chest",
       "x": 31.2,
       "z": 21.6
     },
     {
-      "id": "person.townsperson-33",
-      "name": "Townsperson",
-      "x": 32.0,
-      "z": -30.0
-    },
-    {
       "id": "walk.soldiers-pack",
       "name": "Soldier's Pack",
       "x": 33.0,
       "z": -31.6
-    },
-    {
-      "id": "person.townsperson-34",
-      "name": "Townsperson",
-      "x": 33.0,
-      "z": -30.0
     },
     {
       "id": "walk.miners-tin-cup",
@@ -1369,18 +1351,6 @@
       "name": "Assayer's Desk",
       "x": 33.6,
       "z": 4.0
-    },
-    {
-      "id": "person.townsperson-35",
-      "name": "Townsperson",
-      "x": 34.0,
-      "z": -30.0
-    },
-    {
-      "id": "person.townsperson-36",
-      "name": "Townsperson",
-      "x": 35.0,
-      "z": -30.0
     },
     {
       "id": "walk.arrows",
@@ -1401,15 +1371,9 @@
       "z": -2.0
     },
     {
-      "id": "person.townsperson-37",
-      "name": "Townsperson",
-      "x": 36.0,
-      "z": -30.0
-    },
-    {
-      "id": "person.townsperson-38",
-      "name": "Townsperson",
-      "x": 37.0,
+      "id": "person.kit-varley",
+      "name": "Kit Varley",
+      "x": 35.5,
       "z": -30.0
     },
     {
@@ -1417,12 +1381,6 @@
       "name": "Miner's Shirt",
       "x": 37.6,
       "z": -17.6
-    },
-    {
-      "id": "person.townsperson-39",
-      "name": "Townsperson",
-      "x": 38.0,
-      "z": -30.0
     },
     {
       "id": "merchant.ironvein-smithy",
@@ -1437,16 +1395,10 @@
       "z": -26.1
     },
     {
-      "id": "person.townsperson-40",
-      "name": "Townsperson",
+      "id": "person.wenna-hollis",
+      "name": "Wenna Hollis",
       "x": 39.0,
-      "z": -30.0
-    },
-    {
-      "id": "person.townsperson-41",
-      "name": "Townsperson",
-      "x": 40.0,
-      "z": -30.0
+      "z": -12.0
     },
     {
       "id": "walk.bent-nails",
@@ -1459,12 +1411,6 @@
       "name": "Candle Dish",
       "x": 40.4,
       "z": 27.2
-    },
-    {
-      "id": "person.townsperson-42",
-      "name": "Townsperson",
-      "x": 41.0,
-      "z": -30.0
     },
     {
       "id": "walk.smiths-nail-crate",
@@ -1483,6 +1429,12 @@
       "name": "A Diggings Shack",
       "x": 42.0,
       "z": -3.5
+    },
+    {
+      "id": "person.dunstan-pole",
+      "name": "Dunstan Pole",
+      "x": 43.0,
+      "z": 7.0
     },
     {
       "id": "person.sir-garrick-vane",
@@ -1533,10 +1485,58 @@
       "z": 6.6
     },
     {
+      "id": "person.bodvar-flintwell",
+      "name": "Bodvar Flintwell",
+      "x": 46.0,
+      "z": 16.0
+    },
+    {
+      "id": "person.dace-hollin",
+      "name": "Dace Hollin",
+      "x": 46.0,
+      "z": 16.0
+    },
+    {
+      "id": "person.jago-brightwell",
+      "name": "Jago Brightwell",
+      "x": 46.0,
+      "z": 16.0
+    },
+    {
+      "id": "person.sergeant-ada-moss",
+      "name": "Sergeant Ada Moss",
+      "x": 46.0,
+      "z": 16.0
+    },
+    {
       "id": "spawn.silverdell-mine-gate",
       "name": "silverdell.mine-gate",
       "x": 46.0,
       "z": 18.0
+    },
+    {
+      "id": "person.nettle-tumblebank",
+      "name": "Nettle Tumblebank",
+      "x": 47.0,
+      "z": -5.0
+    },
+    {
+      "id": "person.orrin-shaw",
+      "name": "Orrin Shaw",
+      "x": 47.0,
+      "z": -5.0
+    },
+    {
+      "id": "person.ursel-gill",
+      "name": "Ursel Gill",
+      "x": 47.0,
+      "z": -5.0
+    },
+    {
+      "id": "person.wat-cobb",
+      "name": "Wat Cobb",
+      "x": 47.0,
+      "z": -5.0
     },
     {
       "id": "person.compact-digger",

@@ -1,0 +1,36 @@
+{
+  "id": "person.nan-grieve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nan Grieve",
+  "description": "FF-2 (draft): Rab Grieve's daughter, ten. From docs/world/dell-valley.md P63.",
+  "scene": "Silverdell",
+  "sceneName": "Nan Grieve",
+  "role": "Rab Grieve's daughter, ten",
+  "home": "with her aunt in Merrow",
+  "work": "none",
+  "household": "with her aunt in Merrow",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.rab-grieve",
+      "kind": "child",
+      "words": "his daughter"
+    },
+    {
+      "person": "person.pip-coombs",
+      "kind": "friend",
+      "words": "played with Pip before she went"
+    }
+  ],
+  "traits": [
+    "child",
+    "quiet"
+  ],
+  "scheduleId": null,
+  "individualId": null,
+  "factionId": null,
+  "source": "P63",
+  "absent": true,
+  "look": null
+}

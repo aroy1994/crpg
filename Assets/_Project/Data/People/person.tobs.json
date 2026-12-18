@@ -1,0 +1,36 @@
+{
+  "id": "person.tobs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs",
+  "description": "FF-2 (draft): a miner who knows everyone. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Tobs",
+  "role": "a miner who knows everyone",
+  "home": "the Tent Field",
+  "work": "the shut gate",
+  "household": "alone",
+  "householdMembers": [],
+  "ties": [
+    {
+      "person": "person.bell",
+      "kind": "friend",
+      "words": "knows the sleepers"
+    },
+    {
+      "person": "person.hester-coombs",
+      "kind": "friend",
+      "words": "his errand leads to her door"
+    }
+  ],
+  "traits": [
+    "gossip",
+    "kind"
+  ],
+  "scheduleId": "schedule.tobs",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "FF-2",
+  "absent": false,
+  "look": null
+}

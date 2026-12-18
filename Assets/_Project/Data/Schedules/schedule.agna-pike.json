@@ -77,5 +77,24 @@
       ],
       "where": "at home for supper"
     }
+  ],
+  "days": [
+    {
+      "on": [
+        "Marasday"
+      ],
+      "slots": [
+        {
+          "from": 9,
+          "to": 17,
+          "activity": "work",
+          "spots": [
+            "silverdell.chapel-steps"
+          ],
+          "where": "keeping open door at the chapel infirmary",
+          "outdoors": true
+        }
+      ]
+    }
   ]
 }

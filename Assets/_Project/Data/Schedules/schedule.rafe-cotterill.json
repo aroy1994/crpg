@@ -1,0 +1,82 @@
+{
+  "id": "schedule.rafe-cotterill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rafe Cotterill",
+  "description": "FF-2 (draft): Rafe Cotterill's day, from docs/world/dell-valley.md (P18).",
+  "person": "Rafe Cotterill",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.tent-field"
+      ],
+      "where": "asleep in his tent"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "activity": "wake",
+      "spots": [
+        "silverdell.gate-yard"
+      ],
+      "where": "at dawn at the shut gate",
+      "outdoors": true
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.tent-field",
+        "silverdell.diggings"
+      ],
+      "where": "idle in the Diggings",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "eating",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 23,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "drinking at the Lucky Strike",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Wendelsday"
+      ],
+      "slots": [
+        {
+          "from": 12,
+          "to": 23,
+          "activity": "tavern",
+          "spots": [
+            "silverdell.lucky-strike"
+          ],
+          "where": "at dice in the Lucky Strike",
+          "outdoors": true
+        }
+      ]
+    }
+  ]
+}

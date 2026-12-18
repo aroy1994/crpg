@@ -1,0 +1,92 @@
+{
+  "id": "schedule.felix-brindle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felix Brindle",
+  "description": "FF-2 (draft): Felix Brindle's day, from docs/world/dell-valley.md (P43).",
+  "person": "Felix Brindle",
+  "areaId": "area.silverdell-diggings",
+  "shelter": "silverdell.chapel-steps",
+  "shelterWhere": "in the chapel porch, out of the rain",
+  "slots": [
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "sleep",
+      "spots": [
+        "silverdell.brindle"
+      ],
+      "where": "asleep at Brindle's"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "activity": "wake",
+      "spots": [
+        "silverdell.brindle"
+      ],
+      "where": "just up",
+      "outdoors": true
+    },
+    {
+      "from": 7,
+      "to": 12,
+      "activity": "work",
+      "spots": [
+        "silverdell.road-south",
+        "silverdell.gate-yard"
+      ],
+      "where": "on the road with letters",
+      "outdoors": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "meal",
+      "spots": [
+        "silverdell.manor"
+      ],
+      "where": "at cake in the manor kitchen",
+      "outdoors": true
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.counting-house",
+        "silverdell.road-south"
+      ],
+      "where": "on the road with letters",
+      "outdoors": true
+    },
+    {
+      "from": 18,
+      "to": 22,
+      "activity": "tavern",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "where": "at the Lucky Strike",
+      "outdoors": true
+    }
+  ],
+  "days": [
+    {
+      "on": [
+        "Gerardsday"
+      ],
+      "slots": [
+        {
+          "from": 6,
+          "to": 20,
+          "activity": "home",
+          "spots": [
+            "silverdell.road-south"
+          ],
+          "where": "away on the road (travellers' day)"
+        }
+      ]
+    }
+  ]
+}

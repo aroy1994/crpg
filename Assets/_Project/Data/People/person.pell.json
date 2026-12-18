@@ -1,0 +1,43 @@
+{
+  "id": "person.pell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pell",
+  "description": "FF-2 (draft): a miner, Marrow's partner on the pick. New minor townsperson.",
+  "scene": "Silverdell",
+  "sceneName": "Pell",
+  "role": "a miner, Marrow's partner on the pick",
+  "home": "a Shack Lane lodging-house",
+  "work": "the shut gate",
+  "household": "shares a room with Marrow",
+  "householdMembers": [
+    "person.marrow"
+  ],
+  "ties": [
+    {
+      "person": "person.marrow",
+      "kind": "friend",
+      "words": "partners on one pick for six years"
+    },
+    {
+      "person": "person.bodvar-flintwell",
+      "kind": "employer",
+      "words": "on Bodvar's shift"
+    },
+    {
+      "person": "person.old-hamm",
+      "kind": "friend",
+      "words": "listens to his stories"
+    }
+  ],
+  "traits": [
+    "quiet",
+    "hard-working"
+  ],
+  "scheduleId": "schedule.pell",
+  "individualId": null,
+  "factionId": "faction.deepdelve-compact",
+  "source": "FF-2",
+  "absent": false,
+  "look": "extra-4"
+}
