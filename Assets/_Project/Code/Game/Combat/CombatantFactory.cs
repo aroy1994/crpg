@@ -83,15 +83,38 @@ namespace Crpg.Game.Combat
                     {
                         combatant.StateActions.Add(Actions.FeatDataStateAction.From(data));
                     }
+
+                    if (data.Reaction != null)
+                    {
+                        combatant.DataReactions.Add(new Reactions.DataReaction(data.Id, data.Name, data.Reaction));
+                    }
                 }
             }
 
             // HH-1: class features whose action is data (Rage, Hunt Prey).
             foreach (var feature in combatant.Features)
             {
-                if (registry != null && registry.TryGet<ClassFeatureData>(feature, out var featureData) && featureData.ActionRules != null)
+                if (registry == null || !registry.TryGet<ClassFeatureData>(feature, out var featureData))
+                {
+                    continue;
+                }
+
+                if (featureData.ActionRules != null)
                 {
                     combatant.StateActions.Add(Actions.FeatDataStateAction.From(featureData));
+                }
+
+                if (featureData.Reaction != null)
+                {
+                    combatant.DataReactions.Add(new Reactions.DataReaction(featureData.Id, featureData.Name, featureData.Reaction));
+                }
+
+                if (featureData.Resource != null)
+                {
+                    var pool = featureData.Resource;
+                    combatant.ResourceMax[pool.Id] = Reactions.ResourcePools.CountAt(pool, built.Character.Level, name =>
+                        System.Enum.TryParse<Crpg.Rules.Statistics.CoreAttribute>(name, true, out var a) ? built.Character.Attributes[a] : 0);
+                    combatant.ResourceRefill[pool.Id] = pool.Refill;
                 }
             }
 

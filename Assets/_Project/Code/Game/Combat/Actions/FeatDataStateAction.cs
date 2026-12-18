@@ -59,6 +59,11 @@ namespace Crpg.Game.Combat.Actions
                 return "Once a fight.";
             }
 
+            if (_rules.Costs != null && Reactions.ResourcePools.Left(actor, _rules.Costs) <= 0)
+            {
+                return "None left.";
+            }
+
             if (_rules.RequiresState.Count > 0 && !_rules.RequiresState.Any(s => HasState(actor, s)))
             {
                 return "Needs " + string.Join(" or ", _rules.RequiresState.Select(StateName)) + ".";
@@ -110,6 +115,11 @@ namespace Crpg.Game.Combat.Actions
             if (_rules.OncePerFight)
             {
                 actor.FightUses.Add(_sourceId);
+            }
+
+            if (_rules.Costs != null)
+            {
+                Reactions.ResourcePools.Spend(actor, _rules.Costs);
             }
 
             if (_rules.Stance)

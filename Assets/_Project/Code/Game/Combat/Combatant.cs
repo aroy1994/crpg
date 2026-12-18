@@ -141,6 +141,14 @@ namespace Crpg.Game.Combat
         /// <summary>HH-1: once-a-turn abilities already used this turn (cleared when its turn begins).</summary>
         public ISet<string> TurnUses { get; } = new HashSet<string>();
 
+        /// <summary>HH-1 (G5): reactions from feat and feature data.</summary>
+        public List<Reactions.IReaction> DataReactions { get; } = new List<Reactions.IReaction>();
+
+        /// <summary>HH-1 (G2): counted resources by ID: how many uses, and whether they come back each day or each fight.</summary>
+        public Dictionary<string, int> ResourceMax { get; } = new Dictionary<string, int>();
+
+        public Dictionary<string, string> ResourceRefill { get; } = new Dictionary<string, string>();
+
         /// <summary>HH-1: this turn's Strikes (weapon and target), for the sweep trait.</summary>
         public List<(string WeaponId, Combatant Target)> TurnStrikes { get; } = new List<(string, Combatant)>();
 

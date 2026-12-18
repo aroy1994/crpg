@@ -303,6 +303,12 @@ namespace Crpg.Data
         /// <summary>HH-1: an action this feature adds whose rules are data (Rage, Hunt Prey...).</summary>
         public FeatActionData ActionRules { get; set; }
 
+        /// <summary>HH-1 (G5): a reaction whose trigger and effect are data (Retributive Strike...).</summary>
+        public FeatReactionData Reaction { get; set; }
+
+        /// <summary>HH-1 (G2): a counted resource the feature gives (versatile vials...).</summary>
+        public ResourcePoolData Resource { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Choice != null && Choice.Kind != FeatureChoiceData.WeaponGroup && Choice.Kind != FeatureChoiceData.ClassFeat)
@@ -316,6 +322,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in ActionRules?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in (Reaction?.Problems() ?? Enumerable.Empty<string>()).Concat(Resource?.Problems() ?? Enumerable.Empty<string>()))
             {
                 yield return problem;
             }

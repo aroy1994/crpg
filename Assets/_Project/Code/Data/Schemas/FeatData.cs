@@ -31,6 +31,9 @@ namespace Crpg.Data
         /// <summary>HH-1: an action this feat adds whose rules are data (a stance, a rage-like state, a one-turn boost).</summary>
         public FeatActionData ActionRules { get; set; }
 
+        /// <summary>HH-1 (G5): a reaction whose trigger and effect are data.</summary>
+        public FeatReactionData Reaction { get; set; }
+
         /// <summary>HH-2: feats this feat gives outright (each without a choice of its own), e.g. Hobnobber.</summary>
         public List<string> GrantsFeats { get; set; } = new List<string>();
 
@@ -119,6 +122,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in ActionRules?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in Reaction?.Problems() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }

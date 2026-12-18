@@ -23,7 +23,7 @@ namespace Crpg.Game.Combat.Reactions
 
         public static IEnumerable<IReaction> For(Combatant combatant)
         {
-            return For(combatant.Feats, combatant.Features).Concat(CreatureReactions.For(combatant)).Concat(SpellReactions.For(combatant));
+            return For(combatant.Feats, combatant.Features).Concat(combatant.DataReactions).Concat(CreatureReactions.For(combatant)).Concat(SpellReactions.For(combatant));
         }
 
         /// <summary>The reactions granted by these feats and class features (also used outside a fight, for the toggles).</summary>

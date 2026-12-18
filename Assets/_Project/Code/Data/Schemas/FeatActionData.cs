@@ -69,6 +69,9 @@ namespace Crpg.Data
         /// <summary>The log line ("{0}" is the user, "{1}" the target); null for "X uses Y."</summary>
         public string Log { get; set; }
 
+        /// <summary>HH-1 (G2): a counted resource each use spends (one), or null.</summary>
+        public string Costs { get; set; }
+
         public IEnumerable<string> Problems()
         {
             if (!Targets.Contains(Target))
