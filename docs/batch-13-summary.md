@@ -336,9 +336,14 @@ The in-game map (FF-2's `map.silverdell`); the layout is described in `docs/worl
 ### Notes
 - Player runs write their log to `Logs/` (`-logFile`). The test runner still writes its default `TestResults.xml` to `AppData\LocalLow\Roy Games\CRPG`; that is Unity's own behaviour on every run.
 
+### Decisions for the Decisions Log
+- **Dell valley size (FF-0):** keep the valley at its current size. Owner: "Keep the valley size; river round the north is fine."
+- **The Silverrun's course (FF-0):** it stays round the north and west of the town. Nothing in the valley changes.
+- **The r3 Model queue round (FF-18):** imported as delivered. The shutter and gate leaves keep their hinge pivots. The lamp and lychgate glass slots get a lit and a dark material, swapped by the hour and by whether the light is on. The lychgate's posts (2.5 m apart, the greybox's were 2.4 m) are centred on the old posts' midpoint. St. Corvin's shrine stands among the graves at (-17, 41), facing the path. MQ-1 and MQ-7 stay held.
+
 ### Questions for the owner (each with a recommendation)
-1. **Valley size.** The walk end to end is 242 m (1–1.5 min), not the doc's 4–6 min. *Recommendation:* keep it; it is already dense and fps is fine. Grow it only if the playtest feels cramped.
-2. **The river's course.** The Silverrun goes round the north and west because the town leaves no room between Old Dell and the Diggings. *Recommendation:* keep it.
+1. **Valley size.** *Answered (owner, 2026-12-18):* keep the valley at its current size (242 m end to end).
+2. **The river's course.** *Answered (owner, 2026-12-18):* the Silverrun stays where it is, round the north and west.
 3. **Full moon on day 5 (7 Leaffall).** *Recommendation:* keep day 5 unless a story beat should fall under it.
 4. **Frost from day 18.** *Recommendation:* keep it.
 5. **Is day 1 (3 Leaffall) a Marasday?** *Recommendation:* yes, as drafted.
