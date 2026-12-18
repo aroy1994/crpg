@@ -1,0 +1,19 @@
+{
+  "id": "feat.wardens-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warden's Step",
+  "description": "You lead your companions quietly through the wild. When you Avoid Notice in natural terrain while exploring, any allies you choose get the same benefit as if they were Avoiding Notice too, without doing anything themselves.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

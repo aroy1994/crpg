@@ -1,0 +1,35 @@
+{
+  "id": "spell.untamed-shift",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Untamed Shift",
+  "description": "You change one part of your body, picking one effect that matches an untamed order feat you have. Untamed Form: your hands become claws, an agile, finesse unarmed attack dealing 1d6 slashing (you need a free hand to attack, but can still hold things). Insect Shape: your mouth becomes jaws, an unarmed attack dealing 1d8 piercing. Elemental Shape: resistance 5 to critical hits and precision damage. Plant Shape: your arms become vines and your reach grows to 10 feet (15 with a reach weapon). Soaring Shape (2 actions only): wings give you a 30-foot fly Speed.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.morph",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Pick up to two effects. Claws also deal 2d6 persistent bleed damage on a hit, and jaws 2d6 persistent poison damage."
+    },
+    {
+      "step": "10",
+      "description": "Pick up to three effects. The persistent damage becomes 4d6."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Choose-an-effect spell that grants new unarmed attacks, reach, resistances and a fly Speed; needs a choice UI and spell-granted attacks."
+}

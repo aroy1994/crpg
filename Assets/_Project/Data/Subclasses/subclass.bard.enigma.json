@@ -1,0 +1,23 @@
+{
+  "id": "subclass.bard.enigma",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enigma",
+  "description": "Your muse is a riddle you mean to solve: hidden truths and old secrets drive your art, and you help your friends with what you know.",
+  "classId": "class.bard",
+  "choice": "muse",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.sure-strike"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.bardic-lore"
+      ]
+    }
+  ]
+}

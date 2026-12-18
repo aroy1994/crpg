@@ -1,0 +1,21 @@
+{
+  "id": "feat.form-control",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Form Control",
+  "description": "If your next action is to cast untamed form, it's cast at 2 ranks lower (minimum 1st), but you can stay in the shape for up to 1 hour or its normal duration, whichever is longer. You can still Dismiss it.",
+  "traits": [
+    "trait.druid",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

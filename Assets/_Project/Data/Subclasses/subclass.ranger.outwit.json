@@ -1,0 +1,10 @@
+{
+  "id": "subclass.ranger.outwit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Outwit",
+  "description": "You beat your prey with cunning instead of force. Against your hunted prey you get a +2 circumstance bonus to Deception, Intimidation and Stealth checks and to checks to Recall Knowledge about it, and a +1 circumstance bonus to AC against its attacks. From 17th level (Masterful Hunter), each skill bonus becomes +4 for any of those skills you're a master in, and the AC bonus becomes +2 if you're a master in your armor.",
+  "traits": [],
+  "classId": "class.ranger",
+  "choice": "hunters-edge"
+}

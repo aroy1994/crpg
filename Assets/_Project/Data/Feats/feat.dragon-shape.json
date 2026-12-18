@@ -1,0 +1,18 @@
+{
+  "id": "feat.dragon-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Shape",
+  "description": "Add the shapes from dragon form to your untamed form list. While untamed form has changed your shape, you have resistance 5 to your choice of bludgeoning or poison.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.soaring-shape"
+    }
+  ],
+  "needsEngineSupport": true
+}

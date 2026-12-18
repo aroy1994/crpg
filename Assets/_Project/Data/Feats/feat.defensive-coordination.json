@@ -1,0 +1,25 @@
+{
+  "id": "feat.defensive-coordination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Coordination",
+  "description": "You and your allies brace to hold the line. If your next action is casting rallying anthem, you can Raise a Shield, and one ally of your choice who gets the spell's status bonus can use their reaction to Raise a Shield too.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    },
+    {
+      "feat": "feat.rallying-anthem"
+    }
+  ],
+  "needsEngineSupport": true
+}

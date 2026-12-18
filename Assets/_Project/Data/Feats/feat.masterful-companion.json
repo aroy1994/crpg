@@ -1,0 +1,21 @@
+{
+  "id": "feat.masterful-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Masterful Companion",
+  "description": "Your animal companion hunts as well as you do. When you Hunt Prey, it gains your hunter's edge with its Masterful Hunter improvement, not just the basic edge.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.ranger.masterful-hunter"
+    },
+    {
+      "feat": "feat.animal-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

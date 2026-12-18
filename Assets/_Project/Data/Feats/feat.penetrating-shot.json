@@ -1,0 +1,15 @@
+{
+  "id": "feat.penetrating-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penetrating Shot",
+  "description": "You shoot straight through one foe to hit your prey behind it. Choose a creature giving your hunted prey lesser cover, and make one ranged Strike against both that creature and your prey; the Strike ignores the lesser cover it gives. Roll damage once and apply it to each creature you hit. This counts as two attacks for your multiple attack penalty.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a ranged weapon.",
+  "needsEngineSupport": true
+}

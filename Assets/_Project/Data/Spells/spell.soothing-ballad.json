@@ -1,0 +1,34 @@
+{
+  "id": "spell.soothing-ballad",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothing Ballad",
+  "description": "You call on your muse to calm and mend your allies. Choose one: try to counteract fear effects on the targets, try to counteract effects paralyzing them, or restore 7d8 Hit Points to each target.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you and up to 9 allies",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing version restores 1d8 more Hit Points."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Three modes chosen when cast (counteract fear, counteract paralysis, or heal): the engine can't offer a choice of modes yet."
+}

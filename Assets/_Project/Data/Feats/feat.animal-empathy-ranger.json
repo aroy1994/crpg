@@ -1,0 +1,13 @@
+{
+  "id": "feat.animal-empathy-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Empathy (Ranger)",
+  "description": "Wild creatures understand you in a simple way. You can use Diplomacy to Make an Impression on animals and to make very simple Requests of them, and wild animals usually give you a moment to try before they act.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.discordant-voice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Discordant Voice",
+  "description": "Your courageous anthem carries a jarring shriek that rides on your allies' blows. While allies are affected by your courageous anthem, their weapon and unarmed Strikes deal an extra 1d6 sonic damage.",
+  "traits": [
+    "trait.bard",
+    "trait.sonic"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.bard.composition-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

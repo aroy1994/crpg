@@ -1,0 +1,18 @@
+{
+  "id": "feat.storm-born",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Born",
+  "description": "Bad weather is your home. Weather never gives you circumstance penalties to ranged spell attacks or Perception checks, and your targeted spells need no flat check against a creature concealed only by weather, such as fog.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    }
+  ],
+  "needsEngineSupport": true
+}

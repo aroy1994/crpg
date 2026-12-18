@@ -1,0 +1,18 @@
+{
+  "id": "feat.triple-threat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Triple Threat",
+  "description": "You split your focus three ways. When you Hunt Prey, you can mark three prey, or mark two and share the benefits with one ally, or mark one and share with two allies.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shared-prey"
+    }
+  ],
+  "needsEngineSupport": true
+}

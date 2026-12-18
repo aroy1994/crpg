@@ -1,0 +1,13 @@
+{
+  "id": "feat.dirge-of-doom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dirge of Doom",
+  "description": "You learn the dirge of doom composition cantrip, a grim tune that fills nearby foes with dread they can't shake off.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

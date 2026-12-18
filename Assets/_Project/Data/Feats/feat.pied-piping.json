@@ -1,0 +1,13 @@
+{
+  "id": "feat.pied-piping",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pied Piping",
+  "description": "You learn the pied piping composition spell, which draws weak-willed listeners after you.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

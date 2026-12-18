@@ -1,0 +1,18 @@
+{
+  "id": "feat.martial-performance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Martial Performance",
+  "description": "Your muse taught you to fight as you perform. While your courageous anthem is active, damaging a foe with a Strike extends the anthem by 1 round; each casting can be extended this way only once. The same works for rallying anthem and song of strength if you learn them.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

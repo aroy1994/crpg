@@ -17,6 +17,8 @@ namespace Crpg.Game.Combat.Actions
         public static readonly DuelingParryAction DuelingParry = new DuelingParryAction();
         public static readonly PointBlankStanceAction PointBlankStance = new PointBlankStanceAction();
         public static readonly DualStrikeAction DoubleSlice = new DualStrikeAction(twinFeint: false);
+        public static readonly CommandCompanionAction CommandCompanion = new CommandCompanionAction();
+        public static readonly RangerHuntPreyAction HuntPreyAct = new RangerHuntPreyAction();
         public static readonly DualStrikeAction TwinFeint = new DualStrikeAction(twinFeint: true);
         public static readonly TakeCoverAction TakeCover = new TakeCoverAction();
         public static readonly AdministerFirstAidAction FirstAid = new AdministerFirstAidAction();
@@ -73,6 +75,16 @@ namespace Crpg.Game.Combat.Actions
             }
 
             // HH-1: actions whose rules are data (stances, rage-like states, one-turn boosts).
+            if (combatant.CompanionTypeId != null)
+            {
+                yield return CommandCompanion;
+            }
+
+            if (combatant.Features.Contains(HuntPrey.FeatureId))
+            {
+                yield return HuntPreyAct;
+            }
+
             foreach (var action in combatant.StateActions)
             {
                 yield return action;

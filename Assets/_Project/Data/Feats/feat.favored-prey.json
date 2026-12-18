@@ -1,0 +1,13 @@
+{
+  "id": "feat.favored-prey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Favored Prey",
+  "description": "You've made a study of one kind of wild creature. Choose animals, beasts, dragons, or fungi and plants together. When you roll initiative and can see an enemy of that kind, you can Hunt Prey on it as a free action, even if you haven't identified it yet. This doesn't work on such a creature disguised as something else.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

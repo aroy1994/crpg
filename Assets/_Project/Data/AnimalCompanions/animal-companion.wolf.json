@@ -1,0 +1,36 @@
+{
+  "id": "animal-companion.wolf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wolf",
+  "description": "A wolf raised from a cub, quick to run down anything that flees.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 40,
+  "otherSpeeds": {},
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.survival",
+  "supportBenefit": "A foe you hit takes a -5-foot penalty to its Speeds for 1 minute.",
+  "advancedManeuver": "Takedown"
+}

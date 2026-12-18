@@ -1,0 +1,15 @@
+{
+  "id": "feat.annotate-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Annotate Composition",
+  "description": "You can write a composition down for others to perform. Spend 10 minutes and 1 Focus Point to set a 1-action composition spell onto a special scroll; if it needs a Performance check, the GM rolls it secretly now. You can also fold in lingering composition or fortissimo composition for one more Focus Point. Anyone who reads the language you wrote in can Activate it with a single concentrate action, getting the composition as if they had cast it. It fades at your next daily preparations, you can make it inert with a concentrate action while you hold it, and you can't regain the Focus Points spent on it until it's used or fades.",
+  "traits": [
+    "trait.bard",
+    "trait.exploration",
+    "trait.linguistic"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

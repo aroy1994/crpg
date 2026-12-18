@@ -1,0 +1,21 @@
+{
+  "id": "feat.thunderclap-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thunderclap Spell",
+  "description": "If your next action is to cast a spell that has the electricity trait or deals electricity damage, has no duration and calls for a saving throw, it also makes a thunderclap. Creatures that fail their Reflex save are deafened for 1 round, and those that critically fail are also knocked prone.",
+  "traits": [
+    "trait.druid",
+    "trait.sonic",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,47 @@
+{
+  "id": "animal-companion.bat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bat",
+  "description": "A great cave bat that hunts by sound in the dark.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 15,
+  "otherSpeeds": {
+    "fly": 30
+  },
+  "senses": [
+    "echolocation (precise) 20 feet",
+    "low-light vision"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    },
+    {
+      "name": "wing",
+      "damage": "1d4",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "Foes in its reach take a -1 penalty to attacks.",
+  "advancedManeuver": "Wing Thrash"
+}

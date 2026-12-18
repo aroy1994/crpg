@@ -1,0 +1,18 @@
+{
+  "id": "feat.mature-animal-companion-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mature Animal Companion",
+  "description": "Your animal companion grows into a mature companion and grows more independent. In a fight, if you don't Command it, it can still take 1 action on your turn to Strike or move with one of its Speeds; if it does, you can't Command it later that round.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.animal-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

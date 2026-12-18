@@ -1,0 +1,33 @@
+{
+  "id": "spell.blood-ward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Ward",
+  "description": "Your patron shields the target from one kind of foe. Name a creature trait (aberration, animal, beast, celestial, construct, dragon, elemental, fey, fiend, fungus, monitor, ooze, plant or undead); the target gains a +1 status bonus to AC and saves against creatures with it.",
+  "traits": [
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The bonus rises to +2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs a bonus that applies only against creatures with a trait."
+}

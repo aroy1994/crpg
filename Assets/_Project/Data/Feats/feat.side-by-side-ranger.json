@@ -1,0 +1,18 @@
+{
+  "id": "feat.side-by-side-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Side by Side (Ranger)",
+  "description": "You and your animal companion fight as one. Whenever you are both adjacent to the same foe, you both count as flanking it, wherever you stand.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "an animal companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

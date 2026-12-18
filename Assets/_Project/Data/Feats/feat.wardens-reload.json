@@ -1,0 +1,16 @@
+{
+  "id": "feat.wardens-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warden's Reload",
+  "description": "Spell and crossbow work together in your hands. Interact to reload a weapon you are wielding.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per round",
+  "requirements": "Your last action or activity this turn was casting a warden spell.",
+  "needsEngineSupport": true
+}

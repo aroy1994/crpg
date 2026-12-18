@@ -1,0 +1,15 @@
+{
+  "id": "feat.reverberate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reverberate",
+  "description": "You bend the sound back at its source. Roll Performance against the creature's Will DC or a hazard's Fortitude DC (for a spell, use the caster's spell DC if that's lower). On a critical success you cut the damage by up to four times your level and the source takes that much sonic damage; on a success, the same with up to twice your level; on a critical failure you take double the damage instead.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature or hazard would deal sonic damage to you.",
+  "needsEngineSupport": true
+}

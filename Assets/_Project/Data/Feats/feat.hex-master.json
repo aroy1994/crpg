@@ -1,0 +1,13 @@
+{
+  "id": "feat.hex-master",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hex Master",
+  "description": "Your bond with your patron is complete. You can cast any number of hexes each turn, and when you cast cackle to sustain a hex, you sustain all your sustained hexes at once.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

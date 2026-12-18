@@ -1,0 +1,18 @@
+{
+  "id": "feat.monstrosity-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monstrosity Shape",
+  "description": "Add the cave worm and sea serpent shapes from monstrosity form to your untamed form list, and the phoenix shape too if you have Soaring Shape.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

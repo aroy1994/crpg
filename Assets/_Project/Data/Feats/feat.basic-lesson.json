@@ -1,0 +1,13 @@
+{
+  "id": "feat.basic-lesson",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Basic Lesson",
+  "description": "Your patron reveals more of itself. Choose a basic lesson (dreams, the elements, life, protection or vengeance): you gain its hex and your familiar learns its spell.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.companions-cry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Companion's Cry",
+  "description": "You drive your companion to give everything it has. When you Command your animal companion you can spend 2 actions instead of 1; if you do, it gets one more action.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "an animal companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.wardens-boon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warden's Boon",
+  "description": "You point out your prey's weak spots to a friend. One ally gains the benefits of your Hunt Prey and hunter's edge until the end of their next turn. Calling out makes this auditory; signalling makes it visual.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

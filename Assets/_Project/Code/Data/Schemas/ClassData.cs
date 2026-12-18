@@ -268,6 +268,9 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string ClassId { get; set; }
 
+        /// <summary>HH-3: a feature a class feat hands out rather than a class level (the witch's lessons, picked through Basic Lesson).</summary>
+        public string GrantedByFeat { get; set; }
+
         /// <summary>Precision damage dice added against off-guard targets (sneak attack), e.g. "1d6"; null if none.</summary>
         public string PrecisionDiceVsOffGuard { get; set; }
 

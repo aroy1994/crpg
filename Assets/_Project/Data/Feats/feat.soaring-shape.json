@@ -1,0 +1,18 @@
+{
+  "id": "feat.soaring-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soaring Shape",
+  "description": "Add the bat and bird shapes from aerial form to your untamed form list, plus the wasp shape if you have Insect Shape and the pterosaur shape if you have Ferocious Shape. When untamed form gives you a set Acrobatics modifier, you also get a +1 status bonus to Acrobatics checks.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

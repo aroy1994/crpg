@@ -1,0 +1,15 @@
+{
+  "id": "feat.running-reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Running Reload",
+  "description": "You reload without breaking stride. Stride, Step or Sneak, then Interact to reload.",
+  "traits": [
+    "trait.gunslinger",
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

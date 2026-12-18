@@ -1,0 +1,18 @@
+{
+  "id": "feat.symphony-of-the-muse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Symphony of the Muse",
+  "description": "You weave countless performances into one symphony. You're no longer limited to one composition a turn or one at a time: casting a new composition leaves the earlier ones running for the rest of their durations.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.harmonize"
+    }
+  ],
+  "needsEngineSupport": true
+}

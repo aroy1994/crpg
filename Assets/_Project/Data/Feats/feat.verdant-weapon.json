@@ -1,0 +1,14 @@
+{
+  "id": "feat.verdant-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Verdant Weapon",
+  "description": "Over 10 minutes you fill a seed with primal power and imprint it with one level 0 weapon you're trained with that has no metal or mechanical parts. An Interact action grows the seed into that weapon, and another turns it back into a seed. The weapon can take runes and talismans, which sleep while it is a seed. You can keep only one such seed; making a new one moves the runes to it.",
+  "traits": [
+    "trait.druid",
+    "trait.exploration"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

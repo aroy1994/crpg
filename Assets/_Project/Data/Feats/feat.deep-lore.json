@@ -1,0 +1,22 @@
+{
+  "id": "feat.deep-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep Lore",
+  "description": "Your repertoire grows unusually deep. Add one spell to your repertoire at each rank you can cast.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    },
+    {
+      "proficiency": "skill.occultism",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

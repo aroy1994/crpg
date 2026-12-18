@@ -1,0 +1,19 @@
+{
+  "id": "feat.peerless-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peerless Warden",
+  "description": "You learn the wardens' greatest secrets. You gain one peerless warden spell of your choice (hunter's vision or terrain transposition).",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.initiate-warden"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.familiars-language",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Familiar's Language",
+  "description": "You can talk with your familiar's kind. You can question, understand and use Diplomacy with creatures of the same animal family as your familiar, though it doesn't make them any friendlier. If your familiar becomes a different kind of creature, you lose this for a week while you learn its new tongue. This feat has the trait of your spell tradition.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "a familiar"
+    }
+  ],
+  "needsEngineSupport": true
+}

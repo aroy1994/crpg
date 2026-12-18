@@ -1,0 +1,18 @@
+{
+  "id": "feat.side-by-side-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Side by Side",
+  "description": "You and your animal companion fight as one. When you are both adjacent to the same foe, you both flank it, wherever you stand.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.animal-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

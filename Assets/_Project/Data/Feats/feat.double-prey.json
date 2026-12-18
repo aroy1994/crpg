@@ -1,0 +1,13 @@
+{
+  "id": "feat.double-prey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Prey",
+  "description": "You can hunt two quarries at once. When you Hunt Prey you can choose two creatures as your prey.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

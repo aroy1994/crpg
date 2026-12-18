@@ -1,0 +1,18 @@
+{
+  "id": "feat.witchs-communion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Communion",
+  "description": "You can watch over several charges: each day, designate a number equal to your Intelligence modifier instead of one.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.witchs-charge"
+    }
+  ],
+  "needsEngineSupport": true
+}

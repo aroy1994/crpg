@@ -1,0 +1,18 @@
+{
+  "id": "spell.primal-summons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Summons",
+  "description": "If your next action is to cast summon animal or summon plant or fungus, the creature takes on an element of your choice. Air: a 60-foot fly Speed. Earth: a 20-foot burrow Speed, 10 feet less land Speed (minimum 5) and resistance 5 to physical damage. Fire: its Strikes deal 1d6 extra fire damage, with resistance 10 to fire and weakness 5 to cold and water. Metal: its Strikes deal 1d6 extra electricity damage, with resistance 5 to electricity. Water: a 60-foot swim Speed, resistance 5 to fire, and after a melee attack it can spend 1 action to Shove without the multiple attack penalty. Wood: a 30-foot climb Speed and resistance 2 to bludgeoning and piercing.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "needsEngineSupport": true,
+  "engineNotes": "Changes the next summoned creature; summons can't take riders yet."
+}

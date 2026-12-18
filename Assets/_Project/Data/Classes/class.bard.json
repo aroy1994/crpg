@@ -1,0 +1,795 @@
+{
+  "id": "class.bard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bard",
+  "description": "A minstrel, player or tale-teller whose music does more than it should. Bards cast occult spells from a small repertoire and weave magic into performances that steady their friends and shake their foes, and the Church names open spellcasting of that kind heresy.",
+  "traits": [],
+  "playerSelectableFrom": null,
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "charisma"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.occultism",
+      "skill.performance"
+    ],
+    "additionalSkills": 4,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "muse",
+      "name": "Muse",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "spontaneous",
+    "tradition": "occult",
+    "attribute": "charisma",
+    "signatureSpellsFrom": 3,
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      }
+    ],
+    "repertoire": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "trained"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.bard.muse",
+        "feature.bard.bard-spellcasting",
+        "feature.bard.spell-repertoire",
+        "feature.bard.composition-spells"
+      ],
+      "featSlots": [
+        "ancestry"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.bard.bard-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.bard.reflex-expertise",
+        "feature.bard.signature-spells"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.bard.expert-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.bard.fortitude-expertise",
+        "feature.bard.performers-heart"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.bard.bard-weapon-expertise",
+        "feature.bard.perception-mastery"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.bard.light-armor-expertise",
+        "feature.bard.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.bard.master-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.bard.greater-performers-heart"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.bard.legendary-spellcaster",
+        "feature.bard.magnum-opus"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

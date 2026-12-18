@@ -1,0 +1,22 @@
+{
+  "id": "feat.snowdrift-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snowdrift Spell",
+  "description": "If your next action is to cast a spell with the air, water or cold trait (and not the fire trait), pick one creature on the ground the spell affected. The ground under and around it fills with ankle-deep snow, which is difficult terrain until the start of your next turn. A creature can Interact to clear a square, and fire melts it.",
+  "traits": [
+    "trait.cold",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    }
+  ],
+  "needsEngineSupport": true
+}

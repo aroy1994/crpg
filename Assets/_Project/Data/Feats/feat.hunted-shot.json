@@ -1,0 +1,16 @@
+{
+  "id": "feat.hunted-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunted Shot",
+  "description": "You fire twice in quick succession at your quarry. Make two Strikes against your hunted prey with the required weapon, each taking your multiple attack penalty as normal. If both hit, add their damage together before applying resistances and weaknesses.",
+  "traits": [
+    "trait.flourish",
+    "trait.ranger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a ranged weapon with reload 0.",
+  "needsEngineSupport": true
+}

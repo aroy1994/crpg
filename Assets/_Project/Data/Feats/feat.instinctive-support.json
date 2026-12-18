@@ -1,0 +1,20 @@
+{
+  "id": "feat.instinctive-support",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instinctive Support",
+  "description": "When you cast a spell that isn't a cantrip and targets only your animal companion, your companion answers in kind: after the spell, it gets its actions as if you had Commanded it, and one of them must be Support (it can't if it has already used other actions).",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You cast a non-cantrip spell that targets only your animal companion.",
+  "prerequisites": [
+    {
+      "feat": "feat.animal-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

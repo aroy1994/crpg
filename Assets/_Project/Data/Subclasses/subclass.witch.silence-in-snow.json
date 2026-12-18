@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.silence-in-snow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Winter Hush",
+  "description": "Your patron arrived with a killing cold, on the longest night or a frozen height. Primal tradition, trained in Nature. Lesson of Winter's Chill: you gain the clinging ice hex cantrip and your familiar learns gust of wind. Familiar of Freezing Rime: whenever you cast or sustain a hex, ice spreads in a 5-foot burst from a square of your familiar's space, making it difficult terrain until the start of your next turn.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "primal",
+  "trainedSkills": [
+    "skill.nature"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.gust-of-wind"
+    }
+  ],
+  "initialFocusSpell": "spell.clinging-ice"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.versatile-signature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Versatile Signature",
+  "description": "You keep reworking your best pieces. During daily preparations you can swap one of your signature spells for another spell of the same rank from your repertoire.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

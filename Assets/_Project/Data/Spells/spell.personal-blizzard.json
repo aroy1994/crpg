@@ -1,0 +1,34 @@
+{
+  "id": "spell.personal-blizzard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Personal Blizzard",
+  "description": "A small, scouring blizzard follows the target. Critical success: no effect. Success: 1d6 cold damage and the spell ends. Failure: 1d6 cold damage and 1d6 persistent cold damage that stops when the spell ends; it is concealed to others and they to it. Critical failure: as failure, but 2d6 cold and 2d6 persistent cold damage.",
+  "traits": [
+    "trait.cold",
+    "trait.hex",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The cold and persistent cold damage each rise by 1 (by 2 on a critical failure)."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs mutual concealment that follows the target."
+}

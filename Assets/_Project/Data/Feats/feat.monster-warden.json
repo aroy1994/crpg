@@ -1,0 +1,18 @@
+{
+  "id": "feat.monster-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monster Warden",
+  "description": "You teach your allies how to guard against your prey. Whenever you grant bonuses with Monster Hunter, everyone who gets them also gains a +2 circumstance bonus either to AC the next time that creature attacks them or to their next saving throw against its effects, whichever happens first.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.monster-hunter"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.melodious-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Melodious Spell",
+  "description": "You hide your spellcasting inside a performance. If your next action is to Cast a Spell, the spell gains the subtle trait, so onlookers don't see the glowing signs and gestures that would give it away, though they can still see what it does. As part of this action you can also Create a Diversion, Demoralize, Perform or Request; if you do, the spell must have the auditory, emotion, sonic or visual trait to become subtle.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

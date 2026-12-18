@@ -1,0 +1,19 @@
+{
+  "id": "feat.camouflage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Camouflage",
+  "description": "You blend into the wild. In natural terrain you can Hide and Sneak even without cover or concealment.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

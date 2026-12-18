@@ -1,0 +1,20 @@
+{
+  "id": "feat.deimatic-display",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deimatic Display",
+  "description": "Like a startled beast, you puff yourself up to look bigger and more dangerous. Make one Intimidation check to Demoralize every enemy within 30 feet, comparing it to each one's Will DC. It is visual instead of auditory, so language doesn't matter. You get a +2 circumstance bonus against animals, fungi and plants and a -2 circumstance penalty against everything else. Each target is then immune for 1 minute.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

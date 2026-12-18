@@ -1,0 +1,27 @@
+{
+  "id": "spell.fatal-aria",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fatal Aria",
+  "description": "Your music is so perfect it can stop a heart with joy or grief. The target is then immune for 1 minute. A target of 16th level or lower dies. At 17th level it dies if it has 50 Hit Points or fewer; otherwise it drops to 0 Hit Points and is dying 1. At 18th level or higher it takes 50 damage, and dies if that brings it to 0 Hit Points.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.death",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 10,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "needsEngineSupport": true,
+  "engineNotes": "Outcome by the target's level and current HP (instant death), with a 1-minute immunity."
+}

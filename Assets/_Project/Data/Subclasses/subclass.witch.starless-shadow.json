@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.starless-shadow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Starless Dark",
+  "description": "Your patron came in the dead of night while you lay unable to move, and all you remember is its pale eyes. Occult tradition, trained in Occultism; open use of it is heresy. Lesson of Night's Terrors: you gain the shroud of night hex cantrip and your familiar learns fear. Familiar of Stalking Night: whenever you cast or sustain a hex while your familiar is next to an enemy it is concealed, hidden or undetected to, that enemy becomes frightened 1.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "occult",
+  "trainedSkills": [
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.fear"
+    }
+  ],
+  "initialFocusSpell": "spell.shroud-of-night"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.ode-to-ouroboros",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ode to Ouroboros",
+  "description": "You learn the ode to ouroboros composition spell, which holds an ally back from the edge of death.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

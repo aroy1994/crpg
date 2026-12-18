@@ -1,0 +1,18 @@
+{
+  "id": "feat.insect-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Insect Shape",
+  "description": "Add the shapes from insect form to your untamed form list. When untamed form turns you into one of the non-flying shapes from pest form, it lasts 24 hours instead of 10 minutes.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "subclass.druid.animal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Order",
+  "description": "You are kin to the beasts and share your road with an animal companion. You are trained in Athletics, gain the Animal Companion feat and learn the heal animal order spell. Anathema: cruelty to animals, or killing them when there is no need (killing for food or in self-defence is allowed).",
+  "classId": "class.druid",
+  "choice": "druidic-order",
+  "trainedSkills": [
+    "skill.athletics"
+  ],
+  "initialFocusSpell": "spell.heal-animal",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.animal-companion"
+      ]
+    }
+  ]
+}

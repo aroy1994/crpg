@@ -1,0 +1,18 @@
+{
+  "id": "feat.song-of-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Song of Strength",
+  "description": "You learn the song of strength composition cantrip, which lends your allies extra might for physical tasks.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

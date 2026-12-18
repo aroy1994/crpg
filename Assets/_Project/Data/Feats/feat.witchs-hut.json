@@ -1,0 +1,13 @@
+{
+  "id": "feat.witchs-hut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Hut",
+  "description": "After a day-long rite, your home (a hut, cottage, covered wagon, tent or similar, up to Huge) becomes an animated object. It uses your AC, saves and Perception, has 150 HP and Hardness 10, and loses 4 AC once below half HP or after a critical hit until repaired. It can't attack or make skill checks. As a single auditory, concentrate action you give it a command, which it follows after a round of rearranging itself: Guard (watch 120 feet and shriek at intruders), Hide (look like an ordinary building, a 10th-rank illusion), Leap (teleport itself and everyone inside, as 10th-rank teleport), Lock (seal or unseal its doors with lock) or Move (walk at 60 feet on grown legs, following simple directions).",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

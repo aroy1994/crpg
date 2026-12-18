@@ -1,0 +1,13 @@
+{
+  "id": "feat.poison-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poison Resistance",
+  "description": "Nature has taught your body to shrug off its venoms. You gain poison resistance equal to half your level and a +1 status bonus to saves against poisons.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

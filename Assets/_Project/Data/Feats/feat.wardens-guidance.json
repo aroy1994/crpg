@@ -1,0 +1,13 @@
+{
+  "id": "feat.wardens-guidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warden's Guidance",
+  "description": "You steer your allies onto your prey with words or signals. While you can observe your hunted prey, any ally who can see or hear you and fails or critically fails to Seek it gets a success instead. You must be able to call out or signal for this to work.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

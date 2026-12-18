@@ -1,0 +1,25 @@
+{
+  "id": "feat.plant-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant Shape",
+  "description": "You can become a plant creature. If you don't have untamed form, you can cast plant form once a day at the rank of your highest druid slot. If you do, add the plant form shapes to your untamed form list, and while untamed form has changed your shape you have resistance 5 to poison.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.druid.leaf"
+        },
+        {
+          "feat": "feat.untamed-form"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

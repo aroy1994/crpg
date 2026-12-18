@@ -1,0 +1,13 @@
+{
+  "id": "feat.primal-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Focus",
+  "description": "Nature spirits gather close and help you gather yourself. Whenever you Refocus, your focus pool refills completely.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

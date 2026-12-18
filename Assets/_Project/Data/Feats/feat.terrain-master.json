@@ -1,0 +1,22 @@
+{
+  "id": "feat.terrain-master",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrain Master",
+  "description": "You adapt quickly to new land. After an hour of practice in natural terrain, that terrain becomes your favored terrain for now. After a full day spent outside it, your favored terrain goes back to your original choice.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "master"
+    },
+    {
+      "feat": "feat.favored-terrain"
+    }
+  ],
+  "needsEngineSupport": true
+}

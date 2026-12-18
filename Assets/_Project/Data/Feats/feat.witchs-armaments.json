@@ -1,0 +1,14 @@
+{
+  "id": "feat.witchs-armaments",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Armaments",
+  "description": "Your patron reshapes your body so you are never unarmed. Gain one unarmed attack in the brawling group: eldritch nails (1d6 slashing, agile), iron teeth (1d8 piercing) or living hair (1d4 bludgeoning, agile, disarm, finesse, trip). You can take this feat again for a different attack.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 1,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,558 @@
+{
+  "id": "class.witch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch",
+  "description": "A hedge-witch, one of the cunning folk, who made a bargain, or inherited one, with something that taught them. The patron stays a mystery even to the witch: it speaks through a familiar, which keeps the spells the witch prepares each morning and carries the hexes the patron lends.",
+  "traits": [],
+  "playerSelectableFrom": null,
+  "hitPoints": 6,
+  "keyAttributeOptions": [
+    "intelligence"
+  ],
+  "skillTraining": {
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "patron",
+      "name": "Patron",
+      "level": 1
+    },
+    {
+      "key": "familiar-hex",
+      "name": "First Hex",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "prepared",
+    "tradition": null,
+    "attribute": "intelligence",
+    "spellbook": true,
+    "spellbookStart": {
+      "cantrips": 10,
+      "spells": 5,
+      "curriculumSpells": 0,
+      "spellsPerLevel": 2,
+      "curriculumSpellsPerNewRank": 0
+    },
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "trained"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.witch.patron",
+        "feature.witch.familiar",
+        "feature.witch.witch-spellcasting",
+        "feature.witch.hexes"
+      ],
+      "featSlots": [
+        "ancestry"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.witch.witch-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.witch.magical-fortitude"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "features": [
+        "feature.witch.familiar-ability-6"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.witch.expert-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.witch.reflex-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.witch.perception-expertise",
+        "feature.witch.weapon-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "features": [
+        "feature.witch.familiar-ability-12"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.witch.defensive-robes",
+        "feature.witch.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.witch.master-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.witch.will-of-the-pupil"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "features": [
+        "feature.witch.familiar-ability-18"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.witch.legendary-spellcaster",
+        "feature.witch.patrons-gift"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

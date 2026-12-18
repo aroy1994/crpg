@@ -1,0 +1,25 @@
+{
+  "id": "feat.courageous-onslaught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Courageous Onslaught",
+  "description": "You lead a sweeping charge. If your next action is casting courageous anthem, one ally of your choice who gets its status bonus can use their reaction to Stride and then make a melee Strike.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.courageous-advance"
+    },
+    {
+      "feat": "feat.courageous-assault"
+    }
+  ],
+  "needsEngineSupport": true
+}

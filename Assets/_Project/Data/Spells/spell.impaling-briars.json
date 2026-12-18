@@ -1,0 +1,30 @@
+{
+  "id": "spell.impaling-briars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impaling Briars",
+  "description": "The ground around you becomes a tangle of deadly briars. When you cast it and the first time you Sustain it each turn, pick one effect. Ensnare: each foe in the area, or flying up to 20 feet above it, makes a Reflex save, taking a -10-foot circumstance penalty to its Speeds for 1 round on a failure, or becoming immobilized for 1 round (until it Escapes) on a critical failure. Impede: the whole area is difficult terrain. Wall: a wall of thorns rises for 1 round and is greater difficult terrain. Also, once a round you can spend 1 action (concentrate, manipulate) to impale a creature you can see in the area with a spell attack: on a hit it takes 10d6 piercing damage and a -10-foot circumstance penalty to its Speeds for 1 round, and on a critical hit it is immobilized for 1 round instead unless it Escapes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.uncommon",
+    "trait.wood"
+  ],
+  "rank": 8,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    3
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 100
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Pick-an-effect zone each turn plus a separate 1-action attack; needs mode choice and a spell-granted action."
+}

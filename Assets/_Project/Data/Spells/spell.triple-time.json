@@ -1,0 +1,39 @@
+{
+  "id": "spell.triple-time",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Triple Time",
+  "description": "A quick tempo hurries everyone along. You and allies in the area gain a +10-foot status bonus to all your Speeds for 1 round.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [],
+        "value": 0,
+        "speed": 10,
+        "rounds": 1
+      }
+    ]
+  },
+  "engineNotes": "Cantrip 2 in the rules: learned from a 4th-level feat. One composition at a time is not enforced, and nothing grants composition spells yet (class feature or feat)."
+}

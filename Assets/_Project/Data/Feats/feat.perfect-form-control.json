@@ -1,0 +1,22 @@
+{
+  "id": "feat.perfect-form-control",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Form Control",
+  "description": "Magic and muscle memory let you keep a shape as long as you like. When you use Form Control, untamed form lasts until you Dismiss it instead of 1 hour.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.form-control"
+    },
+    {
+      "attribute": "strength",
+      "minimum": 4
+    }
+  ],
+  "needsEngineSupport": true
+}

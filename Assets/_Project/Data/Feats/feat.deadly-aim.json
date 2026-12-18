@@ -1,0 +1,20 @@
+{
+  "id": "feat.deadly-aim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deadly Aim",
+  "description": "You aim for a vital spot, which is harder to hit but hurts more. Make a ranged Strike against your hunted prey with a -2 penalty and a +4 circumstance bonus to damage, rising to +6 at 11th level and +8 at 15th.",
+  "traits": [
+    "trait.flourish",
+    "trait.ranger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.ranger.weapon-specialization"
+    }
+  ],
+  "needsEngineSupport": true
+}

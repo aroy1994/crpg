@@ -1,0 +1,15 @@
+{
+  "id": "feat.crossbow-ace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crossbow Ace",
+  "description": "You reload on the move while staying out of the line of fire. Either Create a Diversion or Take Cover, then Interact to reload. Taking Cover still needs its usual conditions: you must be prone, already behind cover, or beside something you can hide behind.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a crossbow with reload 1 or more.",
+  "needsEngineSupport": true
+}

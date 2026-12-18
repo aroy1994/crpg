@@ -1,0 +1,10 @@
+{
+  "id": "subclass.witch.phase-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phase Familiar",
+  "description": "Your first hex lets your patron pull your familiar half out of the world to save it from a blow.",
+  "classId": "class.witch",
+  "choice": "familiar-hex",
+  "initialFocusSpell": "spell.phase-familiar"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "feat.stitched-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stitched Familiar",
+  "description": "Your familiar can unravel into threads of magic. It gains a two-action activity, usable once every 10 minutes: it wraps an enemy within 30 feet for 6d6 slashing damage (basic Reflex save against your spell DC); on a failure the target is also immobilized for 1 round or until it Escapes against your spell DC. Then it re-forms in its own space. The damage rises by 2d6 at 9th level and every odd level after.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.witch.inscribed-one"
+        },
+        {
+          "subclass": "subclass.witch.silence-in-snow"
+        },
+        {
+          "subclass": "subclass.witch.wilding-steward"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

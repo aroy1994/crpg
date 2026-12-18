@@ -1,0 +1,21 @@
+{
+  "id": "feat.wind-caller",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind Caller",
+  "description": "The winds answer you and carry you aloft. You learn the stormwind flight order spell.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "advanced"
+  }
+}

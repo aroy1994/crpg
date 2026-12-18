@@ -1,0 +1,36 @@
+{
+  "id": "feat.bardic-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bardic Lore",
+  "description": "Your studies range over every subject. You become trained in Bardic Lore, a special Lore you can use only to Recall Knowledge, but about anything at all. Once you're legendary in Occultism you become an expert in Bardic Lore; nothing else can raise it.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    }
+  ],
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.lore.bardic",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.bardic",
+      "rank": "expert",
+      "requires": [
+        {
+          "proficiency": "skill.occultism",
+          "rank": "legendary"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

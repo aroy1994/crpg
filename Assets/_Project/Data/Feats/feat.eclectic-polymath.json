@@ -1,0 +1,18 @@
+{
+  "id": "feat.eclectic-polymath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eclectic Polymath",
+  "description": "You can hold on to a newly borrowed spell. When you prepare again after adding a spell with Esoteric Polymath, you can keep that spell in your repertoire by giving up another spell of the same rank.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.esoteric-polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

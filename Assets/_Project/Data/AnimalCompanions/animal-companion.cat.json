@@ -1,0 +1,45 @@
+{
+  "id": "animal-companion.cat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cat",
+  "description": "A lynx or mountain cat that stalks your foes and strikes when they look away.",
+  "size": "small",
+  "hitPoints": 4,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 3,
+    "constitution": 1,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "speed": 35,
+  "otherSpeeds": {},
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    },
+    {
+      "name": "claw",
+      "damage": "1d4",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "A foe you hit is off-guard until the end of your next turn.",
+  "advancedManeuver": "Cat Pounce"
+}

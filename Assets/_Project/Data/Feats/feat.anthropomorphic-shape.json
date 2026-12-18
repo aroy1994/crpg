@@ -1,0 +1,18 @@
+{
+  "id": "feat.anthropomorphic-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anthropomorphic Shape",
+  "description": "Taking a person's shape is just one more form to practise. Add the shapes from humanoid form to your untamed form list.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

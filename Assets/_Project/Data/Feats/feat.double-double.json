@@ -1,0 +1,18 @@
+{
+  "id": "feat.double-double",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double, Double",
+  "description": "Every temporary oil or potion you brew in your daily preparations comes in pairs: two a day, four at master spell DC, six at legendary.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.cauldron"
+    }
+  ],
+  "needsEngineSupport": true
+}

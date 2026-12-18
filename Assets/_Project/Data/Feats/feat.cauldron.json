@@ -1,0 +1,13 @@
+{
+  "id": "feat.cauldron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cauldron",
+  "description": "You brew magic in a cauldron. You can Craft oils and potions and learn the formulas for four common 1st-level oils or potions, plus one more common oil or potion of your level or lower at 4th level and every even level after; your familiar can keep these formulas instead of a book. Each daily preparation you brew one temporary oil or potion (two at master spell DC, three at legendary) that goes inert at your next preparations.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

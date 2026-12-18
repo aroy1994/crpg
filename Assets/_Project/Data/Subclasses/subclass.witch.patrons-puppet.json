@@ -1,0 +1,10 @@
+{
+  "id": "subclass.witch.patrons-puppet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Patron's Puppet",
+  "description": "Your first hex lets your patron take your familiar's reins for a turn.",
+  "classId": "class.witch",
+  "choice": "familiar-hex",
+  "initialFocusSpell": "spell.patrons-puppet"
+}

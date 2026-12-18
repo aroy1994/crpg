@@ -1,0 +1,29 @@
+{
+  "id": "spell.veil-of-dreams",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Veil of Dreams",
+  "description": "Your patron fogs the target with drowsiness. Critical success: no effect. Success: it takes a -1 status penalty to Perception, attack rolls and Will saves (-2 to Will saves against sleep effects). Failure: as success, and each time it uses a concentrate action it must pass a DC 5 flat check or the action is lost.",
+  "traits": [
+    "trait.hex",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs the flat check on concentrate actions."
+}

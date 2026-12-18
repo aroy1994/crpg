@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.inscribed-one",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Written Hand",
+  "description": "Your patron never spoke to you; letters and numbers crawled across it instead, spelling out what it wanted. Arcane tradition, trained in Arcana. Lesson of Glyph's Supremacy: you gain the discern secrets hex cantrip and your familiar learns runic weapon. Familiar of Flowing Script: whenever you cast or sustain a hex, the writing on your familiar shifts and distracts, so until the start of your next turn it counts as flanking for you and your allies, as though it could attack with 5-foot reach.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "arcane",
+  "trainedSkills": [
+    "skill.arcana"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.runic-weapon"
+    }
+  ],
+  "initialFocusSpell": "spell.discern-secrets"
+}

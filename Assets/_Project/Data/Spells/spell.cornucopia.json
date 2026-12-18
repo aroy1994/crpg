@@ -1,0 +1,32 @@
+{
+  "id": "spell.cornucopia",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cornucopia",
+  "description": "Vines weave a small horn in your hands that drops one fruit or nut. A creature that eats it with an Interact action regains 1d6+4 Hit Points. The horn and any uneaten food wither when the spell ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The horn makes one more piece of food, and a creature can eat any number of them with one Interact action. Six pieces make a full meal."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Makes a consumable item that heals whoever eats it; spells can't create items yet."
+}

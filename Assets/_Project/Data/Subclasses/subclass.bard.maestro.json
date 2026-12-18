@@ -1,0 +1,23 @@
+{
+  "id": "subclass.bard.maestro",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maestro",
+  "description": "Your muse is a great performer, living or remembered, and your music and speech give your allies the confidence to excel.",
+  "classId": "class.bard",
+  "choice": "muse",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.soothe"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.lingering-composition"
+      ]
+    }
+  ]
+}

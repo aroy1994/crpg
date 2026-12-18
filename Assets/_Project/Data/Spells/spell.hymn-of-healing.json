@@ -1,0 +1,34 @@
+{
+  "id": "spell.hymn-of-healing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hymn of Healing",
+  "description": "Your song mends wounds as it rings out. The target gains fast healing 2. When you cast it, and the first time you Sustain it each round, the target also gains 2 temporary Hit Points that last 1 round.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.healing",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you or 1 ally",
+  "duration": "sustained up to 4 rounds",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The fast healing and the temporary Hit Points each rise by 2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs fast healing, and temporary HP renewed each time the spell is Sustained."
+}

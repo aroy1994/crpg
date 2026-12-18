@@ -1,0 +1,15 @@
+{
+  "id": "feat.raise-menhir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise Menhir",
+  "description": "You call up a standing stone or warding tree in an empty square on the ground within 30 feet, which becomes difficult terrain. Pick arcane, divine or occult: creatures within 15 feet of it get a +2 status bonus to saves against effects with that trait. It lasts 1 round, and you can Sustain it for up to 1 minute.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

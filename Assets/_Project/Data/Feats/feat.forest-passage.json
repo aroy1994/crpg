@@ -1,0 +1,23 @@
+{
+  "id": "feat.forest-passage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forest Passage",
+  "description": "Leaves and branches seem to part for you. You ignore difficult terrain made by plants and fungi, such as brambles, vines and undergrowth.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "ignoresDifficultTerrain": {
+    "tags": [
+      "plants",
+      "fungi"
+    ]
+  }
+}

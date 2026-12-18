@@ -1,0 +1,18 @@
+{
+  "id": "feat.uplifting-winds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uplifting Winds",
+  "description": "While you are flying and cast a spell with the air or electricity trait, you gain a +10 status bonus to your fly Speed, and you can Fly up to half your Speed straight away.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    }
+  ],
+  "needsEngineSupport": true
+}

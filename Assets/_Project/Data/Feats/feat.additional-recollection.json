@@ -1,0 +1,15 @@
+{
+  "id": "feat.additional-recollection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Additional Recollection",
+  "description": "Remembering one foe jogs your memory about another. Attempt a Recall Knowledge check right away about a different creature you can perceive.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You succeed or critically succeed at a check to Recall Knowledge about your hunted prey.",
+  "needsEngineSupport": true
+}

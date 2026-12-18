@@ -1,0 +1,14 @@
+{
+  "id": "feat.witchs-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Charge",
+  "description": "During daily preparations, link yourself to one willing creature until your next preparations. You always know its direction, distance and conditions, and you can cast touch-range spells on it from 30 feet away. This feat has the trait of your spell tradition.",
+  "traits": [
+    "trait.detection",
+    "trait.witch"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

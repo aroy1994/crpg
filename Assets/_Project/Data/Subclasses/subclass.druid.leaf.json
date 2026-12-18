@@ -1,0 +1,22 @@
+{
+  "id": "subclass.druid.leaf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leaf Order",
+  "description": "You tend green and growing things, and a small plant spirit keeps you company. You are trained in Diplomacy, gain the Leshy Familiar feat and learn the cornucopia order spell. Anathema: cruelty to plants or fungi, or killing them when there is no need.",
+  "classId": "class.druid",
+  "choice": "druidic-order",
+  "trainedSkills": [
+    "skill.diplomacy"
+  ],
+  "initialFocusSpell": "spell.cornucopia",
+  "advancedFocusSpell": "spell.impaling-briars",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.leshy-familiar"
+      ]
+    }
+  ]
+}

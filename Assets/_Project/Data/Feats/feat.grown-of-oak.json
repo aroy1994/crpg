@@ -1,0 +1,18 @@
+{
+  "id": "feat.grown-of-oak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grown of Oak",
+  "description": "Your skin can take on the toughness of old wood. You can cast oaken resilience at will as an innate primal spell, one rank below the highest rank you can cast. It affects you and also your leshy familiar if it is within 30 feet.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "feat.ritual-researcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ritual Researcher",
+  "description": "Your study of rituals pays off: you gain a +2 circumstance bonus to every primary and secondary check you attempt while casting a ritual.",
+  "traits": [
+    "trait.bard",
+    "trait.uncommon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    },
+    {
+      "proficiency": "skill.occultism",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

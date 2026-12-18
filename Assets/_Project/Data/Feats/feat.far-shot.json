@@ -1,0 +1,13 @@
+{
+  "id": "feat.far-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Far Shot",
+  "description": "Years of shooting at distant targets have steadied your aim. The range increments of your ranged weapons are doubled.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

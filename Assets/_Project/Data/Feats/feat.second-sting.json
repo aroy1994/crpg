@@ -1,0 +1,16 @@
+{
+  "id": "feat.second-sting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Second Sting",
+  "description": "Even your misses set up the other blade. Make a melee Strike against your hunted prey with one required weapon. If it fails (but isn't a critical failure), you deal the damage your other weapon would deal on a hit, leaving out every damage die (from the weapon, runes, spells and abilities alike).",
+  "traits": [
+    "trait.press",
+    "trait.ranger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding two melee weapons, one in each hand.",
+  "needsEngineSupport": true
+}

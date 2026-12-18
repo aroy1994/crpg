@@ -1,0 +1,22 @@
+{
+  "id": "subclass.druid.untamed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Untamed Order",
+  "description": "You refuse to be tamed, and your body can turn into the beasts you run with. You are trained in Intimidation, gain the Untamed Form feat and learn the untamed shift order spell. Anathema: letting town and hearth tame you completely.",
+  "classId": "class.druid",
+  "choice": "druidic-order",
+  "trainedSkills": [
+    "skill.intimidation"
+  ],
+  "initialFocusSpell": "spell.untamed-shift",
+  "advancedFocusSpell": "spell.untamed-form",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.untamed-form"
+      ]
+    }
+  ]
+}

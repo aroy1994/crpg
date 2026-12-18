@@ -1,0 +1,38 @@
+{
+  "id": "spell.curse-of-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Curse of Death",
+  "description": "Your patron closes a hand around the target's heart, and the target rolls a Fortitude save; whatever the result, it can't be targeted by this curse again for a day. Critical success: no effect. Success: it suffers the curse at stage 1, and the curse can't worsen. Failure: stage 1. Critical failure: stage 2. Stage 1: 4d6 void damage and fatigued for 1 round; stage 2: 8d6 void and fatigued for 1 round; stage 3: 12d6 void and fatigued for 1 round; stage 4: death. The curse ends with the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.death",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.void",
+    "trait.witch"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The void damage on a success and in stages 1 to 3 rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs a staged curse that runs while sustained."
+}

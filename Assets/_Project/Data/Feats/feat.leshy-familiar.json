@@ -1,0 +1,18 @@
+{
+  "id": "feat.leshy-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leshy Familiar",
+  "description": "You coax a small nature spirit into a plant body. You gain a Tiny familiar that has your choice of the plant or fungus familiar ability, which doesn't count against its usual number of abilities.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "needsEngineSupport": true
+}

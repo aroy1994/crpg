@@ -1,0 +1,35 @@
+{
+  "id": "spell.clinging-ice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clinging Ice",
+  "description": "Sleet and snow pack around the target's legs, dealing 1d4 cold damage. Critical success: no effect. Success: half damage. Failure: full damage and a -5-foot circumstance penalty to its Speeds while the spell lasts. Critical failure: double damage and a -10-foot penalty instead.",
+  "traits": [
+    "trait.cold",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn."
+}

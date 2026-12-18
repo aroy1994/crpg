@@ -1,0 +1,18 @@
+{
+  "id": "feat.mature-animal-companion-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mature Animal Companion (Ranger)",
+  "description": "Your animal companion grows into a mature companion and becomes stronger. It also acts more on its own: in a fight, if you don't Command it, it can still use 1 action on your turn to Strike or Stride (or use another Speed it has). It can do this at any point in your turn when you aren't in the middle of an action, but then it can't be Commanded that round.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.animal-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

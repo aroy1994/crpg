@@ -1,0 +1,16 @@
+{
+  "id": "feat.sow-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sow Spell",
+  "description": "If your next action is to cast a 1- or 2-action spell, the spell plants itself as a seed in an adjacent square instead, with every choice made now. Within 10 minutes, you can make it sprout as a reaction when a creature enters its square or a square next to it; otherwise it fades. You can have one sown spell at a time, and a creature can spot it with a Perception check against your spell DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.spellshape"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

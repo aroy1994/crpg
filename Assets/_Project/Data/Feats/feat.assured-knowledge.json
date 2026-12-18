@@ -1,0 +1,19 @@
+{
+  "id": "feat.assured-knowledge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Assured Knowledge",
+  "description": "You recall facts with quiet confidence. When you Recall Knowledge with any skill, Bardic Lore included, you can skip the roll and take 10 plus your proficiency bonus, with no other modifiers. If you're an expert in a skill, you count as having Assurance in it when you qualify for Automatic Knowledge.",
+  "traits": [
+    "trait.bard",
+    "trait.fortune"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    }
+  ],
+  "needsEngineSupport": true
+}

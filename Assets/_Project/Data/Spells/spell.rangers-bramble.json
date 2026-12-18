@@ -1,0 +1,37 @@
+{
+  "id": "spell.rangers-bramble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ranger's Bramble",
+  "description": "The plants in the area grab at your foes with the effects of entangling flora. A creature that critically fails its save is immobilized and also takes 2d4 persistent bleed damage, which keeps going even after it escapes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 5
+  },
+  "targets": "all squares with plants in the area",
+  "defense": "reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The bleed damage on a critical failure rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

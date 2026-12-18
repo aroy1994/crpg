@@ -1,0 +1,35 @@
+{
+  "id": "subclass.witch.wilding-steward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Wildwood Keeper",
+  "description": "Your patron moved like the wild itself, its voice the creak of trees and the beat of hooves. Primal tradition, trained in Nature. Lesson of Wild Speech: you gain the wilding word hex cantrip and your familiar learns summon animal or summon plant or fungus (your choice). Familiar of Keen Senses: whenever you cast or sustain a hex, your familiar gains your choice of imprecise scent, tremorsense or wavesense out to 60 feet until the start of your next turn, and can Point Out at once as a free action.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "primal",
+  "trainedSkills": [
+    "skill.nature"
+  ],
+  "grantedSpells": [],
+  "initialFocusSpell": "spell.wilding-word",
+  "variants": [
+    {
+      "name": "Beasts",
+      "grantedSpells": [
+        {
+          "rank": 1,
+          "spell": "spell.summon-animal"
+        }
+      ]
+    },
+    {
+      "name": "Green things",
+      "grantedSpells": [
+        {
+          "rank": 1,
+          "spell": "spell.summon-plant-or-fungus"
+        }
+      ]
+    }
+  ]
+}

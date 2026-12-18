@@ -1,0 +1,22 @@
+{
+  "id": "feat.floral-restoration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Floral Restoration",
+  "description": "You ask the plants around you to share their life with you. You regain 1 Focus Point and 4d8 Hit Points, plus 1d8 more at 9th level and every 2 levels after. You need a patch of healthy plant life at least 15 feet by 15 feet; it isn't harmed, but can't be used again for 24 hours.",
+  "traits": [
+    "trait.druid",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "needsEngineSupport": true
+}

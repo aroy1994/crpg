@@ -1,0 +1,13 @@
+{
+  "id": "feat.inspirational-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inspirational Focus",
+  "description": "Your bond with your muse lets you gather yourself completely. Each time you Refocus, your focus pool refills to full.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

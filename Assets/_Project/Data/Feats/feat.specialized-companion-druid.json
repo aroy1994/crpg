@@ -1,0 +1,19 @@
+{
+  "id": "feat.specialized-companion-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Specialized Companion",
+  "description": "Your animal companion gains one specialization of your choice. You can take this feat up to three times, picking a different specialization each time.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.incredible-companion-druid"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.ley-line-conduit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ley Line Conduit",
+  "description": "You draw on the lines of power that run through the land. If your next action is to cast a spell of 5th rank or lower with no duration, the prepared spell isn't used up.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per minute",
+  "needsEngineSupport": true
+}

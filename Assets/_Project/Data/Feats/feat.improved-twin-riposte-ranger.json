@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-twin-riposte-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Twin Riposte (Ranger)",
+  "description": "At the start of each of your turns you gain an extra reaction you can use only for Twin Riposte. You can also use Twin Riposte without Twin Parry, as long as you're wielding two melee weapons, one in each hand.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.twin-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

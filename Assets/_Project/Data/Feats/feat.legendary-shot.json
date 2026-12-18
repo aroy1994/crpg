@@ -1,0 +1,22 @@
+{
+  "id": "feat.legendary-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Shot",
+  "description": "You account for every gust and angle. With a ranged weapon you're a master with, you ignore the range penalty for attacking your hunted prey out to five range increments.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "perception",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.far-shot"
+    }
+  ],
+  "needsEngineSupport": true
+}

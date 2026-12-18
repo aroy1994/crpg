@@ -1,0 +1,24 @@
+{
+  "id": "spell.loremasters-etude",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Loremaster's Etude",
+  "description": "Your muse's secrets sharpen a memory. Roll the triggering Recall Knowledge check twice and use the better result.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "trigger": "You or an ally within 30 feet attempts a skill check to Recall Knowledge.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you or the triggering ally",
+  "needsEngineSupport": true,
+  "engineNotes": "Free action triggered by Recall Knowledge, rolling the check twice: no trigger for it yet."
+}

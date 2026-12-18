@@ -1,0 +1,21 @@
+{
+  "id": "feat.impaling-briars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impaling Briars",
+  "description": "You can fill a wide area with killing thorns. You learn the impaling briars order spell.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "advanced"
+  }
+}

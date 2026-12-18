@@ -1,0 +1,25 @@
+{
+  "id": "spell.restorative-moment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Restorative Moment",
+  "description": "Your patron winds time around the target to give it some of a day's rest. Its doomed and drained values each drop by 1, and it can at once roll one save against each affliction it has whose stages last a day or less. It can't benefit again for a day.",
+  "traits": [
+    "trait.concentrate",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs lowering doomed and drained and an extra affliction save."
+}

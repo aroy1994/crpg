@@ -1,0 +1,22 @@
+{
+  "id": "feat.courageous-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Courageous Assault",
+  "description": "With a great shout you spur an ally to strike. If your next action is casting courageous anthem, one ally of your choice who gets its status bonus can use their reaction to make a melee Strike at once.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

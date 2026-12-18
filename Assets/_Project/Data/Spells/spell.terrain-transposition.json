@@ -1,0 +1,23 @@
+{
+  "id": "spell.terrain-transposition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrain Transposition",
+  "description": "In the wilderness, you step from one place to another. You and what you're holding move to a clear space you can see within range. If you start and end in your favored terrain, the range is 180 feet. An adjacent animal companion can come with you to a space next to yours, but if the spell would carry any other creature, even inside a container, it fails.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "90 feet",
+  "rangeFeet": 90,
+  "needsEngineSupport": true
+}

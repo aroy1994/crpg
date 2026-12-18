@@ -1,0 +1,19 @@
+{
+  "id": "spell.hunters-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter's Luck",
+  "description": "Details about your foes come back to you at the right moment. Roll the triggering Recall Knowledge check twice and use the better result.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "trigger": "You attempt a check to Recall Knowledge about a creature and haven't rolled yet.",
+  "needsEngineSupport": true
+}

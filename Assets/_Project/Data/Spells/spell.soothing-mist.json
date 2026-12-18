@@ -1,0 +1,32 @@
+{
+  "id": "spell.soothing-mist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothing Mist",
+  "description": "A healing mist wraps around a creature. A living target regains 2d8 Hit Points, and you end one source of persistent acid, bleed, fire, poison or void damage on it (your choice if there are several). An undead target instead takes 2d8 vitality damage with a basic Fortitude save, and 2 persistent vitality damage if it fails.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing living creature or 1 undead creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing or damage rises by 1d8, and the persistent vitality damage to undead rises by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

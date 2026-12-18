@@ -1,0 +1,18 @@
+{
+  "id": "feat.shadow-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow Hunter",
+  "description": "You melt into the land around you. In natural terrain you can choose to be concealed from all your foes, except your hunted prey.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.camouflage"
+    }
+  ],
+  "needsEngineSupport": true
+}

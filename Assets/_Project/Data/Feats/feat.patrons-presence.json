@@ -1,0 +1,13 @@
+{
+  "id": "feat.patrons-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Patron's Presence",
+  "description": "Your patron's attention presses down through your familiar. Once per hour your familiar can use a two-action aura in a 15-foot emanation that lasts until the end of your next turn (it can Sustain it up to 1 minute). Enemies who enter or start a turn in it must pass a Will save against your spell DC or be stupefied 2 while inside (stupefied 3 on a critical failure).",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

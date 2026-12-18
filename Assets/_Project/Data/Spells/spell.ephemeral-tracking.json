@@ -1,0 +1,22 @@
+{
+  "id": "spell.ephemeral-tracking",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ephemeral Tracking",
+  "description": "You can see the traces creatures leave in air and water. You can use Survival to Track through the air or water, following any creature that passed nearby within the last hour. The DC is at least 30, and higher after wind, rain, tides or strong currents. Creatures can Cover Tracks against this, if they think to.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

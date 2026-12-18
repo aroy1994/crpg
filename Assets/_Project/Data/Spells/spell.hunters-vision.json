@@ -1,0 +1,24 @@
+{
+  "id": "spell.hunters-vision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter's Vision",
+  "description": "Your prey glows with a light only you and those sharing your hunt can see. Darkness, concealment and invisibility don't hide it from you or them, though solid cover still blocks sight. You don't need a flat check to target it for being concealed, and it isn't automatically hidden from you because of darkness or invisibility.",
+  "traits": [
+    "trait.concentrate",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 hunted prey",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

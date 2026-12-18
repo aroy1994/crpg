@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.spinner-of-threads",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Spinner",
+  "description": "You met your patron in a memory of something yet to happen, its hands busy with the threads of fate. Occult tradition, trained in Occultism; open use of it is heresy. Lesson of Fate's Vicissitudes: you gain the nudge fate hex cantrip and your familiar learns sure strike. Familiar of Balanced Luck: whenever you cast or sustain a hex, one creature within 15 feet of your familiar gets your choice of a +1 status bonus or a -1 status penalty to AC until the start of your next turn.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "occult",
+  "trainedSkills": [
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.sure-strike"
+    }
+  ],
+  "initialFocusSpell": "spell.nudge-fate"
+}

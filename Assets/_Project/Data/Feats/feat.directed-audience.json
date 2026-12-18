@@ -1,0 +1,13 @@
+{
+  "id": "feat.directed-audience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Directed Audience",
+  "description": "You can aim your compositions. When you cast a composition whose area is an emanation, you can make it a cone 10 feet longer than the emanation's radius instead, up to twice the original size: a 30-foot emanation can become a 40-foot cone, but a 5-foot one only a 10-foot cone.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

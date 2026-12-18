@@ -1,0 +1,18 @@
+{
+  "id": "feat.uplifting-overture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uplifting Overture",
+  "description": "You learn the uplifting overture composition cantrip, an encouraging tune that helps an ally pull off a skill check.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

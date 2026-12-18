@@ -1,0 +1,18 @@
+{
+  "id": "feat.elemental-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Shape",
+  "description": "Add the shapes from elemental form to your untamed form list. While untamed form has changed your shape, you have resistance 5 to fire.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

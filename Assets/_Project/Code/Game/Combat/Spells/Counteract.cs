@@ -178,7 +178,8 @@ namespace Crpg.Game.Combat.Spells
         /// </summary>
         public static string Dispel(Encounter encounter, Combatant caster, int rank, Combatant target)
         {
-            if (target.SummonedBy != null && target.SummonHolder != null && target.SummonedBy.IsFoeOf(caster))
+            // HH-1: an animal companion isn't magic; dispelling can't send it away.
+            if (target.SummonedBy != null && target.SummonHolder != null && target.CompanionOf == null && target.SummonedBy.IsFoeOf(caster))
             {
                 var (sdc, srank) = SourceOf(encounter, target, target.SummonHolder);
                 if (Attempt(encounter, caster, rank, sdc, srank, target.SummonHolder.Name, out var sline))

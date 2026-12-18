@@ -1,0 +1,40 @@
+{
+  "id": "spell.courageous-anthem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Courageous Anthem",
+  "description": "Your words or music fire up your side. You and allies in the area gain a +1 status bonus to attack rolls, damage rolls and saves against fear.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "attack",
+          "damage"
+        ],
+        "value": 1
+      }
+    ]
+  },
+  "engineNotes": "The +1 status bonus to saves against fear is left out. One composition at a time is not enforced, and nothing grants composition spells yet (class feature or feat)."
+}

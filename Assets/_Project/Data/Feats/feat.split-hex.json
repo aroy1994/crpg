@@ -1,0 +1,16 @@
+{
+  "id": "feat.split-hex",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Split Hex",
+  "description": "You split an offensive hex between two foes. If your next action is to cast a harmful hex with a single target, you can lower its rank by 2 to add a second target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.spellshape",
+    "trait.witch"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

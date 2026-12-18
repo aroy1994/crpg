@@ -1,0 +1,19 @@
+{
+  "id": "feat.masterful-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Masterful Warden",
+  "description": "You master deeper warden magic. You gain one master warden spell of your choice (ephemeral tracking or ranger's bramble).",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.initiate-warden"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.loremasters-etude",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Loremaster's Etude",
+  "description": "You learn the loremaster's etude composition spell, which helps you or an ally dredge up a stubborn memory.",
+  "traits": [
+    "trait.bard",
+    "trait.fortune"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    }
+  ],
+  "needsEngineSupport": true
+}

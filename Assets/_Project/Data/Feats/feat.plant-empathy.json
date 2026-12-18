@@ -1,0 +1,13 @@
+{
+  "id": "feat.plant-empathy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant Empathy",
+  "description": "You can talk with plants and fungi in a simple way: you can ask them questions, understand their answers and use Diplomacy with them. They know little beyond their own patch of ground.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

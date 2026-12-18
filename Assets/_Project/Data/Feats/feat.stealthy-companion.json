@@ -1,0 +1,21 @@
+{
+  "id": "feat.stealthy-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stealthy Companion",
+  "description": "You've taught your animal companion to vanish into its surroundings. It gains the benefit of Camouflage, and if it's a specialized ambusher its Stealth rank rises to master (or legendary if it was already master).",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.animal-companion"
+    },
+    {
+      "feat": "feat.camouflage"
+    }
+  ],
+  "needsEngineSupport": true
+}

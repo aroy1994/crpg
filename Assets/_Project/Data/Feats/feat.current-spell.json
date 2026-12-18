@@ -1,0 +1,16 @@
+{
+  "id": "feat.current-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Current Spell",
+  "description": "If your next action is to cast a spell with the air or water trait, swirling currents guard you until the start of your next turn: you gain a +1 circumstance bonus to AC (+2 against ranged attacks) and a +1 circumstance bonus to saves against effects with the air or water trait, matching the spell's traits.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.spellshape"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

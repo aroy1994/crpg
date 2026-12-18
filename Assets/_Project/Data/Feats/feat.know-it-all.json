@@ -1,0 +1,19 @@
+{
+  "id": "feat.know-it-all",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Know-It-All",
+  "description": "When you succeed at Recall Knowledge, you learn some extra detail or context. On a critical success you get either more information or an extra follow-up question, as the GM decides.",
+  "traits": [
+    "trait.bard",
+    "trait.thaumaturge"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "enigma muse (bards only)"
+    }
+  ],
+  "needsEngineSupport": true
+}

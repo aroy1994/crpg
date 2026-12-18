@@ -1,0 +1,36 @@
+{
+  "id": "feat.reactive-transformation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Transformation",
+  "description": "Danger makes you change shape by reflex. You cast untamed form into a shape from one of your prerequisite feats that fits the trigger, and that shape's resistances and weaknesses apply to the triggering damage. A fall of 10 feet or more: an aerial form shape. Bludgeoning or poison damage: a dragon shape that resists it. Fire damage: a fire elemental shape. Poison damage: a plant form shape.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fall 10 feet or more, or you take bludgeoning, fire or poison damage (each needs the matching shape feat).",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    },
+    {
+      "anyOf": [
+        {
+          "feat": "feat.dragon-shape"
+        },
+        {
+          "feat": "feat.elemental-shape"
+        },
+        {
+          "feat": "feat.plant-shape"
+        },
+        {
+          "feat": "feat.soaring-shape"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

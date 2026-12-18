@@ -1,0 +1,10 @@
+{
+  "id": "subclass.ranger.flurry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flurry",
+  "description": "You strike your prey again and again. Against your hunted prey your multiple attack penalty is -3 on the second attack and -6 on later attacks (-2 and -4 with an agile weapon) instead of -5 and -10. From 17th level (Masterful Hunter), with a weapon you're a master with, it drops further to -2 and -4 (-1 and -2 if agile).",
+  "traits": [],
+  "classId": "class.ranger",
+  "choice": "hunters-edge"
+}

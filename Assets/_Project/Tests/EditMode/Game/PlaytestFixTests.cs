@@ -36,7 +36,7 @@ namespace Crpg.Tests.EditMode.Game
         [Test]
         public void EveryPlayableClass_NamesAStartingKitThatExists()
         {
-            foreach (var cls in Registry.OfType<ClassData>())
+            foreach (var cls in Registry.OfType<ClassData>().Where(c => GameRelease.IsSelectable(c.PlayerSelectableFrom) || c.StartingKit != null)) // HH-3: a class joins creation with its kit
             {
                 Assert.IsFalse(string.IsNullOrEmpty(cls.StartingKit), cls.Id);
                 Assert.IsTrue(Registry.TryGet<BuildData>(cls.StartingKit, out _), cls.Id + " -> " + cls.StartingKit);

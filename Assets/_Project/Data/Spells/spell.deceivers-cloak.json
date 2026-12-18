@@ -1,0 +1,31 @@
+{
+  "id": "spell.deceivers-cloak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deceiver's Cloak",
+  "description": "Your patron wraps you in illusion so you look like another creature of your body shape and about your height and weight, as a 3rd-rank illusory disguise.",
+  "traits": [
+    "trait.concentrate",
+    "trait.hex",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can look like any creature of your size, whatever its shape."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Disguise has no engine support."
+}

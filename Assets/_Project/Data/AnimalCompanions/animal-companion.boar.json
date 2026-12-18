@@ -1,0 +1,34 @@
+{
+  "id": "animal-companion.boar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boar",
+  "description": "A bristling wild boar that charges headlong at anything you point it at.",
+  "size": "small",
+  "hitPoints": 8,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 1,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "speed": 35,
+  "otherSpeeds": {},
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "tusk",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": []
+    }
+  ],
+  "skill": "skill.survival",
+  "supportBenefit": "Your hits leave the foe bleeding (1d6 persistent).",
+  "advancedManeuver": "Boar Charge"
+}

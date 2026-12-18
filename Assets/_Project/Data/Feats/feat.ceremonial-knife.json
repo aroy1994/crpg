@@ -1,0 +1,13 @@
+{
+  "id": "feat.ceremonial-knife",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ceremonial Knife",
+  "description": "Each day you and your familiar bless a knife-group weapon, usually a dagger, so it works as a wand holding one 1st-rank spell your familiar knows; only you can activate it, and you can overcharge it as normal. You can have one such knife at a time. The highest spell rank it can hold rises by 1 at 8th level and every even level after.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.hunters-aim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter's Aim",
+  "description": "You take careful aim before you shoot. Make a ranged weapon Strike against your hunted prey with a +2 circumstance bonus to the attack roll, ignoring its concealed condition and any lesser cover.",
+  "traits": [
+    "trait.concentrate",
+    "trait.ranger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

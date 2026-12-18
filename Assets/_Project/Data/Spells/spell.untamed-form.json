@@ -1,0 +1,29 @@
+{
+  "id": "spell.untamed-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Untamed Form",
+  "description": "You set loose another part of yourself and change into another shape. You can take any shape from pest form, which lasts 10 minutes; every other untamed form shape lasts 1 minute. Druid feats add more shapes, using the matching polymorph spell heightened to this spell's rank. If you use your own attack modifier instead of the shape's, you get a +2 status bonus to attack rolls.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.polymorph",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "You can also take the shapes from animal form."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Battle form (G4): needs FormData shapes taken from pest form, animal form and the feats' form spells."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.incredible-companion-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Companion (Ranger)",
+  "description": "Your animal companion keeps growing. It becomes a nimble or savage companion (your choice) and gains the abilities that come with it.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.mature-animal-companion-ranger"
+    }
+  ],
+  "needsEngineSupport": true
+}

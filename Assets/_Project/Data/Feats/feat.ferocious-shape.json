@@ -1,0 +1,18 @@
+{
+  "id": "feat.ferocious-shape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ferocious Shape",
+  "description": "Add the shapes from dinosaur form to your untamed form list. When untamed form gives you a set Athletics modifier, you also get a +1 status bonus to Athletics checks.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

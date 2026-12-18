@@ -1,0 +1,41 @@
+{
+  "id": "animal-companion.scorpion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scorpion",
+  "description": "A giant scorpion from the dry hills, its sting dripping.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 3,
+    "constitution": 1,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 30,
+  "otherSpeeds": {},
+  "senses": [
+    "darkvision"
+  ],
+  "attacks": [
+    {
+      "name": "stinger",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": []
+    },
+    {
+      "name": "pincer",
+      "damage": "1d6",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "Your hits poison the foe (1d6 persistent poison).",
+  "advancedManeuver": "Grab and Sting"
+}

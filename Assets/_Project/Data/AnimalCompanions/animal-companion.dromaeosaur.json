@@ -1,0 +1,45 @@
+{
+  "id": "animal-companion.dromaeosaur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dromaeosaur",
+  "description": "A swift feathered runner with a hooked killing claw.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 50,
+  "otherSpeeds": {},
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    },
+    {
+      "name": "talon",
+      "damage": "1d6",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "It counts as your flanking partner while it's near.",
+  "advancedManeuver": "Darting Attack"
+}

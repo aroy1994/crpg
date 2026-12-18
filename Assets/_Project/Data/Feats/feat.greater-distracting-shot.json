@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-distracting-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Distracting Shot",
+  "description": "Even one arrow throws your prey off. If you hit your hunted prey with a ranged weapon, it is off-guard until the start of your next turn. If you critically hit it, or hit it twice in one turn with ranged weapons, it is off-guard until the end of your next turn instead.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.distracting-shot"
+    }
+  ],
+  "needsEngineSupport": true
+}

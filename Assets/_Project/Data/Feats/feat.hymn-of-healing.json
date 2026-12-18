@@ -1,0 +1,13 @@
+{
+  "id": "feat.hymn-of-healing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hymn of Healing",
+  "description": "You learn the hymn of healing composition spell, a ringing song that knits your allies' wounds.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

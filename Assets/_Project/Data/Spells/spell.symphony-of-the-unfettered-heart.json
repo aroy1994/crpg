@@ -1,0 +1,30 @@
+{
+  "id": "spell.symphony-of-the-unfettered-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Symphony of the Unfettered Heart",
+  "description": "Your music lifts a listener free of what holds them. Attempt a Performance check to counteract one effect giving the target grabbed, immobilized, paralyzed, restrained, slowed or stunned, against the DC of its source (the Escape DC for grabbed, for example). If you fail, you can't try against that effect on that target again for a day.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you or 1 ally",
+  "heightened": [
+    {
+      "step": "9",
+      "description": "You can target up to four creatures."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Counteracts with a Performance check against the condition source's DC (such as an Escape DC), not a spell counteract check."
+}

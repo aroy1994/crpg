@@ -35,6 +35,8 @@ namespace Crpg.Game.Combat
             };
             combatant.HeldWeaponIds = DefaultHeld(combatant);
             combatant.Vision = Exploration.Lighting.VisionOf(built.Build, registry);
+            combatant.CompanionTypeId = AnimalCompanions.TypeOf(built, registry)?.Id;
+            combatant.HuntersEdge = built.Build.SubclassIds.FirstOrDefault(s => s == HuntPrey.Flurry || s == HuntPrey.Precision || s == HuntPrey.Outwit);
             var caster = new Crpg.Game.Spells.Spellcaster(built, registry);
             if (caster.IsCaster || caster.Focus.HasPool)
             {

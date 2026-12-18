@@ -1,0 +1,34 @@
+{
+  "id": "feat.impossible-polymath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Polymath",
+  "description": "Your strange formulas let you borrow from other traditions. While trained in Arcana you can add arcane spells to your Esoteric Polymath book; Nature allows primal spells and Religion divine ones. You can add one of them to your repertoire as an occult spell each day through Esoteric Polymath, but you can't keep it past your next preparations, even with Eclectic Polymath.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "trained"
+        }
+      ]
+    },
+    {
+      "feat": "feat.esoteric-polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

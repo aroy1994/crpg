@@ -1,0 +1,16 @@
+{
+  "id": "feat.coven-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coven Spell",
+  "description": "You echo an ally's casting to strengthen it. If their spell deals damage and has no duration, it gains a status bonus to damage equal to its rank; or, if it has no spellshape on it yet, apply one spellshape feat you know and could use on it.",
+  "traits": [
+    "trait.spellshape",
+    "trait.witch"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within 30 feet Casts a Spell.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "animal-companion.horse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Horse",
+  "description": "A sturdy horse that fights as well as it carries you.",
+  "size": "medium",
+  "hitPoints": 8,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 2,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 40,
+  "otherSpeeds": {},
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "hoof",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile"
+      ]
+    }
+  ],
+  "skill": "skill.survival",
+  "supportBenefit": "Mounted, your charges hit harder.",
+  "advancedManeuver": "Gallop"
+}

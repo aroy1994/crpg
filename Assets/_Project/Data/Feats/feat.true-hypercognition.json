@@ -1,0 +1,19 @@
+{
+  "id": "feat.true-hypercognition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "True Hypercognition",
+  "description": "Your mind races ahead. You use up to five Recall Knowledge actions at once; abilities and free actions that normally trigger on Recall Knowledge don't apply to these.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -67,6 +67,10 @@ namespace Crpg.Game.Characters
                     return FeatRules.Options(registry, choice.FeatSlot, context, takenElsewhere)
                         .Where(f => f.Level <= choice.MaxFeatLevel && f.Id != feat.Id)
                         .Select(f => f.Id);
+                case FeatChoiceKind.AnimalCompanion:
+                    return registry.OfType<AnimalCompanionData>()
+                        .Where(c => c.RequiresFeature.Count == 0 || c.RequiresFeature.Any(f => context.Character.Features.Contains(f)))
+                        .OrderBy(c => c.Name).Select(c => c.Id);
                 case FeatChoiceKind.Domain:
                     return context.SaintId != null && registry.TryGet<SaintData>(context.SaintId, out var saint)
                         ? saint.Domains.Where(d => registry.TryGet<DomainData>(d, out _)).OrderBy(d => registry.Get<DomainData>(d).Name)

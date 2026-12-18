@@ -1,0 +1,21 @@
+{
+  "id": "feat.shared-prey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Prey",
+  "description": "You and a friend hunt as a pair. When you Hunt Prey and pick only one prey, you can also give one ally the benefits of Hunt Prey and your hunter's edge. They keep them until you Hunt Prey again.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.double-prey"
+    },
+    {
+      "feat": "feat.wardens-boon"
+    }
+  ],
+  "needsEngineSupport": true
+}

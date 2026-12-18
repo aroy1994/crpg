@@ -1,0 +1,13 @@
+{
+  "id": "feat.witchs-broom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Broom",
+  "description": "During daily preparations you anoint a broom, staff, polearm or similar pole so it becomes magical and you can ride it while holding it in a hand, with a fly Speed of 20 feet (-10 feet above 20 Bulk, and it falls above 30 Bulk). Only you can steer it, and you can't wield it while riding. You can Craft it into a flying broomstick as if you had the formula; anointing a flying broomstick gives it +10 feet of Speed and lets you choose who can use it.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

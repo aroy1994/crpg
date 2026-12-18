@@ -1,0 +1,17 @@
+{
+  "id": "feat.call-and-response",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call and Response",
+  "description": "Your composition becomes a chant your allies can carry on. If your next action is casting a composition cantrip that lasts 1 round, one ally of your choice affected by it can, while it lasts, answer with a single action (auditory, concentrate) to extend it by 1 round. Only one ally can answer each call, and answering their answer does nothing more.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

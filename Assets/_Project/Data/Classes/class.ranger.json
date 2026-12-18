@@ -1,0 +1,372 @@
+{
+  "id": "class.ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ranger",
+  "description": "A hunter and tracker who picks one quarry and runs it down. Rangers read the land, strike hard at the creature they're hunting, and some learn a little primal warden magic.",
+  "traits": [],
+  "playerSelectableFrom": null,
+  "hitPoints": 10,
+  "keyAttributeOptions": [
+    "strength",
+    "dexterity"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.nature",
+      "skill.survival"
+    ],
+    "additionalSkills": 4,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "hunters-edge",
+      "name": "Hunter's Edge",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.ranger.hunt-prey",
+        "feature.ranger.hunters-edge",
+        "feature.ranger.ranger-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.ranger.will-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.ranger.ranger-weapon-expertise",
+        "feature.ranger.trackless-journey"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        },
+        {
+          "key": "reflex",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.ranger.natural-reflexes",
+        "feature.ranger.perception-mastery",
+        "feature.ranger.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.ranger.natures-edge",
+        "feature.ranger.ranger-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.ranger.wardens-endurance",
+        "feature.ranger.medium-armor-expertise",
+        "feature.ranger.unimpeded-journey"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.ranger.martial-weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "legendary"
+        },
+        {
+          "key": "perception",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.ranger.greater-natural-reflexes",
+        "feature.ranger.greater-weapon-specialization",
+        "feature.ranger.perception-legend"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "master"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.ranger.masterful-hunter"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.ranger.medium-armor-mastery",
+        "feature.ranger.swift-prey"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

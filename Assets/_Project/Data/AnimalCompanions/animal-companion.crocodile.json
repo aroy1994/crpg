@@ -1,0 +1,43 @@
+{
+  "id": "animal-companion.crocodile",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crocodile",
+  "description": "A river crocodile from the southern marshes, patient and terribly strong.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 2,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 20,
+  "otherSpeeds": {
+    "swim": 25
+  },
+  "senses": [
+    "low-light vision"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": []
+    },
+    {
+      "name": "tail",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "It holds onto a foe you hit and moves with it.",
+  "advancedManeuver": "Death Roll"
+}

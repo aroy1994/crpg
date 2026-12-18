@@ -1,0 +1,29 @@
+{
+  "id": "spell.animal-feature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Feature",
+  "description": "Part of you takes on a beast's shape. Each time you cast this, pick one feature: cat's eyes (low-light vision), claws (a 1d6 slashing unarmed attack that is agile and finesse) or jaws (a 1d8 piercing unarmed attack).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You can also pick a fish's tail (a swim Speed equal to your land Speed), owl's eyes (darkvision) or wings (a fly Speed equal to your land Speed)."
+    }
+  ],
+  "needsEngineSupport": true
+}

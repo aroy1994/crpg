@@ -1,0 +1,18 @@
+{
+  "id": "feat.verdant-metamorphosis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Verdant Metamorphosis",
+  "description": "You become a plant version of yourself: you gain the plant trait and lose traits that no longer fit, usually humanoid. You also gain Verdant Rest (1 action, concentrate): you turn into a tree or other plant, as one with plants but with AC 30, and can Dismiss it. Resting 10 minutes this way in sunlight restores half your Hit Points, and a full night's rest restores all of them and clears drained, enfeebled, clumsy and stupefied that aren't permanent, along with poisons and diseases of 19th level or lower.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "needsEngineSupport": true
+}

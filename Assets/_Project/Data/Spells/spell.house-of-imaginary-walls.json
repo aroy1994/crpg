@@ -1,0 +1,29 @@
+{
+  "id": "spell.house-of-imaginary-walls",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "House of Imaginary Walls",
+  "description": "You mime a 10-by-10-foot wall next to you, within your reach. Anyone who doesn't disbelieve it treats it as solid, incorporeal creatures included; you and your allies can choose to keep believing in it, for example to climb onto it. A creature that disbelieves it is immune to your walls for 1 minute. It doesn't stop creatures that didn't see you perform, or objects. The wall has AC 10, Hardness twice the spell's rank and HP four times the spell's rank.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "other",
+    "text": "a 10-foot-by-10-foot wall next to you, within your reach"
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a wall that blocks only creatures who saw the performance and don't disbelieve it. Cantrip 5 in the rules."
+}

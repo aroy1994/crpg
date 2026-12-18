@@ -1,0 +1,18 @@
+{
+  "id": "feat.primal-summons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Summons",
+  "description": "You can fill the creatures you summon with the power of the elements. You learn the primal summons order spell.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.call-of-the-wild"
+    }
+  ],
+  "needsEngineSupport": true
+}

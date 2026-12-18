@@ -1,0 +1,19 @@
+{
+  "id": "feat.incredible-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Familiar",
+  "description": "Your familiar overflows with magic. Its base number of familiar or master abilities each day becomes six instead of four; a witch adds the bonus abilities from the class on top.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.witch"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.enhanced-familiar"
+    }
+  ],
+  "needsEngineSupport": true
+}

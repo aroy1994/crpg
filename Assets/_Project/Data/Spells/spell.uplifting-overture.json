@@ -1,0 +1,28 @@
+{
+  "id": "spell.uplifting-overture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uplifting Overture",
+  "description": "Your performance convinces an ally they can't fail. You count as having prepared to Aid them on a skill check you choose. When you later Aid, you can roll Performance instead of the usual skill, and a failure becomes a success; if you're legendary in Performance, you critically succeed. The GM may rule it out where encouragement would spoil the check, such as Sneaking quietly.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 ally",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true,
+  "engineNotes": "Works through the Aid reaction, which the engine doesn't have yet."
+}

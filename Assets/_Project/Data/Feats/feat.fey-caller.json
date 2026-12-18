@@ -1,0 +1,13 @@
+{
+  "id": "feat.fey-caller",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey Caller",
+  "description": "You have picked up some of the fair folk's tricks for bending primal magic into illusion. Illusory disguise, illusory object and illusory scene join your spell list as primal spells.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -241,6 +241,24 @@ namespace Crpg.Game.Combat
         /// <summary>Gone from the fight for good: dead or fled.</summary>
         public bool IsRemoved => Creature.IsDead || HasFled || IsBanished;
 
+        /// <summary>HH-3: the ranger's hunted prey (null for none).</summary>
+        public Combatant Prey { get; set; }
+
+        /// <summary>HH-3: the ranger's hunter's edge subclass ID (null for none).</summary>
+        public string HuntersEdge { get; set; }
+
+        /// <summary>HH-3: the round the precision edge last added its dice.</summary>
+        public int PreyPrecisionRound { get; set; } = -1;
+
+        /// <summary>HH-1 (G3): the hero's animal companion type, brought into each fight (null for none).</summary>
+        public string CompanionTypeId { get; set; }
+
+        /// <summary>The name the player gave the companion (null: the type's name).</summary>
+        public string CompanionName { get; set; }
+
+        /// <summary>For an animal companion: its master.</summary>
+        public Combatant CompanionOf { get; set; }
+
         /// <summary>The creature whose spell summoned this one (null for everyone else).</summary>
         public Combatant SummonedBy { get; set; }
 
@@ -269,6 +287,8 @@ namespace Crpg.Game.Combat
             UsedFlourish = false;
             TurnUses.Clear();
             TurnStrikes.Clear();
+            Prey = null;
+            PreyPrecisionRound = -1;
             StateEndedRound.Clear();
             EscapeFumbled = false;
             PendingStride = null;

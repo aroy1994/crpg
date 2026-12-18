@@ -1,0 +1,16 @@
+{
+  "id": "feat.perfect-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Shot",
+  "description": "You wait for exactly the right moment, then loose. Make a ranged Strike against your hunted prey with the required weapon; if it hits, it deals maximum damage. Your turn then ends.",
+  "traits": [
+    "trait.flourish",
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You are wielding a loaded ranged weapon with reload 1 or more, and you haven't reloaded it since your last turn.",
+  "needsEngineSupport": true
+}

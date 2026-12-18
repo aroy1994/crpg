@@ -1,0 +1,36 @@
+{
+  "id": "spell.malicious-shadow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Malicious Shadow",
+  "description": "Your patron twists the target's shadow into something deadly that always stays within reach of it. When you cast the spell and each time you sustain it, the shadow makes a melee spell attack against the target for 2d10 bludgeoning, piercing or slashing damage (chosen when cast). Its attacks count toward your multiple attack penalty. The shadow takes no space, can't flank and vanishes if the target loses its shadow.",
+  "traits": [
+    "trait.concentrate",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.shadow",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "ac",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 1d10."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs a repeating spell attack on each Sustain that uses the multiple attack penalty."
+}

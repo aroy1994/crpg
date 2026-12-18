@@ -184,7 +184,7 @@ namespace Crpg.Tests.EditMode.Data
         {
             var used = new HashSet<string>(Registry.OfType<ClassData>().SelectMany(c => c.Levels.SelectMany(l => l.Features.Select(f => c.Id + "|" + f))));
 
-            foreach (var feature in Registry.OfType<ClassFeatureData>())
+            foreach (var feature in Registry.OfType<ClassFeatureData>().Where(f => f.GrantedByFeat == null || !Registry.TryGet<FeatData>(f.GrantedByFeat, out _)))
             {
                 Assert.IsTrue(used.Contains(feature.ClassId + "|" + feature.Id), $"{feature.Id} isn't granted by {feature.ClassId}");
             }

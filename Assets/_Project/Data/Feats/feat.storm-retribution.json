@@ -1,0 +1,24 @@
+{
+  "id": "feat.storm-retribution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Retribution",
+  "description": "You lash out with the storm at whoever hurt you. You cast tempest surge on the triggering foe; if it fails its Reflex save it is pushed 5 feet away from you, or 10 feet on a critical failure. This is forced movement.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A foe next to you critically hits you with a melee weapon or melee unarmed attack.",
+  "requirements": "You have at least 1 Focus Point.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.storm"
+    },
+    {
+      "text": "tempest surge order spell"
+    }
+  ],
+  "needsEngineSupport": true
+}

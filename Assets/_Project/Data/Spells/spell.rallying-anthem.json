@@ -1,0 +1,40 @@
+{
+  "id": "spell.rallying-anthem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rallying Anthem",
+  "description": "Your song helps your allies protect themselves. You and allies in the area gain a +1 status bonus to AC and saves, and resistance to physical damage equal to half the spell's rank.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "ac",
+          "save"
+        ],
+        "value": 1
+      }
+    ]
+  },
+  "engineNotes": "Resistance to physical damage equal to half the spell's rank is left out. Cantrip 2 in the rules: learned from a 4th-level feat. One composition at a time is not enforced, and nothing grants composition spells yet (class feature or feat)."
+}

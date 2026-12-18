@@ -1,0 +1,22 @@
+{
+  "id": "feat.unusual-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unusual Composition",
+  "description": "You can carry a composition's power through any sense. If your next action is casting an auditory or visual composition, it affects creatures that can perceive it with any sense at all, special senses like tremorsense included, and you can leave out any senses you like.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

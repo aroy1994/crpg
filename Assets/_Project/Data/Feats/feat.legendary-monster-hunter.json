@@ -1,0 +1,22 @@
+{
+  "id": "feat.legendary-monster-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Monster Hunter",
+  "description": "Your knowledge of monsters exposes their worst flaws. The bonus from Monster Hunter (and from Monster Warden, if you have it) rises from +1 to +2 for you and every ally who gets it.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.master-monster-hunter"
+    }
+  ],
+  "needsEngineSupport": true
+}

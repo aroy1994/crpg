@@ -1,0 +1,22 @@
+{
+  "id": "feat.harmonize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harmonize",
+  "description": "You can keep two performances going at once. If your next action is casting a composition, it becomes harmonized: it doesn't end when you cast another composition, and you can cast another composition the same turn. Casting a second harmonized composition ends the first.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.pristine-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pristine Weapon",
+  "description": "Your verdant weapon counts as both cold iron and silver. When you critically hit a creature weak to either, it also takes 1d6 persistent bleed damage.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.verdant-weapon"
+    }
+  ],
+  "needsEngineSupport": true
+}

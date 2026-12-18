@@ -1,0 +1,29 @@
+{
+  "id": "spell.shroud-of-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shroud of Night",
+  "description": "Your patron covers the target's eyes with darkness. On a failed Will save, bright light counts as dim light for it, and every creature is concealed to it unless it has greater darkvision. A willing ally can simply pick its result instead of rolling.",
+  "traits": [
+    "trait.darkness",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn. Needs \"all creatures concealed to the target\"."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "subclass.bard.polymath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Polymath",
+  "description": "Your muse is curiosity itself. You chase every subject and skill, rarely settle on one, and want to try everything.",
+  "classId": "class.bard",
+  "choice": "muse",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.phantasmal-minion"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.versatile-performance"
+      ]
+    }
+  ]
+}

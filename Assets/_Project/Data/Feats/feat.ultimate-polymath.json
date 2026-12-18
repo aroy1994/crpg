@@ -1,0 +1,18 @@
+{
+  "id": "feat.ultimate-polymath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ultimate Polymath",
+  "description": "Every spell in your repertoire is a signature spell.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

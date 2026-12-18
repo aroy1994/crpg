@@ -1,0 +1,30 @@
+{
+  "id": "spell.phase-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phase Familiar",
+  "description": "Your patron pulls your familiar briefly out of the world as harm reaches it. Against the triggering damage your familiar has resistance 5 to all damage and is immune to precision damage.",
+  "traits": [
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "Your familiar would take damage.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "your familiar",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The resistance rises by 2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs a familiar on the field (G3). Also a spell reaction."
+}

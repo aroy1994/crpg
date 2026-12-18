@@ -1,0 +1,23 @@
+{
+  "id": "subclass.druid.storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Order",
+  "description": "You carry the fury of wind, rain and lightning. You are trained in Acrobatics, gain the Storm Born feat and learn the tempest surge order spell. Anathema: fouling the air, or letting great harm to the air or the weather go unpunished.",
+  "classId": "class.druid",
+  "choice": "druidic-order",
+  "trainedSkills": [
+    "skill.acrobatics"
+  ],
+  "initialFocusSpell": "spell.tempest-surge",
+  "advancedFocusSpell": "spell.stormwind-flight",
+  "greaterFocusSpell": "spell.storm-lord",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.storm-born"
+      ]
+    }
+  ]
+}

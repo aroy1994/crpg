@@ -1,0 +1,13 @@
+{
+  "id": "feat.animal-empathy-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Empathy",
+  "description": "You can talk with animals in a simple way: you can ask them questions, understand their answers and use Diplomacy with them. Wild animals usually give you a moment to make your case.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,62 @@
+{
+  "id": "spell.tempest-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tempest Surge",
+  "description": "A small storm of wind, cloud and lightning wraps around a foe. It takes 1d12 electricity damage with a basic Reflex save, and on a failure it is also clumsy 2 for 1 round.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.druid",
+    "trait.electricity",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d12."
+    }
+  ],
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d12",
+        "type": "electricity"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.clumsy",
+        "value": 2,
+        "rounds": 1
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d12"
+          }
+        ]
+      }
+    ]
+  },
+  "engineNotes": "Clumsy 2 is applied on a critical failure as well as a failure (the rules text names only failure; a critical failure is read as at least as bad)."
+}

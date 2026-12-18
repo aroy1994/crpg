@@ -407,6 +407,7 @@ namespace Crpg.Unity.Combat
             Encounter.TurnStarted += active => Stepper.OnMainThread(() => OnTurnStarted(active));
             Encounter.Ended += state => Stepper.OnMainThread(() => OnEnded(state));
             Encounter.Registry = ContentSource.Registry;
+            AnimalCompanions.JoinAll(Encounter); // HH-1 (G3)
             // Z-5: books read give the party's Recall Knowledge a bonus about the creatures they describe.
             Encounter.RecallKnowledgeBonus = (actor, foe) => actor.Side == CombatSide.Party ? Party?.Library.RecallKnowledgeModifier(foe.StatBlock) : null;
             Encounter.TerrainAreas.AddRange(DifficultTerrainZone.AllIn(Feet));

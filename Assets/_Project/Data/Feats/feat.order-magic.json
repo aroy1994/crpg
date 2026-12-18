@@ -1,0 +1,19 @@
+{
+  "id": "feat.order-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Order Magic",
+  "description": "You learn the initial order spell of an order you joined with Order Explorer. You can take this feat more than once, picking a different such order each time.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.order-explorer"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spell.ode-to-ouroboros",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ode to Ouroboros",
+  "description": "Your song holds death back. The target's dying value stays 1 below the value that would kill it. It doesn't help against effects that kill without raising the dying value, such as death effects.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "reaction",
+  "trigger": "A creature's dying value would rise to the value that kills it.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "the triggering creature",
+  "needsEngineSupport": true,
+  "engineNotes": "Reaction to a creature about to die from its dying value: no such trigger yet."
+}

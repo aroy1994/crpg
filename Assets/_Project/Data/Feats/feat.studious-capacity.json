@@ -1,0 +1,22 @@
+{
+  "id": "feat.studious-capacity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Studious Capacity",
+  "description": "Your study stretches your magic further. Once a day you can cast a spell after you've used up your slots of its rank, though not a spell of your highest rank.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.enigma"
+    },
+    {
+      "proficiency": "skill.occultism",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

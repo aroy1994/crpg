@@ -1,0 +1,13 @@
+{
+  "id": "feat.song-of-marching",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Song of Marching",
+  "description": "You learn the song of marching composition cantrip, a steady beat that keeps your party moving over long distances.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

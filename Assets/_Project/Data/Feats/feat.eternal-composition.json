@@ -1,0 +1,18 @@
+{
+  "id": "feat.eternal-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Composition",
+  "description": "You are always performing. You're permanently quickened, and can use the extra action only to cast a 1-action composition cantrip. While exploring you can keep such a cantrip going alongside any exploration activity, so it's already active when a fight starts, as if you'd cast it on your previous turn.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

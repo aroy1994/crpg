@@ -1,0 +1,22 @@
+{
+  "id": "feat.eclectic-skill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eclectic Skill",
+  "description": "Your wide experience covers almost anything. Your proficiency bonus on untrained skill checks equals your level, and you can attempt checks that normally need training. If you're legendary in Occultism, you can also attempt checks that normally need expert proficiency.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    },
+    {
+      "proficiency": "skill.occultism",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "spell.fortissimo-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortissimo Composition",
+  "description": "Your muse makes your anthem roar. If your next action is casting courageous anthem, rallying anthem or song of strength, attempt a Performance check, usually against the highest Will DC among the composition's targets. On a critical success its status bonus becomes +3; on a success, +2; on a failure it stays +1, but you don't spend the Focus Point for this spell.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "needsEngineSupport": true,
+  "engineNotes": "Spellshape free action with a Performance check that raises the next anthem's status bonus."
+}

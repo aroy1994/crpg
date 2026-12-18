@@ -1,0 +1,19 @@
+{
+  "id": "feat.wandering-oasis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wandering Oasis",
+  "description": "A calm warmth or coolness surrounds you. You and allies within 60 feet are protected from severe heat and cold, and from extreme heat and cold too if you are legendary in Survival.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.sympathetic-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sympathetic Strike",
+  "description": "Your armament glows with your patron's sign. Make an unarmed Strike with a witch's armament. On a hit, until the start of your next turn the target takes a -1 circumstance penalty to saves against your hexes (-2 on a critical hit).",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per round",
+  "prerequisites": [
+    {
+      "feat": "feat.witchs-armaments"
+    }
+  ],
+  "needsEngineSupport": true
+}

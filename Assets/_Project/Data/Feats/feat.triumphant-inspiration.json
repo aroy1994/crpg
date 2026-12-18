@@ -1,0 +1,20 @@
+{
+  "id": "feat.triumphant-inspiration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Triumphant Inspiration",
+  "description": "Your triumph rallies your side: you cast a composition cantrip you know that normally takes 1 action.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You critically hit a foe with a melee weapon Strike or a melee unarmed attack.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

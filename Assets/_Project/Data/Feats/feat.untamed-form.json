@@ -1,0 +1,22 @@
+{
+  "id": "feat.untamed-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Untamed Form",
+  "description": "You learn the untamed form order spell, which lets you change into other shapes. Other druid feats add more shapes to it.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.untamed"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "advanced"
+  },
+  "needsEngineSupport": true
+}

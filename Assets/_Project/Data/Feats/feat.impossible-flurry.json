@@ -1,0 +1,16 @@
+{
+  "id": "feat.impossible-flurry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Flurry",
+  "description": "You trade care for sheer speed. Make three melee Strikes with each required weapon. The first Strike with each weapon takes the multiple attack penalty as if you had already attacked once this turn; every other Strike takes the maximum penalty.",
+  "traits": [
+    "trait.flourish",
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You are wielding two melee weapons, one in each hand.",
+  "needsEngineSupport": true
+}

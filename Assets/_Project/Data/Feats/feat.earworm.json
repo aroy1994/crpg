@@ -1,0 +1,14 @@
+{
+  "id": "feat.earworm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earworm",
+  "description": "You plant a tune in your allies' heads to use later. Pick a composition cantrip and spend 10 minutes repeating a melody, chant or routine that captures it, teaching it to every ally who sees or hears you the whole time. Later you can attempt a Performance check as a free action against the highest Will DC among those allies present: on a success you cast the cantrip on every ally who learned it and can perceive you, and on a failure the earworm is lost. Spellshape free actions like lingering composition can't change it. Your allies forget it once it's used, when you plant another, or at your next daily preparations.",
+  "traits": [
+    "trait.bard",
+    "trait.exploration"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

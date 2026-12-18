@@ -1,0 +1,18 @@
+{
+  "id": "feat.wardens-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warden's Focus",
+  "description": "Primal power flows into you more freely. When you Refocus, you regain all your Focus Points instead of 1.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "warden spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

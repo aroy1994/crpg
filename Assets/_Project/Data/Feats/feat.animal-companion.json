@@ -1,0 +1,21 @@
+{
+  "id": "feat.animal-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Companion",
+  "description": "A young animal companion joins you on the road and follows your simple commands as well as it can. A druid needs the animal order to take this feat. For a ranger, when you Hunt Prey your companion also gains the benefits of Hunt Prey and of your hunter's edge.",
+  "traits": [
+    "trait.druid",
+    "trait.ranger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "druid: animal order"
+    }
+  ],
+  "choice": {
+    "kind": "animalCompanion"
+  }
+}

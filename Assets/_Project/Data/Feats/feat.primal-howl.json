@@ -1,0 +1,18 @@
+{
+  "id": "feat.primal-howl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Howl",
+  "description": "Your companion learns a new advanced maneuver. Once per hour, for 2 actions, it lets out a howl full of primal magic: creatures in a 30-foot cone take 1d6 sonic damage per 2 levels of the companion (basic Fortitude save against your spell DC), are frightened 1 on a failure and frightened 2 on a critical failure.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.incredible-companion-druid"
+    }
+  ],
+  "needsEngineSupport": true
+}

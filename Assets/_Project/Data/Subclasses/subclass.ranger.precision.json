@@ -1,0 +1,10 @@
+{
+  "id": "subclass.ranger.precision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precision",
+  "description": "You aim for your prey's weak spots. The first time you hit your hunted prey each round, you deal an extra 1d8 precision damage, rising to 2d8 at 11th level and 3d8 at 19th. From 17th level (Masterful Hunter), your second hit on the prey in a round adds 1d8 precision damage too; at 19th level that becomes 2d8, and your third hit in a round adds 1d8.",
+  "traits": [],
+  "classId": "class.ranger",
+  "choice": "hunters-edge"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.faiths-flamekeeper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hearth-Keeper",
+  "description": "Your patron found you when your will was guttering out, and fanned it back to flame. Divine tradition, trained in Religion. Lesson of Fervor's Grasp: you gain the stoke the heart hex cantrip and your familiar learns command. Familiar of Restored Spirit: whenever you cast or sustain a hex, one willing creature within 15 feet of your familiar gains 2 + half your level temporary Hit Points until the start of your next turn. No bishop signs a letter for a witch, so the law treats you with suspicion.",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "divine",
+  "trainedSkills": [
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.command"
+    }
+  ],
+  "initialFocusSpell": "spell.stoke-the-heart"
+}

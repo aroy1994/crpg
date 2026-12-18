@@ -1,0 +1,39 @@
+{
+  "id": "animal-companion.snake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snake",
+  "description": "A great constrictor that coils around anything you mark.",
+  "size": "small",
+  "hitPoints": 6,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 3,
+    "constitution": 1,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 0
+  },
+  "speed": 20,
+  "otherSpeeds": {
+    "climb": 20,
+    "swim": 20
+  },
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "Foes can't use reactions triggered by your actions.",
+  "advancedManeuver": "Constrict"
+}

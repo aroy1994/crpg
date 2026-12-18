@@ -1,0 +1,20 @@
+{
+  "id": "subclass.witch.resentment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Grudge",
+  "description": "Your patron burns with one wish: to see the proud brought low. Occult tradition, trained in Occultism; open use of it is heresy. Lesson of Strength's Impermanence: you gain the evil eye hex cantrip and your familiar learns enfeeble. Familiar of Ongoing Misery: whenever you cast or sustain a hex, your familiar can curse a creature within 15 feet of it, stretching one timed negative condition on that creature by 1 round (only once for each instance of a condition).",
+  "classId": "class.witch",
+  "choice": "patron",
+  "tradition": "occult",
+  "trainedSkills": [
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.enfeeble"
+    }
+  ],
+  "initialFocusSpell": "spell.evil-eye"
+}

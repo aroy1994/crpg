@@ -1,0 +1,20 @@
+{
+  "id": "spell.gravity-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gravity Weapon",
+  "description": "You pull weight into your blows. For the duration, your first weapon Strike each round gains a status bonus to damage equal to twice the number of weapon damage dice.",
+  "traits": [
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

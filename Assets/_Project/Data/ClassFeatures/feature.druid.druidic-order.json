@@ -1,0 +1,8 @@
+{
+  "id": "feature.druid.druidic-order",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Druidic Order",
+  "description": "You swear yourself to one of the druid orders. Your order trains you in a skill, gives you a druid feat and teaches you its order spell, a focus spell. You start with a focus pool of 1 Focus Point, which grows by 1 for each further focus spell you gain (up to 3), and you regain a point when you Refocus for 10 minutes.",
+  "classId": "class.druid"
+}

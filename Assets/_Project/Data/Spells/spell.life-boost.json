@@ -1,0 +1,34 @@
+{
+  "id": "spell.life-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life Boost",
+  "description": "Your patron pours life into the target so it can keep serving a while longer. It gains fast healing 2.",
+  "traits": [
+    "trait.healing",
+    "trait.hex",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.vitality",
+    "trait.witch"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "4 rounds",
+  "durationSeconds": 24,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The fast healing rises by 2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs fast healing."
+}

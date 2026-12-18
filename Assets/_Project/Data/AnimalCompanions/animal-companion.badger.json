@@ -1,0 +1,45 @@
+{
+  "id": "animal-companion.badger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Badger",
+  "description": "A low, stubborn digger that never lets go of a fight.",
+  "size": "small",
+  "hitPoints": 8,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 2,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "speed": 25,
+  "otherSpeeds": {
+    "burrow": 10,
+    "climb": 10
+  },
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": []
+    },
+    {
+      "name": "claw",
+      "damage": "1d6",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile"
+      ]
+    }
+  ],
+  "skill": "skill.survival",
+  "supportBenefit": "A foe you hit can't Step until it moves.",
+  "advancedManeuver": "Badger Rage"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.enigmas-knowledge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enigma's Knowledge",
+  "description": "Your muse prompts you at just the right moments. You gain the benefits of the Automatic Knowledge skill feat with every skill you can use to Recall Knowledge, still only once per round.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.assured-knowledge"
+    }
+  ],
+  "needsEngineSupport": true
+}

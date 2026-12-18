@@ -1,0 +1,14 @@
+{
+  "id": "feat.order-explorer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Order Explorer",
+  "description": "You pass the rites of a second druid order. Pick an order that isn't yours: you gain one 1st-level feat that needs that order, and you count as a member of it for feat prerequisites. You get none of its other benefits. If you break its anathema you lose the feats and abilities that need that order. You can take this feat more than once, picking a different order each time.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

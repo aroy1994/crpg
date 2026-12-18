@@ -1,0 +1,18 @@
+{
+  "id": "feat.incredible-companion-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Companion",
+  "description": "Your animal companion keeps growing and becomes a nimble or savage companion, with the extra abilities of that type.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.mature-animal-companion-druid"
+    }
+  ],
+  "needsEngineSupport": true
+}

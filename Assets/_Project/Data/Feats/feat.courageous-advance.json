@@ -1,0 +1,22 @@
+{
+  "id": "feat.courageous-advance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Courageous Advance",
+  "description": "With a rousing shout you urge an ally forward. If your next action is casting courageous anthem, one ally of your choice who gets its status bonus can use their reaction to Stride at once.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

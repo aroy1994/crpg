@@ -1,0 +1,18 @@
+{
+  "id": "feat.lingering-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lingering Composition",
+  "description": "You learn the lingering composition focus spell, a closing flourish that makes your short compositions last longer.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

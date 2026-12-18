@@ -1,0 +1,34 @@
+{
+  "id": "spell.stoke-the-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stoke the Heart",
+  "description": "Your patron fills a creature with fire for the fight. The target gains a +2 status bonus to damage rolls while the spell lasts.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.hex",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage bonus rises by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "feat.swift-tracker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Tracker",
+  "description": "You read a trail without slowing down. You can Track at full Speed. As a master in Survival you don't need a new check each hour while Tracking, and as a legend you can do another exploration activity while Tracking. If you roll Survival for initiative while tracking your hunted prey, you can Stride toward it as a free action when your first turn starts.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "expert"
+    },
+    {
+      "feat": "feat.experienced-tracker"
+    }
+  ],
+  "needsEngineSupport": true
+}

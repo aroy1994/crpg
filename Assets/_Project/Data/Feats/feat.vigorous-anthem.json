@@ -1,0 +1,17 @@
+{
+  "id": "feat.vigorous-anthem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vigorous Anthem",
+  "description": "Your anthem fills your allies with vigor. If your next action is casting courageous anthem, you and every ally it affects gain temporary Hit Points equal to 3 plus your Charisma modifier for 1 minute.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

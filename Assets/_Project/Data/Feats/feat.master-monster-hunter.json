@@ -1,0 +1,22 @@
+{
+  "id": "feat.master-monster-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Monster Hunter",
+  "description": "You know a little about every creature there is. You can use Nature to Recall Knowledge to identify any creature, and Monster Hunter (and Monster Warden, if you have it) now works on a success as well as a critical success.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "master"
+    },
+    {
+      "feat": "feat.monster-hunter"
+    }
+  ],
+  "needsEngineSupport": true
+}

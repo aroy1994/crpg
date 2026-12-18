@@ -1,0 +1,29 @@
+{
+  "id": "spell.heal-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heal Companion",
+  "description": "You mend your animal companion, restoring 1d10 Hit Points. Cast with 1 action (manipulate), it works by touch. Cast with 2 actions (concentrate, manipulate), it reaches 30 feet and restores 8 more Hit Points.",
+  "traits": [
+    "trait.healing",
+    "trait.vitality",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2
+  ],
+  "range": "touch or 30 feet",
+  "targets": "your animal companion",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing rises by 1d10, and the 2-action bonus rises by 8."
+    }
+  ],
+  "needsEngineSupport": true
+}

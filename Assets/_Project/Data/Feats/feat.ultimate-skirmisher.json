@@ -1,0 +1,18 @@
+{
+  "id": "feat.ultimate-skirmisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ultimate Skirmisher",
+  "description": "No ground slows you. You ignore difficult terrain, greater difficult terrain and hazardous terrain, and you don't set off traps or hazards triggered by moving into an area (tripwires, pressure plates) unless you choose to.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.ranger.unimpeded-journey"
+    }
+  ],
+  "needsEngineSupport": true
+}

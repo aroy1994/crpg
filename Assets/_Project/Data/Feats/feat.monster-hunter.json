@@ -1,0 +1,13 @@
+{
+  "id": "feat.monster-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monster Hunter",
+  "description": "You size up your quarry as you mark it. When you Hunt Prey, you can attempt a Recall Knowledge check about that prey as part of the same action. On a critical success you spot a flaw in its defenses: you and any allies you tell get a +1 circumstance bonus to your next attack roll against it. You can grant this bonus only once a day against any given creature.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

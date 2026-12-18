@@ -1,0 +1,18 @@
+{
+  "id": "feat.esoteric-polymath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Esoteric Polymath",
+  "description": "You keep a book of occult spells, something like a wizard's spellbook, holding every spell in your repertoire at no cost; you can add more by using Occultism to Learn a Spell and paying the usual cost. During daily preparations, pick one spell from the book: if it's already in your repertoire it's an extra signature spell for the day, and if not it joins your repertoire until your next preparations.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

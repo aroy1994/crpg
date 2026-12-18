@@ -1,0 +1,23 @@
+{
+  "id": "feat.reflexive-courage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflexive Courage",
+  "description": "With a fierce battle cry you lash out. Make a melee Strike against the triggering creature; if it's a critical hit and the trigger was a manipulate action, that action is disrupted.",
+  "traits": [
+    "trait.auditory",
+    "trait.bard",
+    "trait.concentrate"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach uses an auditory effect, a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action.",
+  "requirements": "You're affected by courageous anthem.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.warrior"
+    }
+  ],
+  "needsEngineSupport": true
+}

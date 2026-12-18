@@ -205,7 +205,7 @@ namespace Crpg.Game.Combat.Actions
         public StrikePreview Preview(Encounter encounter, Combatant actor, Combatant target, IEnumerable<Modifier> extraArmorClass = null)
         {
             var attackModifiers = new List<Modifier>();
-            var penalty = UsesMultipleAttackPenalty ? actor.Creature.Turn.NextAttackPenalty(Weapon.IsAgile) : null;
+            var penalty = UsesMultipleAttackPenalty ? HuntPrey.AdjustPenalty(actor, target, actor.Creature.Turn.NextAttackPenalty(Weapon.IsAgile), Weapon.IsAgile) : null;
             if (penalty != null)
             {
                 attackModifiers.Add(penalty);
@@ -234,7 +234,7 @@ namespace Crpg.Game.Combat.Actions
 
             var increment = CombatGeometry.RangeIncrement(CombatGeometry.Distance(actor, target), Weapon);
             var rangePenalty = CombatGeometry.RangePenalty(CombatGeometry.Distance(actor, target), Weapon) ?? 0;
-            if (rangePenalty != 0)
+            if (rangePenalty != 0 && !HuntPrey.IgnoresRangePenalty(actor, target, increment))
             {
                 attackModifiers.Add(new Modifier($"range increment {increment}", rangePenalty, ModifierType.Circumstance));
             }
@@ -259,6 +259,10 @@ namespace Crpg.Game.Combat.Actions
 
             acModifiers.AddRange(extraArmorClass ?? Enumerable.Empty<Modifier>());
             acModifiers.AddRange(ExtraArmorClassModifiers(actor, target));
+            if (HuntPrey.OutwitArmorClass(actor, target) is Modifier outwit)
+            {
+                acModifiers.Add(outwit);
+            }
             acModifiers.AddRange(CombatEffects.ArmorClassModifiers(target, actor, !Weapon.IsRanged));
             if (encounter.IsUnseenBy(actor, target))
             {
@@ -378,6 +382,16 @@ namespace Crpg.Game.Combat.Actions
                 var critical = check.Degree == DegreeOfSuccess.CriticalSuccess;
                 var offGuard = preview.OffGuard || foe.Creature.Conditions.IsAffectedBy(ConditionCatalog.OffGuard);
                 var parts = new List<DamagePart>();
+                if (HuntPrey.PrecisionDice(encounter, actor, foe) is DiceExpression edge)
+                {
+                    actor.PreyPrecisionRound = encounter.Round;
+                    if (!foe.Creature.Defenses.IsImmuneToPrecision)
+                    {
+                        parts.Add(new DamagePart(edge, Weapon.Profile.DamageType));
+                        details.Add($"Precision edge: +{edge} precision (hunted prey).");
+                    }
+                }
+
                 // Runic Weapon / Runic Body: striking means at least two weapon damage dice.
                 var striking = CombatEffects.Striking(actor, Weapon) != null ? Math.Max(0, 2 - Weapon.Profile.DamageDice.Count) : 0;
                 var extraDice = ExtraWeaponDice(actor) + striking;

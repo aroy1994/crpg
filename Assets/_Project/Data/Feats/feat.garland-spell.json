@@ -1,0 +1,21 @@
+{
+  "id": "feat.garland-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Garland Spell",
+  "description": "If your next action is to cast a spell with the fungus or plant trait, a 10-foot burst of thorns or poisonous vines (your choice) grows within the spell's range for 1 minute or until you use this again. It is difficult and hazardous terrain: a creature that enters or ends its turn there takes 2d6 piercing or poison damage, once a turn. You and your familiar are unharmed. The damage becomes 3d6 at 16th level and 4d6 at 20th.",
+  "traits": [
+    "trait.druid",
+    "trait.manipulate",
+    "trait.spellshape"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.druid.leaf"
+    }
+  ],
+  "needsEngineSupport": true
+}

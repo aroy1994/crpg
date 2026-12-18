@@ -1,0 +1,17 @@
+{
+  "id": "feat.accompany",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Accompany",
+  "description": "You lend your own magic to an ally's spell. Attempt a Performance check against a very hard DC for the ally's level, and spend either a Focus Point (if their spell is a focus spell) or a spell slot at least 1 rank higher than their spell. On a success, the ally doesn't spend the Focus Point or slot the spell would have cost them.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within 30 feet Casts a Spell.",
+  "needsEngineSupport": true
+}

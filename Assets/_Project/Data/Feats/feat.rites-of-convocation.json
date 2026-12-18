@@ -1,0 +1,13 @@
+{
+  "id": "feat.rites-of-convocation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rites of Convocation",
+  "description": "Your patron lets you call helpers. Pick one summon spell on your tradition's list. By spending 10 minutes with your familiar, you can swap one of your prepared witch spells for that summon spell at the same rank, if the replaced spell is at least the summon spell's lowest rank.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

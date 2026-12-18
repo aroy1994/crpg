@@ -1,0 +1,13 @@
+{
+  "id": "feat.soothing-ballad",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothing Ballad",
+  "description": "You learn the soothing ballad composition spell, which calms fear, eases paralysis or heals your allies.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

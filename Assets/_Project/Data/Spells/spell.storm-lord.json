@@ -1,0 +1,31 @@
+{
+  "id": "spell.storm-lord",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Lord",
+  "description": "You must be outdoors and above ground. Storm clouds gather overhead. When you cast it and the first time you Sustain it each turn, pick the weather in the area. Calm: nothing more. Fog: as mist. Rain: ordinary flames go out, and creatures take a -2 circumstance penalty to Acrobatics and Perception checks. Wind: ranged attacks take a -4 circumstance penalty, and flying creatures treat the area as difficult terrain. Also, once a round you can spend 1 action (concentrate, manipulate) to drop a lightning bolt on a creature you can see in the area: 10d6 electricity damage with a basic Reflex save, and deafened for 1 round on a failure.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.druid",
+    "trait.electricity",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 9,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "requirements": "You are outdoors and above ground.",
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 100
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Weather choice each turn plus a separate 1-action lightning bolt; needs mode choice and a spell-granted action."
+}

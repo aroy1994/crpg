@@ -1,0 +1,18 @@
+{
+  "id": "feat.shared-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Assault",
+  "description": "When the ally you picked for Courageous Assault critically hits with that Strike, another ally affected by your courageous anthem can use their reaction to make a melee Strike as well. It doesn't pass on to a third ally.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.courageous-assault"
+    }
+  ],
+  "needsEngineSupport": true
+}

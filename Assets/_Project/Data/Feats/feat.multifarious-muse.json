@@ -1,0 +1,14 @@
+{
+  "id": "feat.multifarious-muse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Multifarious Muse",
+  "description": "Your inspiration fits more than one mold. Pick a muse type you don't have: you gain a 1st-level bard feat that requires that muse, and you count as having that muse for later bard feats, though you get none of its other benefits. You can take this feat more than once, choosing a different muse each time.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

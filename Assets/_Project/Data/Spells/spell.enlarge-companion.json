@@ -1,0 +1,32 @@
+{
+  "id": "spell.enlarge-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enlarge Companion",
+  "description": "Your animal companion swells to Large size, with the effects of a 2nd-rank enlarge spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "your animal companion",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "Your companion becomes Huge instead, with the effects of a 4th-rank enlarge spell."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.manifold-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Manifold Edge",
+  "description": "You can use whichever edge suits the moment. When you Hunt Prey you can take a different hunter's edge benefit instead of the one you chose at 1st level, but then you don't get that edge's Masterful Hunter improvement.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.ranger.hunters-edge"
+    },
+    {
+      "classFeature": "feature.ranger.masterful-hunter"
+    }
+  ],
+  "needsEngineSupport": true
+}

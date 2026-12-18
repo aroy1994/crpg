@@ -1,0 +1,15 @@
+{
+  "id": "feat.disrupt-prey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disrupt Prey",
+  "description": "You punish your prey for moving or fiddling within your reach. Make a melee Strike against it; on a critical hit, the action that triggered this is disrupted.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your hunted prey is within your reach and uses a manipulate action or a move action, or leaves a square during a move action.",
+  "needsEngineSupport": true
+}

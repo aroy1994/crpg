@@ -1,0 +1,13 @@
+{
+  "id": "feat.hazard-finder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hazard Finder",
+  "description": "You have a nose for danger. You get a +1 circumstance bonus to Perception checks to find traps and hazards, to AC against their attacks and to saves against their effects, and you can find hazards that normally need Searching even when you aren't Searching.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

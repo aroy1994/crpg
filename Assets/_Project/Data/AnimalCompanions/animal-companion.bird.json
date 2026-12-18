@@ -1,0 +1,46 @@
+{
+  "id": "animal-companion.bird",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bird",
+  "description": "A hawk, owl or crow trained to dive at your foes' eyes.",
+  "size": "small",
+  "hitPoints": 4,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 3,
+    "constitution": 1,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "speed": 10,
+  "otherSpeeds": {
+    "fly": 60
+  },
+  "senses": [
+    "low-light vision"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    },
+    {
+      "name": "talon",
+      "damage": "1d4",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "skill": "skill.stealth",
+  "supportBenefit": "A foe you hit bleeds (1d4 persistent) and is dazzled.",
+  "advancedManeuver": "Flyby Attack"
+}

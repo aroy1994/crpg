@@ -1,0 +1,32 @@
+{
+  "id": "spell.pied-piping",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pied Piping",
+  "description": "Your playing enthralls listeners and draws them after you. Each creature in the emanation attempts a Will save when you cast it or the first time it enters the area, and is then immune for a day. Once a turn you can Sustain the spell to widen the emanation by 5 feet, and you can Dismiss it. On a critical success the creature is unaffected; on a success it's fascinated by you; on a failure it's fascinated and spends all its actions moving toward you and praising your playing; on a critical failure it becomes your minion under your control. A hostile action against an affected creature ends the effect on it, as does ordering a controlled one to harm itself.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.mental",
+    "trait.sonic",
+    "trait.uncommon"
+  ],
+  "rank": 10,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 5
+  },
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Growing emanation, saves on entering, forced movement and control of a foe as a minion."
+}

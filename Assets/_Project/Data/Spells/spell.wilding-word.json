@@ -1,0 +1,28 @@
+{
+  "id": "spell.wilding-word",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wilding Word",
+  "description": "A growl from your throat carries your patron's warning. The target rolls a Will save, at a -1 circumstance penalty if it is an animal, fungus or plant. Success: it takes a -2 status penalty to attack rolls and skill checks that would harm you. Failure: as success, and it becomes sickened 1 each time it damages you. Critical failure: as failure, but sickened 2.",
+  "traits": [
+    "trait.hex",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn. Needs a penalty only against the caster and a sickened rider on damaging the caster."
+}

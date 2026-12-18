@@ -1,0 +1,40 @@
+{
+  "id": "spell.song-of-marching",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Song of Marching",
+  "description": "A brisk beat keeps your party on the move. You and allies in the area can Hustle for as long as the song lasts, on top of other exploration activities (yours is Sustaining the song); afterward you're all temporarily immune for a day. If a fight starts while you're performing, you can roll Performance for initiative, and you and affected allies gain a +1 status bonus to that roll.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "sustained up to 1 hour",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can Sustain the spell for up to 2 hours."
+    },
+    {
+      "step": "9",
+      "description": "You can Sustain the spell for up to 4 hours."
+    }
+  ],
+  "effect": {
+    "narrative": true
+  },
+  "engineNotes": "Exploration only: Hustle over long travel and the Performance-for-initiative part aren't modelled, so casting it is narrative. Cantrip 3 in the rules."
+}

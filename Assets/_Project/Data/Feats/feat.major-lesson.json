@@ -1,0 +1,14 @@
+{
+  "id": "feat.major-lesson",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Major Lesson",
+  "description": "Your patron trusts you with its greater secrets. Choose a major lesson (death or renewal), or a greater or basic one: you gain its hex and your familiar learns its spell. You can take this feat again at 14th and at 18th level, choosing a different lesson each time.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 10,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

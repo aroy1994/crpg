@@ -1,0 +1,19 @@
+{
+  "id": "feat.specialized-companion-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Specialized Companion (Ranger)",
+  "description": "Your animal companion is clever enough to specialize. It gains one specialization of your choice. You can take this feat up to three times, picking a different specialization each time.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.incredible-companion-ranger"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spell.nudge-fate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nudge Fate",
+  "description": "Your patron gives fate the slightest push. The next time the target fails an attack roll, skill check or save and a +1 status bonus would improve the result by one step, it gets that bonus after the roll and the result changes; then the spell ends. Casting it again ends the earlier casting.",
+  "traits": [
+    "trait.concentrate",
+    "trait.hex",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn. Needs a retroactive bonus after a roll."
+}

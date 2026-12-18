@@ -1,0 +1,13 @@
+{
+  "id": "feat.patrons-claim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Patron's Claim",
+  "description": "Your patron reaches out through your familiar's mouth to seize a foe. Once per hour your familiar can use a two-action activity against a creature within 30 feet: 10d10 spirit damage (basic Fortitude save against your spell DC). If the creature fails and takes damage, it is also drained 2 (drained 4 on a critical failure), and you regain 1 Focus Point, up to your maximum.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

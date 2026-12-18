@@ -1,0 +1,15 @@
+{
+  "id": "feat.healing-transformation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healing Transformation",
+  "description": "If your next action is to cast a polymorph spell that isn't a cantrip and targets only one creature, the spell also heals that creature 1d6 Hit Points per spell rank. This is a healing effect.",
+  "traits": [
+    "trait.druid",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

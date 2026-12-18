@@ -1,0 +1,39 @@
+{
+  "id": "animal-companion.riding-drake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Riding Drake",
+  "description": "A wingless drake bred for riding, with a smoky breath.",
+  "size": "large",
+  "hitPoints": 8,
+  "attributes": {
+    "strength": 2,
+    "dexterity": 1,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": 2
+  },
+  "speed": 45,
+  "otherSpeeds": {},
+  "senses": [
+    "darkvision"
+  ],
+  "attacks": [
+    {
+      "name": "jaws",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "traits": []
+    },
+    {
+      "name": "tail",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "traits": []
+    }
+  ],
+  "skill": "skill.intimidation",
+  "supportBenefit": "Mounted, your hits add 1d4 fire damage.",
+  "advancedManeuver": "Fire Breath"
+}

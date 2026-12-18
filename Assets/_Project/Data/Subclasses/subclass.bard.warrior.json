@@ -1,0 +1,23 @@
+{
+  "id": "subclass.bard.warrior",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warrior",
+  "description": "Your muse is a fighter or a battle remembered in song. You train for war, ready your friends for it and stand beside them when it comes.",
+  "classId": "class.bard",
+  "choice": "muse",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.fear"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.martial-performance"
+      ]
+    }
+  ]
+}

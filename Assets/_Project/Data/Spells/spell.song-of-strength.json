@@ -1,0 +1,39 @@
+{
+  "id": "spell.song-of-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Song of Strength",
+  "description": "A hearty call lends your side extra muscle. You and allies in the area gain a +1 status bonus to Athletics checks and to their DCs against Athletics actions such as Shove, Trip, Disarm and Reposition.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "skill.athletics"
+        ],
+        "value": 1
+      }
+    ]
+  },
+  "engineNotes": "The bonus to DCs against Athletics actions (Shove, Trip, Disarm, Reposition) is left out. One composition at a time is not enforced, and nothing grants composition spells yet (class feature or feat)."
+}

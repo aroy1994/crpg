@@ -1,0 +1,15 @@
+{
+  "id": "feat.combat-reading",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combat Reading",
+  "description": "Using a performer's knack for reading a crowd, you size up a foe. Pick an enemy in the fight that isn't concealed, hidden or undetected to you; the GM secretly rolls your Occultism against the higher of its Deception and Stealth DCs, perhaps with a penalty for distance. On a critical success you learn two of these: its highest weakness, its lowest save, one immunity or its highest resistance; on a success, one of them; on a critical failure you're told something false. That foe is then immune to your Combat Reading for a day.",
+  "traits": [
+    "trait.bard",
+    "trait.secret"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

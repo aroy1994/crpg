@@ -1,0 +1,13 @@
+{
+  "id": "feat.elemental-summons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Summons",
+  "description": "You can spend 10 minutes in communion with nature to swap a spell prepared in one of your druid slots for summon elemental of the same rank.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.all-in-my-head",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "All in my Head",
+  "description": "You talk yourself into believing the blow isn't real. The damage becomes mental damage and the effect gains the nonlethal trait. You can't use this if you're immune to mental effects or mental damage.",
+  "traits": [
+    "trait.bard",
+    "trait.illusion",
+    "trait.mental"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You would take damage from a Strike or spell that doesn't have the death trait or otherwise kill outright.",
+  "needsEngineSupport": true
+}

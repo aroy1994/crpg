@@ -1,0 +1,21 @@
+{
+  "id": "feat.educate-allies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Educate Allies",
+  "description": "You slip a lesson into your composition. Until the start of your next turn, every ally affected by your composition shares your Well-Versed bonus of +1, and your own Well-Versed bonus rises to +2.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally benefiting from one of your composition spells is affected by something with the auditory, illusion, linguistic, sonic or visual trait.",
+  "prerequisites": [
+    {
+      "feat": "feat.well-versed"
+    }
+  ],
+  "needsEngineSupport": true
+}

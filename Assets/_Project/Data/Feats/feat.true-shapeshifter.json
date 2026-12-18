@@ -1,0 +1,22 @@
+{
+  "id": "feat.true-shapeshifter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "True Shapeshifter",
+  "description": "No shape can hold you. Once a day you can cast nature incarnate without having it prepared, as a kaiju, or as a green man if you have Plant Shape. You also gain True Shapeshift (2 actions, concentrate; you must be in untamed form): you change into any other shape on your untamed form list, keeping whichever remaining duration is shorter.",
+  "traits": [
+    "trait.concentrate",
+    "trait.druid"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.dragon-shape"
+    },
+    {
+      "feat": "feat.untamed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

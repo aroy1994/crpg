@@ -1,0 +1,21 @@
+{
+  "id": "feat.in-tune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "In Tune",
+  "description": "You share a little of your gift with someone else. If your next action is casting a composition with an emanation area, the emanation spreads from a willing ally within 60 feet instead of from you. With Directed Audience, a cone can start from that ally too.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "spell.dirge-of-doom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dirge of Doom",
+  "description": "A mournful dirge fills nearby foes with dread. Enemies in the area are frightened 1, and while they stay in the area their frightened value can't drop below 1.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "effect": {
+    "areaAffects": "enemy",
+    "outcomes": [
+      {
+        "condition": "condition.frightened",
+        "value": 1
+      }
+    ]
+  },
+  "engineNotes": "Frightened 1 lasts the 1-round duration instead of refusing to drop below 1 while foes stay in the area. Cantrip 3 in the rules. One composition at a time is not enforced, and nothing grants composition spells yet (class feature or feat)."
+}

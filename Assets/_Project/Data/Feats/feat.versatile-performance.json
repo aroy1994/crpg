@@ -1,0 +1,18 @@
+{
+  "id": "feat.versatile-performance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Versatile Performance",
+  "description": "Your performances stand in for ordinary social graces. You can use Performance in place of Diplomacy to Make an Impression and in place of Intimidation to Demoralize, and an acting performance in place of Deception to Impersonate. Your Performance rank also counts as your Deception, Diplomacy or Intimidation rank when you qualify for skill feats.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.polymath"
+    }
+  ],
+  "needsEngineSupport": true
+}

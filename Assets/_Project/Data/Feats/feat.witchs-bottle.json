@@ -1,0 +1,18 @@
+{
+  "id": "feat.witchs-bottle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witch's Bottle",
+  "description": "Spend 10 minutes and 1 Focus Point to brew one of your targeted hexes into a potion; whoever drinks it is targeted by the hex. If the hex is sustained and you have cackle, you can seal a cackle in too to stretch it a round. The potion goes inert at your next preparations, or with a single concentrate action while you hold it, and the Focus Points stay spent until it is drunk or goes inert.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.cauldron"
+    }
+  ],
+  "needsEngineSupport": true
+}

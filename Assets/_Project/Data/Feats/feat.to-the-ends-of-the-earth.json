@@ -1,0 +1,19 @@
+{
+  "id": "feat.to-the-ends-of-the-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "To the Ends of the Earth",
+  "description": "No trail goes cold for you. When you Hunt Prey on a creature within 100 feet, you always know exactly where it is, however far it goes, for as long as it stays your prey. If you're legendary in Nature, you can follow it even through teleportation or travel to other worlds, and this feat gains the detection and primal traits.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

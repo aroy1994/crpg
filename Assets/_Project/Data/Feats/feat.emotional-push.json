@@ -1,0 +1,16 @@
+{
+  "id": "feat.emotional-push",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emotional Push",
+  "description": "You seize on the foe's sudden swing of feeling. It's off-guard against your next attack made before the end of your next turn.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy you're aware of fails its save against an emotion spell.",
+  "needsEngineSupport": true
+}

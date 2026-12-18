@@ -1,0 +1,18 @@
+{
+  "id": "feat.fortissimo-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortissimo Composition",
+  "description": "You learn the fortissimo composition focus spell, which swells your anthems to greater strength.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

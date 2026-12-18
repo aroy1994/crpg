@@ -1,0 +1,16 @@
+{
+  "id": "feat.siphon-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Siphon Power",
+  "description": "You draw on the store of your patron's magic in your familiar. Cast one spell your familiar learned from your patron or a lesson without using a slot or preparing it; it must be at least 1 rank below your highest witch spell slot. This feat has the trait of your spell tradition.",
+  "traits": [
+    "trait.witch"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per day",
+  "requirements": "You haven't acted yet this turn.",
+  "needsEngineSupport": true
+}

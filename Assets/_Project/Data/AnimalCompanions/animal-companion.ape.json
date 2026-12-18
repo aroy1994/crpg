@@ -1,0 +1,35 @@
+{
+  "id": "animal-companion.ape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ape",
+  "description": "A big, clever climber that cows foes with a show of teeth and chest-beating.",
+  "size": "small",
+  "hitPoints": 8,
+  "attributes": {
+    "strength": 3,
+    "dexterity": 1,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "speed": 25,
+  "otherSpeeds": {
+    "climb": 25
+  },
+  "senses": [
+    "low-light vision"
+  ],
+  "attacks": [
+    {
+      "name": "fist",
+      "damage": "1d8",
+      "damageType": "bludgeoning",
+      "traits": []
+    }
+  ],
+  "skill": "skill.intimidation",
+  "supportBenefit": "A foe it helps you hit is frightened 1.",
+  "advancedManeuver": "Frightening Display"
+}

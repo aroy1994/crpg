@@ -1,0 +1,13 @@
+{
+  "id": "feature.ranger.hunt-prey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunt Prey",
+  "description": "You single out one creature you can see or hear (or one you're tracking while exploring) as your prey. Against it you get a +2 circumstance bonus to Perception checks to Seek it and to Survival checks to Track it, and your ranged attacks against it take no penalty in the second range increment. You can have only one prey at a time; choosing a new one ends the old, and the mark otherwise lasts until your next daily preparations.",
+  "traits": [
+    "trait.concentrate",
+    "trait.ranger"
+  ],
+  "classId": "class.ranger",
+  "actions": "1"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spell.counter-performance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Counter Performance",
+  "description": "Your performance shields you and your friends. Roll a Performance check: an auditory one if the trigger was auditory, a visual one if it was visual, and this reaction takes that performance's traits. You and allies in the area can use your result in place of the save if it's better.",
+  "traits": [
+    "trait.bard",
+    "trait.composition",
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "reaction",
+  "trigger": "You or an ally within 60 feet attempts a save against an auditory or visual effect.",
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "needsEngineSupport": true,
+  "engineNotes": "Reaction to a save against an auditory or visual effect, with a Performance check standing in for the save: no such reaction trigger yet."
+}

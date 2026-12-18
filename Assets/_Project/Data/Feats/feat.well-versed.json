@@ -1,0 +1,25 @@
+{
+  "id": "feat.well-versed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Well-Versed",
+  "description": "You know the tricks of performance too well to fall for anyone else's. You gain a +1 circumstance bonus to saves against effects with the auditory, illusion, linguistic, sonic or visual trait.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "saveRules": [
+    {
+      "traits": [
+        "trait.auditory",
+        "trait.illusion",
+        "trait.linguistic",
+        "trait.sonic",
+        "trait.visual"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance"
+    }
+  ]
+}

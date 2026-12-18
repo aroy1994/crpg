@@ -1,0 +1,13 @@
+{
+  "id": "feat.favored-terrain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Favored Terrain",
+  "description": "Pick a kind of land you know best: aquatic, arctic, desert, forest, mountain, plains, sky, swamp or underground. There you ignore non-magical difficult terrain. Once you have Unimpeded Journey you also gain that terrain's extra benefit: a swim Speed (aquatic), a climb Speed (forest, mountain, underground), +10 feet of land Speed (plains) or fly Speed (sky), comfort in cold or heat with far less food and water (arctic, desert), or full Speed across bogs (swamp). Where you already have the Speed, you gain +10 feet to it instead.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

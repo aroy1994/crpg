@@ -1,0 +1,13 @@
+{
+  "id": "feat.timeless-nature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Timeless Nature",
+  "description": "Primal magic sustains you, and you no longer age. You also gain a +2 status bonus to saves against diseases and primal magic.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

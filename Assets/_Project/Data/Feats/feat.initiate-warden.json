@@ -1,0 +1,14 @@
+{
+  "id": "feat.initiate-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Initiate Warden",
+  "description": "You've learned the primal magic of the wardens, rangers who guard the wild places. You gain one initial warden spell of your choice (gravity weapon, heal companion or magic hide). Warden spells are primal focus spells cast with Wisdom, and taking this feat starts your focus pool.",
+  "traits": [
+    "trait.ranger"
+  ],
+  "level": 1,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

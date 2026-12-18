@@ -1,0 +1,21 @@
+{
+  "id": "feat.resounding-finale",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resounding Finale",
+  "description": "You end your piece with a crash that drowns out other sound. Your composition ends at once, and every ally who was benefiting from it gains sonic resistance against the triggering damage equal to twice the composition's rank.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You or an ally benefiting from your composition spell would take sonic damage.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.bard.maestro"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.invoke-disaster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invoke Disaster",
+  "description": "You can bring the full fury of the storm down on your foes. You learn the storm lord order spell.",
+  "traits": [
+    "trait.druid"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.wind-caller"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "greater"
+  }
+}

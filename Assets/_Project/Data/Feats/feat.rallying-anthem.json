@@ -1,0 +1,13 @@
+{
+  "id": "feat.rallying-anthem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rallying Anthem",
+  "description": "You learn the rallying anthem composition cantrip, which helps you and your allies guard yourselves.",
+  "traits": [
+    "trait.bard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

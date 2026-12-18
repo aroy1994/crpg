@@ -1,0 +1,30 @@
+{
+  "id": "spell.stormwind-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stormwind Flight",
+  "description": "Strong winds lift you, giving you a fly Speed equal to your Speed. If you are still in the air when the spell ends, you drift gently to the ground as with gentle landing.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.druid",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Wind doesn't make difficult terrain for you while you fly with this spell."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Fly Speed; flight isn't built."
+}

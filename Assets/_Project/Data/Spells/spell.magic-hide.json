@@ -1,0 +1,24 @@
+{
+  "id": "spell.magic-hide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Hide",
+  "description": "Your animal companion's hide, fur or shell toughens, giving it a +1 status bonus to AC.",
+  "traits": [
+    "trait.manipulate",
+    "trait.ranger",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "your animal companion",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

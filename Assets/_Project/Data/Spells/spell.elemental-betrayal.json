@@ -1,0 +1,33 @@
+{
+  "id": "spell.elemental-betrayal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Betrayal",
+  "description": "Your patron turns the elements against your foe. Choose air, earth, fire, metal, water or wood when you cast it; the target gains weakness 2 to that trait.",
+  "traits": [
+    "trait.concentrate",
+    "trait.hex",
+    "trait.uncommon",
+    "trait.witch"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The weakness rises by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "A hex: only one hex can be cast each turn. Needs weakness to an elemental trait rather than a damage type."
+}

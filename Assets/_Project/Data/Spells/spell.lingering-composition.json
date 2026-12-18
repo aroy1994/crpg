@@ -1,0 +1,19 @@
+{
+  "id": "spell.lingering-composition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lingering Composition",
+  "description": "You draw out a composition with a closing flourish. If your next action is casting a composition cantrip that lasts 1 round, attempt a Performance check, usually against a standard DC for the level of its highest-level target. On a critical success the composition lasts 4 rounds; on a success, 3 rounds; on a failure only 1 round, but you don't spend the Focus Point for this spell.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.spellshape",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "needsEngineSupport": true,
+  "engineNotes": "Spellshape free action with a Performance check that changes the next composition's duration."
+}
