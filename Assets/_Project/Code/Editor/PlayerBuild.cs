@@ -99,6 +99,12 @@ namespace Crpg.Editor
             File.Copy(Path.Combine("docs", "release", "Start CRPG.cmd"), Path.Combine(folder, "Start CRPG.cmd"), true);
             var licences = Directory.CreateDirectory(Path.Combine(folder, "Licenses")).FullName;
             File.Copy(Path.Combine("LICENSES", "ORC-NOTICE.md"), Path.Combine(licences, "ORC-NOTICE.md"), true);
+            // HH-8: UMA is MIT; its notice travels with the game. (Assets/UMA is git-ignored; Tools/Setup/install-uma.ps1 puts it there.)
+            if (File.Exists(Path.Combine("Assets", "UMA", "LICENSE.md")))
+            {
+                File.Copy(Path.Combine("Assets", "UMA", "LICENSE.md"), Path.Combine(licences, "UMA-LICENSE.md"), true);
+                File.Copy(Path.Combine("Assets", "UMA", "CONTENT_LICENSE.md"), Path.Combine(licences, "UMA-CONTENT_LICENSE.md"), true);
+            }
             foreach (var ofl in Directory.GetFiles(Path.Combine("Assets", "_Project", "UI", "Fonts"), "OFL-*.txt"))
             {
                 File.Copy(ofl, Path.Combine(licences, Path.GetFileName(ofl)), true);

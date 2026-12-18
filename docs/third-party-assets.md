@@ -66,3 +66,6 @@ Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us
 | Noto Sans Math | The Noto Project Authors | SIL OFL 1.1 (`OFL-NotoSansMath.txt`) | `NotoSansMath-Regular.ttf`, `Noto Sans Math SDF.asset` | Fallback for symbols the other two lack (→ ◆ ▸ ✓ ≤). |
 
 The font assets and the UI skin textures (`UI/Skin/`) are made by `CRPG/Art/Build UI Skin` (`Code/Editor/UiSkinBuilder.cs`).
+
+## UMA (HH-8)
+**UMA 3.1.7** (Unity Multipurpose Avatar), by the UMA Steering Group, MIT licence (code) with its `CONTENT_LICENSE.md` for the bundled UMA3 content; from the official GitHub release https://github.com/umasteeringgroup/UMA/releases/tag/v3.1.7, file `UMA31_f7_NoPackages.unitypackage` (SHA-256 `11b5f5c8…352d8e8b`). Approved by the owner 2026-12-17; kept in the project but **not in git** (owner, 2026-12-18): it lives in `Assets/UMA/` (git-ignored) and `Tools/Setup/install-uma.ps1` downloads and imports the same file on a fresh checkout. It needs Unity's Timeline package (`com.unity.timeline`, added with the owner's OK 2026-12-18). MIT asks that the copyright notice travel with the code: the release build's `Licenses` folder carries UMA's `LICENSE.md`.

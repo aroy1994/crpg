@@ -264,3 +264,8 @@ Tools/Blender/Previews/b2-*-sheet.png
 # DD-2: the painted atlas layers (about 31 MB) stay on this computer like the other big art; their .meta files and
 # the position files beside them are committed. Crpg > Maps > Re-import Atlas copies them in from CRPG-import\maps.
 /Assets/_Project/Art/Maps/Atlas/Resources/Atlas/*.png
+
+# HH-8 (owner, 2026-12-18): UMA 3.1.7 lives in this project but not in git (no more Git LFS for large art).
+# Tools/Setup/install-uma.ps1 downloads the same release and imports it on a fresh checkout.
+/Assets/UMA/
+/Assets/UMA.meta
