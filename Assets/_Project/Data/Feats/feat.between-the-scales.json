@@ -1,0 +1,13 @@
+{
+  "id": "feat.between-the-scales",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Between the Scales",
+  "description": "You know how to slip a blade into the gap in a foe's guard. When you Strike an off-guard creature with a melee weapon or unarmed attack that has both the agile and finesse traits, that attack gains the backstabber trait.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.pack-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pack Hunter",
+  "description": "You learned to hunt as one of a pack. You get a +2 circumstance bonus to checks to Aid, and allies get a +2 circumstance bonus to checks to Aid you.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

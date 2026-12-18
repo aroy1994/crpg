@@ -1,0 +1,13 @@
+{
+  "id": "feat.night-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Night Magic",
+  "description": "Some of the old night magic runs in your blood. You can cast animal form (wolf only, using the canine form) and mist as 2nd-rank divine innate spells, each once per day.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

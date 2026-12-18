@@ -1,0 +1,13 @@
+{
+  "id": "feat.scavengers-search",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scavenger's Search",
+  "description": "Your eyes are always out for something worth taking. You get a +2 circumstance bonus to Seek objects, including hidden doors and hazards, within 30 feet.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.hop-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hop Up",
+  "description": "You're on your feet the moment you wake. You Stand, and this movement doesn't trigger reactions.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You stop being unconscious.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.parthenogenic-hatchling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Parthenogenic Hatchling",
+  "description": "You hatched from an egg laid without a father in a lean season, a living copy of your mother and built to endure. You get a +1 circumstance bonus to saves against disease, and a success on such a save counts as a critical success (if another ability already does that, a critical failure counts as a failure instead). Thirst harms you only every 2 hours and starvation only every 2 days. You can take this feat only at 1st level.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

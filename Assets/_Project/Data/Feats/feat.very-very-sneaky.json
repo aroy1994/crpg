@@ -1,0 +1,18 @@
+{
+  "id": "feat.very-very-sneaky",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Very, Very Sneaky",
+  "description": "You've made sneaking an art. When you Sneak, you can move up to your full Speed, and you no longer need cover or concealment to Hide or Sneak.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.very-sneaky"
+    }
+  ],
+  "needsEngineSupport": true
+}

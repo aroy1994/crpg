@@ -1,0 +1,18 @@
+{
+  "id": "feat.black-cat-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Cat Curse",
+  "description": "You hiss a spiteful curse at it. It rerolls the save and keeps the worse result.",
+  "traits": [
+    "trait.catfolk",
+    "trait.misfortune",
+    "trait.occult"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature you can see within 30 feet would succeed at a saving throw.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

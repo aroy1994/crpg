@@ -1,0 +1,16 @@
+{
+  "id": "feat.orc-ferocity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Ferocity",
+  "description": "Wounds that would drop anyone else only make you angrier. You stay on your feet at 1 Hit Point instead of being knocked out, and your wounded condition goes up by 1.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You would drop to 0 Hit Points but aren't killed outright.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

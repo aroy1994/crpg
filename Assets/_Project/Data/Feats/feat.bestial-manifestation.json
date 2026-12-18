@@ -1,0 +1,13 @@
+{
+  "id": "feat.bestial-manifestation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bestial Manifestation",
+  "description": "Part of you is plainly not human: claws, hooves, sharp teeth or a tail. Choose one unarmed attack, in the brawling group: claw 1d4 slashing (agile, finesse, unarmed, versatile piercing), hoof 1d6 bludgeoning (finesse, unarmed), jaws 1d6 piercing (finesse, unarmed) or tail 1d4 bludgeoning (agile, finesse, unarmed). You can take this feat only at 1st level, and you can't retrain into or out of it. You can't change the attack later.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

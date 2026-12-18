@@ -1,0 +1,13 @@
+{
+  "id": "background.hermit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anchorite",
+  "description": "You lived alone in a cell or a wood for years. Choose Constitution or Intelligence for one boost, and another of your choice. You're trained in Forest Lore and your choice of Nature or Occultism, and you gain Dubious Knowledge.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "intelligence" ],
+  "freeAttributeBoost": true,
+  "trainedOneOf": [ "skill.nature", "skill.occultism" ],
+  "loreTopic": "forest",
+  "skillFeat": "feat.dubious-knowledge"
+}

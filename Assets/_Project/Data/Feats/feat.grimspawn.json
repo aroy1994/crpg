@@ -1,0 +1,14 @@
+{
+  "id": "feat.grimspawn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grimspawn",
+  "description": "A shadowborn line: the shadow that touched your family feeds on death, and you hold on to life stubbornly because of it. You gain the Diehard general feat. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

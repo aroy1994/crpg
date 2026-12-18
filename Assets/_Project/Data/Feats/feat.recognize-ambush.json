@@ -1,0 +1,15 @@
+{
+  "id": "feat.recognize-ambush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recognize Ambush",
+  "description": "You're always half-expecting a fight. You Interact to draw a weapon.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

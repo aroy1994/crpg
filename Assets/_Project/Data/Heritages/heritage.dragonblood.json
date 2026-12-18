@@ -3,10 +3,10 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Dragonblood",
-  "description": "A versatile heritage. Generations ago your family bargained with, served or was blessed by one of the far, ancient dragons, and it shows: a sheen of scales at the throat or wrists, eyes that catch the light, heat or chill in the breath. Mostly old noble houses of the north. You gain the dragonblood trait and can take dragonblood feats as well as your ancestry's. When you roll a success on a saving throw against a fear effect, you get a critical success instead. (World data: not a player choice yet; NPCs may have it.)",
+  "description": "A versatile heritage. Generations ago your family bargained with, served or was blessed by one of the far, ancient dragons, and it shows: a sheen of scales at the throat or wrists, eyes that catch the light, heat or chill in the breath. Mostly old noble houses of the north. You gain the dragonblood trait and can take dragonblood feats as well as your ancestry's. When you roll a success on a saving throw against a fear effect, you get a critical success instead. Some dragonblood feats ask which kind of dragon is in your line (your draconic exemplar); that choice sets their magic tradition, damage type and saving throw, and you can leave it unmade until a feat needs it.",
   "traits": [
     "trait.dragonblood"
   ],
   "ancestryId": null,
-  "playerSelectableFrom": null
+  "playerSelectableFrom": 1
 }

@@ -1,0 +1,13 @@
+{
+  "id": "feat.wary-skulker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wary Skulker",
+  "description": "You can keep watch while keeping out of sight. You can Scout and Avoid Notice at the same time while exploring.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

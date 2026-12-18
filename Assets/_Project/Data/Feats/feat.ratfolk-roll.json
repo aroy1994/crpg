@@ -1,0 +1,15 @@
+{
+  "id": "feat.ratfolk-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ratfolk Roll",
+  "description": "You curl into a ball and roll straight down a slope at up to four times your Speed. If you reach the bottom or hit something this turn, you stop safely. Otherwise you keep rolling at that pace on later turns, slowed 2 each of those turns, until the slope or an obstacle stops you; hitting an obstacle on a later turn deals 4d6 bludgeoning damage to both you and it.",
+  "traits": [
+    "trait.move",
+    "trait.ratfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

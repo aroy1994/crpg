@@ -1,0 +1,20 @@
+{
+  "id": "feat.goblin-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Weapon Familiarity",
+  "description": "Others may sneer at your people's weapons, but you know how sharp they are. You can obtain uncommon weapons that have the goblin trait. Weapons with the goblin trait count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.goblin"
+      ]
+    }
+  ]
+}

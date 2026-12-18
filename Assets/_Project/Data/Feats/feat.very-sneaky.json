@@ -1,0 +1,13 @@
+{
+  "id": "feat.very-sneaky",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Very Sneaky",
+  "description": "Tall folk rarely look at the shadows by their feet, and you make the most of it. When you Sneak, you can move 5 feet farther, up to your Speed. As long as you keep Sneaking and keep succeeding at your Stealth checks, you don't become observed for lacking cover or concealment at the end of a Sneak, provided you have cover or concealment by the end of your turn.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

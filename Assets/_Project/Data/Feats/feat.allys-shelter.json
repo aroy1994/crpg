@@ -1,0 +1,17 @@
+{
+  "id": "feat.allys-shelter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ally's Shelter",
+  "description": "You copy the ally beside you and come through the same way they would. Roll the save using an adjacent ally's modifier for that saving throw instead of your own.",
+  "traits": [
+    "trait.fortune",
+    "trait.kobold"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You're about to roll a saving throw while adjacent to at least one ally.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

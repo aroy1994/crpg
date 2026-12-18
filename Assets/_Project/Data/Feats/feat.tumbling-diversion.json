@@ -1,0 +1,24 @@
+{
+  "id": "feat.tumbling-diversion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tumbling Diversion",
+  "description": "You roll right past a foe and vanish from its notice. Try to Tumble Through an opponent's space. If you succeed and don't end next to that opponent, you can Create a Diversion against it with a +1 circumstance bonus to the Deception check (+2 if the Tumble Through was a critical success). If the diversion succeeds, you become hidden from that one creature.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "expert"
+    },
+    {
+      "proficiency": "skill.deception",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.ghost-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Hunter",
+  "description": "Your bond with the Gate makes your blows land on spirits. Your weapon and unarmed Strikes against incorporeal creatures are magical; if they already are, they gain the effects of a ghost touch rune instead.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

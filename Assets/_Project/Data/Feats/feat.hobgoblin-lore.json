@@ -1,0 +1,13 @@
+{
+  "id": "feat.hobgoblin-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hobgoblin Lore",
+  "description": "You grew up on your company's drills and fieldcraft. You become trained in Athletics and Crafting; for each of those you would already be trained in, you become trained in another skill of your choice instead. You also gain the Additional Lore feat for Hobgoblin Lore.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

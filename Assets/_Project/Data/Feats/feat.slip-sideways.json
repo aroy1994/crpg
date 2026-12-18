@@ -1,0 +1,28 @@
+{
+  "id": "feat.slip-sideways",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slip Sideways",
+  "description": "Like the shadow that touched you, you can step out of one place and into another. Once per day you can cast translocate as a 5th-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.grimspawn"
+        },
+        {
+          "feat": "feat.pitborn"
+        },
+        {
+          "feat": "feat.hellspawn"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

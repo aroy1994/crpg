@@ -1,0 +1,20 @@
+{
+  "id": "feat.absorb-toxin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Absorb Toxin",
+  "description": "Your skin can drink in a toxin to spare those around you. Attempt to counteract the triggering effect, with a counteract rank of half your level rounded up, using your class DC minus 10 or your spellcasting attribute modifier plus spellcasting proficiency bonus. If you succeed, the effect ends for everyone else in the area, but you still save against it with a -2 penalty.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You attempt a save against a disease or poison effect that covers an area.",
+  "prerequisites": [
+    {
+      "text": "not immune to diseases or poisons"
+    }
+  ],
+  "needsEngineSupport": true
+}

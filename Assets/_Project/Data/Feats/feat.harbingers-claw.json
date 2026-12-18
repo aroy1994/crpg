@@ -1,0 +1,19 @@
+{
+  "id": "feat.harbingers-claw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harbinger's Claw",
+  "description": "You let out an ill-omened caw that curses the creature's luck. It rolls the triggering check twice and takes the worse result.",
+  "traits": [
+    "trait.auditory",
+    "trait.divine",
+    "trait.misfortune",
+    "trait.tengu"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature within 60 feet is about to make an attack roll or skill check.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

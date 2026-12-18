@@ -1,0 +1,13 @@
+{
+  "id": "background.martial-disciple",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Abbey-trained",
+  "description": "You learned to fight from abbey lay brothers or an old master. Choose Strength or Dexterity for one boost, and another of your choice. You're trained in Warfare Lore and your choice of Acrobatics or Athletics, and you gain Cat Fall if you chose Acrobatics or Quick Jump if you chose Athletics.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "dexterity" ],
+  "freeAttributeBoost": true,
+  "trainedOneOf": [ "skill.acrobatics", "skill.athletics" ],
+  "loreTopic": "warfare",
+  "skillFeat": "feat.cat-fall"
+}

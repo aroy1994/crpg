@@ -1,0 +1,13 @@
+{
+  "id": "background.prisoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gaolbird",
+  "description": "You served time in a lord's gaol. Choose Strength or Constitution for one boost, and another of your choice. You're trained in Stealth and Underworld Lore, and you gain Experienced Smuggler.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "constitution" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.stealth" ],
+  "loreTopic": "underworld",
+  "skillFeat": "feat.experienced-smuggler"
+}

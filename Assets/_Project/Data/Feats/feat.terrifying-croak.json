@@ -1,0 +1,20 @@
+{
+  "id": "feat.terrifying-croak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrifying Croak",
+  "description": "You let out a deep, eerie croak that stirs old fears. Try to Demoralize a creature within 30 feet with Intimidation; you take no penalty for not sharing a language. On a success, the target can't lower its frightened condition below 1 for 1 round.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

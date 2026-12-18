@@ -1,0 +1,13 @@
+{
+  "id": "feat.goblin-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Lore",
+  "description": "Your tribe taught you its tricks and its tales. You become trained in Nature and Stealth; if something else would already make you trained in one of them, you pick another skill instead. You also gain the Additional Lore feat for Goblin Lore.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

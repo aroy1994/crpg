@@ -1,0 +1,37 @@
+{
+  "id": "feat.summon-nephilim-kin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Kin of Light or Shadow",
+  "description": "You can call on the kind of being that touched your line. Choose summon celestial, summon fiend or another 5th-rank summoning spell that fits your lineage. Once per day you can cast it as a 5th-rank divine innate spell, and the creature you call must be of the same kind as your lineage.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.angelkin"
+        },
+        {
+          "feat": "feat.grimspawn"
+        },
+        {
+          "feat": "feat.hellspawn"
+        },
+        {
+          "feat": "feat.lawbringer"
+        },
+        {
+          "feat": "feat.musetouched"
+        },
+        {
+          "feat": "feat.pitborn"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

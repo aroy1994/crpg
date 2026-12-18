@@ -1,0 +1,13 @@
+{
+  "id": "background.artist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Limner",
+  "description": "You painted saints for chapels and portraits for lords. Choose Dexterity or Charisma for one boost, and another of your choice. You're trained in Crafting and Art Lore, and you gain Specialty Crafting.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.crafting" ],
+  "loreTopic": "art",
+  "skillFeat": "feat.specialty-crafting"
+}

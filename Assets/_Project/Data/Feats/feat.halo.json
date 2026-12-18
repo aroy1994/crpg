@@ -1,0 +1,13 @@
+{
+  "id": "feat.halo",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halo",
+  "description": "A ring of soft light hangs over your head. It works as the divine light cantrip, heightened to half your level rounded up. You can Sustain it to hide the halo or bring it back.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

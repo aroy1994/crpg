@@ -1,0 +1,13 @@
+{
+  "id": "feat.rat-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rat Magic",
+  "description": "There always seems to be a rat nearby willing to run an errand. Once a day you can cast animal messenger as a primal innate spell, and the messenger is always a rat. If no rat is in range, the spell is wasted.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

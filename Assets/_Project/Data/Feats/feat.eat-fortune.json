@@ -1,0 +1,18 @@
+{
+  "id": "feat.eat-fortune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eat Fortune",
+  "description": "When someone tries to bend luck, you swallow it. The triggering effect is undone. This reaction counts as fortune if it cancels a misfortune effect, and as misfortune if it cancels a fortune effect, and it applies to the same roll, so you can't cancel a fortune effect and then put a misfortune on that roll too.",
+  "traits": [
+    "trait.concentrate",
+    "trait.divine",
+    "trait.tengu"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature within 60 feet uses a fortune or misfortune effect.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

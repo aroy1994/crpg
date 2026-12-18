@@ -1,0 +1,13 @@
+{
+  "id": "feat.voice-of-the-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Voice of the Night",
+  "description": "The creatures of the dark understand you. You can ask questions of bats, rats and wolves, understand their answers and use Diplomacy on them, and you get a +1 circumstance bonus to Make an Impression on them.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

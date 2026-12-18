@@ -1,0 +1,18 @@
+{
+  "id": "feat.legendary-laugh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Laugh",
+  "description": "Your laughter rings inside your enemies' heads. You can Demoralize creatures up to 60 feet away, and whenever you Demoralize a creature successfully it takes 3d8 mental damage, or 6d8 on a critical success.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.laughing-kholo"
+    }
+  ],
+  "needsEngineSupport": true
+}

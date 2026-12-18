@@ -1,0 +1,13 @@
+{
+  "id": "feat.vampire-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vampire Lore",
+  "description": "Whether someone taught you or you dug it up yourself, you know the secrets of the restless dead that shaped you. You become trained in Religion and Society; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for Vampire Lore.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

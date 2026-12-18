@@ -1,0 +1,13 @@
+{
+  "id": "feat.swift-swimmer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Swimmer",
+  "description": "You swim easily. You gain a swim Speed of 15 feet, or 25 feet if you're a wetlander lizardfolk.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

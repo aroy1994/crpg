@@ -1,0 +1,14 @@
+{
+  "id": "feat.scion-transformation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scion Transformation",
+  "description": "You sleep for a full day in a ritual to your ancestors and wake changed for good. You permanently gain the effects of enlarge, and your maximum Hit Points increase by your level. The ritual resizes most of your gear to match, though the GM may rule that artifacts and other items bound to their size don't change.",
+  "traits": [
+    "trait.lizardfolk",
+    "trait.primal"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

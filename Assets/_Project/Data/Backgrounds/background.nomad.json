@@ -1,0 +1,14 @@
+{
+  "id": "background.nomad",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drover",
+  "description": "You followed the herds and the roads and never stayed. Choose Constitution or Wisdom for one boost, and another of your choice. You're trained in Survival and Plains Lore, and you gain Assurance with Survival.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "plains",
+  "skillFeat": "feat.assurance",
+  "skillFeatSkill": "skill.survival"
+}

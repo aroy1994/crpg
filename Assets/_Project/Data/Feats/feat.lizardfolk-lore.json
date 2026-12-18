@@ -1,0 +1,49 @@
+{
+  "id": "feat.lizardfolk-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lizardfolk Lore",
+  "description": "You listened closely to the old tales of your people. You become trained in Survival and in your choice of Nature or Occultism; if you'd already be trained in one of these, pick another skill instead. You also become trained in Lizardfolk Lore, which rises to expert at 3rd level, master at 7th and legendary at 15th.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "choice": {
+    "kind": "skill",
+    "options": [
+      "skill.nature",
+      "skill.occultism"
+    ]
+  },
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.survival",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.lizardfolk",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.lizardfolk",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.lizardfolk",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.lizardfolk",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
+}

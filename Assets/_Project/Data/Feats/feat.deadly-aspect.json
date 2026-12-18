@@ -1,0 +1,18 @@
+{
+  "id": "feat.deadly-aspect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deadly Aspect",
+  "description": "You've honed your draconic weapon into something lethal. The unarmed attack from Draconic Aspect gains the deadly d8 trait.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.draconic-aspect"
+    }
+  ],
+  "needsEngineSupport": true
+}

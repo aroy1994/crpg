@@ -1,0 +1,13 @@
+{
+  "id": "feat.enthralling-allure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enthralling Allure",
+  "description": "The pull the restless dead have on the living shows in you. You can cast charm once per day as a divine innate spell of half your level rounded up, but it never gains the longer duration or extra targets from heightening to 4th or 8th rank.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

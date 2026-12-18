@@ -1,0 +1,13 @@
+{
+  "id": "feat.alchemical-scholar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Scholar",
+  "description": "Your family taught you the alchemy of the field. You gain the Alchemical Crafting feat; if you would already get it automatically, you gain a different 1st-level Crafting skill feat instead. You add one extra common 1st-level alchemical formula to your formula book now, and one common alchemical formula of your new level each time you level up.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

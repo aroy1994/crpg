@@ -1,0 +1,17 @@
+{
+  "id": "feat.long-nosed-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Long-Nosed Form",
+  "description": "You take on one particular human shape, the same age and build as you, though your nose stays as long as your beak and your skin keeps a reddish tinge. It counts as a disguise for Impersonate, but it doesn't automatically fool someone checking whether you're really human. In this form you lose your beak and any other unarmed attacks from tengu heritages or feats. You stay in it until you Dismiss it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.polymorph",
+    "trait.primal",
+    "trait.tengu"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

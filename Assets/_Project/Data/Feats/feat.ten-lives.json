@@ -1,0 +1,18 @@
+{
+  "id": "feat.ten-lives",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ten Lives",
+  "description": "When you would die, you can roll a DC 17 flat check. On a success, you drop to 0 Hit Points with a dying value 1 below the one that would kill you (usually dying 3) instead. This doesn't change what happens to anyone else caught in the same effect.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.evade-doom"
+    }
+  ],
+  "needsEngineSupport": true
+}

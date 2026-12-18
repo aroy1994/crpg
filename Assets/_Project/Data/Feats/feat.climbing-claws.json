@@ -1,0 +1,13 @@
+{
+  "id": "feat.climbing-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Climbing Claws",
+  "description": "You dig in your claws to climb. You gain a climb Speed of 10 feet.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

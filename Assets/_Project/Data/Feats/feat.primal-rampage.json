@@ -1,0 +1,13 @@
+{
+  "id": "feat.primal-rampage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Rampage",
+  "description": "Nothing can hold you back or knock you down. You gain unfettered movement and mountain resilience as 4th-rank primal innate spells, each castable once per day. If both are still unused today, you can cast them together as a single 3-action activity.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

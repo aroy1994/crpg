@@ -1,0 +1,13 @@
+{
+  "id": "background.cultist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cast-out Initiate",
+  "description": "You were drawn into a secret fellowship and got out. You don't say which. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Occultism and Secret Fellowships Lore, and you gain Schooled in Secrets.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.occultism" ],
+  "loreTopic": "secret-fellowships",
+  "skillFeat": "feat.schooled-in-secrets"
+}

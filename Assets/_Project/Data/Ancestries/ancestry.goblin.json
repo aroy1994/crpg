@@ -1,0 +1,29 @@
+{
+  "id": "ancestry.goblin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin",
+  "description": "Goblins are small, quick and loud, with big ears, sharp teeth and a gift for finding a use in whatever others throw away. Their tribes live in the Ironbacks' hills; many sold their spears in the Succession War and have been unwelcome in the valleys ever since, so a goblin in the Thornvale takes whatever work no one else will give.",
+  "traits": [ "trait.goblin", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [ "dexterity", "charisma", "free" ],
+  "attributeFlaws": [ "wisdom" ],
+  "languages": [ "common", "goblin" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "darkvision",
+  "sampleNames": [
+    "Nib Scrapwhistle",
+    "Tansy Rattlecan",
+    "Snig Burrdock",
+    "Mags Kettleburn",
+    "Pocket Thistlebrook",
+    "Wick Ragwort",
+    "Fidget Coalsack",
+    "Nettie Ditchwater",
+    "Hob Mudlark",
+    "Grub Ashpenny"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.wind-gods-fan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gale Fan",
+  "description": "Your feather fan can raise stronger winds. You can wave it one more time each day, and it now also holds a 3rd-rank wall of wind spell.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.tengu-feather-fan"
+    }
+  ],
+  "needsEngineSupport": true
+}

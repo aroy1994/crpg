@@ -1,0 +1,13 @@
+{
+  "id": "feat.expert-drill-sergeant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expert Drill Sergeant",
+  "description": "You know how to bring a squad along with you. When you lead during exploration and allies Follow the Expert, they get a +3 circumstance bonus instead of +2 if you're an expert in the skill, or +4 if you're a master.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

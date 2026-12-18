@@ -1,0 +1,13 @@
+{
+  "id": "background.field-medic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barber-surgeon",
+  "description": "You set bones and sewed wounds after battles. Choose Constitution or Wisdom for one boost, and another of your choice. You're trained in Medicine and Warfare Lore, and you gain Battle Medicine.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.medicine" ],
+  "loreTopic": "warfare",
+  "skillFeat": "feat.battle-medicine"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.quietus-strikes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quietus Strikes",
+  "description": "Your blows carry the Gate's end for living and unliving alike. All your weapon and unarmed Strikes are magical and deal 1 extra void damage to living creatures and 1 extra vitality damage to undead, or 2 extra if the weapon has a +3 potency rune.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

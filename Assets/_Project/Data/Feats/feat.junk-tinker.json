@@ -1,0 +1,13 @@
+{
+  "id": "feat.junk-tinker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Junk Tinker",
+  "description": "You can make something useful out of bent and rusty scrap. When you Craft, you can build level 0 items, weapons and armor included, out of junk for a quarter of the usual Price; the result is always shoddy, but you don't take the shoddy penalties when you use things you made yourself. You can also work junk into anything you Craft to save money, getting a discount as if you had worked one extra day, though everyone can see what it's made of and some buyers will pay less for it.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

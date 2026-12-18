@@ -1,0 +1,14 @@
+{
+  "id": "feat.leech-clip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leech-Clip",
+  "description": "You were trained to run down deserters. Make a melee Strike with a flail-group weapon. On a hit, the target takes a -10-foot status penalty to its Speed for 1 round, or -15 feet on a critical hit. This only works on a creature that moves over land on legs or similar limbs, and it can't push a Speed below 5 feet.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

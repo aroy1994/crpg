@@ -1,0 +1,13 @@
+{
+  "id": "background.laborer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Day-labourer",
+  "description": "You carried, dug and hauled for a day's pay. Choose Strength or Constitution for one boost, and another of your choice. You're trained in Athletics and Labor Lore, and you gain Hefty Hauler.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "constitution" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.athletics" ],
+  "loreTopic": "labor",
+  "skillFeat": "feat.hefty-hauler"
+}

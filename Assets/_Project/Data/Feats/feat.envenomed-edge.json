@@ -1,0 +1,13 @@
+{
+  "id": "feat.envenomed-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Envenomed Edge",
+  "description": "Venom from your skin and a few herbs coat your weapons. When you critically hit with a weapon or unarmed Strike that deals slashing or piercing damage, the target also takes 1d4 persistent poison damage.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

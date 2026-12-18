@@ -1,0 +1,18 @@
+{
+  "id": "feat.cantorian-restoration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Back from the Brink",
+  "description": "The stubborn life in your blood reaches out to hold someone back from death. The creature doesn't die and regains 6d8 + your Constitution modifier Hit Points. This doesn't work against death effects or effects that leave nothing behind.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A living creature within 60 feet would die.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

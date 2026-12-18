@@ -1,0 +1,21 @@
+{
+  "id": "feat.predators-growl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predator's Growl",
+  "description": "A low growl lets the creature you just found know it's been caught. You try to Demoralize it, without the -4 penalty for not sharing a language.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You Seek successfully and find a hidden or undetected creature.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.kholo-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnollkin Lore",
+  "description": "You watched the best hunters of your pack and learned their tricks. You become trained in Stealth and Survival; for each of those you would already be trained in, you become trained in another skill of your choice instead. You also gain the Additional Lore feat for Gnollkin Lore.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

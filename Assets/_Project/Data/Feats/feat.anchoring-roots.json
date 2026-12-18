@@ -1,0 +1,13 @@
+{
+  "id": "feat.anchoring-roots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anchoring Roots",
+  "description": "Little roots sprout from your feet to steady you. You gain the Steady Balance skill feat even if you aren't trained in Acrobatics, and you can use Anchor (1 action, while on solid ground): until you move, you get a +2 circumstance bonus (+4 if you're a root sprigling) to your Fortitude or Reflex DC against being Repositioned, Shoved or Tripped, and to saves against effects that would move you or knock you prone. Anything that forces you to move only moves you half as far.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

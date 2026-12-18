@@ -1,0 +1,13 @@
+{
+  "id": "feat.scar-thick-skin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scar-Thick Skin",
+  "description": "Old scars cover much of your body like armor, and fresh cuts struggle to stay open. The flat check to end persistent bleed damage is DC 10 for you instead of DC 15, and DC 5 instead of DC 10 when someone gives you especially fitting help.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.draconic-sight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Sight",
+  "description": "You have a share of your forebear's eyes. You gain low-light vision, or darkvision if you already have low-light vision.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

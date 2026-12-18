@@ -1,0 +1,20 @@
+{
+  "id": "feat.rampaging-ferocity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rampaging Ferocity",
+  "description": "Even as you refuse to fall, you lash out. Make one melee Strike. If it drops a foe to 0 Hit Points, this use of Orc Ferocity doesn't count against its frequency.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You use Orc Ferocity.",
+  "prerequisites": [
+    {
+      "feat": "feat.orc-ferocity"
+    }
+  ],
+  "needsEngineSupport": true
+}

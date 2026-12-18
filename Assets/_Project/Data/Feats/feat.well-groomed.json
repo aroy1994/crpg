@@ -1,0 +1,23 @@
+{
+  "id": "feat.well-groomed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Well-Groomed",
+  "description": "You keep yourself spotless. You get a +2 circumstance bonus to saves against diseases, and a success on such a save becomes a critical success. If another ability already improves those saves this way, a critical failure on them becomes a failure instead.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "saveRules": [
+    {
+      "traits": [
+        "trait.disease"
+      ],
+      "bonus": 2,
+      "bonusType": "circumstance",
+      "successIsCritical": true
+    }
+  ],
+  "needsEngineSupport": true
+}

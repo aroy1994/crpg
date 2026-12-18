@@ -1,0 +1,13 @@
+{
+  "id": "feat.overcrowd",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overcrowd",
+  "description": "You're used to living elbow to elbow. While you're Small, you can end your movement in a Small ally's space. No more than two creatures can share a space this way.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

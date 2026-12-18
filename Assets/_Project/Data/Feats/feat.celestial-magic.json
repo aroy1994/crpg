@@ -1,0 +1,28 @@
+{
+  "id": "feat.celestial-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brightborn Magic",
+  "description": "The light in your blood has magic of its own. Choose two of clear mind, everlight, humanoid form, revealing light, share life and sure footing. You can cast each once per day as a 2nd-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.angelkin"
+        },
+        {
+          "feat": "feat.lawbringer"
+        },
+        {
+          "feat": "feat.musetouched"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

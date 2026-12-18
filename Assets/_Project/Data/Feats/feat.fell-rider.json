@@ -1,0 +1,18 @@
+{
+  "id": "feat.fell-rider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fell Rider",
+  "description": "You and your animal companion have trained to terrify. Your companion becomes trained in Intimidation. When it Supports you while you ride it, it also Aids your first Intimidation check to Demoralize that turn, even though it can't use reactions.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "an animal companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

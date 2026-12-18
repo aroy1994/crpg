@@ -1,0 +1,13 @@
+{
+  "id": "background.charlatan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountebank",
+  "description": "You sold cures and miracles from the back of a cart. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Deception and Underworld Lore, and you gain Charming Liar.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.deception" ],
+  "loreTopic": "underworld",
+  "skillFeat": "feat.charming-liar"
+}

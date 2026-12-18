@@ -1,0 +1,47 @@
+{
+  "id": "feat.ratfolk-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ratfolk Lore",
+  "description": "Growing up among ratfolk taught you to be nimble and to vanish when trouble comes. You become trained in Acrobatics and Stealth; if you'd already be trained in one from another source, pick a different skill instead. You also gain Ratfolk Lore through the Additional Lore feat.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.acrobatics",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.stealth",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.ratfolk",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.ratfolk",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.ratfolk",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.ratfolk",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
+}

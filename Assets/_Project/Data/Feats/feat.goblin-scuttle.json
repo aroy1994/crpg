@@ -1,0 +1,15 @@
+{
+  "id": "feat.goblin-scuttle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Scuttle",
+  "description": "You slip along in your friend's wake to find a better spot. You Step.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "An ally ends a move action next to you.",
+  "needsEngineSupport": true
+}

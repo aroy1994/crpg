@@ -1,0 +1,15 @@
+{
+  "id": "feat.left-hand-blood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Left-hand Blood",
+  "description": "Old stories say the left side of a hyena carries poison. You nick yourself for 1 slashing damage and coat a weapon you're holding. If your next hit with it deals damage, the target also takes 1d4 persistent poison damage. The coating loses its power after that hit or at the end of your next turn, whichever comes first.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

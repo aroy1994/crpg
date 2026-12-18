@@ -1,0 +1,14 @@
+{
+  "id": "feat.callow-may",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Callow May",
+  "description": "Your bright green eye marks the commonest kind of changeling, born to a mother folk call a sweet hag, and you inherited her easy, shifting voice. You gain the Charming Liar skill feat. When you roll Deception for initiative, enemies in that fight who haven't acted yet are off-guard against you. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.changeling",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

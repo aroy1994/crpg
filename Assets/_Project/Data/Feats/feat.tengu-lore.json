@@ -1,0 +1,47 @@
+{
+  "id": "feat.tengu-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tengu Lore",
+  "description": "Your people have scattered far from home, and you learned how to get by wherever they landed. You become trained in Society and Survival; if you'd already be trained in one from another source, pick a different skill instead. You also gain Tengu Lore through the Additional Lore feat.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.society",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.survival",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.tengu",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.tengu",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.tengu",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.tengu",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
+}

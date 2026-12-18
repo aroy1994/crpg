@@ -1,0 +1,14 @@
+{
+  "id": "heritage.jungle-catfolk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jungle Catfolk",
+  "description": "Your people stalked through thick brush, and you still slip through it easily. You ignore difficult terrain caused by undergrowth, and greater difficult terrain from undergrowth is only difficult terrain for you.",
+  "traits": [],
+  "ancestryId": "ancestry.catfolk",
+  "ignoresDifficultTerrain": {
+    "tags": [
+      "plants"
+    ]
+  }
+}

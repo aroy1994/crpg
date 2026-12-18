@@ -1,0 +1,15 @@
+{
+  "id": "feat.ask-the-bones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ask the Bones",
+  "description": "You carry a bone from a beloved elder or friend and ask it for advice. You Recall Knowledge. If the bone's owner knew the subject well, you get a +1 circumstance bonus to the check.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "free",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ancestry.catfolk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Catfolk",
+  "description": "Catfolk are lithe, curious people with the ears, eyes and fur of great cats. Their homeland is Sarradan, across the Midwater; a few came north with the trading houses through Avonmere, then upriver for the silver. They count luck as a skill and a good story as payment.",
+  "traits": [
+    "trait.catfolk",
+    "trait.humanoid"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [
+    "dexterity",
+    "charisma",
+    "free"
+  ],
+  "attributeFlaws": [
+    "wisdom"
+  ],
+  "languages": [
+    "common",
+    "catfolk"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "features": [
+    {
+      "name": "Land on Your Feet",
+      "description": "When you fall, you take only half the usual damage and you don't land prone."
+    }
+  ],
+  "sampleNames": [
+    "Sable Marlowe",
+    "Juniper Vane",
+    "Corrin Ashby",
+    "Maudie Fairweather",
+    "Tobias Keele",
+    "Rosamund Gale",
+    "Silas Thorne",
+    "Hester Lark",
+    "Linnet Haywood",
+    "Jasper Quill"
+  ]
+}

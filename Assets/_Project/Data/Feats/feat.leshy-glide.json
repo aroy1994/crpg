@@ -1,0 +1,26 @@
+{
+  "id": "feat.leshy-glide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sprigling Glide",
+  "description": "You spread your leaves and drift. You glide 5 feet down and up to 25 feet forward. If you spend at least 1 action gliding each round and haven't reached the ground yet, you stay in the air at the end of your turn.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "heritage": "heritage.leaf-leshy"
+        },
+        {
+          "feat": "feat.cat-fall"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.solar-rejuvenation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Solar Rejuvenation",
+  "description": "Sunlight mends you. When you rest outdoors in daylight for 10 minutes, you regain Hit Points equal to your Constitution modifier times half your level, on top of any healing from Treat Wounds. If you don't feed on sunlight, you need the right place instead; a fungus sprigling, for example, needs somewhere dark and damp with rotting plants.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

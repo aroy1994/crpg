@@ -1,0 +1,13 @@
+{
+  "id": "feat.squad-tactics",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Squad Tactics",
+  "description": "You fight best as part of a ring of blades. An enemy within reach of you and at least two of your allies is off-guard to you.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

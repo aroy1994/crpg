@@ -1,0 +1,13 @@
+{
+  "id": "feat.nocturnal-tripkee",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nocturnal Reedfolk",
+  "description": "You hunt and work mostly at night. You gain darkvision. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

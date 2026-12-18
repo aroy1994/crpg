@@ -1,0 +1,14 @@
+{
+  "id": "feat.one-toed-hop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One-Toed Hop",
+  "description": "You strike an odd pose and hop on the tips of your toes. You make a vertical Leap that doesn't trigger reactions to moving or to entering or leaving a space.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

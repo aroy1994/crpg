@@ -1,0 +1,13 @@
+{
+  "id": "feat.greater-than-the-sum",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater than the Sum",
+  "description": "You draw on the strength of family and friends to grow into a threat. Once a day you can cast enlarge as a 6th-rank primal innate spell.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

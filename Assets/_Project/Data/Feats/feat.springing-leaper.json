@@ -1,0 +1,19 @@
+{
+  "id": "feat.springing-leaper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Springing Leaper",
+  "description": "Strong legs send you flying. You can Leap as a 2-action activity to double how high you can Leap, or as a 3-action activity to triple it. Your Long Jumps don't automatically fail when you jump in a different direction from your Stride.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

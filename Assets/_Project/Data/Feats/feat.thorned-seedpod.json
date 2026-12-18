@@ -1,0 +1,18 @@
+{
+  "id": "feat.thorned-seedpod",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thorned Seedpod",
+  "description": "Your seedpods burst into thorny vines when they land well. When you critically hit with a seedpod Strike, the vines stab the target for 1d4 persistent piercing damage.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.seedpod"
+    }
+  ],
+  "needsEngineSupport": true
+}

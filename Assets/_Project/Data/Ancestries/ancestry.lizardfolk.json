@@ -1,0 +1,52 @@
+{
+  "id": "ancestry.lizardfolk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lizardfolk",
+  "description": "Lizardfolk are tall, scaled and unhurried, with toothy snouts, long tails and a memory for their people's history that runs back further than any human kingdom. Most live in the southern marshes and along the coasts, in villages half under water. One met in the Thornvale is a rare traveller who came up the Avel by barge, and who watches everything before deciding what to do about it.",
+  "traits": [
+    "trait.lizardfolk",
+    "trait.humanoid",
+    "trait.uncommon"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [
+    "strength",
+    "wisdom",
+    "free"
+  ],
+  "attributeFlaws": [
+    "intelligence"
+  ],
+  "languages": [
+    "common",
+    "lizardfolk"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "normal",
+  "features": [
+    {
+      "name": "Claws",
+      "description": "Your claws are weapons in their own right. You have a claw unarmed attack in the brawling group that deals 1d4 slashing damage and has the agile and finesse traits."
+    },
+    {
+      "name": "Aquatic Adaptation",
+      "description": "You can hold your breath far longer than most people. You gain the Breath Control general feat for free."
+    }
+  ],
+  "sampleNames": [
+    "Sedge Longwater",
+    "Tansy Mirebank",
+    "Osric Coldscale",
+    "Heron Stillwater",
+    "Bramwell Fenmoor",
+    "Ashlar Greenmere",
+    "Wade Marshton",
+    "Sorrel Deepreed",
+    "Thane Bogholt",
+    "Marrow Fenwick"
+  ]
+}

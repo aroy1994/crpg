@@ -1,0 +1,13 @@
+{
+  "id": "feat.terrain-advantage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrain Advantage",
+  "description": "You know how to strike at anyone floundering on your ground. Creatures that aren't lizardfolk are off-guard to you while they're in difficult terrain. If you have a swim Speed, creatures that aren't lizardfolk and lack a swim Speed are also off-guard to you while they're in water.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

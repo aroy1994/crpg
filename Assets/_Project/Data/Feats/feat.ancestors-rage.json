@@ -1,0 +1,13 @@
+{
+  "id": "feat.ancestors-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestor's Rage",
+  "description": "You can swell into a huge, eerie hyena. Once per day, you can cast animal form as a 5th-rank occult innate spell, taking only the canine form.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

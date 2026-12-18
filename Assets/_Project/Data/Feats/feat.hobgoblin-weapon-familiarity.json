@@ -1,0 +1,26 @@
+{
+  "id": "feat.hobgoblin-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hobgoblin Weapon Familiarity",
+  "description": "You can obtain uncommon weapons that have the hobgoblin trait. Weapons with the hobgoblin trait, along with composite longbows, composite shortbows, glaives, longbows, longswords and shortbows, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.hobgoblin",
+        "item.composite-longbow",
+        "item.composite-shortbow",
+        "item.glaive",
+        "item.longbow",
+        "item.longsword",
+        "item.shortbow"
+      ]
+    }
+  ]
+}

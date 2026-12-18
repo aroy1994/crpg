@@ -1,0 +1,13 @@
+{
+  "id": "feat.resist-ruin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resist Ruin",
+  "description": "You've learned to turn void energy aside. You gain resistance 5 to void, and once per day you can cast false vitality as a 5th-rank divine innate spell.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

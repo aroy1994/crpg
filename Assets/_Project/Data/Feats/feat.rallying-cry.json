@@ -1,0 +1,16 @@
+{
+  "id": "feat.rallying-cry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rallying Cry",
+  "description": "Your war cry drives your allies to give everything. Each ally in a 30-foot emanation who can hear you gains temporary Hit Points equal to your level and is quickened for 1 minute; the extra action can only be used to Step, Stride or Strike.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.auditory"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "2",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "feat.instinctive-obfuscation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instinctive Obfuscation",
+  "description": "Your magic answers danger on its own, and a fleeting double of you flickers into your space. The attacker must succeed at a DC 10 flat check to target you as normal; on a failure it hits the double instead, which vanishes. This reaction has the same tradition as your other gnome magic.",
+  "traits": [
+    "trait.gnome",
+    "trait.illusion",
+    "trait.visual"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A foe attacks you, before it rolls.",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "text": "at least one arcane or occult innate spell from a gnome heritage or gnome ancestry feat"
+    }
+  ],
+  "needsEngineSupport": true
+}

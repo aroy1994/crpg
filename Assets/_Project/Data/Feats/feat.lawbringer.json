@@ -1,0 +1,23 @@
+{
+  "id": "feat.lawbringer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lawbringer",
+  "description": "A brightborn line: the light that touched your family stands for order and steadiness. You get a +1 circumstance bonus to saves against emotion effects, and a success on such a save counts as a critical success. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "saveRules": [
+    {
+      "traits": [
+        "trait.emotion"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance",
+      "successIsCritical": true
+    }
+  ]
+}

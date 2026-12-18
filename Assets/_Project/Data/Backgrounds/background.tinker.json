@@ -1,0 +1,13 @@
+{
+  "id": "background.tinker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tinker",
+  "description": "You mended pots and carried news between villages. Choose Dexterity or Intelligence for one boost, and another of your choice. You're trained in Crafting and Engineering Lore, and you gain Specialty Crafting.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "intelligence" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.crafting" ],
+  "loreTopic": "engineering",
+  "skillFeat": "feat.specialty-crafting"
+}

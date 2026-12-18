@@ -1,0 +1,13 @@
+{
+  "id": "feat.tripkee-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reedfolk Lore",
+  "description": "You grew up on the ways and tactics of your people. You become trained in Nature and Stealth; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for Reedfolk Lore.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

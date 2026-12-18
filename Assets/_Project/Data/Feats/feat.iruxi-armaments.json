@@ -1,0 +1,14 @@
+{
+  "id": "feat.iruxi-armaments",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lizardfolk Armaments",
+  "description": "You were born armed. Choose one: your claws deal 1d6 slashing damage instead of 1d4 and gain versatile piercing; or you gain a fangs unarmed attack in the brawling group dealing 1d8 piercing damage; or you gain a tail unarmed attack in the brawling group dealing 1d6 bludgeoning damage with the sweep trait. From 5th level, critical hits with an attack this feat gave or improved apply its critical specialization effect. You can take this feat more than once, choosing a different option each time.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

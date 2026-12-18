@@ -1,0 +1,18 @@
+{
+  "id": "feat.pride-in-arms",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pride in Arms",
+  "description": "You roar your approval and spur your ally on. The triggering ally gains temporary Hit Points equal to their Constitution modifier until the end of their next turn.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.auditory",
+    "trait.emotion",
+    "trait.mental"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "An ally within 30 feet brings an enemy to 0 Hit Points.",
+  "needsEngineSupport": true
+}

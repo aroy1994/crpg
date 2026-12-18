@@ -1,0 +1,28 @@
+{
+  "id": "feat.celestial-mercy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brightborn Mercy",
+  "description": "The light in you can lift lesser troubles from others. You can cast cleanse affliction twice per day as a 4th-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.angelkin"
+        },
+        {
+          "feat": "feat.lawbringer"
+        },
+        {
+          "feat": "feat.musetouched"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-stow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Stow",
+  "description": "You Interact to tuck an item you're holding into your cheek pouches, if it fits.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "free",
+  "frequency": "once per round",
+  "prerequisites": [
+    {
+      "feat": "feat.cheek-pouches"
+    }
+  ],
+  "needsEngineSupport": true
+}

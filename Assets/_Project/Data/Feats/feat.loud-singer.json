@@ -1,0 +1,18 @@
+{
+  "id": "feat.loud-singer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Loud Singer",
+  "description": "Pitch, breath and remembering the words matter far less than the true test of a singer: how loud you are. Your Goblin Song reaches 60 feet, and it can target one more enemy than before.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.goblin-song"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.caterwaul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caterwaul",
+  "description": "You let out a fierce yowl that calls your friend back from the edge. They stay conscious at 1 Hit Point, but their wounded value still goes up by 1, as if they had been dying and recovered.",
+  "traits": [
+    "trait.auditory",
+    "trait.catfolk",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "An ally within 30 feet would drop to 0 Hit Points but wouldn't die outright.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

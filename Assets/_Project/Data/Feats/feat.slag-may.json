@@ -1,0 +1,14 @@
+{
+  "id": "feat.slag-may",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slag May",
+  "description": "One of your eyes is violet or steel-grey, and your hands end in thick claws of cold iron, a mark of the iron-hard mother folk say you had. You gain a claw unarmed attack dealing 1d6 slashing damage, in the brawling group, with the grapple and unarmed traits. The claws count as cold iron. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.changeling",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

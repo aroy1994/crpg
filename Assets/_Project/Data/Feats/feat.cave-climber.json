@@ -1,0 +1,13 @@
+{
+  "id": "feat.cave-climber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cave Climber",
+  "description": "Years of scrambling through caves let you climb almost anything with ease. You gain a climb Speed of 10 feet.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

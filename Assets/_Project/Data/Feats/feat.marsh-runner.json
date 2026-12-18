@@ -1,0 +1,18 @@
+{
+  "id": "feat.marsh-runner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marsh Runner",
+  "description": "Soft ground doesn't slow you. When you Step, you can ignore difficult terrain from flooding, swamp or quicksand. When you Balance with Acrobatics on narrow surfaces or uneven marshy ground, you aren't off-guard, and a success counts as a critical success.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "a swim Speed"
+    }
+  ],
+  "needsEngineSupport": true
+}

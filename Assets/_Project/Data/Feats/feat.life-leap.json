@@ -1,0 +1,17 @@
+{
+  "id": "feat.life-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life Leap",
+  "description": "In a burst of bright color, you pass through a living creature's life force and come out the other side. Move to a space still adjacent to that creature but on its opposite side or corner, judged the same way as flanking. You must be able to see where you're going and can't move farther than your Speed. This movement doesn't trigger reactions to moving.",
+  "traits": [
+    "trait.gnome",
+    "trait.move",
+    "trait.teleportation"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "requirements": "You're adjacent to a living creature.",
+  "needsEngineSupport": true
+}

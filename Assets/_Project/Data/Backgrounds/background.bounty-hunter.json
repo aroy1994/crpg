@@ -1,0 +1,13 @@
+{
+  "id": "background.bounty-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thief-taker",
+  "description": "You tracked wanted men for the reward. Choose Strength or Wisdom for one boost, and another of your choice. You're trained in Survival and Legal Lore, and you gain Experienced Tracker.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "legal",
+  "skillFeat": "feat.experienced-tracker"
+}

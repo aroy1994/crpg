@@ -1,0 +1,14 @@
+{
+  "id": "feat.primal-dragonblood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Dragonblood",
+  "description": "The dragon in your line was bound up with the wild world, and you trust your instincts. You become trained in Nature, or another skill of your choice if you already are, and you can use Nature to Sense Direction and to Subsist in the wild. If you pick a draconic exemplar, it must be a primal dragon. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.dragonblood",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

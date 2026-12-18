@@ -1,0 +1,18 @@
+{
+  "id": "feat.bloodletting-fangs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodletting Fangs",
+  "description": "Your bite leaves wounds that won't close. A critical hit with your fangs also deals 1d4 persistent bleed damage.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.fangs"
+    }
+  ],
+  "needsEngineSupport": true
+}

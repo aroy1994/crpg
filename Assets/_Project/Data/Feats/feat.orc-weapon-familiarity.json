@@ -1,0 +1,22 @@
+{
+  "id": "feat.orc-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Weapon Familiarity",
+  "description": "You favor the heavy, brutal weapons your forebears fought with. You can obtain uncommon weapons that have the orc trait. Weapons with the orc trait, along with falchions and greataxes, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.orc",
+        "item.falchion",
+        "item.greataxe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.soaring-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soaring Flight",
+  "description": "You Fly. If you don't already have a fly Speed, you have one of 20 feet for this move. If you're not on solid ground when it ends, you fall.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per round",
+  "prerequisites": [
+    {
+      "text": "Skyborn Tengu heritage"
+    }
+  ],
+  "needsEngineSupport": true
+}

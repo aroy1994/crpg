@@ -1,0 +1,13 @@
+{
+  "id": "feat.pack-rat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pack Rat",
+  "description": "You know how to cram a lot into a little. Ordinary containers and vehicles hold half again their listed Bulk when you pack them, so a backpack holds 6 Bulk. The items weigh the same, and magical or extradimensional storage holds no more than usual.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

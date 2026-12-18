@@ -1,0 +1,17 @@
+{
+  "id": "feat.cats-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cat's Luck",
+  "description": "You twist out of harm's way on instinct. Reroll the triggering save and keep the better result.",
+  "traits": [
+    "trait.catfolk",
+    "trait.fortune"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You fail a Reflex save.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

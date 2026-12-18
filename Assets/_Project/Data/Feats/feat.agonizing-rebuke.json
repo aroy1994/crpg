@@ -1,0 +1,13 @@
+{
+  "id": "feat.agonizing-rebuke",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Agonizing Rebuke",
+  "description": "Your threats leave a lasting sting. When you Demoralize an enemy successfully, it takes 1d4 mental damage at the start of each of its turns. This ends when it stops being frightened, moves more than 30 feet from you, or after 1 minute. The damage rises to 2d4 if you're a master in Intimidation and 3d4 if you're legendary.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

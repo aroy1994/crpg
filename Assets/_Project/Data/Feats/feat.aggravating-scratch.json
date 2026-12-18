@@ -1,0 +1,19 @@
+{
+  "id": "feat.aggravating-scratch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aggravating Scratch",
+  "description": "Your claws carry an irritant that doesn't bother you but stings others. On a critical hit, your claw Strikes deal an extra 1d4 persistent poison damage.",
+  "traits": [
+    "trait.catfolk",
+    "trait.disease"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "a claw unarmed attack (for example from the Clawed Catfolk heritage)"
+    }
+  ],
+  "needsEngineSupport": true
+}

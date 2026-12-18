@@ -1,0 +1,13 @@
+{
+  "id": "heritage.nephilim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nephilim",
+  "description": "A versatile heritage. Something touched you before you were born, a light or a shadow, and left its mark: golden eyes, a faint glow, small horns or a tail. Scholars say nephilim; folk say brightborn or shadowborn. The Church honours the first and fears the second. You gain the nephilim trait and can take nephilim feats as well as your ancestry's. You gain low-light vision, or darkvision if your ancestry already has low-light vision.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "ancestryId": null,
+  "playerSelectableFrom": 1,
+  "vision": "low-light"
+}

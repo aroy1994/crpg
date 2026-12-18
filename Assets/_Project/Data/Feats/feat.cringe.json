@@ -1,0 +1,18 @@
+{
+  "id": "feat.cringe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cringe",
+  "description": "You cower so pitifully that your foe pulls the blow. The triggering Strike takes a circumstance penalty to its damage equal to your level + 2, applied after the damage is doubled for the critical hit. That creature is then immune to your Cringe for 24 hours.",
+  "traits": [
+    "trait.emotion",
+    "trait.kobold",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature you're aware of critically succeeds on a Strike against you and would deal damage.",
+  "needsEngineSupport": true
+}

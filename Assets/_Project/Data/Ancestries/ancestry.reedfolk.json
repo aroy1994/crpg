@@ -3,12 +3,12 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Reedfolk",
-  "description": "Small, quick frog-like folk with bright, changeable skin and big voices for their size. A few families fish and cut reeds in the marshy bends of the River Avel below Saint's Ford; larger communities live in the southern marshes. Close-knit, rich in stories and favors, and quietly furious about the grey Silverrun fouling the river. (World data: not a player choice yet.)",
+  "description": "Small, quick frog-like folk with bright, changeable skin and big voices for their size. A few families fish and cut reeds in the marshy bends of the River Avel below Saint's Ford; larger communities live in the southern marshes. Close-knit, rich in stories and favors, and quietly furious about the grey Silverrun fouling the river.",
   "traits": [
     "trait.reedfolk",
     "trait.humanoid"
   ],
-  "playerSelectableFrom": null,
+  "playerSelectableFrom": 1,
   "hitPoints": 6,
   "size": "small",
   "speed": 25,
@@ -31,5 +31,17 @@
       "name": "Natural Climber",
       "description": "Sticky toes and long practice in the reedbeds: you get a +2 circumstance bonus to Athletics checks to Climb."
     }
+  ],
+  "sampleNames": [
+    "Pickerel Reedmouth",
+    "Sedge Upwater",
+    "Minnow Fenhollow",
+    "Bulrush Stillpool",
+    "Quill Eelbend",
+    "Cress Lowford",
+    "Tansy Mudbank",
+    "Wort Brightshallow",
+    "Plover Willowreach",
+    "Rush Deepbend"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "id": "heritage.dhampir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dhampir",
+  "description": "A versatile heritage. Folk call you grave-born: one of your parents had been touched by the restless dead, and it left you pale, graceful and oddly persuasive, with long eyeteeth. You gain the dhampir trait and can take dhampir feats as well as your ancestry's. You have void healing: vitality damage harms you and void effects heal you, as if you were undead. You gain low-light vision, or darkvision if your ancestry already has low-light vision.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "ancestryId": null,
+  "playerSelectableFrom": 1,
+  "vision": "low-light"
+}

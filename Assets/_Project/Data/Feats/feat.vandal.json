@@ -1,0 +1,13 @@
+{
+  "id": "feat.vandal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vandal",
+  "description": "Taking things apart comes naturally; putting them back together is the dull part, so you mostly skip it. You become trained in Thievery, or in a skill of your choice if something else already trains you in Thievery. When you hit a trap or an unattended object with a Strike, you ignore the first 5 points of its Hardness.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

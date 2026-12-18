@@ -1,0 +1,13 @@
+{
+  "id": "feat.cantorian-reinforcement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Blood",
+  "description": "Your blood throws off sickness with unusual force. When you roll a success on a saving throw against a disease or poison, you get a critical success instead. If another ability already does that for you, a critical failure on those saves becomes a failure instead.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

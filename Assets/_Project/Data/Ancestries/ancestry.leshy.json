@@ -1,0 +1,47 @@
+{
+  "id": "ancestry.leshy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sprigling",
+  "description": "Spriglings are small plant spirits, grown from a primal grove of the Wealdheart and woken to walk in a body of leaf, bark, root or fungus. The Greenwardens know of them; the Church doesn't know what to make of them. A few came out of the woods this autumn, and no one asks why.",
+  "traits": [
+    "trait.leshy",
+    "trait.plant"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [
+    "constitution",
+    "wisdom",
+    "free"
+  ],
+  "attributeFlaws": [
+    "intelligence"
+  ],
+  "languages": [
+    "common",
+    "sprigling"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "features": [
+    {
+      "name": "Plant Nourishment",
+      "description": "You feed the way the plant or fungus your body is made from does: sunlight, soil or rot. You rarely pay for food, but if you live on sunlight and spend a week without it, you start to starve. Bottled sunlight can stand in for the real thing, at ten times the price of ordinary rations."
+    }
+  ],
+  "sampleNames": [
+    "Bracken",
+    "Thistledown",
+    "Old Alder",
+    "Sorrel",
+    "Hawthorn",
+    "Fernlight",
+    "Rowan Underleaf",
+    "Burdock",
+    "Mossbright",
+    "Briar"
+  ]
+}

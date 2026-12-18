@@ -1,0 +1,18 @@
+{
+  "id": "feat.incredible-ferocity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Ferocity",
+  "description": "Given a little time to gather yourself after a close call, you're ready to refuse death again. You can use Orc Ferocity once per hour instead of once per day.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.orc-ferocity"
+    }
+  ],
+  "needsEngineSupport": true
+}

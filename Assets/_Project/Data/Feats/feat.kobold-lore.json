@@ -1,0 +1,47 @@
+{
+  "id": "feat.kobold-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kobold Lore",
+  "description": "Your elders taught you how kobolds stay alive. Trained rank in Stealth and Thievery is yours. Where you'd already be trained in one from another source, choose a different skill to train. Kobold Lore is also granted, via the Additional Lore general feat.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.stealth",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.thievery",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.kobold",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.kobold",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.kobold",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.kobold",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
+}

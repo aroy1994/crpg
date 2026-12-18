@@ -1,0 +1,16 @@
+{
+  "id": "feat.orc-superstition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Superstition",
+  "description": "Old orc habits and charms against magic steady you. You get a +1 circumstance bonus to the saving throw.",
+  "traits": [
+    "trait.concentrate",
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You attempt a saving throw against a spell or magical effect, before you roll.",
+  "needsEngineSupport": true
+}

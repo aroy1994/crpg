@@ -1,0 +1,21 @@
+{
+  "id": "feat.rabid-sprint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rabid Sprint",
+  "description": "You drop to all fours and run flat out. Stride three times.",
+  "traits": [
+    "trait.kholo",
+    "trait.flourish"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "requirements": "Both your hands are free.",
+  "prerequisites": [
+    {
+      "heritage": "heritage.dog-kholo"
+    }
+  ],
+  "needsEngineSupport": true
+}

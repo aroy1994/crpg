@@ -1,0 +1,13 @@
+{
+  "id": "feat.rough-rider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rough Rider",
+  "description": "You know how to ride the wolves and big hill dogs your tribe has always kept. You gain the Ride feat even without its prerequisites, and a +1 circumstance bonus to Nature checks to Command an Animal when your mount is a wolf or one of those dogs. A wolf you gain as an animal companion can serve as a mount, and whenever an ability gives you a companion that must be able to carry you, you can choose a wolf.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

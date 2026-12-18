@@ -1,0 +1,13 @@
+{
+  "id": "feat.scaly-hide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scaly Hide",
+  "description": "Scales like your forebear's cover your whole body. While unarmored, you get a +1 item bonus to AC with a Dexterity cap of +3, rising to +2 at 5th level. Armor potency runes on explorer's clothing, the mystic armor spell and bands of force add to this bonus. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

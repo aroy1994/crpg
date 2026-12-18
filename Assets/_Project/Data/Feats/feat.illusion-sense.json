@@ -1,0 +1,13 @@
+{
+  "id": "feat.illusion-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illusion Sense",
+  "description": "Your people have lived among illusions for generations, and you feel them easily. You get a +1 circumstance bonus to Perception checks and Will saves against illusions. Whenever you come within 10 feet of an illusion you could disbelieve, the GM secretly rolls for you to see through it, even if you never Interacted with it.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

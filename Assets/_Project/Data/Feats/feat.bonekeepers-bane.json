@@ -1,0 +1,13 @@
+{
+  "id": "feat.bonekeepers-bane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bonekeeper's Bane",
+  "description": "Something of your ancestors' watchful spirits clings to you. Each enemy that starts its turn adjacent to you rolls a Will save against your class DC or spell DC, whichever is higher. On a failure, it takes a -1 status penalty to attack rolls and skill checks while it stays adjacent to you. Either way, it can't be affected again for 24 hours.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

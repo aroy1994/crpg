@@ -1,0 +1,13 @@
+{
+  "id": "feat.uncanny-cheeks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uncanny Cheeks",
+  "description": "You always seem to have just the right thing tucked in your cheek. You gain the Prescient Planner and Prescient Consumable feats, but you always pull the item out of your cheek pouches, so it has to fit there. Without the Cheek Pouches feat, that usually means an item of negligible Bulk.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

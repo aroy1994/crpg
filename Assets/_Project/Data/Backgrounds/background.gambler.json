@@ -1,0 +1,13 @@
+{
+  "id": "background.gambler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dicer",
+  "description": "You lived on the throw of the dice. Choose Dexterity or Charisma for one boost, and another of your choice. You're trained in Deception and Games Lore, and you gain Lie to Me.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.deception" ],
+  "loreTopic": "games",
+  "skillFeat": "feat.lie-to-me"
+}

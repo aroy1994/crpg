@@ -1,0 +1,13 @@
+{
+  "id": "feat.vicious-incisors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vicious Incisors",
+  "description": "Your teeth are long and sharp. Your jaws unarmed attack deals 1d6 piercing damage instead of 1d4 and gains the backstabber trait. Since you can file your teeth down and let them grow back, you can take this feat at any level and retrain into or out of it.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

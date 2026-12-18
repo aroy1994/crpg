@@ -1,0 +1,14 @@
+{
+  "id": "feat.straveika",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancient-born",
+  "description": "The dead thing behind your birth was very old, ageless but not youthful, and it understood minds. You get a +1 circumstance bonus to Perception checks to Sense Motive and to your Perception DC against attempts to Lie to you. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.dhampir",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

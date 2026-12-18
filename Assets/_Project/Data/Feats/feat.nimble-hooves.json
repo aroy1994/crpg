@@ -1,0 +1,13 @@
+{
+  "id": "feat.nimble-hooves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Hooves",
+  "description": "Hooves, tiny wings at your ankles or some other quirk make you quick on your feet. Your Speed increases by 5 feet. This doesn't stack with Speed increases from other ancestry feats.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

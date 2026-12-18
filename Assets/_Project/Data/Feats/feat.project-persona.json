@@ -1,0 +1,18 @@
+{
+  "id": "feat.project-persona",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Project Persona",
+  "description": "With a little primal illusion and a lot of personality, you make your armor look like ordinary or fine clothes of your own design. The armor's statistics don't change. The illusion lasts while you stay conscious and keep the armor on. Anyone who Seeks or touches the armor can try to disbelieve it against your Will DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.gnome",
+    "trait.illusion",
+    "trait.primal",
+    "trait.visual"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

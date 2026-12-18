@@ -1,0 +1,13 @@
+{
+  "id": "feat.runtsage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runtsage",
+  "description": "Where most hobgoblins scorn goblins, you've taken the time to understand how they think. You gain the Adopted Ancestry feat for goblin, plus one 1st-level goblin ancestry feat.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

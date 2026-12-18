@@ -1,0 +1,13 @@
+{
+  "id": "feat.iron-fists",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Fists",
+  "description": "Hard skin, heavy bones and years of fighting have made your fists real weapons. Your fist unarmed attacks lose the nonlethal trait and gain the shove trait.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

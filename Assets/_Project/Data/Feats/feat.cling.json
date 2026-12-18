@@ -1,0 +1,15 @@
+{
+  "id": "feat.cling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cling",
+  "description": "You grab onto the creature you just hit and refuse to let go. If it moves, you can move with it. It's free of you if you decide not to follow, at the start of your next turn, or if it Escapes, rolling against your Acrobatics DC; escaping ends only the Cling. If the Strike was with your jaws or a similar unarmed attack you could hold on with, you don't need a free hand, but you can't use that attack while you hang on.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "requirements": "Your last action was a successful Strike, and you have a free hand.",
+  "needsEngineSupport": true
+}

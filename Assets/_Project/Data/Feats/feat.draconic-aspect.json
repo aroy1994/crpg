@@ -1,0 +1,13 @@
+{
+  "id": "feat.draconic-aspect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Aspect",
+  "description": "You have a plainly draconic body part you can fight with. Choose one unarmed attack, in the brawling group: claw 1d4 slashing (agile, finesse, unarmed), jaws 1d6 piercing (forceful, unarmed) or tail 1d6 bludgeoning (sweep, trip, unarmed). You can take this feat only at 1st level, and you can't retrain into or out of it. You can't change the attack later.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

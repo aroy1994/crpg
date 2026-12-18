@@ -1,0 +1,13 @@
+{
+  "id": "feat.winglets",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winglets",
+  "description": "A pair of small wings has sprouted from your back. They can't carry you, but a flap adds distance to a jump. A horizontal Leap carries you 5 feet farther; this doesn't stack with Powerful Leap. A Long Jump can go up to 10 feet farther than your Athletics result would allow, though never farther than your Speed. You also don't automatically fail a High Jump or Long Jump for not Striding 10 feet first.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

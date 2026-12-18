@@ -1,0 +1,13 @@
+{
+  "id": "feat.skillful-tail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skillful Tail",
+  "description": "You've always had a tail, and with practice it does more than show your mood. You can use it for simple Interact actions, such as opening an unlocked door. It can't do anything that needs fingers or fine control, or any action that needs a check, and it can't hold items.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

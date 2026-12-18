@@ -1,0 +1,13 @@
+{
+  "id": "feat.croak-talker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Croak Talker",
+  "description": "Long, patient croaks let you talk with the simplest frogs and their kin. You can ask amphibian animals questions, understand their answers and use Diplomacy on them.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

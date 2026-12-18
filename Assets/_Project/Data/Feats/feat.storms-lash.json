@@ -1,0 +1,13 @@
+{
+  "id": "feat.storms-lash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm's Lash",
+  "description": "Wind and lightning come easily to you. You can cast the electric arc cantrip at will as a primal innate spell, heightened to half your level rounded up.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

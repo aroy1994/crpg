@@ -1,0 +1,13 @@
+{
+  "id": "feat.flourish-and-ruin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flourish and Ruin",
+  "description": "Your spirit's life can heal your friends or send vines to bind and batter your foes. You can cast field of life and tangling creepers as 6th-rank primal innate spells, each once per day.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

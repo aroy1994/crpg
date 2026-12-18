@@ -1,0 +1,14 @@
+{
+  "id": "feat.dream-may",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dream May",
+  "description": "One of your eyes is violet or black, a sign folk tie to mothers who meddle with sleep. You get a +2 circumstance bonus to saves against sleep effects and against effects that cause or change dreams. A night's rest does you more good: you regain Hit Points equal to your Constitution modifier times double your level, and you reduce your drained and doomed conditions by 2 instead of 1. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.changeling",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

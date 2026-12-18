@@ -1,0 +1,13 @@
+{
+  "id": "feat.tusks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tusks",
+  "description": "Your tusks are long, jagged and made for tearing. You gain a tusks unarmed attack that deals 1d6 piercing damage. It belongs to the brawling group and has the finesse and unarmed traits. You can take this feat only at 1st level, and you can't retrain into it; retraining out of it takes something drastic, such as breaking, filing down or pulling your tusks.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

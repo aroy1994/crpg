@@ -1,0 +1,15 @@
+{
+  "id": "feat.squawk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Squawk!",
+  "description": "You cover your blunder with a squawk, a ruffle of feathers or some other bird-like fuss. The check is a failure instead of a critical failure. Anyone who saw you do it can't be fooled this way again for 24 hours.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You critically fail a Deception, Diplomacy or Intimidation check against a creature that isn't a tengu.",
+  "needsEngineSupport": true
+}

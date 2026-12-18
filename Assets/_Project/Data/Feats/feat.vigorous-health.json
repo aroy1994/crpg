@@ -1,0 +1,13 @@
+{
+  "id": "feat.vigorous-health",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vigorous Health",
+  "description": "You lose blood without losing strength. Whenever you would become drained, you can roll a DC 17 flat check; on a success, you don't become drained.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

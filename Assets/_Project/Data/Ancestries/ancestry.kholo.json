@@ -1,0 +1,47 @@
+{
+  "id": "ancestry.kholo",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnollkin",
+  "description": "Gnollkin are tall, hyena-headed people from the grasslands of Sarradan, covered in shaggy spotted or striped fur. They hunt in close packs, think little of honor that gets people killed, and keep a bone of a beloved elder to remember them by. A few came north as caravan guards with the wool trade, and their sudden laughter still unsettles the Thornvale.",
+  "traits": [
+    "trait.kholo",
+    "trait.humanoid"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [
+    "strength",
+    "intelligence",
+    "free"
+  ],
+  "attributeFlaws": [
+    "wisdom"
+  ],
+  "languages": [
+    "common",
+    "gnollkin"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "features": [
+    {
+      "name": "Bite",
+      "description": "Your powerful jaws are a weapon. You have a jaws unarmed attack that deals 1d6 piercing damage and belongs to the brawling group."
+    }
+  ],
+  "sampleNames": [
+    "Dusk Heron",
+    "Amber Thistle",
+    "Old Kestrel",
+    "Saffron Hare",
+    "Grey Willow",
+    "Cinder Fox",
+    "Copper Lark",
+    "Bramble-by-the-Road",
+    "Hawthorn Twice-Bitten",
+    "Blackwood Badger"
+  ]
+}

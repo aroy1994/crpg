@@ -1,0 +1,13 @@
+{
+  "id": "background.emissary",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Envoy",
+  "description": "You carried a lord's words to another lord's court. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Society and Kingsbridge Lore, and you gain Multilingual.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.society" ],
+  "loreTopic": "kingsbridge",
+  "skillFeat": "feat.multilingual"
+}

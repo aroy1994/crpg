@@ -1,0 +1,13 @@
+{
+  "id": "feat.divine-declaration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Declaration",
+  "description": "You can speak a word of light or shadow that punishes your enemies. Once per day you can cast divine decree as a 7th-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

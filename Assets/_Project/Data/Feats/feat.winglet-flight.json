@@ -1,0 +1,21 @@
+{
+  "id": "feat.winglet-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winglet Flight",
+  "description": "Hard practice has made your winglets strong enough for short hops through the air. You Fly, with a fly Speed of 20 feet for this movement if you don't already have one. If you aren't on solid ground when the movement ends, you fall.",
+  "traits": [
+    "trait.kobold",
+    "trait.move"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per round",
+  "prerequisites": [
+    {
+      "feat": "feat.winglets"
+    }
+  ],
+  "needsEngineSupport": true
+}

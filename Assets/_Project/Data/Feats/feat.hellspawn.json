@@ -1,0 +1,14 @@
+{
+  "id": "feat.hellspawn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Schemer-touched",
+  "description": "A shadowborn line: the shadow that touched your family deals in contracts and twisted words, and you spot a lie as easily as you tell one. You become trained in Deception (or another skill of your choice if you already are) and in Legal Lore, and you gain the Lie to Me skill feat. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

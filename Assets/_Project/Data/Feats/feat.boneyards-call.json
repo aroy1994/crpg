@@ -1,0 +1,15 @@
+{
+  "id": "feat.boneyards-call",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Gate's Call",
+  "description": "The realm beyond the Gate knows you. You can cast interplanar teleport as a divine innate spell twice per week, but only to travel to the place where the dead are judged or back from it to the living world. You are the anchor yourself, so you need no key.",
+  "traits": [
+    "trait.duskwalker",
+    "trait.uncommon"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "frequency": "twice per week",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.called",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Called",
+  "description": "The woods call to every changeling, and resisting that pull has hardened your mind. You get a +1 circumstance bonus to Will saves against mental effects. A success on a save against a mental effect that would make you controlled counts as a critical success.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

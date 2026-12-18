@@ -1,0 +1,15 @@
+{
+  "id": "feat.dragons-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon's Flight",
+  "description": "Small draconic wings carry you a short way. You Fly, with a fly Speed of 20 feet for this movement if you don't already have one. If you aren't on solid ground when the movement ends, you fall.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

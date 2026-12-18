@@ -1,0 +1,20 @@
+{
+  "id": "feat.hone-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hone Claws",
+  "description": "You grind your claws to a wicked edge. The next claw Strike that hits and deals damage also deals 1d6 bleed damage. Only one use of Hone Claws can be waiting at a time.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "feat": "feat.iruxi-armaments"
+    }
+  ],
+  "needsEngineSupport": true
+}

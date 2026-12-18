@@ -1,0 +1,13 @@
+{
+  "id": "feat.animal-accomplice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Accomplice",
+  "description": "An animal takes a liking to you and becomes magically bound to you as your familiar. You pick what kind of animal it is; many gnomes choose a burrower such as a badger or a mole.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

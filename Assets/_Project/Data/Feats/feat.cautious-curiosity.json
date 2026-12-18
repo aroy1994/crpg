@@ -1,0 +1,18 @@
+{
+  "id": "feat.cautious-curiosity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cautious Curiosity",
+  "description": "You've picked up a couple of tricks for slipping into and out of trouble unseen. You gain disguise magic and silence as 2nd-rank innate spells, arcane or occult to match your other gnome magic. You can cast each once per day, and only on yourself.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "at least one arcane or occult innate spell from a gnome heritage or gnome ancestry feat"
+    }
+  ],
+  "needsEngineSupport": true
+}

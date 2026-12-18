@@ -1,0 +1,13 @@
+{
+  "id": "feat.sensitive-nose",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sensitive Nose",
+  "description": "Your big black nose catches the faintest trail. You gain imprecise scent out to 30 feet. You can only take this feat at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

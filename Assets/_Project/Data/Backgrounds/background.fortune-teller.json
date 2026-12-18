@@ -1,0 +1,13 @@
+{
+  "id": "background.fortune-teller",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hedge-seer",
+  "description": "You read palms and cards at fairs. The Church frowns. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Occultism and Fortune Telling Lore, and you gain Oddity Identification.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.occultism" ],
+  "loreTopic": "fortune-telling",
+  "skillFeat": "feat.oddity-identification"
+}

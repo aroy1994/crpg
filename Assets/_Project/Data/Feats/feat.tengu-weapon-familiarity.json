@@ -1,0 +1,24 @@
+{
+  "id": "feat.tengu-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tengu Weapon Familiarity",
+  "description": "You can obtain uncommon weapons with the tengu trait, plus katanas, khakkaras, temple swords and wakizashis. These count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. During your daily preparations you can also practise with one sword you own, and it counts as one of these weapons until you practise with a different sword. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.tengu",
+        "item.katana",
+        "item.temple-sword",
+        "item.wakizashi"
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

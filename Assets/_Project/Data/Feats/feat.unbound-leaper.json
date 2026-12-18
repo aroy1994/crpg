@@ -1,0 +1,13 @@
+{
+  "id": "feat.unbound-leaper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unbound Leaper",
+  "description": "No one jumps like you. You can Leap up to 30 feet in any direction without an Athletics check and without touching the ground, and you can go past your Speed doing it. You must land on solid ground within 30 feet, or you fall after your next action. With Fantastic Leaps, you can Leap up to 40 feet horizontally and 35 feet vertically.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.wing-buffet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wing Buffet",
+  "description": "You beat your draconic wings at up to two adjacent creatures. Roll one Athletics check against each target's Fortitude DC; this counts as two attacks for your multiple attack penalty, but the penalty only goes up after both. Critical success: bludgeoning damage equal to double your level, and you push it up to 10 feet. Success: damage equal to your level, and a push of up to 5 feet. Failure: damage equal to half your level. Critical failure: you fall prone at the end.",
+  "traits": [
+    "trait.attack",
+    "trait.dragonblood"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.ritual-reversion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ritual Reversion",
+  "description": "You fold back into the plain plant or fungus your body was before your spirit woke in it, keeping all your senses. This works like the one with plants spell, except you stay Small.",
+  "traits": [
+    "trait.leshy",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

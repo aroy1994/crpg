@@ -1,0 +1,13 @@
+{
+  "id": "feat.animal-elocutionist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Elocutionist",
+  "description": "Animal noises sound like speech to you, and you can answer in kind. You can ask animals questions, understand their replies and use Diplomacy on them, and most wild animals will hear you out. You also get a +1 circumstance bonus to Make an Impression on animals.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.blessed-blood-nephilim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blessed Blood",
+  "description": "Your blood is hallowed, much like holy water. When a fiend, an undead or any creature with a weakness to holy drinks your blood, or wounds you with piercing or slashing damage from jaws, fangs or a similar attack, it takes 1d6 spirit damage with the holy trait. You also get a +4 circumstance bonus to Crafting checks to make holy water when your blood is one of the ingredients.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.lucky-keepsake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lucky Keepsake",
+  "description": "You carry a keepsake that brings you luck. You always get a +1 circumstance bonus to saves against spells and magical effects, not only when you use Sprigling Superstition. If you lose the keepsake, you lose the bonus until you choose a new one, which usually takes about a week.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.leshy-superstition"
+    }
+  ],
+  "needsEngineSupport": true
+}

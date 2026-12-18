@@ -1,0 +1,13 @@
+{
+  "id": "feat.war-conditioning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "War Conditioning",
+  "description": "Hard training in wild country has made rough ground easy for you. When you take this feat, choose a climb Speed of 20 feet or a swim Speed of 20 feet.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

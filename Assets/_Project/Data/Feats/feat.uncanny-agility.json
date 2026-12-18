@@ -1,0 +1,13 @@
+{
+  "id": "feat.uncanny-agility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uncanny Agility",
+  "description": "Your balance is close to uncanny. You gain the Steady Balance feat, and you can Step into difficult terrain caused by uneven ground, like a rocky field, a steep slope or a rolling deck.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ancestry.gnome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnome",
+  "description": "Gnomes are small, quick and endlessly curious, with a trace of fey magic in the blood. Most travel the roads as tinker families or keep to hidden hamlets in the woods, because a gnome who stays still too long can fall into the Fading, a slow greying of body and spirit that no one can explain.",
+  "traits": [ "trait.gnome", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [ "constitution", "charisma", "free" ],
+  "attributeFlaws": [ "strength" ],
+  "languages": [ "common", "gnomish" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "sampleNames": [
+    "Pip Thimblewick",
+    "Nettle Brassbutton",
+    "Tamsin Ferncobble",
+    "Wendel Copperkettle",
+    "Bramble Hollyhock",
+    "Tibbet Quickmend",
+    "Marigold Tinwhistle",
+    "Fennick Larkspur",
+    "Dabney Pennywort",
+    "Wren Solderby"
+  ]
+}

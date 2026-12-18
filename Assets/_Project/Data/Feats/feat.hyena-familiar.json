@@ -1,0 +1,13 @@
+{
+  "id": "feat.hyena-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hyena Familiar",
+  "description": "A small hyena carrying a magical spirit has chosen you. You gain a Tiny hyena as your familiar.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

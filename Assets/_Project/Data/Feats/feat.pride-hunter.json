@@ -1,0 +1,13 @@
+{
+  "id": "feat.pride-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pride Hunter",
+  "description": "Foes watching your allies tend to lose track of you. You can Hide using lesser cover from your allies.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

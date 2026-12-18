@@ -1,0 +1,48 @@
+{
+  "id": "ancestry.ratfolk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ratfolk",
+  "description": "Ratfolk are small, quick and clever, with whiskers, long tails and sharp front teeth. They live packed close in big families and hoard anything that might be useful one day. They turn up in city underbellies and mine camps; in Silverdell they keep to the Tent Field and Shack Lane, trading scrap and news.",
+  "traits": [
+    "trait.ratfolk",
+    "trait.humanoid",
+    "trait.uncommon"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [
+    "dexterity",
+    "intelligence",
+    "free"
+  ],
+  "attributeFlaws": [
+    "strength"
+  ],
+  "languages": [
+    "common",
+    "ratfolk"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "features": [
+    {
+      "name": "Sharp Teeth",
+      "description": "Your big front teeth are a weapon you never leave behind. You have a jaws unarmed attack that deals 1d4 piercing damage, in the brawling group, with the agile and finesse traits."
+    }
+  ],
+  "sampleNames": [
+    "Nib Scrapwell",
+    "Tansy Crumbs",
+    "Pell Rindle",
+    "Hobb Gutterby",
+    "Mabby Threadgold",
+    "Skeet Copperpenny",
+    "Wick Larder",
+    "Dorrit Tallowman",
+    "Quill Nettlecomb",
+    "Bessa Oddsock"
+  ]
+}

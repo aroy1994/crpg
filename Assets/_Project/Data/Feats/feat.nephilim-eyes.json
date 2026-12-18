@@ -1,0 +1,18 @@
+{
+  "id": "feat.nephilim-eyes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nephilim Eyes",
+  "description": "Whatever touched you sees through the dark, and now so do you. You gain darkvision.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "low-light vision"
+    }
+  ],
+  "needsEngineSupport": true
+}

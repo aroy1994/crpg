@@ -1,0 +1,22 @@
+{
+  "id": "feat.undaunted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Undaunted",
+  "description": "Your spirit is old and has weathered a great deal. Saving throws against emotion effects get a +1 circumstance bonus, and a success on such a save becomes a critical success.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "saveRules": [
+    {
+      "traits": [
+        "trait.emotion"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance",
+      "successIsCritical": true
+    }
+  ]
+}

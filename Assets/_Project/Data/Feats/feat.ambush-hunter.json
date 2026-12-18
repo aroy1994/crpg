@@ -1,0 +1,13 @@
+{
+  "id": "feat.ambush-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ambush Hunter",
+  "description": "You're always looking for the perfect place to spring a trap. You can Scout and Avoid Notice at the same time during exploration.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

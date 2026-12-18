@@ -1,0 +1,18 @@
+{
+  "id": "feat.tongue-tether",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tongue Tether",
+  "description": "Your tongue grabs as well as your hands. While you can open your mouth, you don't need a free hand to Disarm, Grab an Edge, Reposition or Trip. With Long Tongue, you can do these at 5 feet beyond your normal reach.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "heritage": "heritage.snaptongue-tripkee"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.majestic-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Majestic Presence",
+  "description": "You draw yourself up and let the dragon show. Each creature in a 20-foot emanation attempts a Will save against the higher of your class DC or spell DC, and is then immune to your Majestic Presence for 24 hours. Critical success: unaffected. Success: frightened 1. Failure: frightened 2. Critical failure: frightened 4.",
+  "traits": [
+    "trait.dragonblood",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ancestry.kobold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kobold",
+  "description": "Kobolds are small, horned and scaled, quick-witted and careful, and they survive by knowing exactly who is stronger than they are. Their warrens burrow through the mountains near the Compact holds, where they keep an uneasy truce with the dwarves; a few carry Compact tags. Every warren tells stories of the great dragons of the far north. The stories are theirs, and nothing ties them to the dragons for certain.",
+  "traits": [
+    "trait.kobold",
+    "trait.humanoid",
+    "trait.uncommon"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [
+    "dexterity",
+    "charisma",
+    "free"
+  ],
+  "attributeFlaws": [
+    "constitution"
+  ],
+  "languages": [
+    "common",
+    "kobold"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "darkvision",
+  "sampleNames": [
+    "Kib Coppertag",
+    "Tikka Lampwick",
+    "Snip Hollowhill",
+    "Nib Slatecreep",
+    "Rikket Candlemoss",
+    "Zekka Pickwell",
+    "Mott Cinderhole",
+    "Fazzi Underbank",
+    "Tarka Gravelgrin",
+    "Skrit Tallowby"
+  ]
+}

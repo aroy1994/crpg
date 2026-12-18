@@ -1,0 +1,13 @@
+{
+  "id": "feat.geckos-grip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gecko's Grip",
+  "description": "You cling to walls with uncanny grip. You gain the Combat Climber feat for free, and a success on an Athletics check to Climb counts as a critical success. If you're a cliffscale lizardfolk, you instead gain a climb Speed of 15 feet.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

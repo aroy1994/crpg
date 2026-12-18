@@ -1,0 +1,15 @@
+{
+  "id": "feat.silent-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silent Step",
+  "description": "You Step, then Hide or Sneak. You still need to meet the usual requirements to Hide or Sneak.",
+  "traits": [
+    "trait.catfolk",
+    "trait.flourish"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

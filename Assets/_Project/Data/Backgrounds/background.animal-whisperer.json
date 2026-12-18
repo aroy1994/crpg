@@ -1,0 +1,13 @@
+{
+  "id": "background.animal-whisperer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beast-charmer",
+  "description": "Horses calm and dogs sit when you speak. Choose Wisdom or Charisma for one boost, and another of your choice. You're trained in Nature and Plains Lore, and you gain Train Animal.",
+  "traits": [],
+  "attributeBoostOptions": [ "wisdom", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.nature" ],
+  "loreTopic": "plains",
+  "skillFeat": "feat.train-animal"
+}

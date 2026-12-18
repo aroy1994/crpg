@@ -1,0 +1,47 @@
+{
+  "id": "feat.catfolk-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Catfolk Lore",
+  "description": "Growing up among catfolk taught you their values of freedom and looking after one another, and to move fast when trouble comes. You become trained in Acrobatics and Survival; for either one you'd already be trained in from another source, pick a different skill to become trained in. Catfolk Lore is also granted, via the Additional Lore general feat.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.acrobatics",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.survival",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.catfolk",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.catfolk",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.catfolk",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.catfolk",
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ]
+}

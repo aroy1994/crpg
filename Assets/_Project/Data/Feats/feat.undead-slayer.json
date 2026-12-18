@@ -1,0 +1,13 @@
+{
+  "id": "feat.undead-slayer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Undead Slayer",
+  "description": "You know where undead flesh is weakest, because you share some of it. Your weapon and unarmed Strikes against undead get a circumstance bonus to damage equal to the Strike's number of weapon damage dice, or double that against vampires.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

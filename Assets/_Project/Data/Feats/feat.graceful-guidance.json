@@ -1,0 +1,13 @@
+{
+  "id": "feat.graceful-guidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Graceful Guidance",
+  "description": "You can show an ally how to twist clear of danger. You can use the Aid reaction to help an ally's Reflex save. As with any Aid, you first spend an action on your turn to get ready.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

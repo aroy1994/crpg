@@ -1,0 +1,18 @@
+{
+  "id": "feat.bone-investiture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bone Investiture",
+  "description": "Ghostly bones of great beasts gather around you until you stand as a Huge dinosaur. Once per day you can cast dinosaur form on yourself as a 5th-rank innate spell, of the tradition you chose for Bone Magic.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.bone-magic"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "background.gladiator",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prize-fighter",
+  "description": "You fought at fairs and on village greens for a purse. Choose Strength or Charisma for one boost, and another of your choice. You're trained in Performance and Gladiatorial Lore, and you gain Impressive Performance.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.performance" ],
+  "loreTopic": "gladiatorial",
+  "skillFeat": "feat.impressive-performance"
+}

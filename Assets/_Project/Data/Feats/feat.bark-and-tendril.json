@@ -1,0 +1,13 @@
+{
+  "id": "feat.bark-and-tendril",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bark and Tendril",
+  "description": "Primal magic answers when you call. You can cast entangling flora and oaken resilience as 2nd-rank primal innate spells, each once per day.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

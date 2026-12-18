@@ -1,0 +1,13 @@
+{
+  "id": "feat.speak-with-kindred",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Speak with Kindred",
+  "description": "You can talk with plants and fungi: ask them questions, understand their answers and use Diplomacy on them. With plants or fungi of your own kind you also get a +2 circumstance bonus to Diplomacy, so a fungus sprigling does best with mushrooms and a vine sprigling with climbing plants.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

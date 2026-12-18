@@ -1,0 +1,9 @@
+{
+  "id": "heritage.fey-touched-gnome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey-touched Gnome",
+  "description": "Fey magic runs so strongly in you that you count as fey as well as gnome and humanoid. Pick one primal cantrip: you can cast it at will as a primal innate spell, heightened to half your level rounded up. Once a day you can spend 10 minutes concentrating to swap it for a different primal cantrip.",
+  "traits": [ "trait.fey" ],
+  "ancestryId": "ancestry.gnome"
+}

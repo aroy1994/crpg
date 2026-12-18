@@ -1,0 +1,13 @@
+{
+  "id": "feat.draconic-scent",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Scent",
+  "description": "Your nose is as keen as a dragon's. You gain imprecise scent out to 30 feet; the range can double downwind and halve upwind.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

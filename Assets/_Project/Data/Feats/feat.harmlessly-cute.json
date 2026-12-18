@@ -1,0 +1,13 @@
+{
+  "id": "feat.harmlessly-cute",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harmlessly Cute",
+  "description": "You're small and sweet enough that people assume you mean no harm. You gain the Shameless Request skill feat, and you get a +1 circumstance bonus to initiative when you roll Deception for it.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

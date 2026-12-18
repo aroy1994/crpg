@@ -1,0 +1,18 @@
+{
+  "id": "feat.dragons-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon's Presence",
+  "description": "You carry yourself like dragon kin, with a confidence that holds right up until it shatters. On a saving throw against a fear effect, a success becomes a critical success, but a failure becomes a critical failure. You also get a +1 circumstance bonus to Intimidation checks to Demoralize a foe of your level or lower.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "Dragonscaled Kobold heritage"
+    }
+  ],
+  "needsEngineSupport": true
+}

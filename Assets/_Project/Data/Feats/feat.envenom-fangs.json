@@ -1,0 +1,20 @@
+{
+  "id": "feat.envenom-fangs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Envenom Fangs",
+  "description": "Venom wells up in your teeth. If your next fangs Strike before the end of your next turn hits and deals damage, it deals an extra 1d6 persistent poison damage. The venom goes inert after that hit or at the end of your next turn, whichever comes first.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "feat": "feat.iruxi-armaments"
+    }
+  ],
+  "needsEngineSupport": true
+}

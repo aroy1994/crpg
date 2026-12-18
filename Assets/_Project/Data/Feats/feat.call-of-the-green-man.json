@@ -1,0 +1,13 @@
+{
+  "id": "feat.call-of-the-green-man",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call of the Green",
+  "description": "You call the nature spirits around you into your body. Once per day you can cast plant form as a 5th-rank primal innate spell. From 17th level you can cast it at 6th rank.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

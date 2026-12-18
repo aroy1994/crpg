@@ -1,0 +1,12 @@
+{
+  "id": "heritage.fungus-leshy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fungus Sprigling",
+  "description": "Your body grew from fungi of damp caves and deep shade, and you're at home in the dark. You gain darkvision. You have the fungus trait instead of the plant trait.",
+  "traits": [
+    "trait.fungus"
+  ],
+  "ancestryId": "ancestry.leshy",
+  "vision": "darkvision"
+}

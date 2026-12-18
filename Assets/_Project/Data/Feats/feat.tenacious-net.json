@@ -1,0 +1,13 @@
+{
+  "id": "feat.tenacious-net",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tenacious Net",
+  "description": "Your nets hold fast. The Athletics DC to Escape or Force Open your nets rises from 16 to 18. When a creature gets free of your net, loose strands still cling to it, and it stays off-guard until the start of its next turn.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ancestry.hobgoblin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hobgoblin",
+  "description": "Hobgoblins are tall, grey-skinned hill folk, as big and strong as humans and far harder to wear down. In the Ironbacks many grew up in old mercenary companies, where retired officers still drill the young at dawn, and they bring that order and stubborn endurance to everything they do.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.humanoid"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [
+    "constitution",
+    "intelligence",
+    "free"
+  ],
+  "attributeFlaws": [
+    "wisdom"
+  ],
+  "languages": [
+    "common",
+    "goblin"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "darkvision",
+  "sampleNames": [
+    "Hadric Coldmarch",
+    "Wenna Drumhill",
+    "Osric Blackpike",
+    "Maud Ironrank",
+    "Gorrin Hardtack",
+    "Edith Stonewatch",
+    "Ralf Greyhelm",
+    "Sigga Longspear",
+    "Tobin Marchwell",
+    "Hild Brackenfield"
+  ]
+}

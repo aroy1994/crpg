@@ -1,0 +1,13 @@
+{
+  "id": "feat.tengu-feather-fan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tengu Feather Fan",
+  "description": "You bind some of your own feathers into a fan that focuses your magic. It's a primal magic item of light Bulk, of your level, that only you can use; it must be held. Once a day you can wave it to cast a 1st-rank gust of wind, taking the spell's normal actions and using the higher of your class DC or spell DC. Waving it can also cast any cantrip you got from a tengu heritage or ancestry feat without using up the daily use. If the fan is lost, you can make a new one during daily preparations, and the old one falls apart. Later feats add spells and uses, but never more than three uses a day.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

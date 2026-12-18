@@ -1,0 +1,13 @@
+{
+  "id": "feat.nephilim-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nephilim Lore",
+  "description": "You've chased every scrap of learning about whatever touched your line. You become trained in Religion and in your choice of Diplomacy or Intimidation; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for a Lore about that power.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

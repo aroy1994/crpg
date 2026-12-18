@@ -1,0 +1,13 @@
+{
+  "id": "feat.bone-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bone Magic",
+  "description": "A sliver of an ancestor's bone carries a little of their power. Pick one cantrip from the occult or primal list: you can cast it at will as an innate spell, heightened to half your level rounded up. When you take this feat, choose primal or occult; that tradition applies to every innate spell you gain from lizardfolk ancestry feats that need Bone Magic.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

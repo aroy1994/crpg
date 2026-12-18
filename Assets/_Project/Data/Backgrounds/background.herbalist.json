@@ -1,0 +1,13 @@
+{
+  "id": "background.herbalist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Simpler",
+  "description": "You gathered and sold herbs. Choose Constitution or Wisdom for one boost, and another of your choice. You're trained in Nature and Herbalism Lore, and you gain Natural Medicine.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.nature" ],
+  "loreTopic": "herbalism",
+  "skillFeat": "feat.natural-medicine"
+}

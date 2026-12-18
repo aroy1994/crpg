@@ -1,0 +1,45 @@
+{
+  "id": "ancestry.tengu",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tengu",
+  "description": "Tengu are crow-like folk with beaks, dark feathers and a knack for making the best of whatever turns up. Most live in the port cities as sailors, smiths and traders, and they are famous for their swords. A tengu in the Thornvale is usually one who came up from the coast on business and missed the boat home.",
+  "traits": [
+    "trait.tengu",
+    "trait.humanoid",
+    "trait.uncommon"
+  ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [
+    "dexterity",
+    "free"
+  ],
+  "attributeFlaws": [],
+  "languages": [
+    "common",
+    "tengu"
+  ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light",
+  "features": [
+    {
+      "name": "Sharp Beak",
+      "description": "Your beak is always ready for a fight. You have a beak unarmed attack that deals 1d6 piercing damage, in the brawling group, with the finesse trait."
+    }
+  ],
+  "sampleNames": [
+    "Corwen Saltfeather",
+    "Mags Blackquill",
+    "Tobiah Gullwing",
+    "Ravel Tarry",
+    "Wenna Stormcrow",
+    "Jory Halyard",
+    "Sable Driftwood",
+    "Caw Merriweather",
+    "Ness Ropewalker",
+    "Hal Inkwing"
+  ]
+}

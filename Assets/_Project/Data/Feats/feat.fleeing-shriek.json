@@ -1,0 +1,17 @@
+{
+  "id": "feat.fleeing-shriek",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fleeing Shriek",
+  "description": "You let loose a piercing screech and run. Every creature in a 10-foot emanation takes 5d6 sonic damage (basic Fortitude save against the higher of your class DC or spell DC). Then you Stride, and creatures that failed or critically failed the save can't use reactions against this movement. The damage rises by 1d6 at 11th level and every 2 levels after that.",
+  "traits": [
+    "trait.auditory",
+    "trait.kobold",
+    "trait.sonic"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "2",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

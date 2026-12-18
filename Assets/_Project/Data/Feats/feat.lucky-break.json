@@ -1,0 +1,18 @@
+{
+  "id": "feat.lucky-break",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lucky Break",
+  "description": "Your luck is unusual even for catfolk. You can use Cat's Luck when you fail or critically fail a Fortitude save, Will save, Acrobatics check or Athletics check, as well as a Reflex save. It's still once per day.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.cats-luck"
+    }
+  ],
+  "needsEngineSupport": true
+}

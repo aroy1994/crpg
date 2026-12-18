@@ -1,0 +1,14 @@
+{
+  "id": "feat.brine-may",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brine May",
+  "description": "Folk would whisper that your mother came out of the sea, and one of your eyes is sea-green or blue to prove it. Water and shore both feel like home. A success on an Athletics check to Swim counts as a critical success, and if you end your turn in water without a successful Swim that round, you don't sink, though currents can still carry you. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.changeling",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

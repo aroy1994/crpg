@@ -1,0 +1,13 @@
+{
+  "id": "background.scout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Outrider",
+  "description": "You rode ahead of a company to find the road and the enemy. Choose Dexterity or Wisdom for one boost, and another of your choice. You're trained in Survival and Hills Lore, and you gain Forager.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "hills",
+  "skillFeat": "feat.forager"
+}

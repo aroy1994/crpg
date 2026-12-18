@@ -1,0 +1,18 @@
+{
+  "id": "feat.distant-cackle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distant Cackle",
+  "description": "Your laughter seems to come from everywhere at once. You can cast ventriloquism once per day as a 1st-rank occult innate spell.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "heritage": "heritage.witch-kholo"
+    }
+  ],
+  "needsEngineSupport": true
+}

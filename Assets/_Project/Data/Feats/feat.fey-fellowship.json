@@ -1,0 +1,13 @@
+{
+  "id": "feat.fey-fellowship",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey Fellowship",
+  "description": "Through blood or long company, you know the ways of the fey. You get a +2 circumstance bonus to Perception checks and saving throws against fey. When you meet a fey creature in a social setting, you can try to Make an Impression on it at once, at a -5 penalty, instead of talking for a minute first. If that check fails, you can talk with it for a minute and roll again instead of keeping the failed result.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

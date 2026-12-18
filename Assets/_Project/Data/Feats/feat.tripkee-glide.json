@@ -1,0 +1,20 @@
+{
+  "id": "feat.tripkee-glide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reedfolk Glide",
+  "description": "You spread your webbing and drift. You glide 5 feet down (10 feet if you don't have both hands free) and up to 25 feet forward. If you spend at least 1 action gliding each round and haven't landed, you stay in the air at the end of your turn.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "requirements": "You have at least one hand free.",
+  "prerequisites": [
+    {
+      "heritage": "heritage.windweb-tripkee"
+    }
+  ],
+  "needsEngineSupport": true
+}

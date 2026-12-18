@@ -1,0 +1,13 @@
+{
+  "id": "feat.cheek-pouches",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheek Pouches",
+  "description": "Your cheeks stretch to hold up to four items of light Bulk or less, none longer than a foot. Putting an item in or taking one out is an Interact action, and you can spit everything out into your square with a single action. While anything is in your cheeks, your speech is hard to follow.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

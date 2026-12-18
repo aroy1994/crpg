@@ -1,0 +1,13 @@
+{
+  "id": "feat.saber-teeth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saber Teeth",
+  "description": "You have long fangs, born or made. You gain a jaws unarmed attack that deals 1d6 piercing damage; it's in the brawling group and has the unarmed trait.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

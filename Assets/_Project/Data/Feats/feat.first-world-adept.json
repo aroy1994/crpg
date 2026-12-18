@@ -1,0 +1,18 @@
+{
+  "id": "feat.first-world-adept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey Adept",
+  "description": "Your fey magic has grown stronger with time. You gain invisibility and revealing light as 2nd-rank primal innate spells, and you can cast each once per day.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "at least one primal innate spell"
+    }
+  ],
+  "needsEngineSupport": true
+}

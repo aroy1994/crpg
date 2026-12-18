@@ -1,0 +1,13 @@
+{
+  "id": "feat.eyes-of-night-dhampir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eyes of Night",
+  "description": "You see in the dark like the restless dead. You gain darkvision. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

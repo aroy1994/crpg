@@ -1,0 +1,16 @@
+{
+  "id": "feat.deliberate-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deliberate Death",
+  "description": "Someone chose to kill you once, and you remember it. Just before you fall, make a melee Strike against the triggering creature. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You're about to become dying from another creature's attack or ability, and it's within your melee reach.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.close-quarters",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Close Quarters",
+  "description": "You're used to crowded tunnels. If you're Small or smaller, you can end your movement in the same space as a Small or smaller ally. No more than two creatures can share a space through this or any similar ability.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

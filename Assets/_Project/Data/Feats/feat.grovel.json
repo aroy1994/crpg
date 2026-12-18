@@ -1,0 +1,24 @@
+{
+  "id": "feat.grovel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grovel",
+  "description": "You whine and plead until your foe stops taking you seriously. You Feint against a creature within 30 feet rather than in your reach, rolling against its Will DC rather than its Perception DC.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.kobold",
+    "trait.mental"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

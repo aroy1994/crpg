@@ -1,0 +1,13 @@
+{
+  "id": "feat.hag-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hag Claws",
+  "description": "When you came of age, your nails grew long and hard. You gain a claw unarmed attack dealing 1d4 slashing damage, in the brawling group, with the agile, finesse and unarmed traits. Unlike most 1st-level ancestry feats, you can take this one whenever you gain an ancestry feat, but you can't retrain out of it.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

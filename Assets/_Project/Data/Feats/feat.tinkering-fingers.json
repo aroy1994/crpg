@@ -1,0 +1,20 @@
+{
+  "id": "feat.tinkering-fingers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tinkering Fingers",
+  "description": "You're always fixing things with whatever is to hand. You become trained in Crafting (or another skill of your choice if you'd already be trained in it). You can Repair without a repair toolkit and without the usual -2 penalty, and with a toolkit you get a +1 circumstance bonus to Repair.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

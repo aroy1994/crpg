@@ -1,0 +1,13 @@
+{
+  "id": "feat.hold-mark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clan Mark",
+  "description": "You carry a large brand or tattoo that shows your people's strength. Choose one mark: the Sun (Diplomacy, arcane), the Skull (Survival, primal), the Grave (Religion, divine) or the Fist (Intimidation, occult). You become trained in the mark's skill and gain a +1 status bonus to saving throws against spells of its tradition. Your mark can take any shape that fits its idea, such as a torch or a flame for the Sun, or a claw for the Fist.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.grandmothers-wisdom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grandmother's Wisdom",
+  "description": "You carry your ancestors' bones and ask them for counsel. You can cast augury twice per day as a 2nd-rank occult innate spell.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

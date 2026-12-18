@@ -1,0 +1,13 @@
+{
+  "id": "feat.regrowth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Regrowth",
+  "description": "You've mastered your own life force well enough to grow back what's lost, for yourself or an ally. You can cast regenerate as a 7th-rank primal innate spell once per day.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

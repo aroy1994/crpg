@@ -1,0 +1,13 @@
+{
+  "id": "feat.draconic-veil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Veil",
+  "description": "Like some dragons, you can pass for an ordinary person. Once per day you can cast humanoid form as a 5th-rank innate spell of your draconic exemplar's tradition, lasting 1 hour.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

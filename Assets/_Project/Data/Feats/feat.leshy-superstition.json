@@ -1,0 +1,15 @@
+{
+  "id": "feat.leshy-superstition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sprigling Superstition",
+  "description": "You can tell which little spirits in things bring luck and which bring trouble. You call on a lucky object and get a +1 circumstance bonus to the triggering save.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You're about to roll a saving throw against a spell or magical effect.",
+  "needsEngineSupport": true
+}

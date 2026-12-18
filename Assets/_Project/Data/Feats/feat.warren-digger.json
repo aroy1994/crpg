@@ -1,0 +1,13 @@
+{
+  "id": "feat.warren-digger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warren Digger",
+  "description": "Your strong claws make short work of soil. You gain a burrow Speed of 15 feet.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

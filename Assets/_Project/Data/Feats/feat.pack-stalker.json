@@ -1,0 +1,19 @@
+{
+  "id": "feat.pack-stalker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pack Stalker",
+  "description": "Ambush is a proud gnollkin tradition. You gain the Terrain Stalker feat, and you can share its benefit with one ally who stays within 10 feet of you. That becomes two allies if you're a master in Stealth, and four if you're legendary.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

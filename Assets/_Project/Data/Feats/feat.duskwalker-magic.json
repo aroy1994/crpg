@@ -1,0 +1,13 @@
+{
+  "id": "feat.duskwalker-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwalker Magic",
+  "description": "Your bond with the guides of the dead lets you glimpse what's coming and keep the dead at rest. You can cast augury and peaceful rest as 2nd-rank divine innate spells, each once per day.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.benefactors-majesty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Benefactor's Majesty",
+  "description": "You draw on the grandeur of your warren's great patron. You gain temporary Hit Points equal to your level for 1 minute, and you immediately roll a flat check to end each kind of persistent damage on you. Until the start of your next turn, anyone targeting you with a harmful attack, spell or ability must first succeed at a DC 11 flat check, or they look away and the action is lost.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

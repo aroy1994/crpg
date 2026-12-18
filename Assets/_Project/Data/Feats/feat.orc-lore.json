@@ -1,0 +1,13 @@
+{
+  "id": "feat.orc-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Lore",
+  "description": "Your elders told you the old stories: great feats of strength and the hard times your forebears lived through, so you could pass them on. You become trained in Athletics and Survival; if something else would already make you trained in one of them, you pick another skill instead. You also gain the Additional Lore feat for Orc Lore.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

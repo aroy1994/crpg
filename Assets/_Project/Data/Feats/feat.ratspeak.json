@@ -1,0 +1,13 @@
+{
+  "id": "feat.ratspeak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ratspeak",
+  "description": "You can talk with rodents such as rats, mice, squirrels, beavers and porcupines: ask them questions, understand their answers and use Diplomacy on them. Other animals, like dogs or bats, don't count.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

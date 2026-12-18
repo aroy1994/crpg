@@ -1,0 +1,15 @@
+{
+  "id": "feat.elude-trouble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elude Trouble",
+  "description": "You dart clear of the fight. Stride up to your Speed; this movement doesn't trigger reactions from the creature that missed you.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature misses you with a melee attack.",
+  "needsEngineSupport": true
+}

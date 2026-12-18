@@ -1,0 +1,13 @@
+{
+  "id": "feat.necromantic-physiology",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Necromantic Physiology",
+  "description": "Your half-dead body is a poor home for sickness. You get a +2 circumstance bonus to saves against diseases, and a success on such a save counts as a critical success. If another ability already improves those saves this way, a critical failure counts as a failure instead.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

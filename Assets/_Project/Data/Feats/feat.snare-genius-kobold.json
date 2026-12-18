@@ -1,0 +1,22 @@
+{
+  "id": "feat.snare-genius-kobold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snare Genius",
+  "description": "Your snares go together fast and bite hard. A snare that normally takes 1 minute to Craft takes you only 3 Interact actions. During daily preparations you can ready three snares from your formula book at no cost for quick setting (four if you're a master in Crafting, five if legendary). A creature that critically fails its save against the first effect of one of your deployed snares and takes damage from it is also off-guard until the end of its next turn.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "Snare Crafting"
+    },
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

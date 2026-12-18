@@ -1,0 +1,13 @@
+{
+  "id": "background.barkeep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tapster",
+  "description": "You kept a tavern's taps and heard everyone's troubles. Choose Constitution or Charisma for one boost, and another of your choice. You're trained in Diplomacy and Alcohol Lore, and you gain Hobnobber.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.diplomacy" ],
+  "loreTopic": "alcohol",
+  "skillFeat": "feat.hobnobber"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.evolved-spellhorn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Evolved Spellhorn",
+  "description": "The magic you were born with grows stronger. Pick one common 1st-rank and one common 2nd-rank arcane spell. You can cast each once per day as an arcane innate spell.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "Spellhorn Kobold heritage"
+    }
+  ],
+  "needsEngineSupport": true
+}

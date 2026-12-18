@@ -1,0 +1,18 @@
+{
+  "id": "feat.eternal-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Wings",
+  "description": "Your wings never fade now. You have the benefits of Divine Wings at all times instead of once per day for 10 minutes.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.divine-wings"
+    }
+  ],
+  "needsEngineSupport": true
+}

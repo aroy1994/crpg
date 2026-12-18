@@ -1,0 +1,13 @@
+{
+  "id": "background.barrister",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pleader",
+  "description": "You argued cases in lords' courts and the Church's. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Diplomacy and Legal Lore, and you gain Group Impression.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.diplomacy" ],
+  "loreTopic": "legal",
+  "skillFeat": "feat.group-impression"
+}

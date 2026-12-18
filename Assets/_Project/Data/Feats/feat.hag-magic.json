@@ -1,0 +1,13 @@
+{
+  "id": "feat.hag-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hag Magic",
+  "description": "You can work a little of the magic folk say hags share among themselves. Pick one common spell of 4th rank or lower from those a coven can share (augury, charm, clairaudience, clairvoyance, dream message or illusory disguise) or from the few tied to the kind of mother folk say you had. You can cast it once per day as a 4th-rank occult innate spell.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.divine-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Wings",
+  "description": "With an effort, you draw out wings from your back, feathered or leathery, like those of the power that touched you. For 10 minutes you have a fly Speed equal to your Speed.",
+  "traits": [
+    "trait.divine",
+    "trait.morph",
+    "trait.nephilim"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "2",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

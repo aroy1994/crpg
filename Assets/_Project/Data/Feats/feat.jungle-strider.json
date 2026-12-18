@@ -1,0 +1,13 @@
+{
+  "id": "feat.jungle-strider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jungle Strider",
+  "description": "Roots, reeds and tangled branches don't slow you. You ignore difficult terrain in forests and jungles. When you Balance on narrow or uneven surfaces made of plants, you aren't off-guard, and a success on the Acrobatics check counts as a critical success.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

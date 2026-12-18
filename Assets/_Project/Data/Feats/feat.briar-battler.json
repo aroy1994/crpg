@@ -1,0 +1,13 @@
+{
+  "id": "feat.briar-battler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Briar Battler",
+  "description": "You fight well from thickets, rubble and brambles. While you're in difficult terrain caused by an environmental feature, you can Take Cover there even if the feature would normally be too small to hide behind.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

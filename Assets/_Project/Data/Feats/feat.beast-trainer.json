@@ -1,0 +1,13 @@
+{
+  "id": "feat.beast-trainer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beast Trainer",
+  "description": "Fierce animals take to you and do as you say. You become trained in Nature and gain your choice of the Pet general feat or the Train Animal skill feat.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

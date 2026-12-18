@@ -1,0 +1,27 @@
+{
+  "id": "feat.occult-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Occult Resistance",
+  "description": "Studying the occult has taught you how to shrug it off. You get a +1 circumstance bonus to all saving throws against occult effects.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "proficiency": "skill.occultism",
+      "rank": "expert"
+    }
+  ],
+  "saveRules": [
+    {
+      "traits": [
+        "trait.occult"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance"
+    }
+  ]
+}

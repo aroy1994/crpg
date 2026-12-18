@@ -1,0 +1,13 @@
+{
+  "id": "feat.gnome-obsession",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnome Obsession",
+  "description": "When a subject catches your interest, you throw yourself into it. Pick a Lore: you gain the Additional Lore feat for it, plus the Assurance feat for that Lore. Gnome passions come and go, so you can retrain this feat to a different Lore with 1 day of downtime.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

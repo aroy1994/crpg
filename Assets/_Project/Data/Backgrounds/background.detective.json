@@ -1,0 +1,13 @@
+{
+  "id": "background.detective",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coroner's Man",
+  "description": "You looked at the dead and asked how. Choose Intelligence or Wisdom for one boost, and another of your choice. You're trained in Society and Underworld Lore, and you gain Streetwise.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.society" ],
+  "loreTopic": "underworld",
+  "skillFeat": "feat.streetwise"
+}

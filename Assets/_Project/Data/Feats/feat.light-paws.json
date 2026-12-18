@@ -1,0 +1,14 @@
+{
+  "id": "feat.light-paws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light Paws",
+  "description": "You pick your way over obstacles on your toes. You Stride and then Step, or Step and then Stride, and you ignore difficult terrain while you do.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

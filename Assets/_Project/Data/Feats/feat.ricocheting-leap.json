@@ -1,0 +1,18 @@
+{
+  "id": "feat.ricocheting-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricocheting Leap",
+  "description": "You bounce off your enemies. When you Wall Jump, you can also jump off creatures larger than you as if they were walls. Once per turn, when you do, you can try to Shove or Trip that creature as a free action.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.wall-jump"
+    }
+  ],
+  "needsEngineSupport": true
+}

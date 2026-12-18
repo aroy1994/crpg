@@ -1,0 +1,13 @@
+{
+  "id": "feat.draconic-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Resistance",
+  "description": "Draconic magic shields you. You gain resistance equal to half your level (minimum 1) to your draconic exemplar's damage type, doubled against that damage when a dragon deals it. If your exemplar's type is bludgeoning, piercing or slashing, choose acid, cold, electricity, fire or sonic instead.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

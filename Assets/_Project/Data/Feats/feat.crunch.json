@@ -1,0 +1,13 @@
+{
+  "id": "feat.crunch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crunch",
+  "description": "Your bite can crack bone and shear through armor. Your jaws unarmed attack deals 1d8 piercing damage instead of 1d6 and gains the grapple trait.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

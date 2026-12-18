@@ -1,0 +1,13 @@
+{
+  "id": "feat.mist-child",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mist Child",
+  "description": "You fade from sight more completely than you should. When you're concealed, the flat check to target you rises to DC 6; when you're hidden, it rises to DC 12.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

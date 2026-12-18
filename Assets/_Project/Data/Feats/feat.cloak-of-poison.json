@@ -1,0 +1,16 @@
+{
+  "id": "feat.cloak-of-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Poison",
+  "description": "You sweat a coat of strong poison. For 1 minute, any creature that touches you, or damages you with an unarmed attack or a melee weapon without reach, takes 3d6 poison damage.",
+  "traits": [
+    "trait.leshy",
+    "trait.poison"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "2",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

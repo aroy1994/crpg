@@ -1,0 +1,22 @@
+{
+  "id": "feat.kholo-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnollkin Weapon Familiarity",
+  "description": "You can obtain uncommon weapons that have the gnollkin trait. Weapons with the gnollkin trait, along with flails, khopeshes, mambeles and war flails, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.kholo",
+        "item.flail",
+        "item.war-flail"
+      ]
+    }
+  ]
+}

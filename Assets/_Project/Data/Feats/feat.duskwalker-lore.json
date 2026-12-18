@@ -1,0 +1,13 @@
+{
+  "id": "feat.duskwalker-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwalker Lore",
+  "description": "Another of Corvin's lanterns taught you, or you pieced the truth together yourself. You become trained in Medicine and Religion; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for Gate Lore, the lore of the dead and where they go.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.spell-devourer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Devourer",
+  "description": "You don't just shrug magic off; you feed on it. When you succeed at a saving throw against a spell or magical effect, you gain temporary Hit Points equal to twice the spell's rank, or to the effect's level if it isn't a spell. They last until the end of your next turn.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.pervasive-superstition"
+    }
+  ],
+  "needsEngineSupport": true
+}

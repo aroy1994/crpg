@@ -1,0 +1,21 @@
+{
+  "id": "feat.shed-tail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shed Tail",
+  "description": "You leave part of your tail behind in your captor's grip. You stop being grabbed, then Stride without triggering reactions from the creature that held you. Your tail takes a day to regrow; until then you can't make tail unarmed attacks and take a -2 circumstance penalty to checks to Balance.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You become grabbed.",
+  "requirements": "Your tail is fully grown.",
+  "prerequisites": [
+    {
+      "feat": "feat.iruxi-armaments"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "feat.gnome-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnome Weapon Familiarity",
+  "description": "You can obtain kukris and uncommon weapons that have the gnome trait. Weapons with the gnome trait, along with glaives and kukris, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.gnome",
+        "item.glaive",
+        "item.kukri"
+      ]
+    }
+  ]
+}

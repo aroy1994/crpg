@@ -1,0 +1,18 @@
+{
+  "id": "feat.skittering-scuttle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skittering Scuttle",
+  "description": "You dart much farther when you move alongside your friends. When you use Goblin Scuttle, you can Stride up to half your Speed instead of Stepping.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.goblin-scuttle"
+    }
+  ],
+  "needsEngineSupport": true
+}

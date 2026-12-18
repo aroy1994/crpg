@@ -1,0 +1,13 @@
+{
+  "id": "feat.mariners-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mariner's Fire",
+  "description": "You can call up floating balls of ghostly fire, even under water. You can cast the ignition cantrip at will as a primal innate spell, heightened to half your level rounded up. It takes the form of fiery orbs and works underwater.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.chance-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chance Death",
+  "description": "Your last life ended by sheer bad luck, and you refuse to let that happen twice. Reroll the triggering recovery check or saving throw and use the new result, even if it's worse. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.duskwalker",
+    "trait.fortune"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You would die from a failed recovery check or saving throw.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

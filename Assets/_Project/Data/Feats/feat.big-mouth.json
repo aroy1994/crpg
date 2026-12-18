@@ -1,0 +1,18 @@
+{
+  "id": "feat.big-mouth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Big Mouth",
+  "description": "Your cheek pouches stretch further. They now hold up to 1 Bulk of items instead of four light items, though each item still can't be longer than a foot.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.cheek-pouches"
+    }
+  ],
+  "needsEngineSupport": true
+}

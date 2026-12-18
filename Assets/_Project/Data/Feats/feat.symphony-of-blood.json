@@ -1,0 +1,13 @@
+{
+  "id": "feat.symphony-of-blood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Symphony of Blood",
+  "description": "You draw the life out of your foes to feed your own. You can cast vampiric exsanguination once per day as a 7th-rank divine innate spell.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

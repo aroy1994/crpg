@@ -1,0 +1,14 @@
+{
+  "id": "feat.angelkin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Herald-touched",
+  "description": "A brightborn line: the light that touched your family came as a messenger. You become trained in Society, or another skill of your choice if you already are. You learn one extra language of your choice and gain the Multilingual skill feat. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

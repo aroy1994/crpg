@@ -1,0 +1,13 @@
+{
+  "id": "feat.skittering-sneak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skittering Sneak",
+  "description": "You dart from cover to cover, squashing and slinking as you go. You can move up to your full Speed when you Sneak.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

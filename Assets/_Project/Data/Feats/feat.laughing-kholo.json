@@ -1,0 +1,19 @@
+{
+  "id": "feat.laughing-kholo",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Laughing Gnollkin",
+  "description": "Your sly giggle is a warning and a threat. You gain the Battle Cry skill feat, and you take no penalty to Demoralize a creature that doesn't understand your language.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

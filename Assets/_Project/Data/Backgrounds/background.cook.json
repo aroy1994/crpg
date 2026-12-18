@@ -1,0 +1,13 @@
+{
+  "id": "background.cook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cook",
+  "description": "You cooked in lords' kitchens, army camps or a roadside inn. Choose Constitution or Intelligence for one boost, and another of your choice. You're trained in Survival and Cooking Lore, and you gain Seasoned.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "intelligence" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "cooking",
+  "skillFeat": "feat.seasoned"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.divine-dragonblood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Dragonblood",
+  "description": "The dragon in your line had something close to holy power, and a little of its protection stays with you. You become trained in Religion, or another skill of your choice if you already are, and you get a +1 circumstance bonus to initiative rolls. If you pick a draconic exemplar, it must be a divine dragon. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.dragonblood",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "feat.fiendish-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadowborn Magic",
+  "description": "The shadow in your blood has magic of its own. Choose two of disguise magic, false vitality, invisibility, see the unseen, shatter and paranoia. You can cast each once per day as a 2nd-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.grimspawn"
+        },
+        {
+          "feat": "feat.pitborn"
+        },
+        {
+          "feat": "feat.hellspawn"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

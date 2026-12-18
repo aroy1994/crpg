@@ -1,0 +1,16 @@
+{
+  "id": "feat.vomit-stomach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vomit Stomach",
+  "description": "In a pinch, you can turn your stomach out to get rid of what's in it. Reduce your sickened condition by 2, and immediately retry the save against any ingested poison you were exposed to in the last minute, with a +2 circumstance bonus. You're off-guard for 1 round afterwards.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "You become sickened, or you fail a save against an ingested poison.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.remorseless-lash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Remorseless Lash",
+  "description": "You know how to keep a wavering foe from finding their nerve again. When you hit a frightened enemy with a melee weapon Strike, its frightened value can't drop below 1 until the start of your next turn.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

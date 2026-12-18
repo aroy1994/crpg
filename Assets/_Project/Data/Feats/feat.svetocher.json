@@ -1,0 +1,14 @@
+{
+  "id": "feat.svetocher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moroi-born",
+  "description": "The dead thing behind your birth was the commonest kind, enduring and persuasive. When you're drained, treat its value as 1 lower for the penalty to your Fortitude saves and the Hit Points you lose. You also become trained in Diplomacy, or another skill of your choice if you already are. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.dhampir",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

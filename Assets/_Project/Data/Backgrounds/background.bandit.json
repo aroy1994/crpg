@@ -1,0 +1,13 @@
+{
+  "id": "background.bandit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Outlaw",
+  "description": "You took from travellers on a lonely road, and maybe you had your reasons. Choose Dexterity or Charisma for one boost, and another of your choice. You're trained in Intimidation and Forest Lore, and you gain Group Coercion.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.intimidation" ],
+  "loreTopic": "forest",
+  "skillFeat": "feat.group-coercion"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "feat.hunters-defense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter's Defense",
+  "description": "You know how wild things move and slip aside. The triggering attack roll is made against your Nature DC instead of your AC. Conditions or effects that would lower your AC still apply in other ways; for example, a sneak attacker still adds its extra damage if you're off-guard, though you don't take the -2 to AC.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A creature with the animal, beast, elemental, fey, fungus or plant trait attacks you, and you can see it.",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.grasping-reach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grasping Reach",
+  "description": "Vines or tendrils can brace your arms and stretch your reach. With a two-handed melee weapon that lacks reach and deals at least 1d6 damage, you can use an Interact action to switch between a normal grip and an extended grip. In the extended grip the weapon has 10-foot reach, but its damage die is one step smaller.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

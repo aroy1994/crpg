@@ -1,0 +1,13 @@
+{
+  "id": "feat.nephilim-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nephilim Resistance",
+  "description": "You shrug off one kind of energy, as whatever touched your line does. Choose acid, cold, electricity, fire or sonic: you gain resistance 5 to it. Brightborn often pick cold, and shadowborn fire, but the choice is yours.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

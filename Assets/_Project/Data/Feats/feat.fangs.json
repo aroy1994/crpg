@@ -1,0 +1,13 @@
+{
+  "id": "feat.fangs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fangs",
+  "description": "Your eyeteeth have grown into real fangs. You gain a fangs unarmed attack dealing 1d6 piercing damage, in the brawling group, with the grapple and unarmed traits.",
+  "traits": [
+    "trait.dhampir"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

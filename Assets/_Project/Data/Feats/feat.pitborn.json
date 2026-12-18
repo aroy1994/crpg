@@ -1,0 +1,14 @@
+{
+  "id": "feat.pitborn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ruin-touched",
+  "description": "A shadowborn line: the shadow that touched your family is raw appetite, and it shows in your body, perhaps webbed fingers or hands too big for your size. You become trained in Athletics, or another skill of your choice if you already are, and you gain one common 1st-level skill feat that requires trained in Athletics. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

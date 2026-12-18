@@ -1,0 +1,20 @@
+{
+  "id": "feat.well-met-traveler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Well-Met Traveler",
+  "description": "You fall easily into friendly talk with strangers. You become trained in Diplomacy; if you'd already be trained in it from another source, pick a different skill to become trained in. You also gain the Hobnobber skill feat.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.diplomacy",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

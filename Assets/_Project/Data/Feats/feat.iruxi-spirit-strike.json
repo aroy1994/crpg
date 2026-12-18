@@ -1,0 +1,13 @@
+{
+  "id": "feat.iruxi-spirit-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Spirit Strike",
+  "description": "The spirits of your ancestors guide your natural weapons. Every unarmed attack you have from the lizardfolk ancestry, a lizardfolk heritage or a lizardfolk ancestry feat works as though it had a ghost touch rune.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

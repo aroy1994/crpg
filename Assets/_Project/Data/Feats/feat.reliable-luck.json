@@ -1,0 +1,18 @@
+{
+  "id": "feat.reliable-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reliable Luck",
+  "description": "Danger keeps missing you. You can use Cat's Luck once per hour instead of once per day.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.cats-luck"
+    }
+  ],
+  "needsEngineSupport": true
+}

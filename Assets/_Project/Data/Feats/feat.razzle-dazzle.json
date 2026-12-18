@@ -1,0 +1,16 @@
+{
+  "id": "feat.razzle-dazzle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Razzle-Dazzle",
+  "description": "You've practiced bending light, from a flash off your blade to a spell made brighter than it has any right to be. The blinded or dazzled condition you just gave the target lasts 1 round longer.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You make a creature blinded or dazzled.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

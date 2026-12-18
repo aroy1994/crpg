@@ -1,0 +1,13 @@
+{
+  "id": "feat.stone-face",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone Face",
+  "description": "You keep your composure when others would flinch. You get a +1 circumstance bonus to saves against fear effects, and a +2 circumstance bonus to your Will DC against Intimidation actions such as Demoralize.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.first-to-strike-first-to-fall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "First to Strike, First to Fall",
+  "description": "You strike before your prey knows the hunt has begun. When you hit a creature with a Strike before it has acted in the first round of combat, it is off-guard until the end of your next turn. If it drops to 0 Hit Points before then, you and every ally within 30 feet of it become quickened until the end of your next turn, and can use the extra action only to Step, Stride or Strike.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

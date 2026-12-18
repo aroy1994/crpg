@@ -1,0 +1,13 @@
+{
+  "id": "heritage.changeling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Changeling",
+  "description": "A versatile heritage. Your mother came from the old faith's hedges, and folk say you were swapped in the cradle; what she truly was, nobody says aloud. One of your eyes is a different colour from the other, and the deep woods pull at you. You gain the changeling trait and can take changeling feats as well as your ancestry's. You gain low-light vision, or darkvision if your ancestry already has low-light vision.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "ancestryId": null,
+  "playerSelectableFrom": 1,
+  "vision": "low-light"
+}

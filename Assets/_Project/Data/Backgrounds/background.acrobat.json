@@ -1,0 +1,13 @@
+{
+  "id": "background.acrobat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tumbler",
+  "description": "You flipped and balanced at fairs for pennies. Choose Strength or Dexterity for one boost, and another of your choice. You're trained in Acrobatics and Circus Lore, and you gain Steady Balance.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "dexterity" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.acrobatics" ],
+  "loreTopic": "circus",
+  "skillFeat": "feat.steady-balance"
+}

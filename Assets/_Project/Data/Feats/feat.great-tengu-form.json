@@ -1,0 +1,19 @@
+{
+  "id": "feat.great-tengu-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Great Tengu Form",
+  "description": "Your human shape can swell into a towering, winged spirit. Once a day, when you use Long-Nosed Form, you also gain the effects of 4th-rank enlarge and fly. They last 5 minutes or until you leave your Long-Nosed Form, whichever comes first.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "feat": "feat.long-nosed-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

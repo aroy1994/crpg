@@ -1,0 +1,13 @@
+{
+  "id": "feat.vivacious-conduit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vivacious Conduit",
+  "description": "Fey vitality floods back into you quickly. When you rest for 10 minutes, you regain Hit Points equal to your Constitution modifier times half your level. This is vitality healing, and it adds to any healing you get from Treat Wounds.",
+  "traits": [
+    "trait.gnome"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

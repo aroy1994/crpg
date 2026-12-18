@@ -1,0 +1,25 @@
+{
+  "id": "feat.tripkee-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reedfolk Weapon Familiarity",
+  "description": "You can obtain uncommon weapons that have the reedfolk trait. Those weapons, along with blowguns, darts, hatchets, scythes and shortbows, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.reedfolk",
+        "item.blowgun",
+        "item.dart",
+        "item.hatchet",
+        "item.scythe",
+        "item.shortbow"
+      ]
+    }
+  ]
+}

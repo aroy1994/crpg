@@ -1,0 +1,13 @@
+{
+  "id": "feat.impaling-bone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impaling Bone",
+  "description": "Once per day, you can cast impaling spike as a 7th-rank occult innate spell. Your spike is made of bone rather than iron; it has the effects of a ghost touch rune and can pin incorporeal creatures as if they were solid.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

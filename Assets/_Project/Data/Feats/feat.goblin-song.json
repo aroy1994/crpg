@@ -1,0 +1,14 @@
+{
+  "id": "feat.goblin-song",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Song",
+  "description": "You sing a silly, endlessly repeating goblin song that gets stuck in your enemies' heads. Roll Performance against the Will DC of one enemy within 30 feet; this counts as singing, with all the usual traits and limits. You can target two enemies at expert in Performance, four at master and eight at legendary. On a success the target takes a -1 status penalty to Perception and Will saves for 1 round, or for 1 minute on a critical success. On a critical failure that target can't be affected by your Goblin Song for 1 hour.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

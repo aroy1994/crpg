@@ -1,0 +1,18 @@
+{
+  "id": "feat.formidable-breath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Formidable Breath",
+  "description": "Long practice has made your breath fearsome. Breath of the Dragon becomes a 30-foot cone or a 60-foot line, and its damage dice become d6s.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.breath-of-the-dragon"
+    }
+  ],
+  "needsEngineSupport": true
+}

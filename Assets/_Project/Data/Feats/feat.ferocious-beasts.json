@@ -1,0 +1,31 @@
+{
+  "id": "feat.ferocious-beasts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ferocious Beasts",
+  "description": "Orc beast-tamers have long stirred their animals' fighting spirit with a draught mixed with a little of their own blood. Your animal companions, pets, familiars and bonded animals gain the Orc Ferocity feat and an extra reaction each round that they can use only for it. If you have Undying Ferocity, they gain its benefit too when they use Orc Ferocity.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.bonded-animal"
+        },
+        {
+          "feat": "feat.pet"
+        },
+        {
+          "text": "an animal companion"
+        }
+      ]
+    },
+    {
+      "feat": "feat.orc-ferocity"
+    }
+  ],
+  "needsEngineSupport": true
+}

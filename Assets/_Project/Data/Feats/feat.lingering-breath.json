@@ -1,0 +1,18 @@
+{
+  "id": "feat.lingering-breath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lingering Breath",
+  "description": "Your breath scars the ground and keeps hurting. After Breath of the Dragon, its area is difficult terrain for 1 minute, and every creature that failed or critically failed its save takes 2d6 persistent damage of the same type.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.breath-of-the-dragon"
+    }
+  ],
+  "needsEngineSupport": true
+}

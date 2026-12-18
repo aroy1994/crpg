@@ -1,0 +1,13 @@
+{
+  "id": "feat.affliction-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Affliction Resistance",
+  "description": "Your hardy stomach has toughened you against sickness and venom. You get a +1 circumstance bonus to saves against diseases and poisons, and a success on those saves becomes a critical success. If another ability already does that for you, a critical failure on those saves becomes a failure instead.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

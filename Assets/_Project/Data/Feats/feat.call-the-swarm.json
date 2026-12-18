@@ -1,0 +1,20 @@
+{
+  "id": "feat.call-the-swarm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call the Swarm",
+  "description": "You whistle and point, and a flood of rats pours out of every crack to fill a 30-foot burst within 120 feet, dealing 6d8 piercing damage to every enemy there. For the next minute the rats stay, making the area difficult terrain for enemies (you and your allies pass freely) and dealing 3d8 piercing damage to any enemy that ends its turn inside. You can Dismiss them.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "3",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "feat": "feat.ratspeak"
+    }
+  ],
+  "needsEngineSupport": true
+}

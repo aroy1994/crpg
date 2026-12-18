@@ -1,0 +1,18 @@
+{
+  "id": "feat.pervasive-superstition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pervasive Superstition",
+  "description": "You live by your charms and the old mental drills for shrugging off magic. You always get a +1 circumstance bonus to saving throws against spells and magical effects.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.orc-superstition"
+    }
+  ],
+  "needsEngineSupport": true
+}

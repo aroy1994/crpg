@@ -1,0 +1,13 @@
+{
+  "id": "feat.hags-sight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hag's Sight",
+  "description": "You've nurtured the strange sight your mother passed on. You gain darkvision.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

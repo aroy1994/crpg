@@ -1,0 +1,18 @@
+{
+  "id": "feat.accursed-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Accursed Claws",
+  "description": "Your mother's curse runs into your claws. When you critically hit with a claw Strike, the target also takes 1d4 persistent mental damage.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "a claw unarmed attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.lifesense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lifesense",
+  "description": "You can feel the spark that keeps a body moving. You gain lifesense as an imprecise sense out to 10 feet, which finds living and undead creatures and tells the vitality of the living from the void that drives the undead.",
+  "traits": [
+    "trait.divine",
+    "trait.duskwalker"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

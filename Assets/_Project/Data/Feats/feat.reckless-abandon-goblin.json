@@ -1,0 +1,16 @@
+{
+  "id": "feat.reckless-abandon-goblin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reckless Abandon",
+  "description": "A lifetime of bad ideas hasn't killed you yet, as if luck itself looks the other way. For the rest of your turn, a failure or critical failure on a saving throw against a harmful effect becomes a success, and any damage an enemy or hazard deals you is the lowest possible. This covers only dangers that happen entirely during this turn, such as charging through a wall of fire; persistent damage and conditions from before your turn work as normal, and anything still threatening you when your turn ends hits you in full.",
+  "traits": [
+    "trait.fortune",
+    "trait.goblin"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "free",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

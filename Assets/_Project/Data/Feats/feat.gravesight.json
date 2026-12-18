@@ -1,0 +1,13 @@
+{
+  "id": "feat.gravesight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gravesight",
+  "description": "You see in the dark like the guides of the dead. You gain darkvision. You can take this feat only at 1st level, and you can't retrain into or out of it.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

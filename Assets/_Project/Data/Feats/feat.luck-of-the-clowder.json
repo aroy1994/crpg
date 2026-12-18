@@ -1,0 +1,18 @@
+{
+  "id": "feat.luck-of-the-clowder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Luck of the Clowder",
+  "description": "Your luck rubs off on those near you. When you reroll with Cat's Luck, any creatures you choose within 10 feet that also just failed against the same effect can reroll their saves too and keep the better result.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.cats-luck"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.changeling-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Changeling Lore",
+  "description": "You know what you are, or what folk say you are, and you've studied the old tales of hags to understand it. You become trained in Deception and Occultism; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for Hag Lore.",
+  "traits": [
+    "trait.changeling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

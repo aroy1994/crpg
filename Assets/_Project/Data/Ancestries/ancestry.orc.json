@@ -1,0 +1,29 @@
+{
+  "id": "ancestry.orc",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc",
+  "description": "Orcs are tall, strong and very hard to kill, with tusks, grey-green skin and a fondness for the scars that prove what they've survived. Many grow up in the Mattock Company's village on the Eastmarch frontier, children of the veterans who settled there, and they come west for the silver wages a strong back can earn.",
+  "traits": [ "trait.orc", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 10,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [ "free", "free" ],
+  "attributeFlaws": [],
+  "languages": [ "common", "orcish" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "darkvision",
+  "sampleNames": [
+    "Gerta Ironjaw",
+    "Ulric Redmane",
+    "Hild Ashford",
+    "Osric Hardwick",
+    "Magda Thornhelm",
+    "Torold Blackmoor",
+    "Edda Greaves",
+    "Brand Coldwater",
+    "Sigrun Marrow",
+    "Wulf Heathcote"
+  ]
+}

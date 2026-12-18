@@ -1,0 +1,13 @@
+{
+  "id": "feat.form-of-the-dragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Form of the Dragon",
+  "description": "For a short while you become what your forebear was. Once per day you can cast dragon form as an 8th-rank innate spell of your draconic exemplar's tradition, turning into that kind of dragon; with a dragonblood lineage feat you can pick any dragon of that tradition instead.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

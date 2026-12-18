@@ -1,0 +1,13 @@
+{
+  "id": "feat.reptile-speaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reptile Speaker",
+  "description": "The hisses and croaks of reptiles sound like speech to you. You can ask reptile animals questions, understand their answers and use Diplomacy with them.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

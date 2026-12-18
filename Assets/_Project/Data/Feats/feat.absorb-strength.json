@@ -1,0 +1,17 @@
+{
+  "id": "feat.absorb-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Absorb Strength",
+  "description": "You take a small token from a fallen foe, as your people do, to claim a share of its strength. You gain temporary Hit Points equal to the enemy's level for 1 minute.",
+  "traits": [
+    "trait.kholo",
+    "trait.uncommon"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "1",
+  "trigger": "You're adjacent to the body of an enemy that died no more than 1 minute ago.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

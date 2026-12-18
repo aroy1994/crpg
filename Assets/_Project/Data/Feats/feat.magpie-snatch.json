@@ -1,0 +1,14 @@
+{
+  "id": "feat.magpie-snatch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magpie Snatch",
+  "description": "Something shiny catches your eye and you grab it on the move. Stride twice; at any point along the way you can Interact to pick up an unattended object.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.soaring-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soaring Form",
+  "description": "You no longer just glide. You have a fly Speed of 20 feet at all times.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.soaring-flight"
+    }
+  ],
+  "needsEngineSupport": true
+}

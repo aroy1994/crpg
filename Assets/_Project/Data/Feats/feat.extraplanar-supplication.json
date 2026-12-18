@@ -1,0 +1,13 @@
+{
+  "id": "feat.extraplanar-supplication",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Otherworldly Supplication",
+  "description": "You can ask the power that touched you to favour your friends or curse your foes. Choose bless or bane: you can cast it once per day as a 1st-rank divine innate spell.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

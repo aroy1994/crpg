@@ -1,0 +1,13 @@
+{
+  "id": "background.sailor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bargeman",
+  "description": "You worked the rivers or the coastal seas. Choose Strength or Dexterity for one boost, and another of your choice. You're trained in Athletics and Sailing Lore, and you gain Underwater Marauder.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "dexterity" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.athletics" ],
+  "loreTopic": "sailing",
+  "skillFeat": "feat.underwater-marauder"
+}

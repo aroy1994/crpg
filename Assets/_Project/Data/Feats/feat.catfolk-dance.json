@@ -1,0 +1,14 @@
+{
+  "id": "feat.catfolk-dance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Catfolk Dance",
+  "description": "You have a knack for being exactly where someone wants to move. Roll Acrobatics against the Reflex DC of a creature next to you. On a success, it takes a -2 circumstance penalty to Reflex saves until the start of your next turn. On a critical success, it's also off-guard for that long.",
+  "traits": [
+    "trait.catfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

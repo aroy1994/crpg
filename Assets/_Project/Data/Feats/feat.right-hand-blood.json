@@ -1,0 +1,13 @@
+{
+  "id": "feat.right-hand-blood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Right-hand Blood",
+  "description": "Old stories say the right side of a hyena cures sickness. When you Administer First Aid, you can take 1 slashing damage to use a little of your own blood; when you Treat Disease or Treat Wounds, it costs you 2d8 damage. Either way, you don't need a healer's toolkit and you get a +1 item bonus to the check. Using blood from your left side instead makes the check critically fail.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.defy-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defy Death",
+  "description": "Death has a hard time taking you. Your recovery check DC is 9 + your dying value, or 8 + your dying value if you also have Toughness. And when magic brings you back to life in a way that would normally leave you weakened for a week, such as raise dead or the resurrect ritual, you don't suffer that weakness.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.orc-ferocity"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "feat.duskwalker-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwalker Weapon Familiarity",
+  "description": "You know the weapons of those who guard the dead. The bo staff, longbow, composite longbow, scythe and staff count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "item.bo-staff",
+        "item.longbow",
+        "item.composite-longbow",
+        "item.scythe",
+        "item.staff"
+      ]
+    }
+  ]
+}

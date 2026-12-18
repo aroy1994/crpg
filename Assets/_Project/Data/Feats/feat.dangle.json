@@ -1,0 +1,13 @@
+{
+  "id": "feat.dangle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dangle",
+  "description": "You can hang by your tail from a branch, balcony, ledge or similar sturdy anchor, usually while climbing. While you hang, your other limbs are free, so you can shoot a bow or swing a two-handed weapon.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

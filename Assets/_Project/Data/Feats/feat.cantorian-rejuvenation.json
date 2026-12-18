@@ -1,0 +1,17 @@
+{
+  "id": "feat.cantorian-rejuvenation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rising Vigor",
+  "description": "The hardy life in your blood surges back. You regain 4d6 Hit Points and gain 10 temporary Hit Points for 1 minute. From 15th level, you regain 6d6 Hit Points and gain 15 temporary Hit Points instead.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "2",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

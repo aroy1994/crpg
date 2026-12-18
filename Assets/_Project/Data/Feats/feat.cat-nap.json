@@ -1,0 +1,16 @@
+{
+  "id": "feat.cat-nap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cat Nap",
+  "description": "A short nap puts the spring back in your step. After sleeping for 10 minutes, you gain temporary Hit Points equal to your level for 1 hour.",
+  "traits": [
+    "trait.catfolk",
+    "trait.concentrate",
+    "trait.exploration"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

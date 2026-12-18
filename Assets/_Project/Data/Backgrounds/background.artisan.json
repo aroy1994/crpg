@@ -1,0 +1,13 @@
+{
+  "id": "background.artisan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Journeyman",
+  "description": "You learned a craft under a guild master and left before your masterpiece. Choose Strength or Intelligence for one boost, and another of your choice. You're trained in Crafting and Guild Lore, and you gain Specialty Crafting.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "intelligence" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.crafting" ],
+  "loreTopic": "guild",
+  "skillFeat": "feat.specialty-crafting"
+}

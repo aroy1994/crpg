@@ -1,0 +1,18 @@
+{
+  "id": "feat.breath-like-honey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breath Like Honey",
+  "description": "You smell of honey and good cooking. Your bonus to Make an Impression on someone who can smell your breath rises to +2. Once per day, you can also cast enthrall as a 3rd-rank occult innate spell with a 30-foot range; it works by scent instead of sound, and listeners get no bonus for disagreeing with you.",
+  "traits": [
+    "trait.kholo"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "heritage": "heritage.sweetbreath-kholo"
+    }
+  ],
+  "needsEngineSupport": true
+}

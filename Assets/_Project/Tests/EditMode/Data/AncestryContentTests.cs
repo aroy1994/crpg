@@ -125,11 +125,11 @@ namespace Crpg.Tests.EditMode.Data
         }
 
         [Test]
-        public void TenBackgrounds_EachWithALoreAndASkillFeat()
+        public void EveryBackground_HasALoreAndASkillFeat()
         {
             var backgrounds = Registry.OfType<BackgroundData>().ToList();
 
-            Assert.AreEqual(10, backgrounds.Count);
+            Assert.GreaterOrEqual(backgrounds.Count, 40, "the first ten plus HH-2's thirty Remaster backgrounds");
             foreach (var background in backgrounds)
             {
                 Assert.IsNotNull(background.LoreTopic, background.Id);

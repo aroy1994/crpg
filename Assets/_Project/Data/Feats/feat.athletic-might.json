@@ -1,0 +1,13 @@
+{
+  "id": "feat.athletic-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Athletic Might",
+  "description": "Life in hard country has made you a strong climber and swimmer. When you roll a success on an Athletics check to Climb or Swim, you get a critical success instead.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.cant-fall-here",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Can't Fall Here",
+  "description": "You grab your ally and keep them on their feet by force of will. They stay conscious at 1 Hit Point and gain temporary Hit Points equal to your level for 1 minute, but their wounded value goes up by 1.",
+  "traits": [
+    "trait.hobgoblin",
+    "trait.auditory",
+    "trait.manipulate"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "An adjacent, willing ally would drop to 0 Hit Points without being killed.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

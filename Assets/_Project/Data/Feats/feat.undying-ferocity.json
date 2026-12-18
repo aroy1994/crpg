@@ -1,0 +1,18 @@
+{
+  "id": "feat.undying-ferocity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Undying Ferocity",
+  "description": "You dare death to come for you, and you mean to win. When you use Orc Ferocity, you also gain temporary Hit Points equal to your level.",
+  "traits": [
+    "trait.orc"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.orc-ferocity"
+    }
+  ],
+  "needsEngineSupport": true
+}

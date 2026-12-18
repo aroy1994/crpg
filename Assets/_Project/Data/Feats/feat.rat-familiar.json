@@ -1,0 +1,13 @@
+{
+  "id": "feat.rat-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rat Familiar",
+  "description": "A pet rat has become magically bound to you. You gain a familiar, and it must be a rat. It gets familiar abilities as normal, but it always stays a rat at heart.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

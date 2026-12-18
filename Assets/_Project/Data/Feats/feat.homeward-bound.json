@@ -1,0 +1,15 @@
+{
+  "id": "feat.homeward-bound",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Homeward Bound",
+  "description": "Your body hums in tune with the hidden lands of the fey. You gain interplanar teleport as a primal innate spell, which you can cast twice per week, but only to travel between the ordinary world and those lands. You serve as the spell's anchor yourself, so you need no attuned key.",
+  "traits": [
+    "trait.gnome",
+    "trait.uncommon"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "frequency": "twice per week",
+  "needsEngineSupport": true
+}

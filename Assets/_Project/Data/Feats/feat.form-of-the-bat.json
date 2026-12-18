@@ -1,0 +1,18 @@
+{
+  "id": "feat.form-of-the-bat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Form of the Bat",
+  "description": "You shrink into a small, harmless bat. This works as a 4th-rank pest form, except the form is always a bat.",
+  "traits": [
+    "trait.concentrate",
+    "trait.dhampir",
+    "trait.divine",
+    "trait.polymorph"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

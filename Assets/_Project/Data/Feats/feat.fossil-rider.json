@@ -1,0 +1,18 @@
+{
+  "id": "feat.fossil-rider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fossil Rider",
+  "description": "You call your ancestors' bones up around you as a terrible fossil shape. Once per day you can cast mask of terror on yourself as an innate spell of your Bone Magic tradition; while it lasts you look like a twisted, skeletal lizardfolk ancestor.",
+  "traits": [
+    "trait.lizardfolk"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.bone-magic"
+    }
+  ],
+  "needsEngineSupport": true
+}

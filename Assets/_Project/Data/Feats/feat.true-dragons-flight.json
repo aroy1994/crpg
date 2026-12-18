@@ -1,0 +1,18 @@
+{
+  "id": "feat.true-dragons-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "True Dragon's Flight",
+  "description": "Your wings have grown strong enough to keep you up. You have a fly Speed of 20 feet at all times.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.dragons-flight"
+    }
+  ],
+  "needsEngineSupport": true
+}

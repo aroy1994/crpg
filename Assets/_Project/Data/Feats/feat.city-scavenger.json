@@ -1,0 +1,13 @@
+{
+  "id": "feat.city-scavenger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "City Scavenger",
+  "description": "You know the best finds often look like rubbish. You get a +1 circumstance bonus to Subsist, and in a settlement you can Subsist with Society or Survival. While you Subsist in a town, you also pick up valuable scrap that careless big folk threw out: you can Earn Income with Society or Survival in the same days, with a +1 circumstance bonus to that check. If you're an irongut goblin, both bonuses rise to +2.",
+  "traits": [
+    "trait.goblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

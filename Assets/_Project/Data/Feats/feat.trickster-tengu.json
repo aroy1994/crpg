@@ -1,0 +1,13 @@
+{
+  "id": "feat.trickster-tengu",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trickster Tengu",
+  "description": "You show your displeasure by changing bodies, your own or other people's. Once a day you can cast aerial form or cursed metamorphosis as a 7th-rank primal innate spell. When you cast aerial form, you must become a bird.",
+  "traits": [
+    "trait.tengu"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

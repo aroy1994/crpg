@@ -1,0 +1,31 @@
+{
+  "id": "feat.traditional-resistances",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Traditional Resistances",
+  "description": "Your blood resists the magic of its own tradition. You get a +1 status bonus to AC and saves against spells and other magical effects of the same tradition as your lineage feat, or +2 against such sleep and paralysis effects.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.arcane-dragonblood"
+        },
+        {
+          "feat": "feat.divine-dragonblood"
+        },
+        {
+          "feat": "feat.occult-dragonblood"
+        },
+        {
+          "feat": "feat.primal-dragonblood"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

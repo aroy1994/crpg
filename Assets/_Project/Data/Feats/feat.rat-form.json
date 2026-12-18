@@ -1,0 +1,17 @@
+{
+  "id": "feat.rat-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rat Form",
+  "description": "You shrink into a harmless-looking rat. You gain the effects of a 1st-rank pest form spell, but the form must be a Tiny rat.",
+  "traits": [
+    "trait.concentrate",
+    "trait.polymorph",
+    "trait.primal",
+    "trait.ratfolk"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

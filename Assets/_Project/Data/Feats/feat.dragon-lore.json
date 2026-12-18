@@ -1,0 +1,13 @@
+{
+  "id": "feat.dragon-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Lore",
+  "description": "You've spent years learning about the dragon in your line and its kind, both the fear they cause and the good they've done. You become trained in Diplomacy and Intimidation; if you'd already be trained in one from another source, pick a different skill instead. You also gain the Additional Lore feat for Dragon Lore.",
+  "traits": [
+    "trait.dragonblood"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

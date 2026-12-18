@@ -1,0 +1,13 @@
+{
+  "id": "feat.shadow-of-the-wilds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow of the Wilds",
+  "description": "You leave almost no sign of your passing in the wild. Anywhere outside a town or city, you always count as Covering Tracks, whatever exploration activity you chose.",
+  "traits": [
+    "trait.leshy"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

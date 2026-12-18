@@ -1,0 +1,13 @@
+{
+  "id": "background.teacher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Schoolmaster",
+  "description": "You taught letters and sums in a chapel school. Choose Intelligence or Wisdom for one boost, and another of your choice. You're trained in Academia Lore and your choice of Performance or Society, and you gain Experienced Professional.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedOneOf": [ "skill.performance", "skill.society" ],
+  "loreTopic": "academia",
+  "skillFeat": "feat.experienced-professional"
+}

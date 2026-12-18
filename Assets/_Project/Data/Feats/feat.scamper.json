@@ -1,0 +1,15 @@
+{
+  "id": "feat.scamper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scamper",
+  "description": "You dart out of reach. Stride up to your Speed with a +5-foot status bonus, gaining a +2 circumstance bonus to AC against reactions this movement triggers. You must finish the move in a space not adjacent to any enemy.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "1",
+  "requirements": "You're adjacent to at least one enemy.",
+  "needsEngineSupport": true
+}

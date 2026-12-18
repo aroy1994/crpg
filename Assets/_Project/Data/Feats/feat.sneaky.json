@@ -1,0 +1,13 @@
+{
+  "id": "feat.sneaky",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sneaky",
+  "description": "You know how to move unseen. When you Sneak, you can move 5 feet farther, up to your Speed. While you keep Sneaking and keep succeeding at your Stealth checks, you don't become observed for lacking cover or concealment at the end of a Sneak, as long as you have cover or concealment by the end of your turn.",
+  "traits": [
+    "trait.hobgoblin"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

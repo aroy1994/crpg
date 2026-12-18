@@ -1,0 +1,18 @@
+{
+  "id": "feat.long-tongue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Long Tongue",
+  "description": "You've stretched your tongue past its old limits. When you use it to deliver touch-range spells or do simple Interact actions, your reach is 5 feet longer than usual.",
+  "traits": [
+    "trait.reedfolk"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "heritage": "heritage.snaptongue-tripkee"
+    }
+  ],
+  "needsEngineSupport": true
+}

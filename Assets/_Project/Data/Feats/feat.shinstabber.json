@@ -1,0 +1,18 @@
+{
+  "id": "feat.shinstabber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shinstabber",
+  "description": "You've learned to fight from under a friend's feet. While you're Small or smaller, you can end your movement in an ally's space whatever its size. No more than two creatures can share a space this way.",
+  "traits": [
+    "trait.ratfolk"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.overcrowd"
+    }
+  ],
+  "needsEngineSupport": true
+}

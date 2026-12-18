@@ -1,0 +1,21 @@
+{
+  "id": "feat.divine-countermeasures",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Countermeasures",
+  "description": "Studying what touched you taught you how to guard against powers like it, friend or foe. You get a +1 circumstance bonus to all saving throws against divine effects.",
+  "traits": [
+    "trait.nephilim"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "saveRules": [
+    {
+      "traits": [
+        "trait.divine"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance"
+    }
+  ]
+}

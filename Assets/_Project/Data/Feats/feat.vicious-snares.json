@@ -1,0 +1,22 @@
+{
+  "id": "feat.vicious-snares",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vicious Snares",
+  "description": "Your damaging snares are built to hurt. They deal an extra 1d6 precision damage, or 2d6 if you're legendary in Crafting.",
+  "traits": [
+    "trait.kobold"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "Snare Crafting"
+    },
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

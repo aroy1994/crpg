@@ -1,0 +1,15 @@
+{
+  "id": "feat.breath-of-the-dragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breath of the Dragon",
+  "description": "You breathe out your forebear's power in a 15-foot cone or a 30-foot line, dealing 1d4 damage. Each creature in the area attempts a basic save against the higher of your class DC or spell DC. The damage type, the save and the trait it carries come from your draconic exemplar. You can't breathe again for 1d4 rounds. The damage grows by 1d4 at 3rd level and every 2 levels after.",
+  "traits": [
+    "trait.dragonblood",
+    "trait.magical"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

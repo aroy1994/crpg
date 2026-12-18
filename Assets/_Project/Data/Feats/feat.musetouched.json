@@ -1,0 +1,14 @@
+{
+  "id": "feat.musetouched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Musetouched",
+  "description": "A brightborn line: the light that touched your family loves freedom above all. You get a +1 circumstance bonus to Escape. When you Escape, a critical failure counts as a failure and a success counts as a critical success. This is a lineage feat: you can take only one, and only at 1st level.",
+  "traits": [
+    "trait.nephilim",
+    "trait.lineage"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}
