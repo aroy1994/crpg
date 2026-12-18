@@ -136,8 +136,38 @@ namespace Crpg.Unity.World
             React();
         }
 
+        // Busy() and the party leader are asked by every person every frame; scene searches are slow, so each is found
+        // once a frame and shared.
+        private static int _busyFrame = -1;
+        private static bool _busy;
+        private static int _leaderFrame = -1;
+        private static Transform _leader;
+
         /// <summary>A fight, a conversation, a story scene, the Night Before: everyone stays as they are.</summary>
         private static bool Busy()
+        {
+            if (_busyFrame != Time.frameCount)
+            {
+                _busyFrame = Time.frameCount;
+                _busy = FindBusy();
+            }
+
+            return _busy;
+        }
+
+        private static Transform Leader()
+        {
+            if (_leaderFrame != Time.frameCount)
+            {
+                _leaderFrame = Time.frameCount;
+                var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+                _leader = leader != null ? leader.transform : null;
+            }
+
+            return _leader;
+        }
+
+        private static bool FindBusy()
         {
             if (Off || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen || Story.Stage.PendingTravel != null || Story.Stage.FadeAmount > 0.01f)
             {
@@ -204,8 +234,8 @@ namespace Crpg.Unity.World
         /// <summary>Near enough to the party to be watched walking.</summary>
         private bool Visible()
         {
-            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
-            return leader != null && Vector3.Distance(leader.transform.position, transform.position) < 30f;
+            var leader = Leader();
+            return leader != null && Vector3.Distance(leader.position, transform.position) < 30f;
         }
 
         private Vector3 PointOf(string spotId)
@@ -405,13 +435,13 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            var leader = Leader();
             if (leader == null)
             {
                 return;
             }
 
-            var toParty = leader.transform.position - transform.position;
+            var toParty = leader.position - transform.position;
             toParty.y = 0f;
             if (toParty.sqrMagnitude > GreetRange * GreetRange)
             {
