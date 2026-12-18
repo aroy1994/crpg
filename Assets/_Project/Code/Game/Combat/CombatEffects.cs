@@ -150,6 +150,15 @@ namespace Crpg.Game.Combat
         /// <summary>For <see cref="CombatEffectKind.Condition"/>: the condition it holds.</summary>
         public string ConditionId { get; set; }
 
+        /// <summary>HH-1: the bonus type of a flat <see cref="CombatEffectKind.StrikeDamage"/> amount.</summary>
+        public ModifierType ModifierType { get; set; } = ModifierType.Status;
+
+        /// <summary>HH-1: the feat or feature state this belongs to (Rage, a stance), so other actions can ask for it or end it.</summary>
+        public string StateId { get; set; }
+
+        /// <summary>HH-1: a stance; taking another stance ends it.</summary>
+        public bool IsStance { get; set; }
+
         /// <summary>For <see cref="CombatEffectKind.Modifier"/>: the bonus or penalty.</summary>
         public Modifier Bonus { get; set; }
 

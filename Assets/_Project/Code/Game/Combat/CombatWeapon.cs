@@ -9,6 +9,13 @@ namespace Crpg.Game.Combat
     public sealed class CombatWeapon
     {
         public const string DeadlyTraitPrefix = "trait.deadly-d";
+        public const string FatalTraitPrefix = "trait.fatal-d";
+        public const string ReachTrait = "trait.reach";
+        public const string ForcefulTrait = "trait.forceful";
+        public const string BackstabberTrait = "trait.backstabber";
+        public const string SweepTrait = "trait.sweep";
+        public const string PropulsiveTrait = "trait.propulsive";
+        public const int ReachTraitFeet = 10;
         public const int DefaultReachFeet = 5;
 
         public CombatWeapon(string id, WeaponProfile profile, int? rangeIncrementFeet, int reload = 0, int deadlyDieSides = 0, int reachFeet = DefaultReachFeet, int hands = 1)
@@ -76,9 +83,22 @@ namespace Crpg.Game.Combat
 
         public int WeaponDieSides => Profile.DamageDice.Sides;
 
+        /// <summary>HH-1: Player Core fatal dX: on a critical hit the damage dice become dX and one more dX is added (0: not fatal).</summary>
+        public int FatalDieSides => SidesAfter(FatalTraitPrefix);
+
+        public bool HasTrait(string trait) => Profile.Traits.Contains(trait);
+
+        private int SidesAfter(string prefix)
+        {
+            var trait = Profile.Traits.FirstOrDefault(t => t.StartsWith(prefix, System.StringComparison.Ordinal));
+            return trait != null && int.TryParse(trait.Substring(prefix.Length), out var sides) ? sides : 0;
+        }
+
         public static CombatWeapon From(WeaponData data)
         {
-            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits), hands: data.Hands)
+            // HH-1 (G13): a reach weapon attacks foes up to 10 feet away (Player Core, reach trait).
+            var reach = data.Traits != null && data.Traits.Contains(ReachTrait) && data.RangeFeet == null ? ReachTraitFeet : DefaultReachFeet;
+            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits), reachFeet: reach, hands: data.Hands)
             {
                 AmmunitionId = data.Ammunition,
             };

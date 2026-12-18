@@ -54,6 +54,7 @@ namespace Crpg.Game.Characters
             {
                 case FeatChoiceKind.Skill:
                     return StandardStatistics.Skills.Where(s => !s.Tags.Contains(StatTags.Lore)).Select(s => s.Id)
+                        .Where(id => choice.Options.Count == 0 || choice.Options.Contains(id))
                         .Where(id => !choice.Untrained || proficiencies[id] == ProficiencyRank.Untrained);
                 case FeatChoiceKind.Lore:
                     return LoreSkills(registry).Where(id => !choice.Untrained || proficiencies[id] == ProficiencyRank.Untrained);

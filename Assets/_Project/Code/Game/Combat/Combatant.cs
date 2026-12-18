@@ -138,6 +138,18 @@ namespace Crpg.Game.Combat
         /// <summary>U-1: once-a-fight abilities already used in this fight (a combatant lasts one fight).</summary>
         public ISet<string> FightUses { get; } = new HashSet<string>();
 
+        /// <summary>HH-1: once-a-turn abilities already used this turn (cleared when its turn begins).</summary>
+        public ISet<string> TurnUses { get; } = new HashSet<string>();
+
+        /// <summary>HH-1: this turn's Strikes (weapon and target), for the sweep trait.</summary>
+        public List<(string WeaponId, Combatant Target)> TurnStrikes { get; } = new List<(string, Combatant)>();
+
+        /// <summary>HH-1: the round each feat or feature state last ended, for actions that can't be used again at once.</summary>
+        public IDictionary<string, int> StateEndedRound { get; } = new Dictionary<string, int>();
+
+        /// <summary>HH-1: actions whose rules are in feat or feature data (stances, rage-like states).</summary>
+        public List<Actions.FeatDataStateAction> StateActions { get; } = new List<Actions.FeatDataStateAction>();
+
         /// <summary>Sneak attack dice against off-guard targets, or null.</summary>
         public DiceExpression PrecisionDiceVsOffGuard { get; set; }
 
@@ -255,6 +267,9 @@ namespace Crpg.Game.Combat
             ShieldRaised = false;
             TakingCover = false;
             UsedFlourish = false;
+            TurnUses.Clear();
+            TurnStrikes.Clear();
+            StateEndedRound.Clear();
             EscapeFumbled = false;
             PendingStride = null;
             InitiativeRoll = null;

@@ -76,6 +76,20 @@ namespace Crpg.Game.Combat
                     {
                         combatant.StrikeFeats.Add(data);
                     }
+
+                    if (data.ActionRules != null)
+                    {
+                        combatant.StateActions.Add(Actions.FeatDataStateAction.From(data));
+                    }
+                }
+            }
+
+            // HH-1: class features whose action is data (Rage, Hunt Prey).
+            foreach (var feature in combatant.Features)
+            {
+                if (registry != null && registry.TryGet<ClassFeatureData>(feature, out var featureData) && featureData.ActionRules != null)
+                {
+                    combatant.StateActions.Add(Actions.FeatDataStateAction.From(featureData));
                 }
             }
 

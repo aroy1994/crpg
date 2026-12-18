@@ -63,7 +63,7 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>Damage dice (for stat blocks, including the damage modifier, e.g. "1d8+4").</summary>
-        public DiceExpression DamageDice { get; }
+        public DiceExpression DamageDice { get; private set; }
 
         public string DamageType { get; }
 
@@ -101,6 +101,14 @@ namespace Crpg.Rules.Creatures
             copy.WeaponId = weaponId;
             copy.Traits = traits?.ToList() ?? new List<string>();
             copy.Group = group;
+            return copy;
+        }
+
+        /// <summary>HH-1: the same weapon with other damage dice (fatal on a critical hit, two-hand grips).</summary>
+        public WeaponProfile WithDamageDice(DiceExpression dice)
+        {
+            var copy = (WeaponProfile)MemberwiseClone();
+            copy.DamageDice = dice;
             return copy;
         }
 

@@ -28,6 +28,9 @@ namespace Crpg.Data
         /// <summary>BB-7: changes to the owner's castings of certain spells (Healing Hands, Sap Life, Panic the Dead).</summary>
         public List<FeatSpellRuleData> SpellRules { get; set; } = new List<FeatSpellRuleData>();
 
+        /// <summary>HH-1: an action this feat adds whose rules are data (a stance, a rage-like state, a one-turn boost).</summary>
+        public FeatActionData ActionRules { get; set; }
+
         /// <summary>BB-7: a Strike this feat adds to the action bar, with what it does on a hit (Combat Grab, Brutish Shove).</summary>
         public FeatStrikeData Strike { get; set; }
 
@@ -101,6 +104,16 @@ namespace Crpg.Data
                 yield return "effect: " + problem;
             }
 
+            foreach (var problem in ActionRules?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            if (ActionRules != null && (Actions == null || Actions == "reaction"))
+            {
+                yield return "actionRules needs actions of 1, 2, 3 or free";
+            }
+
             if (Effects.Any(e => e.FromChoice) && Choice == null)
             {
                 yield return "an effect uses the choice, but the feat has no choice";
@@ -129,7 +142,8 @@ namespace Crpg.Data
 
         public override IEnumerable<ContentReference> References()
         {
-            return base.References().Concat(Prerequisites.SelectMany(p => p.References())).Concat(SpellRules.SelectMany(r => r.References()));
+            return base.References().Concat(Prerequisites.SelectMany(p => p.References())).Concat(SpellRules.SelectMany(r => r.References()))
+                .Concat(ActionRules?.References() ?? Enumerable.Empty<ContentReference>());
         }
     }
 
@@ -312,6 +326,9 @@ namespace Crpg.Data
 
         /// <summary>Skill and Lore: only skills the character isn't trained in yet.</summary>
         public bool Untrained { get; set; }
+
+        /// <summary>HH-2, Skill: only these skills (Lizardfolk Lore: Nature or Occultism); empty for any.</summary>
+        public List<string> Options { get; set; } = new List<string>();
 
         /// <summary>Feat: the slot the granted feat must fit ("general", "class", "ancestry").</summary>
         public string FeatSlot { get; set; }

@@ -212,6 +212,12 @@ namespace Crpg.Game.Combat.Actions
             }
 
             attackModifiers.AddRange(ExtraAttackModifiers(actor, target));
+
+            // HH-1 (G6), sweep: +1 circumstance once this weapon already attacked a different target this turn.
+            if (Weapon.HasTrait(CombatWeapon.SweepTrait) && actor.TurnStrikes.Any(s => s.WeaponId == Weapon.Id && s.Target != target))
+            {
+                attackModifiers.Add(new Modifier("sweep", 1, ModifierType.Circumstance));
+            }
             attackModifiers.AddRange(CombatEffects.AttackModifiers(actor, target));
             attackModifiers.AddRange(CombatEffects.WeaponAttackModifiers(actor, Weapon));
             var volley = VolleyFeet(Weapon);
@@ -272,16 +278,45 @@ namespace Crpg.Game.Combat.Actions
         }
 
         /// <summary>Point Blank Stance: +2 circumstance damage with a non-volley ranged weapon in its first range increment.</summary>
-        private IEnumerable<Modifier> DamageModifiers(Combatant actor, StrikePreview preview)
+        private IEnumerable<Modifier> DamageModifiers(Combatant actor, StrikePreview preview, Combatant foe = null, int priorAttacks = 0, bool offGuard = false)
         {
+            // HH-1 (G6), Player Core weapon traits.
+            if (Weapon.HasTrait(CombatWeapon.ForcefulTrait) && priorAttacks > 0)
+            {
+                var dice = Weapon.Profile.DamageDice.Count * (priorAttacks >= 2 ? 2 : 1);
+                yield return new Modifier("forceful", dice, ModifierType.Circumstance);
+            }
+
+            if (Weapon.HasTrait(CombatWeapon.BackstabberTrait) && offGuard && foe != null && !foe.Creature.Defenses.IsImmuneToPrecision)
+            {
+                yield return new Modifier("backstabber (precision)", Weapon.Profile.ItemBonus >= 3 ? 2 : 1, ModifierType.Untyped);
+            }
+
+            if (Weapon.IsRanged && Weapon.HasTrait(CombatWeapon.PropulsiveTrait))
+            {
+                var strength = actor.Creature.AttributeModifier(Rules.Statistics.CoreAttribute.Strength);
+                var added = strength > 0 ? strength / 2 : strength;
+                if (added != 0)
+                {
+                    yield return new Modifier("propulsive", added, ModifierType.Untyped);
+                }
+            }
+
             if (actor.Stance == PointBlankStanceFeatId && Weapon.IsRanged && VolleyFeet(Weapon) == 0 && preview.RangeIncrement <= 1)
             {
                 yield return new Modifier("Point Blank Stance", 2, ModifierType.Circumstance);
+            }
+
+            // HH-1: flat extra damage held by a state (Rage's +2 to melee Strikes).
+            foreach (var effect in actor.Effects.Where(e => e.Kind == CombatEffectKind.StrikeDamage && e.Dice == null && e.Value != 0 && (!e.MeleeOnly || !Weapon.IsRanged) && e.Holds(actor)))
+            {
+                yield return new Modifier(effect.Name, effect.Value, effect.ModifierType);
             }
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
+            var priorAttacks = actor.Creature.Turn.AttacksThisTurn;
             OnUse(actor);
             if (NeedsAmmunition(actor))
             {
@@ -320,6 +355,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             CombatEffects.UseUpAfterAttack(actor, foe, !Weapon.IsRanged);
+            actor.TurnStrikes.Add((Weapon.Id, foe));
             if (UsesMultipleAttackPenalty && CountsTowardPenalty(check.Degree))
             {
                 actor.Creature.Turn.RecordAttack(CountsAsAttacks);
@@ -380,11 +416,21 @@ namespace Crpg.Game.Combat.Actions
                     details.Add(ColdSurge.IsHarmless(foe) ? $"Cold Surge: +{ColdSurge.Dice} void (it doesn't harm {foe.Name})." : $"Cold Surge: +{ColdSurge.Dice} void.");
                 }
 
-                damage = actor.Creature.WeaponDamage(Weapon.Profile, DamageModifiers(actor, preview).ToList(), parts).Roll(encounter.Roller, critical);
+                // HH-1 (G6), fatal: on a critical hit the weapon's dice become the fatal size, and one more die of it is added after doubling.
+                var fatal = critical ? Weapon.FatalDieSides : 0;
+                var profile = fatal > 0 ? Weapon.Profile.WithDamageDice(new DiceExpression(Weapon.Profile.DamageDice.Count, fatal, Weapon.Profile.DamageDice.Modifier)) : Weapon.Profile;
+                damage = actor.Creature.WeaponDamage(profile, DamageModifiers(actor, preview, foe, priorAttacks, offGuard).ToList(), parts).Roll(encounter.Roller, critical);
                 if (critical && Weapon.DeadlyDieSides > 0)
                 {
                     deadly = new DiceExpression(1, Weapon.DeadlyDieSides).Roll(encounter.Roller).Total;
                     damage = AddDeadly(damage, deadly);
+                }
+
+                if (fatal > 0)
+                {
+                    var extra = new DiceExpression(1, fatal).Roll(encounter.Roller).Total;
+                    damage = AddDeadly(damage, extra);
+                    details.Add($"Fatal: d{fatal} dice and +1d{fatal} ({extra}).");
                 }
 
                 damage = AdjustDamage(damage, actor, foe);

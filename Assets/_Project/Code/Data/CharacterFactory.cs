@@ -127,7 +127,9 @@ namespace Crpg.Data
 
             var attributes = attributesOverride ?? Boosted(build, ancestry, background, classData, subclasses);
 
-            var character = new Character(build.Name, 1, attributes, ancestry.HitPoints, classData.HitPoints, build.Boosts.Key);
+            // HH-2: some heritages replace the ancestry's HP, Speed or size (Unbreakable Goblin, Ant Gnollkin).
+            var heritageData = build.HeritageId != null && registry.TryGet<HeritageData>(build.HeritageId, out var h) ? h : null;
+            var character = new Character(build.Name, 1, attributes, heritageData?.HitPoints ?? ancestry.HitPoints, classData.HitPoints, build.Boosts.Key);
             character.SetProgression(classData.ToProgression(subclasses));
             character.SpellcastingAttribute = classData.Spellcasting?.Attribute;
 
@@ -139,7 +141,7 @@ namespace Crpg.Data
                 character.Proficiencies.RaiseTo(skill, ProficiencyRank.Trained);
             }
 
-            var heritage = registry.Get<HeritageData>(build.HeritageId);
+            var heritage = heritageData ?? registry.Get<HeritageData>(build.HeritageId);
             var levelUps = build.LevelUps.ToDictionary(l => l.Level);
             while (character.Level < build.Level)
             {
@@ -164,7 +166,7 @@ namespace Crpg.Data
             }
 
             var armor = build.Armor != null ? registry.Get<ArmorData>(build.Armor) : null;
-            var speed = ancestry.Speed;
+            var speed = heritageData?.Speed ?? ancestry.Speed;
             if (armor != null)
             {
                 character.Armor = armor.ToArmorProfile();
@@ -179,7 +181,7 @@ namespace Crpg.Data
             }
 
             character.Speed = speed;
-            character.Size = CreatureSizes.Parse(ancestry.Size);
+            character.Size = CreatureSizes.Parse(heritageData?.Size ?? ancestry.Size);
             character.DexterityToFinesseMeleeDamage = subclasses.Any(s => s.DexterityToFinesseMeleeDamage);
 
             var granted = classData.Levels.Concat(subclasses.SelectMany(s => s.Levels))

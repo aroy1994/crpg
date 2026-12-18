@@ -284,6 +284,9 @@ namespace Crpg.Data
         /// <summary>A pick the player makes when gaining the feature (a weapon group, a class feat); null for none.</summary>
         public FeatureChoiceData Choice { get; set; }
 
+        /// <summary>HH-1: an action this feature adds whose rules are data (Rage, Hunt Prey...).</summary>
+        public FeatActionData ActionRules { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Choice != null && Choice.Kind != FeatureChoiceData.WeaponGroup && Choice.Kind != FeatureChoiceData.ClassFeat)
@@ -294,6 +297,11 @@ namespace Crpg.Data
             if (Choice?.Kind == FeatureChoiceData.ClassFeat && Choice.MaxFeatLevel < 1)
             {
                 yield return "choice.maxFeatLevel must be 1 or more for a class-feat choice";
+            }
+
+            foreach (var problem in ActionRules?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
             }
 
             if (Actions != null && !Known.ActionCosts.Contains(Actions))
@@ -315,6 +323,10 @@ namespace Crpg.Data
             }
 
             yield return new ContentReference("classId", ClassId, typeof(ClassData));
+            foreach (var r in ActionRules?.References() ?? Enumerable.Empty<ContentReference>())
+            {
+                yield return r;
+            }
         }
     }
 

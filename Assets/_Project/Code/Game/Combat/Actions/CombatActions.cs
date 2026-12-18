@@ -72,6 +72,12 @@ namespace Crpg.Game.Combat.Actions
                 }
             }
 
+            // HH-1: actions whose rules are data (stances, rage-like states, one-turn boosts).
+            foreach (var action in combatant.StateActions)
+            {
+                yield return action;
+            }
+
             if (Has(DualStrikeAction.DoubleSliceFeatId)) yield return DoubleSlice;
             if (Has(DualStrikeAction.TwinFeintFeatId)) yield return TwinFeint;
             if (Has(DuelingParryAction.FeatId)) yield return DuelingParry;

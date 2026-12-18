@@ -712,6 +712,8 @@ namespace Crpg.Game.Combat
             CombatEffects.Tick(Combatants, actor, atStart: true);
             actor.ShieldRaised = false;
             actor.UsedFlourish = false;
+            actor.TurnUses.Clear();
+            actor.TurnStrikes.Clear();
             actor.EscapeFumbled = false;
             actor.PendingStride = null;
             var dyingBefore = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);

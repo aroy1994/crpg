@@ -168,6 +168,18 @@ namespace Crpg.Data
 
         public List<string> GrantedFeatSlots { get; set; } = new List<string>();
 
+        /// <summary>HH-2: ancestry HP this heritage gives instead of the ancestry's (Unbreakable Goblin: 10); null to keep it.</summary>
+        public int? HitPoints { get; set; }
+
+        /// <summary>HH-2: Speed in feet instead of the ancestry's; null to keep it.</summary>
+        public int? Speed { get; set; }
+
+        /// <summary>HH-2: size instead of the ancestry's ("small", "medium"); null to keep it.</summary>
+        public string Size { get; set; }
+
+        /// <summary>HH-2: a swim Speed in feet (Seaweed Sprigling, Wetlander Lizardfolk); null for none. Recorded for later water areas.</summary>
+        public int? SwimSpeed { get; set; }
+
         /// <summary>The heritage trains one skill the player picks (Skilled Human).</summary>
         public bool TrainsChosenSkill { get; set; }
 
