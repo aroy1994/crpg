@@ -78,6 +78,12 @@ namespace Crpg.Tests.PlayMode
                     DeveloperMode.Override = actions.Contains("dev");
                     // EE-1: "visit:<area id>" (repeatable) marks an area visited; the party's flags count too, as for an old save.
                     Crpg.Game.Travel.TravelPlanner.MarkVisitedFromFlags(party, party.Registry);
+                    // FF-4: "set:<flag id>" (repeatable) sets a story flag first, e.g. to show the memorial's later stage.
+                    foreach (var set in actions.FindAll(a => a.StartsWith("set:")))
+                    {
+                        party.Flags.Set(set.Substring(4), true);
+                    }
+
                     foreach (var visit in actions.FindAll(a => a.StartsWith("visit:")))
                     {
                         party.VisitedAreas.Add(visit.Substring(6));
@@ -210,9 +216,18 @@ namespace Crpg.Tests.PlayMode
                     if (actions.Find(a => a.StartsWith("talk:")) is string talk)
                     {
                         var words = talk.Substring(5).Split(new[] { ' ' }, 2);
-                        var person = Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.PersonData>("person." + words[0]);
-                        var set = Crpg.Game.World.Talk.SetFor(Crpg.Unity.Content.ContentSource.Registry, person.Id);
-                        Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>().StartConversation(set.Node, person.FigureName);
+                        var controller = Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>();
+                        if (words[0].StartsWith("Act_"))
+                        {
+                            // FF-4: an activity spot's own node.
+                            controller.StartConversation(words[0], string.Empty);
+                        }
+                        else
+                        {
+                            var person = Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.PersonData>("person." + words[0]);
+                            var set = Crpg.Game.World.Talk.SetFor(Crpg.Unity.Content.ContentSource.Registry, person.Id);
+                            controller.StartConversation(set.Node, person.FigureName);
+                        }
                         var panel = Object.FindAnyObjectByType<Crpg.UI.Dialogue.DialoguePanel>();
                         for (var i = 0; i < 100 && !panel.IsWaitingOnOptions; i++)
                         {

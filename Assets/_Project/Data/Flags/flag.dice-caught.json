@@ -1,0 +1,10 @@
+{
+  "id": "flag.dice-caught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caught cheating at dice",
+  "description": "FF-4: the party was caught cheating at the Lucky Strike's dice; the town's cheat barks follow.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities.CheatRound (a critical failure)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.on-cue-only",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bark sets said only on cue",
+  "description": "FF-4: never set. Bark sets that require it are never overheard by chance; the dialogue cues them (the bell).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Never set."
+}

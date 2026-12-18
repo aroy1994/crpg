@@ -1,0 +1,400 @@
+{
+  "id": "activities.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell activities",
+  "description": "FF-4: herb patches, game runs, fishing spots, shrines, the bell, the memorial, the job board and the Lucky Strike's games in the Dell valley (docs/world/dell-valley.md sections 7-8).",
+  "scene": "Silverdell",
+  "spots": [
+    {
+      "id": "act.silverdell.field-edge",
+      "kind": "herbs",
+      "name": "Field edge",
+      "node": "Act_Herbs_FieldEdge",
+      "x": -36,
+      "z": -44,
+      "yaw": 0,
+      "model": "bracken-cluster-01",
+      "finds": [
+        "item.herb-feverfew",
+        "item.herb-yarrow"
+      ]
+    },
+    {
+      "id": "act.silverdell.road-verge",
+      "kind": "herbs",
+      "name": "Road verge",
+      "node": "Act_Herbs_RoadVerge",
+      "x": 3.5,
+      "z": -57,
+      "yaw": 0,
+      "model": "forest-fern-cluster",
+      "finds": [
+        "item.herb-yarrow"
+      ]
+    },
+    {
+      "id": "act.silverdell.orchard-hedge",
+      "kind": "herbs",
+      "name": "Orchard hedge",
+      "node": "Act_Herbs_OrchardHedge",
+      "x": -57,
+      "z": -72,
+      "yaw": 0,
+      "model": "bush_a",
+      "finds": [
+        "item.herb-rosehips"
+      ]
+    },
+    {
+      "id": "act.silverdell.willow-bank",
+      "kind": "herbs",
+      "name": "Willows on the bank",
+      "node": "Act_Herbs_WillowBank",
+      "x": 86,
+      "z": 56,
+      "yaw": 0,
+      "model": "bush_b",
+      "finds": [
+        "item.herb-willow-bark"
+      ]
+    },
+    {
+      "id": "act.silverdell.damp-ditch",
+      "kind": "herbs",
+      "name": "Damp ditch",
+      "node": "Act_Herbs_DampDitch",
+      "x": -61,
+      "z": -30,
+      "yaw": 0,
+      "model": "reeds-cluster-02",
+      "finds": [
+        "item.herb-knitbone"
+      ]
+    },
+    {
+      "id": "act.silverdell.wood-edge",
+      "kind": "herbs",
+      "name": "Elders at the wood's edge",
+      "node": "Act_Herbs_WoodEdge",
+      "x": -85,
+      "z": -12,
+      "yaw": 0,
+      "model": "bush_a",
+      "finds": [
+        "item.herb-elderberries"
+      ]
+    },
+    {
+      "id": "act.silverdell.clearspring-mint",
+      "kind": "herbs",
+      "name": "Mint by the Clearspring",
+      "node": "Act_Herbs_ClearspringMint",
+      "x": -103,
+      "z": 33,
+      "yaw": 0,
+      "model": "forest-fern-cluster",
+      "finds": [
+        "item.herb-wood-mint"
+      ]
+    },
+    {
+      "id": "act.silverdell.beeches",
+      "kind": "herbs",
+      "name": "Under the beeches",
+      "node": "Act_Herbs_Beeches",
+      "x": -104,
+      "z": 8,
+      "yaw": 0,
+      "model": "mushroom-cluster-forest",
+      "finds": [
+        "item.herb-penny-buns"
+      ]
+    },
+    {
+      "id": "act.silverdell.old-elder",
+      "kind": "herbs",
+      "name": "An old elder",
+      "node": "Act_Herbs_OldElder",
+      "x": -97,
+      "z": -52,
+      "yaw": 0,
+      "model": "mushroom-cluster-forest",
+      "finds": [
+        "item.herb-jelly-ears"
+      ]
+    },
+    {
+      "id": "act.silverdell.stumps",
+      "kind": "herbs",
+      "name": "Cut stumps",
+      "node": "Act_Herbs_Stumps",
+      "x": -92,
+      "z": -24,
+      "yaw": 0,
+      "model": "stump",
+      "finds": [
+        "item.herb-honey-fungus"
+      ]
+    },
+    {
+      "id": "act.silverdell.oaks",
+      "kind": "herbs",
+      "name": "Under the old oaks",
+      "node": "Act_Herbs_Oaks",
+      "x": -108,
+      "z": 44,
+      "yaw": 0,
+      "model": "mushroom-cluster-forest",
+      "finds": [
+        "item.herb-pale-cap",
+        "item.herb-penny-buns"
+      ]
+    },
+    {
+      "id": "act.silverdell.rabbit-runs",
+      "kind": "game",
+      "name": "Rabbit runs",
+      "node": "Act_Game_RabbitRuns",
+      "x": -30,
+      "z": -37,
+      "yaw": 0,
+      "model": "bracken-cluster-02",
+      "finds": [
+        "item.game-rabbit",
+        "item.game-wood-pigeon"
+      ]
+    },
+    {
+      "id": "act.silverdell.stubble",
+      "kind": "game",
+      "name": "The stubble",
+      "node": "Act_Game_Stubble",
+      "x": -48,
+      "z": -56,
+      "yaw": 0,
+      "model": "bracken-cluster-02",
+      "finds": [
+        "item.game-brown-hare",
+        "item.game-grey-partridge",
+        "item.game-rabbit"
+      ]
+    },
+    {
+      "id": "act.silverdell.beech-edge",
+      "kind": "game",
+      "name": "Beech edge",
+      "node": "Act_Game_BeechEdge",
+      "x": -90,
+      "z": 16,
+      "yaw": 0,
+      "model": "bracken-cluster-01",
+      "finds": [
+        "item.game-wood-pigeon",
+        "item.game-rabbit"
+      ]
+    },
+    {
+      "id": "act.silverdell.riffles",
+      "kind": "fish",
+      "name": "The riffles",
+      "node": "Act_Fish_Riffles",
+      "x": 78,
+      "z": 55.5,
+      "yaw": 0,
+      "model": "reeds-cluster-01",
+      "water": "above",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.deep-pool",
+      "kind": "fish",
+      "name": "The Deep Pool",
+      "node": "Act_Fish_DeepPool",
+      "x": 92,
+      "z": 58,
+      "yaw": 0,
+      "model": "reeds-cluster-02",
+      "water": "deep-pool",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.grey-water",
+      "kind": "fish",
+      "name": "The grey water",
+      "node": "Act_Fish_GreyWater",
+      "x": -77.5,
+      "z": 4,
+      "yaw": 0,
+      "model": "reeds-cluster-01",
+      "water": "below",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.clearspring-brook",
+      "kind": "fish",
+      "name": "The Clearspring",
+      "node": "Act_Fish_Clearspring",
+      "x": -98,
+      "z": 33.5,
+      "yaw": 0,
+      "model": "reeds-cluster-01",
+      "water": "clearspring",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.spoil-stones",
+      "kind": "stones",
+      "name": "Spoil heap stones",
+      "node": "Act_Stones",
+      "x": 74,
+      "z": 0,
+      "yaw": 0,
+      "model": "rock_b",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shrine-mara",
+      "kind": "shrine",
+      "name": "St. Mara's niche",
+      "node": "Act_Shrine_Mara",
+      "x": -27.6,
+      "z": -13.6,
+      "yaw": 0,
+      "saint": "saint.mara",
+      "model": "candle_dish_clay",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shrine-corvin",
+      "kind": "shrine",
+      "name": "St. Corvin's lamp",
+      "node": "Act_Shrine_Corvin",
+      "x": -11.4,
+      "z": 40.8,
+      "yaw": 0,
+      "saint": "saint.corvin",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shrine-gerard",
+      "kind": "shrine",
+      "name": "St. Gerard's shrine",
+      "node": "Act_Shrine_Gerard",
+      "x": -2.4,
+      "z": -70,
+      "yaw": 0,
+      "saint": "saint.gerard",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shrine-aldric",
+      "kind": "shrine",
+      "name": "St. Aldric's spear rack",
+      "node": "Act_Shrine_Aldric",
+      "x": 31,
+      "z": -27,
+      "yaw": 0,
+      "saint": "saint.aldric",
+      "model": "candle_dish_clay",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.shrine-isolde",
+      "kind": "shrine",
+      "name": "St. Isolde's niche",
+      "node": "Act_Shrine_Isolde",
+      "x": 31,
+      "z": 2.4,
+      "yaw": 0,
+      "saint": "saint.isolde",
+      "model": "candle_dish_clay",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.bell",
+      "kind": "bell",
+      "name": "The chapel bell rope",
+      "node": "Act_Bell",
+      "x": -18.6,
+      "z": 3.8,
+      "yaw": 0,
+      "model": "rope_coil",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.memorial",
+      "kind": "memorial",
+      "name": "The blast memorial",
+      "node": "Act_Memorial",
+      "x": 3,
+      "z": 25,
+      "yaw": 0,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.job-board",
+      "kind": "board",
+      "name": "Job board",
+      "node": "Act_Board",
+      "x": 22.5,
+      "z": 23.6,
+      "yaw": 0,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.pike-counter",
+      "kind": "counter",
+      "name": "Pike's counter",
+      "node": "Act_PikeCounter",
+      "x": 8.4,
+      "z": -11,
+      "yaw": 0,
+      "model": "jar_herbs_glass",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.bar",
+      "kind": "counter",
+      "name": "The Lucky Strike's bar",
+      "node": "Act_Bar",
+      "x": 17,
+      "z": 11.2,
+      "yaw": 0,
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.dice",
+      "kind": "dice",
+      "name": "The dice table",
+      "node": "Act_Dice",
+      "x": 15.2,
+      "z": 8.4,
+      "yaw": 0,
+      "model": "tankard_wood",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.wrestle",
+      "kind": "wrestle",
+      "name": "The arm-wrestling table",
+      "node": "Act_Wrestle",
+      "x": 19.6,
+      "z": 8.2,
+      "yaw": 0,
+      "model": "mug_pewter",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.fiddler",
+      "kind": "fiddler",
+      "name": "The fiddler's stool",
+      "node": "Act_Fiddler",
+      "x": 21,
+      "z": 10.2,
+      "yaw": 0,
+      "model": "stool",
+      "finds": []
+    }
+  ]
+}

@@ -145,6 +145,9 @@ namespace Crpg.Game.Party
         /// <summary>FF-2: whom the party has met, and what each townsperson remembers of them.</summary>
         public Crpg.Game.World.PeopleMemory People { get; } = new Crpg.Game.World.PeopleMemory();
 
+        /// <summary>FF-4: the valley's small things done (patches used today, herbs known, the memorial, jobs).</summary>
+        public Crpg.Game.World.ActivityLog Activities { get; } = new Crpg.Game.World.ActivityLog();
+
         /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
         public PartyClock Clock { get; } = new PartyClock();
 

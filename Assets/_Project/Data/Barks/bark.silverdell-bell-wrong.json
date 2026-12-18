@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-bell-wrong",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The bell out of its hour",
+  "description": "FF-4 draft: the town hears the chapel bell rung at the wrong hour (said on cue).",
+  "lines": [
+    "Who's ringing the bell at this hour?",
+    "That's not the hour. Somebody's playing with the rope.",
+    "Saints, I thought it was another burying."
+  ],
+  "requiresFlags": [
+    "flag.on-cue-only"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

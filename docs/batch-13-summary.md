@@ -57,3 +57,12 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - New text (all draft): every topic answer, aside, rumour, opinion and favour line.
 - Gaps: no kitchen girl; no Ask-about for the story visitors or companions; the kind-errands notice is left for FF-10; the new speakers use the generic townsfolk portrait.
 
+## FF-4: Things to do
+- 35 activity spots in Silverdell and the chapel: herb patches, game runs, four fishing waters, the spoil-heap stones, seven shrines, candles, the bell, the memorial, the job board, Pike's counter, and the Lucky Strike's bar, dice, arm-wrestling and fiddler.
+- Each spot opens a short talk with PF2e checks. Most can be used once a day.
+- Old Bishop, the Deep Pool's great trout, can be hooked on a natural 20 and landed once.
+- The memorial grows with the story: cairn, painted board, cut stone, and a last line that follows the ending.
+- No activity pays better than the story (tested).
+- New IDs and text: see FF-4's Result in TASKS.md. All text is draft.
+- Gaps: jobs are narrated, not played (except the rat fight); the Avel isn't in the valley scene.
+

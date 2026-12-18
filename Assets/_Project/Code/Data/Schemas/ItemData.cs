@@ -436,6 +436,9 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int DurationMinutes { get; set; }
 
+        /// <summary>FF-4: ends at the next rest instead (a saint's blessing "until your next rest").</summary>
+        public bool EndsOnRest { get; set; }
+
         public List<ItemModifierData> Modifiers { get; set; } = new List<ItemModifierData>();
 
         public int SpeedBonus { get; set; }

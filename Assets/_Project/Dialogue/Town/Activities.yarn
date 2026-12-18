@@ -1,0 +1,1214 @@
+// FF-4: the valley's activities (generated from settings.activities and activities.*; drafts for the world-building chat's review).
+title: Act_Declarations
+tags: declarations
+---
+<<declare $act_n = 0>>
+<<declare $act_s = "">>
+<<declare $act_stake = 0>>
+<<declare $act_won = 0>>
+<<declare $act_lost = 0>>
+FF-4 keeps its working values here.
+===
+
+title: Act_Herbs_FieldEdge
+---
+<<if act_open("act.silverdell.field-edge")>>
+    Feverfew and yarrow grow thick along the strip's edge, where the plough doesn't reach.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_field-edge_nature_1
+        <<set $act_n = act_gather("act.silverdell.field-edge")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_field-edge_survival_2
+        <<set $act_n = act_gather("act.silverdell.field-edge")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_field-edge_med_3
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_RoadVerge
+---
+<<if act_open("act.silverdell.road-verge")>>
+    The verge of the Ravensmoor road, rank with autumn weeds and the last white yarrow.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_road-verge_nature_4
+        <<set $act_n = act_gather("act.silverdell.road-verge")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_road-verge_survival_5
+        <<set $act_n = act_gather("act.silverdell.road-verge")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_road-verge_med_6
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_OrchardHedge
+---
+<<if act_open("act.silverdell.orchard-hedge")>>
+    The orchard hedge is bright with rosehips, and the wasps are at the windfalls.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_orchard-hedge_nature_7
+        <<set $act_n = act_gather("act.silverdell.orchard-hedge")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_orchard-hedge_survival_8
+        <<set $act_n = act_gather("act.silverdell.orchard-hedge")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_orchard-hedge_med_9
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_WillowBank
+---
+<<if act_open("act.silverdell.willow-bank")>>
+    Willows lean over the Silverrun here, above the mine, where the water still runs clear.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_willow-bank_nature_10
+        <<set $act_n = act_gather("act.silverdell.willow-bank")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_willow-bank_survival_11
+        <<set $act_n = act_gather("act.silverdell.willow-bank")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_willow-bank_med_12
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_DampDitch
+---
+<<if act_open("act.silverdell.damp-ditch")>>
+    A wet ditch between the fields, full of broad, hairy leaves.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_damp-ditch_nature_13
+        <<set $act_n = act_gather("act.silverdell.damp-ditch")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_damp-ditch_survival_14
+        <<set $act_n = act_gather("act.silverdell.damp-ditch")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_damp-ditch_med_15
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_WoodEdge
+---
+<<if act_open("act.silverdell.wood-edge")>>
+    Elders crowd the edge of the Dellwood, heavy with dark fruit.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_wood-edge_nature_16
+        <<set $act_n = act_gather("act.silverdell.wood-edge")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_wood-edge_survival_17
+        <<set $act_n = act_gather("act.silverdell.wood-edge")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_wood-edge_med_18
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_ClearspringMint
+---
+<<if act_open("act.silverdell.clearspring-mint")>>
+    The Clearspring chatters past, and the air smells of mint.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_clearspring-mint_nature_19
+        <<set $act_n = act_gather("act.silverdell.clearspring-mint")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_clearspring-mint_survival_20
+        <<set $act_n = act_gather("act.silverdell.clearspring-mint")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_clearspring-mint_med_21
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_Beeches
+---
+<<if act_open("act.silverdell.beeches")>>
+    Beech mast crunches underfoot. Something brown-capped shows in the leaf litter.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_beeches_nature_22
+        <<set $act_n = act_gather("act.silverdell.beeches")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_beeches_survival_23
+        <<set $act_n = act_gather("act.silverdell.beeches")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_beeches_med_24
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_OldElder
+---
+<<if act_open("act.silverdell.old-elder")>>
+    An old elder, half dead, its bark crusted with rubbery brown fungus.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_old-elder_nature_25
+        <<set $act_n = act_gather("act.silverdell.old-elder")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_old-elder_survival_26
+        <<set $act_n = act_gather("act.silverdell.old-elder")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_old-elder_med_27
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_Stumps
+---
+<<if act_open("act.silverdell.stumps")>>
+    Stumps from the charcoal burners' cutting, some of them sprouting honey-coloured caps.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_stumps_nature_28
+        <<set $act_n = act_gather("act.silverdell.stumps")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_stumps_survival_29
+        <<set $act_n = act_gather("act.silverdell.stumps")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_stumps_med_30
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Herbs_Oaks
+---
+<<if act_open("act.silverdell.oaks")>>
+    The old oaks of the Dellwood, and under them mushrooms of every kind, good and bad.
+    -> Search with an eye for plants. #check:nature:15 #repeat #line:act_oaks_nature_31
+        <<set $act_n = act_gather("act.silverdell.oaks")>>
+    -> Search like a forager. #check:survival:15 #repeat #line:act_oaks_survival_32
+        <<set $act_n = act_gather("act.silverdell.oaks")>>
+    -> Leave it.
+        <<stop>>
+    <<if $act_n > 0>>
+        You come away with {act_result()}.
+    <<else>>
+        Nothing worth the picking today.
+    <<endif>>
+<<else>>
+    You've picked this over already today. It'll be worth a look tomorrow.
+<<endif>>
+<<if act_unknown_herbs() > 0>>
+    -> Work out what your herbs are for. #check:medicine:15 #repeat #line:act_oaks_med_33
+        <<if check_passed()>>
+            <<set $act_n = act_learn()>>
+            You turn the leaves over and remember. {act_result()}
+        <<else>>
+            You can't place them. Goodwife Pike would know.
+        <<endif>>
+    -> Leave it.
+<<endif>>
+===
+
+title: Act_Game_RabbitRuns
+---
+<<if act_open("act.silverdell.rabbit-runs")>>
+    Rabbit runs through the grass at the field's margin, and wood pigeons on the stubble.
+    -> Look for tracks and runs. #check:survival:15 #repeat #line:act_rabbit-runs_track_34
+        <<if act_track("act.silverdell.rabbit-runs")>>
+            You find the fresh signs of {act_result()} and follow them, slow and quiet.
+            -> Take the shot.
+                <<if act_strike()>>
+                    A clean strike. {act_result()} for the pot.
+                <<else>>
+                    It's gone before the blow lands.
+                <<endif>>
+            -> Let it go.
+                You let it go.
+        <<else>>
+            Nothing but old signs, and a crow watching you.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    Anything here has gone to ground after your last hunt. Try tomorrow.
+<<endif>>
+===
+
+title: Act_Game_Stubble
+---
+<<if act_open("act.silverdell.stubble")>>
+    The harvested strips, stubble and furrow. Hares lie up out here, and partridges.
+    -> Look for tracks and runs. #check:survival:15 #repeat #line:act_stubble_track_35
+        <<if act_track("act.silverdell.stubble")>>
+            You find the fresh signs of {act_result()} and follow them, slow and quiet.
+            -> Take the shot.
+                <<if act_strike()>>
+                    A clean strike. {act_result()} for the pot.
+                <<else>>
+                    It's gone before the blow lands.
+                <<endif>>
+            -> Let it go.
+                You let it go.
+        <<else>>
+            Nothing but old signs, and a crow watching you.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    Anything here has gone to ground after your last hunt. Try tomorrow.
+<<endif>>
+===
+
+title: Act_Game_BeechEdge
+---
+<<if act_open("act.silverdell.beech-edge")>>
+    The beeches at the wood's edge. Pigeons clatter up out of them. A roe deer watches from further in; the Lady's beasts, and nobody here would touch one.
+    -> Look for tracks and runs. #check:survival:15 #repeat #line:act_beech-edge_track_36
+        <<if act_track("act.silverdell.beech-edge")>>
+            You find the fresh signs of {act_result()} and follow them, slow and quiet.
+            -> Take the shot.
+                <<if act_strike()>>
+                    A clean strike. {act_result()} for the pot.
+                <<else>>
+                    It's gone before the blow lands.
+                <<endif>>
+            -> Let it go.
+                You let it go.
+        <<else>>
+            Nothing but old signs, and a crow watching you.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    Anything here has gone to ground after your last hunt. Try tomorrow.
+<<endif>>
+===
+
+title: Act_Fish_Riffles
+---
+<<if act_open("act.silverdell.riffles")>>
+    Clear water chuckles over the stones above the mine. Trout lie in the riffles here.
+    -> Cast a line. #check:survival:15 #repeat #line:act_riffles_cast_37
+        <<set $act_s = act_cast("act.silverdell.riffles")>>
+        <<if $act_s != "">>
+            After a while of quiet water, you land {$act_s}.
+        <<else>>
+            Nothing bites.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    You've fished this water today. Give it till tomorrow.
+<<endif>>
+===
+
+title: Act_Fish_DeepPool
+---
+<<if act_open("act.silverdell.deep-pool")>>
+    The Deep Pool, dark and still under the bank. They say Old Bishop lives in it, and has for years.
+    -> Cast a line. #check:survival:15 #repeat #line:act_deep-pool_cast_39
+        <<set $act_s = act_cast("act.silverdell.deep-pool")>>
+        <<if act_rare()>>
+            The line goes heavy, then heavier. Something enormous turns in the dark water. Old Bishop.
+            -> Land him. #check:athletics:25 #repeat #line:act_deep-pool_land_38
+                <<if act_land()>>
+                    He comes out at last, gasping and huge. Barnaby will want to see this.
+                <<else>>
+                    The line goes slack. Old Bishop is gone, the way he always goes.
+                <<endif>>
+            -> Cut the line and let him be.
+                You cut the line. He sinks back into the dark.
+            <<stop>>
+        <<endif>>
+        <<if $act_s != "">>
+            After a while of quiet water, you land {$act_s}.
+        <<else>>
+            Nothing bites.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    You've fished this water today. Give it till tomorrow.
+<<endif>>
+===
+
+title: Act_Fish_GreyWater
+---
+<<if act_open("act.silverdell.grey-water")>>
+    Below the mine the Silverrun runs grey with tailings. Nothing rises.
+    -> Cast a line. #check:survival:15 #repeat #line:act_grey-water_cast_40
+        <<set $act_s = act_cast("act.silverdell.grey-water")>>
+        <<if $act_s != "">>
+            After a while of quiet water, you land {$act_s}.
+        <<else>>
+            Nothing bites.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    You've fished this water today. Give it till tomorrow.
+<<endif>>
+===
+
+title: Act_Fish_Clearspring
+---
+<<if act_open("act.silverdell.clearspring-brook")>>
+    The Clearspring, clean and shallow. Minnows flick away from your shadow.
+    -> Cast a line. #check:survival:15 #repeat #line:act_clearspring-brook_cast_41
+        <<set $act_s = act_cast("act.silverdell.clearspring-brook")>>
+        <<if $act_s != "">>
+            After a while of quiet water, you land {$act_s}.
+        <<else>>
+            Nothing bites.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    You've fished this water today. Give it till tomorrow.
+<<endif>>
+===
+
+title: Act_Stones
+---
+The spoil heaps, grey and raw. Miners pass with a stone in their pocket for the cairn.
+<<if act_open("act.silverdell.spoil-stones")>>
+    -> Pick a stone for the memorial.
+        <<act_use "act.silverdell.spoil-stones">>
+        <<give_item item.mine-stone>>
+        You choose a stone that fits the hand.
+    -> Leave them.
+<<else>>
+    You've taken today's stone already.
+<<endif>>
+===
+
+title: Act_Shrine_Mara
+---
+St. Mara's niche in the well-head holds a little stone saint with a cup, and a sprig of rosemary someone left.
+-> Pray.
+    <<set $act_s = act_pray("saint.mara")>>
+    <<if $act_s == "blessed">>
+        "Cool water on a hot brow. Mara mend it."
+        The ache goes out of your hurts.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Corvin
+---
+St. Corvin's lamp in the lychgate, burning for the new graves.
+-> Pray.
+    <<set $act_s = act_pray("saint.corvin")>>
+    <<if $act_s == "blessed">>
+        "The gate is kept. Rest easy, and walk on."
+        The dead feel further off, and quieter.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Gerard
+---
+St. Gerard's wayside shrine is a roofed post, a ledge worn smooth by pennies, a tin cup.
+-> Leave a penny on the ledge and pray. <<if copper() >= 1>>
+    <<set $act_s = act_pray("saint.gerard")>>
+    <<if $act_s == "blessed">>
+        "A penny on the ledge, and the road is kinder."
+        The road ahead looks easier to read.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Aldric
+---
+The Grey Company's spear rack, and a little carved shield of St. Aldric nailed above it.
+-> Pray.
+    <<set $act_s = act_pray("saint.aldric")>>
+    <<if $act_s == "blessed">>
+        "By the Shield. Stand where you said you'd stand."
+        Your feet feel planted, your nerve steadier.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Isolde
+---
+A niche by Ludo Brack's scales, with a lantern-bearing St. Isolde and a candle stub.
+-> Pray.
+    <<set $act_s = act_pray("saint.isolde")>>
+    <<if $act_s == "blessed">>
+        "A lantern held steady. Things look like what they are."
+        The world comes into sharper focus.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Wendel
+---
+St. Wendel's altar, his pick and lamp carved into the front of it.
+-> Pray.
+    <<set $act_s = act_pray("saint.wendel")>>
+    <<if $act_s == "blessed">>
+        "Go down with your lamp; come up with your lamp."
+        Your arms feel ready for work.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Shrine_Hilde
+---
+St. Hilde's side altar, the ash of old offerings in a bowl. Rook prays here, some mornings.
+-> Pray.
+    <<set $act_s = act_pray("saint.hilde")>>
+    <<if $act_s == "blessed">>
+        "Ash is honest. Let what is false burn away."
+        Something hard and bright settles in your voice.
+    <<elseif $act_s == "already">>
+        You pray, and it's good to, but today's blessing is already on you.
+    <<elseif $act_s == "refused">>
+        The words won't come. Your saint is turned from you while the strike stands.
+    <<else>>
+        You've not a penny to leave.
+    <<endif>>
+-> Leave.
+===
+
+title: Act_Candles
+---
+Tallow candles before the altar, one burning for each of the blast's dead, and room for more.
+<<if act_open("act.chapel.candles")>>
+    -> Light a candle for the dead. <<if copper() >= 1>>
+        <<if act_candle("act.chapel.candles")>>
+            You light it from its neighbour and set it in the row. The flame leans, then stands straight.
+        <<endif>>
+    -> Leave them burning.
+<<else>>
+    Your candle from today is still burning.
+<<endif>>
+===
+
+title: Act_Bell
+---
+The bell rope hangs by the chapel door, its end worn smooth by a hundred years of hands.
+<<if act_open("act.silverdell.bell")>>
+    -> Ring the bell.
+        <<act_use "act.silverdell.bell">>
+        <<if act_bell_hour()>>
+            The bell goes out over the valley, on the hour. Down in the Diggings, someone lifts a hand.
+            <<bark_cue "bark.silverdell-bell">>
+        <<else>>
+            The bell clangs out over the valley at no hour at all. Doors open. Heads turn.
+            <<bark_cue "bark.silverdell-bell-wrong">>
+        <<endif>>
+    -> Leave the rope be.
+<<else>>
+    You've rung it once today. Father Tobin wouldn't thank you for a second.
+<<endif>>
+===
+
+title: Act_Memorial
+---
+<<if act_memorial() == 0>>
+    A heap of grey mine stones, begun by the Compact on the day of the burying. Every miner who passes adds one.
+<<elseif act_memorial() == 1>>
+    The cairn has a wooden board pegged to it, the names painted in white.
+    THE DEEPDELVE · 3 LEAFFALL 812
+    Jory Coombs · Aldo Fenn · Brannoc Stone · Will Ashworth · Tam Ashworth · Hobb Merriweather · Sela Grieve
+    and two still beneath the hill
+<<else>>
+    A cut stone is set in the cairn now, the names carved and painted, with a niche for a lamp.
+    <<if flag("flag.favour-lettice-stones-done")>>
+        Will and Tam Ashworth's names are first.
+    <<endif>>
+    TAKEN BY THE DEEP · 3 LEAFFALL 812 · SAINTS KEEP THEM
+    THEY WENT DOWN WITH THEIR LAMPS
+    <<if act_memorial() >= 3>>
+        <<if flag("flag.m7-proof-blackwood")>>
+            Nothing has been added below. Someone chalked a raven on the stone, and someone else scrubbed it off.
+        <<else>>
+            A new line is cut below. AND THE VALLEY KEPT ITS OWN.
+        <<endif>>
+        <<if flag("flag.m1-miner-saved") or flag("flag.m3-miners-saved")>>
+            And smaller, at the foot. SOME CAME UP.
+        <<endif>>
+    <<endif>>
+<<endif>>
+-> Add a stone carried from the mine. <<if has_item("item.mine-stone")>>
+    <<if act_give(true)>>
+        You set your stone on the cairn with the others.
+    <<endif>>
+-> Leave a penny toward the cut stone. <<if copper() >= 1>>
+    <<if act_give(false)>>
+        You drop a penny in the Compact's tin. It rattles against the others.
+    <<endif>>
+-> Leave it.
+===
+
+title: Act_Board
+---
+The job board outside the Compact hall, notices nailed over older notices.
+<<if act_board_empty()>>
+    Nothing up that you haven't done. New notices go up every few days.
+    <<stop>>
+<<endif>>
+-> "Rats in the Lucky Strike's cellar. Bring a light and a stick. B.C." <<if act_job_up("job.strike-cellar")>>
+    <<jump Act_Job_StrikeCellar>>
+-> "Guard a flour cart from the Grey Meeting road to the camp. Half-day. N. Coldwell" <<if act_job_up("job.cart-guard")>>
+    <<jump Act_Job_CartGuard>>
+-> "Carry six sacks of spoil-heap rock to the Assay House for testing. Strong backs. L. Brack" <<if act_job_up("job.ore-samples")>>
+    <<jump Act_Job_OreSamples>>
+-> "Mend the Old Dell pound wall before the geese get ideas. W. Thatcher" <<if act_job_up("job.pound-fence")>>
+    <<jump Act_Job_PoundFence>>
+-> "Shovel the grit out of the mill race. Wet work. N. Coldwell" <<if act_job_up("job.millrace")>>
+    <<jump Act_Job_Millrace>>
+-> "Ox strayed toward the Dellwood. Bring him home. The Brindles" <<if act_job_up("job.strayed-ox")>>
+    <<jump Act_Job_StrayedOx>>
+-> "Fair hand wanted to copy the roll of the dead for the Compact's book at Anvilcrag. E. Orefast" <<if act_job_up("job.copy-roll")>>
+    <<jump Act_Job_CopyRoll>>
+-> "Company wanted while I gather in the Dellwood. Quiet company. A. Pike" <<if act_job_up("job.pike-escort")>>
+    <<jump Act_Job_PikeEscort>>
+-> "Lamp room wants sweeping. Don't touch the hooks. B. Flintwell" <<if act_job_up("job.lamp-room")>>
+    <<jump Act_Job_LampRoom>>
+-> Leave the board.
+===
+
+title: Act_Job_StrikeCellar
+---
+Barnaby Crook takes you down the cellar steps with a lamp, pays you three shillings up front, and shuts the trap behind you.
+-> Take the job.
+    <<set $act_n = act_job("job.strike-cellar")>>
+    Barnaby Crook: Mind the barrels. Mind the rats more.
+    <<fight encounter.strike-cellar-rats>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_CartGuard
+---
+Guard a flour cart from the Grey Meeting road to the camp. Half-day. N. Coldwell
+-> Do the work. #check:perception:15 #repeat #line:act_cart-guard_work_42
+    You walk beside Nicolas Coldwell's flour cart down to the camp and back, eyes on the hedges.
+    <<set $act_n = act_job("job.cart-guard")>>
+    <<if $act_n > 0>>
+        Nothing happens, and Nicolas pays {act_result()}, which is how he likes it.
+    <<else>>
+        You lose a sack off the back while you're looking the wrong way. Nicolas pays nothing for that.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_OreSamples
+---
+Carry six sacks of spoil-heap rock to the Assay House for testing. Strong backs. L. Brack
+-> Do the work. #check:athletics:15 #repeat #line:act_ore-samples_work_43
+    Six sacks of spoil, up and down the hill to the Assay House.
+    <<set $act_n = act_job("job.ore-samples")>>
+    <<if $act_n > 0>>
+        Ludo Brack weighs every sack and pays {act_result()}.
+    <<else>>
+        You drop a sack halfway and it splits. Ludo Brack won't pay for half a job.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_PoundFence
+---
+Mend the Old Dell pound wall before the geese get ideas. W. Thatcher
+-> Do the work. #check:crafting:15 #repeat #line:act_pound-fence_work_44
+    You spend the afternoon on the Old Dell pound wall, fitting stones.
+    <<set $act_n = act_job("job.pound-fence")>>
+    <<if $act_n > 0>>
+        The wall stands. Will Thatcher pays {act_result()}.
+    <<else>>
+        By evening the wall still leans. Will Thatcher won't pay for that.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_Millrace
+---
+Shovel the grit out of the mill race. Wet work. N. Coldwell
+-> Do the work. #check:athletics:15 #repeat #line:act_millrace_work_45
+    Knee-deep in the cold mill race with a shovel, all afternoon.
+    <<set $act_n = act_job("job.millrace")>>
+    <<if $act_n > 0>>
+        The race runs clear. Nicolas Coldwell pays {act_result()}.
+    <<else>>
+        The grit keeps coming. Nicolas Coldwell says come back when you're stronger.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_StrayedOx
+---
+Ox strayed toward the Dellwood. Bring him home. The Brindles
+-> Do the work. #check:survival:15 #repeat #line:act_strayed-ox_work_46
+    You go after the Brindles' ox toward the Dellwood.
+    <<set $act_n = act_job("job.strayed-ox")>>
+    <<if $act_n > 0>>
+        You bring him home by the nose-rope, and the Brindles pay {act_result()}.
+    <<else>>
+        You lose his trail in the bracken. The Brindles find him themselves, eventually.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_CopyRoll
+---
+Fair hand wanted to copy the roll of the dead for the Compact's book at Anvilcrag. E. Orefast
+-> Do the work. #check:society:16 #repeat #line:act_copy-roll_work_47
+    Edda Orefast gives you the roll of the dead and a good pen. You copy every name, slowly.
+    <<set $act_n = act_job("job.copy-roll")>>
+    <<if $act_n > 0>>
+        Edda reads it over, nods, and pays {act_result()}. The names will go to Anvilcrag in a fair hand.
+    <<else>>
+        Your hand isn't fair enough. Edda pays nothing, kindly.
+    <<endif>>
+-> Leave it for someone else.
+===
+
+title: Act_Job_PikeEscort
+---
+Company wanted while I gather in the Dellwood. Quiet company. A. Pike
+-> Take the job.
+    A long, quiet day in the Dellwood with Goodwife Pike, who says almost nothing and picks almost everything.
+    <<if suspicion_stage() >= 2>>
+        At the edge of the wood you look back. Rook is watching you go into the trees with her.
+    <<endif>>
+    <<set $act_n = act_job("job.pike-escort")>>
+    She pays {act_result()} at the end of it.
+-> Leave it for someone else.
+===
+
+title: Act_Job_LampRoom
+---
+Lamp room wants sweeping. Don't touch the hooks. B. Flintwell
+-> Take the job.
+    You sweep the lamp room, careful of the hooks. Seven lamps are missing from them.
+    <<set $act_n = act_job("job.lamp-room")>>
+    Bodvar Flintwell pays {act_result()}. Old Hamm thanks you without saying why.
+-> Leave it for someone else.
+===
+
+title: Act_Bar
+---
+<<if act_barred()>>
+    Barnaby Crook: Out. Come back in the morning, and come back honest.
+    <<stop>>
+<<endif>>
+Barnaby Crook: What'll it be?
+-> Sell your catch to the kitchen. <<if act_has_to_sell("kitchen")>>
+    <<set $act_n = act_sell("kitchen")>>
+    <<if has_item("item.fish-old-bishop") == false and flag("flag.old-bishop-landed")>>
+        Barnaby Crook: Saints, is that him? Old Bishop? He's going over the hearth, and you're drinking free tonight.
+    <<endif>>
+    Barnaby Crook: Dewberry'll be glad of it. Here, {act_result()}.
+-> Take a bed for the night (a shilling). <<if copper() >= 10>>
+    <<if act_bed()>>
+        You sleep upstairs to the sound of the fiddle through the floor, and wake to grey morning light.
+    <<endif>>
+-> Nothing just now.
+===
+
+title: Act_Dice
+---
+<<if act_barred()>>
+    Barnaby's look says you're not welcome at the table tonight.
+    <<stop>>
+<<endif>>
+A battered table by the window, two cups of bone dice, and a few regulars looking for a game.
+-> Sit down across from Humphrey Raine.
+    <<jump Act_Dice_HumphreyRaine>>
+-> Sit down across from Rab Grieve.
+    <<jump Act_Dice_RabGrieve>>
+-> Sit down across from Kit Varley.
+    <<jump Act_Dice_KitVarley>>
+-> Leave the table.
+===
+
+title: Act_Dice_HumphreyRaine
+---
+Humphrey Raine: Two dice each, high takes it. What's your stake?
+-> A penny. <<if copper() >= 1>>
+    <<set $act_stake = 1>>
+-> Three pennies. <<if copper() >= 3>>
+    <<set $act_stake = 3>>
+-> Five pennies. <<if copper() >= 5>>
+    <<set $act_stake = 5>>
+-> Not tonight.
+    <<stop>>
+<<jump Act_Dice_HumphreyRaine_Throw>>
+===
+
+title: Act_Dice_HumphreyRaine_Throw
+---
+<<if copper() < $act_stake>>
+    You're out of coin for that stake.
+    <<stop>>
+<<endif>>
+-> Throw fair.
+    <<set $act_n = act_dice($act_stake)>>
+-> Palm a die and throw what you need. #check:deception:17 #repeat #line:act_HumphreyRaine_palm_48
+    <<set $act_n = act_cheat($act_stake, "person.humphrey-raine")>>
+-> Swap in a loaded pair. #check:thievery:17 #repeat #line:act_HumphreyRaine_load_49
+    <<set $act_n = act_cheat($act_stake, "person.humphrey-raine")>>
+-> Get up from the table.
+    <<stop>>
+<<if act_barred()>>
+    Humphrey Raine: That die's been in your sleeve. Barnaby!
+    Barnaby Crook: Out. All of you, the table's closed. And you, stranger, out until morning.
+    <<stop>>
+<<endif>>
+<<if $act_n > 0>>
+    You take {act_result()}.
+<<elseif $act_n == 0>>
+    Draw after draw. You call it even and pick the dice up again.
+<<else>>
+    Humphrey Raine takes {act_result()}.
+<<endif>>
+<<jump Act_Dice_HumphreyRaine_Throw>>
+===
+
+title: Act_Dice_RabGrieve
+---
+Rab Grieve: Two dice each, high takes it. What's your stake?
+-> A penny. <<if copper() >= 1>>
+    <<set $act_stake = 1>>
+-> Three pennies. <<if copper() >= 3>>
+    <<set $act_stake = 3>>
+-> Five pennies. <<if copper() >= 5>>
+    <<set $act_stake = 5>>
+-> Not tonight.
+    <<stop>>
+<<jump Act_Dice_RabGrieve_Throw>>
+===
+
+title: Act_Dice_RabGrieve_Throw
+---
+<<if copper() < $act_stake>>
+    You're out of coin for that stake.
+    <<stop>>
+<<endif>>
+-> Throw fair.
+    <<set $act_n = act_dice($act_stake)>>
+-> Palm a die and throw what you need. #check:deception:13 #repeat #line:act_RabGrieve_palm_50
+    <<set $act_n = act_cheat($act_stake, "person.rab-grieve")>>
+-> Swap in a loaded pair. #check:thievery:13 #repeat #line:act_RabGrieve_load_51
+    <<set $act_n = act_cheat($act_stake, "person.rab-grieve")>>
+-> Get up from the table.
+    <<stop>>
+<<if act_barred()>>
+    Rab Grieve: That die's been in your sleeve. Barnaby!
+    Barnaby Crook: Out. All of you, the table's closed. And you, stranger, out until morning.
+    <<stop>>
+<<endif>>
+<<if $act_n > 0>>
+    You take {act_result()}.
+<<elseif $act_n == 0>>
+    Draw after draw. You call it even and pick the dice up again.
+<<else>>
+    Rab Grieve takes {act_result()}.
+<<endif>>
+<<jump Act_Dice_RabGrieve_Throw>>
+===
+
+title: Act_Dice_KitVarley
+---
+Kit Varley: Two dice each, high takes it. What's your stake?
+-> A penny. <<if copper() >= 1>>
+    <<set $act_stake = 1>>
+-> Three pennies. <<if copper() >= 3>>
+    <<set $act_stake = 3>>
+-> Five pennies. <<if copper() >= 5>>
+    <<set $act_stake = 5>>
+-> Not tonight.
+    <<stop>>
+<<jump Act_Dice_KitVarley_Throw>>
+===
+
+title: Act_Dice_KitVarley_Throw
+---
+<<if copper() < $act_stake>>
+    You're out of coin for that stake.
+    <<stop>>
+<<endif>>
+-> Throw fair.
+    <<set $act_n = act_dice($act_stake)>>
+-> Palm a die and throw what you need. #check:deception:15 #repeat #line:act_KitVarley_palm_52
+    <<set $act_n = act_cheat($act_stake, "person.kit-varley")>>
+-> Swap in a loaded pair. #check:thievery:15 #repeat #line:act_KitVarley_load_53
+    <<set $act_n = act_cheat($act_stake, "person.kit-varley")>>
+-> Get up from the table.
+    <<stop>>
+<<if act_barred()>>
+    Kit Varley: That die's been in your sleeve. Barnaby!
+    Barnaby Crook: Out. All of you, the table's closed. And you, stranger, out until morning.
+    <<stop>>
+<<endif>>
+<<if $act_n > 0>>
+    You take {act_result()}.
+<<elseif $act_n == 0>>
+    Draw after draw. You call it even and pick the dice up again.
+<<else>>
+    Kit Varley takes {act_result()}.
+<<endif>>
+<<jump Act_Dice_KitVarley_Throw>>
+===
+
+title: Act_Wrestle
+---
+A scarred table where arms are put down for shillings. Best of three.
+-> Challenge Ursel Gill. <<if act_open("act.silverdell.wrestle:person.ursel-gill")>>
+    <<jump Act_Wrestle_UrselGill>>
+-> Challenge Durgan Ironvein. <<if act_open("act.silverdell.wrestle:person.durgan-ironvein")>>
+    <<jump Act_Wrestle_DurganIronvein>>
+-> Challenge Col Beckett. <<if act_open("act.silverdell.wrestle:person.col-beckett")>>
+    <<jump Act_Wrestle_ColBeckett>>
+-> Leave it.
+===
+
+title: Act_Wrestle_UrselGill
+---
+<<if copper() < 10>>
+    You'd need a shilling to put on the table.
+    <<stop>>
+<<endif>>
+Ursel Gill: Elbow on the table. I've put down every arm in the Company, and half the Compact's.
+<<act_use "act.silverdell.wrestle:person.ursel-gill">>
+<<set $act_won = 0>>
+<<set $act_lost = 0>>
+-> Grip and push. #check:athletics:19 #repeat #line:act_UrselGill_round1_54
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Ursel takes the round.
+    <<endif>>
+-> Grip and push. #check:athletics:19 #repeat #line:act_UrselGill_round2_55
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Ursel takes the round.
+    <<endif>>
+<<if $act_won < 2 and $act_lost < 2>>
+    -> Grip and push. #check:athletics:19 #repeat #line:act_UrselGill_round3_56
+        <<if check_passed()>>
+            <<set $act_won = $act_won + 1>>
+            You take the round.
+        <<else>>
+            <<set $act_lost = $act_lost + 1>>
+            Ursel takes the round.
+        <<endif>>
+<<endif>>
+<<set $act_n = act_wrestled("person.ursel-gill", $act_won >= 2)>>
+<<if $act_won >= 2>>
+    <<set_flag flag.ursel-beaten true>>
+    Ursel Gill: Again tomorrow. That was luck. It wasn't luck.
+<<else>>
+    Ursel pockets your shilling.
+<<endif>>
+===
+
+title: Act_Wrestle_DurganIronvein
+---
+<<if copper() < 10>>
+    You'd need a shilling to put on the table.
+    <<stop>>
+<<endif>>
+Durgan Ironvein: A shilling, then. Don't cry when I take it.
+<<act_use "act.silverdell.wrestle:person.durgan-ironvein">>
+<<set $act_won = 0>>
+<<set $act_lost = 0>>
+-> Grip and push. #check:athletics:18 #repeat #line:act_DurganIronvein_round1_57
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Durgan takes the round.
+    <<endif>>
+-> Grip and push. #check:athletics:18 #repeat #line:act_DurganIronvein_round2_58
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Durgan takes the round.
+    <<endif>>
+<<if $act_won < 2 and $act_lost < 2>>
+    -> Grip and push. #check:athletics:18 #repeat #line:act_DurganIronvein_round3_59
+        <<if check_passed()>>
+            <<set $act_won = $act_won + 1>>
+            You take the round.
+        <<else>>
+            <<set $act_lost = $act_lost + 1>>
+            Durgan takes the round.
+        <<endif>>
+<<endif>>
+<<set $act_n = act_wrestled("person.durgan-ironvein", $act_won >= 2)>>
+<<if $act_won >= 2>>
+    Durgan pays the shilling with a grin that isn't quite a grin.
+<<else>>
+    Durgan pockets your shilling.
+<<endif>>
+===
+
+title: Act_Wrestle_ColBeckett
+---
+<<if copper() < 10>>
+    You'd need a shilling to put on the table.
+    <<stop>>
+<<endif>>
+Col Beckett: Go on, then. I've nothing better to do with my arm since the mine shut.
+<<act_use "act.silverdell.wrestle:person.col-beckett">>
+<<set $act_won = 0>>
+<<set $act_lost = 0>>
+-> Grip and push. #check:athletics:15 #repeat #line:act_ColBeckett_round1_60
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Col takes the round.
+    <<endif>>
+-> Grip and push. #check:athletics:15 #repeat #line:act_ColBeckett_round2_61
+    <<if check_passed()>>
+        <<set $act_won = $act_won + 1>>
+        You take the round.
+    <<else>>
+        <<set $act_lost = $act_lost + 1>>
+        Col takes the round.
+    <<endif>>
+<<if $act_won < 2 and $act_lost < 2>>
+    -> Grip and push. #check:athletics:15 #repeat #line:act_ColBeckett_round3_62
+        <<if check_passed()>>
+            <<set $act_won = $act_won + 1>>
+            You take the round.
+        <<else>>
+            <<set $act_lost = $act_lost + 1>>
+            Col takes the round.
+        <<endif>>
+<<endif>>
+<<set $act_n = act_wrestled("person.col-beckett", $act_won >= 2)>>
+<<if $act_won >= 2>>
+    Col pays the shilling with a grin that isn't quite a grin.
+<<else>>
+    Col pockets your shilling.
+<<endif>>
+===
+
+title: Act_Fiddler
+---
+<<if flag("flag.humphrey-gone")>>
+    The fiddler's stool by the hearth is empty. Humphrey Raine has gone.
+    <<stop>>
+<<endif>>
+<<if not act_night()>>
+    The fiddler's stool by the hearth is empty. Humphrey plays at night.
+    <<stop>>
+<<endif>>
+Humphrey Raine: A penny for a tune. Two for silence, and worth it.
+-> "The Lamp Goes Down." <<if copper() >= 1>>
+    <<pay_copper 1>>
+    Humphrey plays it slow, and the room sings the chorus without being asked.
+    The lamp goes down at the break of day,
+    the lamp comes up when the light's away;
+    and the hill keeps count of the ones below,
+    so sing them up, boys, sing them slow.
+    Sing them up, sing them up, pass the lamp and pass the cup;
+    one for the gallery, one for the gate, one for the ones who are working late.
+-> "Sixty Geese." <<if copper() >= 1>>
+    <<pay_copper 1>>
+    Humphrey stamps out the tune and Old Dell stamps with him.
+    Sixty geese on the Dell green, sixty geese and a gander,
+    along came the silver men and asked them to meander;
+    now there's forty on the green and twenty in the Diggings,
+    paying rent at the Lucky Strike and stealing all the figgings.
+-> "The Long Winter." <<if copper() >= 1 and flag("flag.song-long-winter")>>
+    <<pay_copper 1>>
+    The Grey Company's song. Humphrey plays it like he's played it at many fires.
+    We marched in the spring and we marched in the snow,
+    we marched where the stag and the raven said go;
+    they paid us in promises, paid us in rain,
+    and the long winter's over, but we're marching again.
+    So fill up the first cup and set it down there,
+    for the ones under grass and the ones who aren't here.
+-> Two pennies for some quiet. <<if copper() >= 2>>
+    <<pay_copper 2>>
+    Humphrey sets the fiddle across his knee. The room hears the rain for a while.
+-> Nothing.
+===
+
+title: Act_PikeCounter
+---
+Goodwife Pike's counter, jars of dried leaves and roots in rows behind it.
+Goodwife Pike: Bring me what grows and I'll tell you what it's for.
+-> Sell her your herbs. <<if act_has_to_sell("herbs")>>
+    <<set $act_n = act_sell("herbs")>>
+    Goodwife Pike: Fair weight, {act_result()}. And bring the pale caps to me, never to the pot.
+-> Ask what your herbs are for. <<if act_unknown_herbs() > 0>>
+    <<set $act_n = act_learn()>>
+    Goodwife Pike: Listen, then. {act_result()}
+-> Nothing today.
+===

@@ -167,6 +167,9 @@ namespace Crpg.Game.Party
             foreach (var member in party.Members)
             {
                 member.DailyUses.Clear();
+
+                // FF-4: blessings "until your next rest" end here.
+                member.Buffs.EndAtRest();
             }
 
             lines.AddRange(ItemCasting.DailyPreparations(party.Members.Where(m => !m.Character.IsDead).Select(m => (m.Name, m.Spells))));

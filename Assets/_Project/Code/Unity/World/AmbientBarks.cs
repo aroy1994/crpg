@@ -72,6 +72,31 @@ namespace Crpg.Unity.World
             }
         }
 
+        /// <summary>
+        /// FF-4: the town reacting to something the party did (the bell rung): the townsperson nearest the leader says a
+        /// line from that bark set at once, whatever its conditions. Returns the line, or null when nobody is near.
+        /// </summary>
+        public static string Cue(string barkId)
+        {
+            var barks = FindAnyObjectByType<AmbientBarks>();
+            var leader = FindAnyObjectByType<PartyController>()?.Leader;
+            if (barks == null || leader == null || ContentSource.Registry == null || !ContentSource.Registry.TryGet<BarkData>(barkId, out var bark) || bark.Lines.Count == 0)
+            {
+                return null;
+            }
+
+            var speaker = Speakers().Where(s => Vector3.Distance(s.position, leader.transform.position) <= HearingRange * 3f)
+                .OrderBy(s => Vector3.Distance(s.position, leader.transform.position)).FirstOrDefault();
+            if (speaker == null)
+            {
+                return null;
+            }
+
+            var line = bark.Lines[Random.Range(0, bark.Lines.Count)];
+            barks.Show(speaker, line);
+            return line;
+        }
+
         /// <summary>Says a line now if anyone is near and the visit hasn't heard enough. Returns the line or null.</summary>
         public string SayNow()
         {

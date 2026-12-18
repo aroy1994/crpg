@@ -72,6 +72,9 @@ namespace Crpg.Game.Saves
         /// <summary>FF-2: whom the party has met and what townsfolk remember (missing in older saves: nobody met).</summary>
         public Crpg.Game.World.PeopleMemoryState People { get; set; }
 
+        /// <summary>FF-4: the valley's activities (absent in older saves: everything starts fresh).</summary>
+        public Crpg.Game.World.ActivityLogState Activities { get; set; }
+
         /// <summary>DD-8: a weather override ("rain"; null: the weather turns by itself, from the clock).</summary>
         public string WeatherOverride { get; set; }
         /// <summary>DD-12 (release 2): the player's holding; left out of the file when there is none, so older saves are unchanged.</summary>

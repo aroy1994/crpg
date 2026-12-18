@@ -87,6 +87,34 @@ namespace Crpg.Game.Characters
             Apply();
         }
 
+        /// <summary>
+        /// FF-4: a saint's blessing (a status bonus): it replaces any other blessing working on the character (blessings
+        /// don't stack with each other), and lasts until <paramref name="endsAtSecond"/>.
+        /// </summary>
+        public void Bless(ConsumableData blessing, long endsAtSecond, string blessingPrefix)
+        {
+            _active.RemoveAll(b => b.Item.Id.StartsWith(blessingPrefix));
+            _active.Add(new TimedBuff(blessing, endsAtSecond));
+            Apply();
+        }
+
+        /// <summary>FF-4: a rest ends what lasts "until your next rest". Returns the ones that ended.</summary>
+        public IReadOnlyList<TimedBuff> EndAtRest()
+        {
+            var ended = _active.Where(b => b.Item.Elixir.EndsOnRest).ToList();
+            foreach (var buff in ended)
+            {
+                _active.Remove(buff);
+            }
+
+            if (ended.Count > 0)
+            {
+                Apply();
+            }
+
+            return ended;
+        }
+
         /// <summary>Ends elixirs whose time is up. Returns the ones that ended.</summary>
         public IReadOnlyList<TimedBuff> Expire(long nowSecond)
         {

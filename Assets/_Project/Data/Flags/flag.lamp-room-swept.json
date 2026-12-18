@@ -1,0 +1,10 @@
+{
+  "id": "flag.lamp-room-swept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lamp room swept",
+  "description": "FF-4: job.lamp-room done; Old Hamm is grateful and the lamp hooks can be seen up close.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities (job.lamp-room)."
+}

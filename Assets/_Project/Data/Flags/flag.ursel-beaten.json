@@ -1,0 +1,10 @@
+{
+  "id": "flag.ursel-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ursel beaten at arm-wrestling",
+  "description": "FF-4: the party put Ursel Gill's arm down; her bark set follows.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities.yarn (arm-wrestling)."
+}

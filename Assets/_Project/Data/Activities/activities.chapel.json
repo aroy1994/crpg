@@ -1,0 +1,44 @@
+{
+  "id": "activities.chapel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel of St. Wendel activities",
+  "description": "FF-4: St. Wendel's altar, St. Hilde's side altar and the candles for the dead.",
+  "scene": "Chapel_StWendel",
+  "spots": [
+    {
+      "id": "act.chapel.shrine-wendel",
+      "kind": "shrine",
+      "name": "St. Wendel's altar",
+      "node": "Act_Shrine_Wendel",
+      "x": 0,
+      "z": 6.4,
+      "yaw": 0,
+      "saint": "saint.wendel",
+      "finds": []
+    },
+    {
+      "id": "act.chapel.shrine-hilde",
+      "kind": "shrine",
+      "name": "St. Hilde's side altar",
+      "node": "Act_Shrine_Hilde",
+      "x": 3.2,
+      "z": 5.2,
+      "yaw": 0,
+      "saint": "saint.hilde",
+      "model": "candle_dish_clay",
+      "finds": []
+    },
+    {
+      "id": "act.chapel.candles",
+      "kind": "candles",
+      "name": "Candles for the dead",
+      "node": "Act_Candles",
+      "x": -2.8,
+      "z": 6,
+      "yaw": 0,
+      "model": "candlestick_iron",
+      "finds": []
+    }
+  ]
+}

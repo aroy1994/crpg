@@ -28,6 +28,9 @@ namespace Crpg.Game.Dialogue
     {
         public const string CheckTag = "check:";
         public const string RetryTag = "retry_on_improve";
+
+        /// <summary>FF-4: "#repeat": an everyday check (a cast, a search) that can be tried again whenever it's offered.</summary>
+        public const string RepeatTag = "repeat";
         public const string ByTag = "check_by:";
 
         /// <summary>4c: "#dc_less:flag.x" lowers the DC by that int flag's value (preparations that make it easier).</summary>
@@ -41,6 +44,9 @@ namespace Crpg.Game.Dialogue
         public int Dc { get; set; }
 
         public bool RetryOnImprove { get; set; }
+
+        /// <summary>FF-4: always open again (the activity itself limits how often it's offered).</summary>
+        public bool Repeatable { get; set; }
 
         public CheckRoller Roller { get; set; }
 
@@ -96,7 +102,7 @@ namespace Crpg.Game.Dialogue
                 throw new FormatException($"The option with \"#{check}\" needs a #line: ID so its attempt can be remembered.");
             }
 
-            var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, DcByLevel = byLevel, RetryOnImprove = list.Contains(RetryTag) };
+            var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, DcByLevel = byLevel, RetryOnImprove = list.Contains(RetryTag), Repeatable = list.Contains(RepeatTag) };
             result.DcLessFlag = list.FirstOrDefault(t => t.StartsWith(DcLessTag, StringComparison.Ordinal))?.Substring(DcLessTag.Length);
             var by = list.FirstOrDefault(t => t.StartsWith(ByTag, StringComparison.Ordinal))?.Substring(ByTag.Length);
             if (by == "choose")

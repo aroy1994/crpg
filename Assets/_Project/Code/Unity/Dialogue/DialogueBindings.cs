@@ -113,6 +113,37 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "talks", (Func<string, bool>)(id => api().Talks(id)));
             Function(runner, "opinion", (Func<string, string>)(id => api().Opinion(id)));
             Function(runner, "rumour", (Func<float, string>)(roll => api().Rumour((int)roll)));
+
+            // FF-4: the valley's activities.
+            Function(runner, "act_open", (Func<string, bool>)((a0) => api().ActivityOpen(a0)));
+            Function(runner, "act_result", (Func<string>)(() => api().ActivityResult()));
+            Function(runner, "act_night", (Func<bool>)(() => api().ActivityNight()));
+            Function(runner, "act_barred", (Func<bool>)(() => api().ActivityBarred()));
+            Function(runner, "act_bell_hour", (Func<bool>)(() => api().ActivityBellHour()));
+            Function(runner, "act_memorial", (Func<float>)(() => (float)(api().ActivityMemorial())));
+            Function(runner, "act_given", (Func<float>)(() => (float)(api().ActivityGiven())));
+            Function(runner, "act_rare", (Func<bool>)(() => api().ActivityRareHooked()));
+            Function(runner, "act_unknown_herbs", (Func<float>)(() => (float)(api().ActivityUnknownHerbs())));
+            Function(runner, "act_has_to_sell", (Func<string, bool>)((a0) => api().ActivityHasToSell(a0)));
+            Function(runner, "act_job_up", (Func<string, bool>)((a0) => api().ActivityJobUp(a0)));
+            Function(runner, "act_board_empty", (Func<bool>)(() => api().ActivityBoardEmpty()));
+            Function(runner, "act_gather", (Func<string, float>)((a0) => (float)(api().ActivityGather(a0))));
+            Function(runner, "act_track", (Func<string, bool>)((a0) => api().ActivityTrack(a0)));
+            Function(runner, "act_strike", (Func<bool>)(() => api().ActivityStrike()));
+            Function(runner, "act_cast", (Func<string, string>)((a0) => api().ActivityCast(a0)));
+            Function(runner, "act_land", (Func<bool>)(() => api().ActivityLand()));
+            Function(runner, "act_learn", (Func<float>)(() => (float)(api().ActivityLearn())));
+            Function(runner, "act_sell", (Func<string, float>)((a0) => (float)(api().ActivitySell(a0))));
+            Function(runner, "act_pray", (Func<string, string>)((a0) => api().ActivityPray(a0)));
+            Function(runner, "act_candle", (Func<string, bool>)((a0) => api().ActivityCandle(a0)));
+            Function(runner, "act_give", (Func<bool, bool>)((a0) => api().ActivityGive(a0)));
+            Function(runner, "act_job", (Func<string, float>)((a0) => (float)(api().ActivityJob(a0))));
+            Function(runner, "act_dice", (Func<float, float>)((a0) => (float)(api().ActivityDice((int)a0))));
+            Function(runner, "act_cheat", (Func<float, string, float>)((a0, a1) => (float)(api().ActivityCheat((int)a0, a1))));
+            Function(runner, "act_wrestled", (Func<string, bool, float>)((a0, a1) => (float)(api().ActivityWrestled(a0, a1))));
+            Function(runner, "act_bed", (Func<bool>)(() => api().ActivityBed()));
+            Command(runner, "act_use", (Action<string>)(key => api().ActivityUse(key)));
+            Command(runner, "bark_cue", (Action<string>)(id => Crpg.Unity.World.AmbientBarks.Cue(id)));
             Function(runner, "mark_hidden", (Func<bool>)(() => api().MarkHidden()));
             Function(runner, "mark_close_look", (Func<float, bool>)(dc => api().MarkCloseLook((int)dc)));
             Function(runner, "standing_word", (Func<string, string>)(id => api().StandingWord(id)));

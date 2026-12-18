@@ -1,0 +1,18 @@
+{
+  "id": "encounter.strike-cellar-rats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rats in the Lucky Strike's cellar",
+  "description": "FF-4: job.strike-cellar. Tunnel rats (giant rats) among Barnaby's barrels.",
+  "creatures": [
+    {
+      "creatureId": "creature.giant-rat",
+      "count": 3,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "threat": "low",
+  "kind": "filler"
+}

@@ -690,6 +690,32 @@
           "documentation": ""
         }
       ]
+    },
+    {
+      "yarnName": "act_use",
+      "definitionName": "act_use",
+      "language": "csharp",
+      "documentation": "FF-4: marks a spot (or opponent) used today.",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "bark_cue",
+      "definitionName": "bark_cue",
+      "language": "csharp",
+      "documentation": "FF-4: the nearest townsperson says a line from this bark set (the town reacts).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
     }
   ],
   "functions": [
@@ -1170,6 +1196,370 @@
       ],
       "return": {
         "type": "string"
+      }
+    },
+    {
+      "yarnName": "act_open",
+      "definitionName": "act_open",
+      "language": "csharp",
+      "documentation": "FF-4: can this spot (or opponent) be used again today?",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_result",
+      "definitionName": "act_result",
+      "language": "csharp",
+      "documentation": "FF-4: what the last activity gave or earned.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "act_night",
+      "definitionName": "act_night",
+      "language": "csharp",
+      "documentation": "FF-4: is it night (the fiddler plays)?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_barred",
+      "definitionName": "act_barred",
+      "language": "csharp",
+      "documentation": "FF-4: is the party thrown out of the Lucky Strike for the night?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_bell_hour",
+      "definitionName": "act_bell_hour",
+      "language": "csharp",
+      "documentation": "FF-4: is it one of the chapel bell's hours?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_memorial",
+      "definitionName": "act_memorial",
+      "language": "csharp",
+      "documentation": "FF-4: the memorial's stage (0-3).",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_given",
+      "definitionName": "act_given",
+      "language": "csharp",
+      "documentation": "FF-4: contributions made to the memorial.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_rare",
+      "definitionName": "act_rare",
+      "language": "csharp",
+      "documentation": "FF-4: is the rare fish on the line?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_unknown_herbs",
+      "definitionName": "act_unknown_herbs",
+      "language": "csharp",
+      "documentation": "FF-4: carried herbs whose use the party doesn't know.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_has_to_sell",
+      "definitionName": "act_has_to_sell",
+      "language": "csharp",
+      "documentation": "FF-4: anything this buyer (herbs, kitchen) would take?",
+      "parameters": [
+        {
+          "name": "buyer",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_job_up",
+      "definitionName": "act_job_up",
+      "language": "csharp",
+      "documentation": "FF-4: is this job on the board now?",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_board_empty",
+      "definitionName": "act_board_empty",
+      "language": "csharp",
+      "documentation": "FF-4: nothing left on the job board this cycle.",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_gather",
+      "definitionName": "act_gather",
+      "language": "csharp",
+      "documentation": "FF-4: searches a patch with the last check; returns how many were found.",
+      "parameters": [
+        {
+          "name": "spot",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_track",
+      "definitionName": "act_track",
+      "language": "csharp",
+      "documentation": "FF-4: tracks game with the last check.",
+      "parameters": [
+        {
+          "name": "spot",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_strike",
+      "definitionName": "act_strike",
+      "language": "csharp",
+      "documentation": "FF-4: one Strike at the tracked animal.",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_cast",
+      "definitionName": "act_cast",
+      "language": "csharp",
+      "documentation": "FF-4: one cast with the last check; returns the catch's name.",
+      "parameters": [
+        {
+          "name": "spot",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "act_land",
+      "definitionName": "act_land",
+      "language": "csharp",
+      "documentation": "FF-4: lands the rare fish with the last check.",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_learn",
+      "definitionName": "act_learn",
+      "language": "csharp",
+      "documentation": "FF-4: learns what every carried herb is for.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_sell",
+      "definitionName": "act_sell",
+      "language": "csharp",
+      "documentation": "FF-4: sells all this buyer takes; returns the copper paid.",
+      "parameters": [
+        {
+          "name": "buyer",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_pray",
+      "definitionName": "act_pray",
+      "language": "csharp",
+      "documentation": "FF-4: prays at a shrine: blessed, already, refused or poor.",
+      "parameters": [
+        {
+          "name": "saint",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "act_candle",
+      "definitionName": "act_candle",
+      "language": "csharp",
+      "documentation": "FF-4: lights a candle for the dead (once a day).",
+      "parameters": [
+        {
+          "name": "spot",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_give",
+      "definitionName": "act_give",
+      "language": "csharp",
+      "documentation": "FF-4: adds a stone or a penny to the memorial.",
+      "parameters": [
+        {
+          "name": "stone",
+          "type": "bool",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_job",
+      "definitionName": "act_job",
+      "language": "csharp",
+      "documentation": "FF-4: does a board job with the last check; returns the pay.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_dice",
+      "definitionName": "act_dice",
+      "language": "csharp",
+      "documentation": "FF-4: one fair round of dice; returns the copper won (negative: lost).",
+      "parameters": [
+        {
+          "name": "stake",
+          "type": "number",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_cheat",
+      "definitionName": "act_cheat",
+      "language": "csharp",
+      "documentation": "FF-4: one cheated round with the last check.",
+      "parameters": [
+        {
+          "name": "stake",
+          "type": "number",
+          "documentation": ""
+        },
+        {
+          "name": "person",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_wrestled",
+      "definitionName": "act_wrestled",
+      "language": "csharp",
+      "documentation": "FF-4: settles a bout of arm-wrestling.",
+      "parameters": [
+        {
+          "name": "person",
+          "type": "string",
+          "documentation": ""
+        },
+        {
+          "name": "won",
+          "type": "bool",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "act_bed",
+      "definitionName": "act_bed",
+      "language": "csharp",
+      "documentation": "FF-4: rents a bed at the Lucky Strike and sleeps.",
+      "parameters": [],
+      "return": {
+        "type": "bool"
       }
     }
   ]

@@ -26,7 +26,7 @@ namespace Crpg.Game.Dialogue
     /// Everything dialogue scripts can ask or do, as plain methods: standing, flags, party, skill checks and the
     /// autosave hook. The Yarn commands and functions are thin wrappers over this, so it's all testable without Yarn.
     /// </summary>
-    public sealed class DialogueApi
+    public sealed partial class DialogueApi
     {
         public const string CritSuccess = "crit_success";
         public const string Success = "success";
@@ -337,7 +337,7 @@ namespace Crpg.Game.Dialogue
         public CheckStatus StatusOf(DialogueCheck check)
         {
             var attempt = AttemptOf(check);
-            if (attempt == null)
+            if (attempt == null || (check.Repeatable && Rollers(check).Count > 0))
             {
                 return Rollers(check).Count > 0 ? CheckStatus.Open : CheckStatus.Used;
             }

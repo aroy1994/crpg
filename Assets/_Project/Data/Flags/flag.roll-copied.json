@@ -1,0 +1,10 @@
+{
+  "id": "flag.roll-copied",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The roll of the dead copied",
+  "description": "FF-4: job.copy-roll done; the Compact's book at Anvilcrag will have the names.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities (job.copy-roll)."
+}

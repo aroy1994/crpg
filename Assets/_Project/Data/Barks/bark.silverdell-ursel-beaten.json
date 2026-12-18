@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-ursel-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ursel beaten",
+  "description": "FF-4 draft: the street after the party beat Ursel Gill at arm-wrestling.",
+  "lines": [
+    "Somebody put Ursel's arm down. Ursel's!",
+    "Ursel says it was a fluke. Ursel's never said that before.",
+    "Wish I'd seen Ursel lose. I'd have paid a shilling."
+  ],
+  "requiresFlags": [
+    "flag.ursel-beaten"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

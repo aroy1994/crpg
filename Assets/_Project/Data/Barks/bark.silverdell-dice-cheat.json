@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-dice-cheat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caught at the dice",
+  "description": "FF-4 draft: the street after the party was caught cheating at the Lucky Strike.",
+  "lines": [
+    "Don't dice with that one. Barnaby threw them out for cheating.",
+    "Count your coin twice if the stranger's at the table.",
+    "Caught with a palmed die at the Strike, I heard. Bold."
+  ],
+  "requiresFlags": [
+    "flag.dice-caught"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

@@ -1,0 +1,407 @@
+{
+  "id": "settings.activities",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Activity settings",
+  "description": "FF-4: every number for gathering, hunting, fishing, the tavern, the job board, shrine blessings, candles, the bell and the memorial, from docs/world/dell-valley-numbers.md sections 2 and 4-9 (the PM checked the prices against Player Core's basic services on the Archives of Nethys, 2026-12-17; the blessings are our own). StoryIncomeCopper is the story's coin over the first release, the yardstick the balance test holds every activity under.",
+  "activities": {
+    "usesPerDay": 1,
+    "knowDc": 15,
+    "herbs": [
+      {
+        "item": "item.herb-feverfew",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "For the head. Chew a leaf, don't eat the bush."
+      },
+      {
+        "item": "item.herb-willow-bark",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "For pain. Steep it. Bitter as a bishop."
+      },
+      {
+        "item": "item.herb-yarrow",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "For cuts. Soldiers' wound-wort."
+      },
+      {
+        "item": "item.herb-knitbone",
+        "dc": 18,
+        "priceCopper": 2,
+        "use": "For sprains and bruises, on the skin, never in the mouth."
+      },
+      {
+        "item": "item.herb-rosehips",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "For winter coughs. The children pick them for a penny a basket."
+      },
+      {
+        "item": "item.herb-elderberries",
+        "dc": 18,
+        "priceCopper": 2,
+        "use": "For fevers, cooked. Raw, they'll turn you inside out."
+      },
+      {
+        "item": "item.herb-wood-mint",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "For the belly. And the breath; some of you need it."
+      },
+      {
+        "item": "item.herb-penny-buns",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "Good eating. Fry them in butter."
+      },
+      {
+        "item": "item.herb-jelly-ears",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "Soup. They look worse than they taste."
+      },
+      {
+        "item": "item.herb-honey-fungus",
+        "dc": 18,
+        "priceCopper": 1,
+        "use": "Cook it well or regret it."
+      },
+      {
+        "item": "item.herb-pale-cap",
+        "dc": 15,
+        "priceCopper": 1,
+        "use": "Never. Not a nibble. Bring me one and I'll know you can tell it from the others; eat one and you'll know nothing at all."
+      }
+    ],
+    "game": [
+      {
+        "item": "item.game-rabbit",
+        "trackDc": 15,
+        "priceCopper": 2
+      },
+      {
+        "item": "item.game-wood-pigeon",
+        "trackDc": 15,
+        "priceCopper": 1
+      },
+      {
+        "item": "item.game-brown-hare",
+        "trackDc": 18,
+        "priceCopper": 3
+      },
+      {
+        "item": "item.game-grey-partridge",
+        "trackDc": 18,
+        "priceCopper": 4
+      }
+    ],
+    "smallGameAc": 13,
+    "huntMinutes": 60,
+    "gatherMinutes": 30,
+    "fish": [
+      {
+        "item": "item.fish-brown-trout",
+        "dc": 15,
+        "priceCopper": 1,
+        "waters": [
+          "above",
+          "deep-pool"
+        ],
+        "rare": false,
+        "landDc": 0
+      },
+      {
+        "item": "item.fish-grayling",
+        "dc": 18,
+        "priceCopper": 2,
+        "waters": [
+          "above",
+          "deep-pool"
+        ],
+        "rare": false,
+        "landDc": 0
+      },
+      {
+        "item": "item.fish-stone-loach",
+        "dc": 0,
+        "priceCopper": 0,
+        "waters": [
+          "above",
+          "deep-pool"
+        ],
+        "rare": false,
+        "landDc": 0
+      },
+      {
+        "item": "item.fish-minnows",
+        "dc": 0,
+        "priceCopper": 0,
+        "waters": [
+          "clearspring"
+        ],
+        "rare": false,
+        "landDc": 0
+      },
+      {
+        "item": "item.fish-old-bishop",
+        "dc": 0,
+        "priceCopper": 50,
+        "waters": [
+          "deep-pool"
+        ],
+        "rare": true,
+        "landDc": 25,
+        "landedFlag": "flag.old-bishop-landed"
+      }
+    ],
+    "castMinutes": 10,
+    "bootItem": "item.junk-old-boot",
+    "stoneItem": "item.mine-stone",
+    "dice": {
+      "stakes": [
+        1,
+        3,
+        5
+      ],
+      "maxStakeCopper": 5,
+      "opponents": [
+        {
+          "person": "person.humphrey-raine",
+          "dc": 17,
+          "memory": "mem.humphrey.dice-caught"
+        },
+        {
+          "person": "person.rab-grieve",
+          "dc": 13,
+          "memory": "mem.rab.dice-caught"
+        },
+        {
+          "person": "person.kit-varley",
+          "dc": 15,
+          "memory": "mem.kit.dice-caught"
+        }
+      ],
+      "caughtFlag": "flag.dice-caught",
+      "cheatApproval": {
+        "companion.wren-ashby": -3,
+        "companion.tobias-underhill": 3
+      }
+    },
+    "wrestle": {
+      "stakeCopper": 10,
+      "rounds": 3,
+      "opponents": [
+        {
+          "person": "person.ursel-gill",
+          "dc": 19,
+          "memory": "mem.ursel.arm-wrestle-won"
+        },
+        {
+          "person": "person.durgan-ironvein",
+          "dc": 18
+        },
+        {
+          "person": "person.col-beckett",
+          "dc": 15
+        }
+      ]
+    },
+    "fiddler": {
+      "requestCopper": 1,
+      "silenceCopper": 2
+    },
+    "jobs": {
+      "refreshDays": 3,
+      "minShown": 2,
+      "maxShown": 3,
+      "maxPayCopper": 30,
+      "jobs": [
+        {
+          "id": "job.strike-cellar",
+          "notice": "Rats in the Lucky Strike's cellar. Bring a light and a stick. B.C.",
+          "skill": "",
+          "dc": 0,
+          "payCopper": 30,
+          "minutes": 60,
+          "encounter": "encounter.strike-cellar-rats",
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.cart-guard",
+          "notice": "Guard a flour cart from the Grey Meeting road to the camp. Half-day. N. Coldwell",
+          "skill": "perception",
+          "dc": 15,
+          "payCopper": 5,
+          "minutes": 240,
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.ore-samples",
+          "notice": "Carry six sacks of spoil-heap rock to the Assay House for testing. Strong backs. L. Brack",
+          "skill": "athletics",
+          "dc": 15,
+          "payCopper": 30,
+          "minutes": 240,
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.pound-fence",
+          "notice": "Mend the Old Dell pound wall before the geese get ideas. W. Thatcher",
+          "skill": "crafting",
+          "dc": 15,
+          "payCopper": 30,
+          "minutes": 240,
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.millrace",
+          "notice": "Shovel the grit out of the mill race. Wet work. N. Coldwell",
+          "skill": "athletics",
+          "dc": 15,
+          "payCopper": 30,
+          "minutes": 240,
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.strayed-ox",
+          "notice": "Ox strayed toward the Dellwood. Bring him home. The Brindles",
+          "skill": "survival",
+          "dc": 15,
+          "payCopper": 30,
+          "minutes": 180,
+          "requires": [],
+          "sets": []
+        },
+        {
+          "id": "job.copy-roll",
+          "notice": "Fair hand wanted to copy the roll of the dead for the Compact's book at Anvilcrag. E. Orefast",
+          "skill": "society",
+          "dc": 16,
+          "payCopper": 30,
+          "minutes": 240,
+          "requires": [],
+          "sets": [
+            "flag.roll-copied"
+          ]
+        },
+        {
+          "id": "job.pike-escort",
+          "notice": "Company wanted while I gather in the Dellwood. Quiet company. A. Pike",
+          "skill": "",
+          "dc": 0,
+          "payCopper": 10,
+          "minutes": 480,
+          "requires": [
+            "flag.rook-arrived"
+          ],
+          "sets": []
+        },
+        {
+          "id": "job.lamp-room",
+          "notice": "Lamp room wants sweeping. Don't touch the hooks. B. Flintwell",
+          "skill": "",
+          "dc": 0,
+          "payCopper": 5,
+          "minutes": 240,
+          "requires": [],
+          "sets": [
+            "flag.lamp-room-swept"
+          ]
+        }
+      ]
+    },
+    "memorial": {
+      "contributionCopper": 1,
+      "stoneAfter": 10,
+      "stages": [
+        {
+          "stage": 1,
+          "anyFlags": [
+            "flag.rook-arrived"
+          ]
+        },
+        {
+          "stage": 2,
+          "anyFlags": [
+            "flag.night-before-started"
+          ]
+        },
+        {
+          "stage": 3,
+          "anyFlags": [
+            "flag.m7-done"
+          ]
+        }
+      ]
+    },
+    "blessings": [
+      {
+        "id": "blessing.wendel",
+        "saint": "saint.wendel",
+        "item": "item.blessing-wendel",
+        "offeringCopper": 0,
+        "healsLevel": false
+      },
+      {
+        "id": "blessing.mara",
+        "saint": "saint.mara",
+        "item": "item.blessing-mara",
+        "offeringCopper": 0,
+        "healsLevel": true
+      },
+      {
+        "id": "blessing.corvin",
+        "saint": "saint.corvin",
+        "item": "item.blessing-corvin",
+        "offeringCopper": 0,
+        "healsLevel": false
+      },
+      {
+        "id": "blessing.gerard",
+        "saint": "saint.gerard",
+        "item": "item.blessing-gerard",
+        "offeringCopper": 1,
+        "healsLevel": false
+      },
+      {
+        "id": "blessing.aldric",
+        "saint": "saint.aldric",
+        "item": "item.blessing-aldric",
+        "offeringCopper": 0,
+        "healsLevel": false
+      },
+      {
+        "id": "blessing.isolde",
+        "saint": "saint.isolde",
+        "item": "item.blessing-isolde",
+        "offeringCopper": 0,
+        "healsLevel": false
+      },
+      {
+        "id": "blessing.hilde",
+        "saint": "saint.hilde",
+        "item": "item.blessing-hilde",
+        "offeringCopper": 0,
+        "healsLevel": false
+      }
+    ],
+    "candleCopper": 1,
+    "bellHours": [
+      6,
+      18
+    ],
+    "bedCopper": 10,
+    "wakeHour": 7,
+    "nightStarts": 19,
+    "nightEnds": 5,
+    "storyIncomeCopper": 3500,
+    "storyDays": 15
+  }
+}

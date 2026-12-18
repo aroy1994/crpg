@@ -3080,8 +3080,24 @@ Spec "FF-3". **Result:** Done. Every named Silverdell townsperson has an Ask-abo
   - New tests: TalkTests, FavourPlayTests and TalkSceneTests.
 - Screenshots: FF-3-1..4.
 
-## [ ] FF-4 Things to do
-Spec "FF-4". **Result:**
+## [x] FF-4 Things to do
+Spec "FF-4". **Result:** done. Every activity is a spot in the world you click, which opens a short Yarn talk; all numbers are in `settings.activities`.
+- **What you can do:**
+  - Gather at 11 herb and mushroom patches (Nature or Survival, DC from the numbers doc; a critical success finds two); learn what a herb is for (Medicine DC 15, or ask Goodwife Pike); sell herbs to Pike.
+  - Hunt at 3 game runs (Survival to track the best animal the total reaches, then one Strike against AC 13; never deer).
+  - Fish at 4 waters: the riffles and the Deep Pool above the mine, the grey water below it (only a boot), and the Clearspring (bait fish). A natural 20 at the Deep Pool hooks Old Bishop, landed with Athletics DC 25, once ever.
+  - At the Lucky Strike: sell fish and game to the kitchen; dice (1, 3 or 5 cp; fair, or cheat with Deception or Thievery, Wren -3 and Tobs +3 each time; a critical failure gets you thrown out until morning and remembered); arm-wrestle Ursel, Durgan or Col for a shilling, best of three, once a day each; the fiddler's songs by night; a bed for a shilling.
+  - The job board: 9 jobs, 2-3 shown, changing every 3 days; a check decides whether you're paid; the cellar job is a rat fight.
+  - 7 shrines (5 in town, 2 in the chapel): one blessing a day per character, +1 status to a matching check, the saint's own cleric gets it twice as long, and none while an anathema strike stands for saints who forbid the Mark's bargains. Candles for the dead, and the bell (on the hour at 6 and 18 the town nods; otherwise it complains).
+  - The memorial: a cairn, then a painted board after Rook arrives, then a cut stone after the night before (or after 10 gifts of a penny or a stone from the spoil heap), with an extra line after M7 that depends on the ending.
+- **Balance:** every activity at its best for 15 days earns under half of the story's coin (35 gp yardstick: S1 and S4 rewards plus Lady Thorne's 10 crowns). Tested.
+- **Simplifications:** jobs are narrated time-skips with one check (the cellar rats are a real fight); the blessing for St. Isolde is +1 Perception (a stand-in for Sense Motive); the Avel is not in the valley scene, so fishing is on the Silverrun and the Clearspring only.
+- **New IDs:** `settings.activities`, `activities.silverdell`, `activities.chapel`; spot IDs `act.silverdell.*` ×32 and `act.chapel.*` ×3; `item.herb-*` ×11, `item.fish-*` ×5, `item.game-*` ×4, `item.junk-old-boot`, `item.mine-stone`, `item.blessing-*` ×7; `job.*` ×9 (in settings); `encounter.strike-cellar-rats`; `flag.old-bishop-landed`, `flag.dice-caught`, `flag.on-cue-only`, `flag.ursel-beaten`, `flag.roll-copied`, `flag.lamp-room-swept`; `bark.silverdell-bell`, `-bell-wrong`, `-dice-cheat`, `-ursel-beaten`; memories `mem.humphrey.dice-caught`, `mem.rab.dice-caught`, `mem.kit.dice-caught`, `mem.ursel.arm-wrestle-won`.
+- **New text (all draft):** `Dialogue/Town/Activities.yarn` (spot descriptions, shrine prayers, job outcomes, the memorial's inscriptions, the fiddler's songs from dell-valley section 7d), item descriptions, the bark lines. Herb uses are Pike's lines from dell-valley section 8c.
+- **Engine:** `ActivityLog` (saved; old saves start empty), `Activities` rules, a `#repeat` check tag for checks you can try again, blessings that end at rest, `bark_cue` for barks said on cue.
+- **Rules check:** DCs, prices and the blessing sizes come from dell-valley-numbers (the PM checked them against Player Core on the Archives, 2026-12-17); I did not re-check them on the Archives this session.
+- **Tests:** EditMode 2,297 run, 2,295 passed, 0 failed (new: ActivityTests, ActivityPlayTests). PlayMode 275 run, 197 passed, 1 failed, 77 skipped (screenshot-only); the failure was GreyboxSceneTests counting the new spots as people, fixed and re-run green with ActivitySceneTests (18/18). Fixtures untouched.
+- Screenshots: FF-4-1..4. Frame rate is measured with the FF-18 build (the spots are a few small props).
 
 ## [ ] FF-5 Living in the world (comfort, not survival)
 Spec "FF-5". **Result:**

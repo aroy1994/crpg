@@ -182,7 +182,7 @@ namespace Crpg.Tests.PlayMode
             yield return null;
             Assert.IsTrue(gates.All(g => g.Showing));
 
-            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk && i.DisplayName != "Townsperson" && i.DisplayName != "Compact Digger" && i.YarnNode != "Silverdell_Townsfolk" && !i.YarnNode.StartsWith("Read_") && !i.YarnNode.StartsWith("Book_")).ToList();
+            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk && i.DisplayName != "Townsperson" && i.DisplayName != "Compact Digger" && i.YarnNode != "Silverdell_Townsfolk" && !i.YarnNode.StartsWith("Read_") && !i.YarnNode.StartsWith("Book_") && !i.YarnNode.StartsWith("Act_")).ToList();
             var expected = new[]
             {
                 "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",

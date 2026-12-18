@@ -47,6 +47,9 @@ namespace Crpg.Tests.EditMode.Game
         /// <summary>FF-3: each preferred option is taken at most once a run (menus that loop back to themselves).</summary>
         public bool PreferOnce { get; set; }
 
+        /// <summary>FF-4: bark sets cued by the dialogue (the town reacting), in order.</summary>
+        public List<string> Cues { get; } = new List<string>();
+
         /// <summary>FF-3: roll an option's #check as the dialogue panel does (with <see cref="Dice"/>), so check_passed() answers.</summary>
         public bool RollChecks { get; set; }
 
@@ -225,6 +228,8 @@ namespace Crpg.Tests.EditMode.Game
                 case "standing": Api.ChangeStanding(a[0], int.Parse(a[1])); break;
                 case "meet": Api.Meet(a[0]); break;
                 case "topic_heard": Api.TopicHeard(a[0]); break;
+                case "act_use": Api.ActivityUse(a[0]); break;
+                case "bark_cue": Cues.Add(a[0]); break;
                 case "remember": Api.Remember(a[0], a[1]); break;
                 case "mark": Api.Mark(a[0]); break;
                 case "pass_time": Api.PassTime(int.Parse(a[0])); break;
@@ -288,6 +293,33 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("talks", (Func<string, bool>)(id => Api.Talks(id)));
             library.Fn("opinion", (Func<string, string>)(id => Api.Opinion(id)));
             library.Fn("rumour", (Func<float, string>)(roll => Api.Rumour((int)roll)));
+            library.Fn("act_open", (Func<string, bool>)((a0) => Api.ActivityOpen(a0)));
+            library.Fn("act_result", (Func<string>)(() => Api.ActivityResult()));
+            library.Fn("act_night", (Func<bool>)(() => Api.ActivityNight()));
+            library.Fn("act_barred", (Func<bool>)(() => Api.ActivityBarred()));
+            library.Fn("act_bell_hour", (Func<bool>)(() => Api.ActivityBellHour()));
+            library.Fn("act_memorial", (Func<float>)(() => (float)(Api.ActivityMemorial())));
+            library.Fn("act_given", (Func<float>)(() => (float)(Api.ActivityGiven())));
+            library.Fn("act_rare", (Func<bool>)(() => Api.ActivityRareHooked()));
+            library.Fn("act_unknown_herbs", (Func<float>)(() => (float)(Api.ActivityUnknownHerbs())));
+            library.Fn("act_has_to_sell", (Func<string, bool>)((a0) => Api.ActivityHasToSell(a0)));
+            library.Fn("act_job_up", (Func<string, bool>)((a0) => Api.ActivityJobUp(a0)));
+            library.Fn("act_board_empty", (Func<bool>)(() => Api.ActivityBoardEmpty()));
+            library.Fn("act_gather", (Func<string, float>)((a0) => (float)(Api.ActivityGather(a0))));
+            library.Fn("act_track", (Func<string, bool>)((a0) => Api.ActivityTrack(a0)));
+            library.Fn("act_strike", (Func<bool>)(() => Api.ActivityStrike()));
+            library.Fn("act_cast", (Func<string, string>)((a0) => Api.ActivityCast(a0)));
+            library.Fn("act_land", (Func<bool>)(() => Api.ActivityLand()));
+            library.Fn("act_learn", (Func<float>)(() => (float)(Api.ActivityLearn())));
+            library.Fn("act_sell", (Func<string, float>)((a0) => (float)(Api.ActivitySell(a0))));
+            library.Fn("act_pray", (Func<string, string>)((a0) => Api.ActivityPray(a0)));
+            library.Fn("act_candle", (Func<string, bool>)((a0) => Api.ActivityCandle(a0)));
+            library.Fn("act_give", (Func<bool, bool>)((a0) => Api.ActivityGive(a0)));
+            library.Fn("act_job", (Func<string, float>)((a0) => (float)(Api.ActivityJob(a0))));
+            library.Fn("act_dice", (Func<float, float>)((a0) => (float)(Api.ActivityDice((int)a0))));
+            library.Fn("act_cheat", (Func<float, string, float>)((a0, a1) => (float)(Api.ActivityCheat((int)a0, a1))));
+            library.Fn("act_wrestled", (Func<string, bool, float>)((a0, a1) => (float)(Api.ActivityWrestled(a0, a1))));
+            library.Fn("act_bed", (Func<bool>)(() => Api.ActivityBed()));
             library.Fn("mark_hidden", (Func<bool>)(() => Api.MarkHidden()));
             library.Fn("mark_close_look", (Func<float, bool>)(dc => Api.MarkCloseLook((int)dc)));
             library.Fn("standing_word", (Func<string, string>)(id => Api.StandingWord(id)));

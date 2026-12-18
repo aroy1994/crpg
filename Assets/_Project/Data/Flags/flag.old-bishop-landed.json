@@ -1,0 +1,10 @@
+{
+  "id": "flag.old-bishop-landed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Bishop landed",
+  "description": "FF-4: the party landed the Deep Pool's great trout; Barnaby hangs it over the hearth.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities.Land (fishing at the Deep Pool)."
+}

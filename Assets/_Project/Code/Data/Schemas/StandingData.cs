@@ -76,20 +76,28 @@ namespace Crpg.Data
         /// <summary>Batch 12 sections (looting, theft, weather, ambient life), kept in their own file.</summary>
         public WorldLifeSettingsData WorldLife { get; set; }
 
+        /// <summary>FF-4: gathering, hunting, fishing, the tavern, the job board, shrines and the memorial.</summary>
+        public ActivitySettingsData Activities { get; set; }
+
         /// <summary>DD-12: every number of the holdings engine (settings.holdings, in the release-2 pack).</summary>
         public HoldingsSettingsData Holdings { get; set; }
 
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife or holdings)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings or activities)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in Activities?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }

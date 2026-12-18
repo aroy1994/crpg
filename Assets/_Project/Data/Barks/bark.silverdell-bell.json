@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-bell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The bell on the hour",
+  "description": "FF-4 draft: the town hears the chapel bell rung at its hour (said on cue).",
+  "lines": [
+    "There's the bell. Back to it, then.",
+    "Somebody's keeping the hours, at least.",
+    "Hear that? Like it was before the blast."
+  ],
+  "requiresFlags": [
+    "flag.on-cue-only"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}
