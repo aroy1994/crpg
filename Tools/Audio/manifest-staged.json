@@ -1,5 +1,5 @@
 {
- "about": "QB-9 candidates (2026-12-19): new processed sounds waiting to be wired. Built by Tools/Audio/process_audio.py into the laptop-only folder C:/Users/antho/CRPG-audio-staged (see Tools/Audio/README.md, 'Staged sounds'). docs/audio/sound-gaps.md says which cue each file is for. Every source is CC0; roots as in manifest.json.",
+ "about": "QB-9 candidates (2026-12-19): new processed sounds waiting to be wired. Built by Tools/Audio/process_audio.py into the laptop-only folder C:/Users/antho/CRPG-audio-staged (see Tools/Audio/README.md, 'Staged sounds'). docs/audio/sound-gaps.md says which cue each file is for. Every source is CC0 (five sets are dual-licensed and used under their CC0 option; docs/third-party-assets.md names them); roots as in manifest.json.",
  "roots": {
   "in": "C:/Users/antho/CRPG-audio-incoming",
   "x": "C:/Users/antho/CRPG-audio-extra"
@@ -4691,6 +4691,463 @@
     }
    ],
    "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-cloth_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_cloth1.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-cloth_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_cloth2.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-cloth_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_cloth3.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-cloth_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_cloth4.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-leather_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_lth1.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-leather_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_lth2.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-leather_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_lth33.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-leather_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_lth4.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-armour_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_metal.ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-armour_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_metal (2).ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-armour_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_metal (3).ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-armour_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-footsteps-leather-cloth-armor/footsteps/step_metal (4).ogg",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/animal-dog-bark_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-dog-barking-mono/dog_barking_mono.wav",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/cast-divine_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/healing.ogg",
+     "trim": [
+      11.0,
+      13.0
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/cast-divine_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/healing.ogg",
+     "trim": [
+      14.0,
+      16.5
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/cast-arcane_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/teleport.ogg",
+     "trim": [
+      0.5,
+      2.0
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/cast-arcane_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/teleport.ogg",
+     "trim": [
+      2.5,
+      4.5
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-electricity_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/electricspell.ogg",
+     "trim": [
+      0.0,
+      2.0
+     ],
+     "steps": [
+      [
+       "fade_out",
+       0.5
+      ],
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-electricity_06.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-spell-sounds/electricspell2.ogg",
+     "trim": [
+      3.0,
+      5.5
+     ],
+     "steps": [
+      [
+       "fade_out",
+       0.5
+      ],
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/bow-shot_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-ogrebane-battle-sound-effects/battle_sound_effects/Bow.wav",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_07.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-ogrebane-battle-sound-effects/battle_sound_effects/swish_2.wav",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_08.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-ogrebane-battle-sound-effects/battle_sound_effects/swish_3.wav",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_09.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-ogrebane-battle-sound-effects/battle_sound_effects/swish_4.wav",
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "place/dogs_02.ogg",
+   "kind": "place",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-haeldb-dog-barking-mono/dog_barking.wav",
+     "steps": [
+      [
+       "lowpass",
+       1800
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.45,
+        "tone": 2000,
+        "seed": 121
+       }
+      ],
+      [
+       "fade_out",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "place/rain-window_01.ogg",
+   "kind": "place",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 9,
+   "loop": 1.8,
+   "layers": [
+    {
+     "src": "x:oga-alxl-rain-on-window-loop/rain_on_window_loop.wav",
+     "level": -24
+    }
+   ]
   }
  ]
 }

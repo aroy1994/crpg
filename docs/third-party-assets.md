@@ -57,9 +57,9 @@ Looked at and **rejected because they are not CC0** (OpenGameArt): "Bow & Arrow 
 **Still wanted from the Asset Store (the owner must import them; the EULA rules above apply):** "FREE Fantasy Medieval Combat" and "Medieval Archery Combat", for weapon, shield and bow sounds.
 
 ## Sound sources (QB-9 candidates, 2026-12-19): CC0, kept outside the repository
-Found for Batch 16's sound pass. All are **CC0 1.0**; CC0 was the **only** licence listed on each page on 2026-12-19, the day they were downloaded. "Submitter" is the OpenGameArt account that posted the set, which is not always the person who recorded it (the page and the `SOURCE.txt` say more). The originals are in `C:\Users\antho\CRPG-audio-extra\<folder>\`, each with a `SOURCE.txt`; the zips are in `C:\Users\antho\CRPG-audio-extra\_zips\`.
+Found for Batch 16's sound pass. All are used under **CC0 1.0**. For the sets in the first table, CC0 was the **only** licence listed on the page on 2026-12-19, the day they were downloaded; the five dual-licensed sets have their own table below. "Submitter" is the OpenGameArt account that posted the set, which is not always the person who recorded it (the page and the `SOURCE.txt` say more). The originals are in `C:\Users\antho\CRPG-audio-extra\<folder>\`, each with a `SOURCE.txt`; the zips are in `C:\Users\antho\CRPG-audio-extra\_zips\`.
 
-Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\Users\antho\CRPG-audio-staged\` (225 Ogg Vorbis files, 8.5 MB), rebuilt at any time from `Tools/Audio/manifest-staged.json` (see `Tools/Audio/README.md`, "Staged sounds"). `docs/audio/sound-gaps.md` says which cue each one is for.
+Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\Users\antho\CRPG-audio-staged\` (250 Ogg Vorbis files, 8.8 MB), rebuilt at any time from `Tools/Audio/manifest-staged.json` (see `Tools/Audio/README.md`, "Staged sounds"). `docs/audio/sound-gaps.md` says which cue each one is for.
 
 | Set | Submitter | Page | Folder | Used for (staged clip families) |
 |---|---|---|---|---|
@@ -157,7 +157,15 @@ The staged clips also reuse four packs already listed above: Kenney's RPG Audio 
 
 **Downloaded but not used yet** (CC0, same folder, each with a `SOURCE.txt`): 85 short music jingles (Kenney), 80 CC0 creature SFX #2 (rubberduck), 35 wooden cracks (qubodup), Swamp Environment Audio's other loops (LokiF), Metal interactions (qubodup), Equipment clicks II (LFA), UI sounds (StumpyStrust), 3 melee sounds (remaxim), Fantasy magic spell (Almitory), Catching fire and Fire crackling, Wind whoosh loop (SketchMan3), Reversing time (isaiah658), Water splash and sand footsteps (Peludo), Stone, rock or wood moved (pauliuw), Who killed one of our own (Nocturnal_Vanguard; not checked for speech), Rain and long thunder (WuxiaScrub).
 
-**Skipped because the page lists other licences beside CC0** (OpenGameArt; usable under the CC0 option if the owner wants them): "Footsteps Leather, Cloth, Armor" (HaelDB; OGA-BY 3.0 + CC0), "Dog barking mono" (HaelDB; OGA-BY 3.0 + CC0), "Spell Sounds" (HaelDB; OGA-BY 3.0 + CC0), "Rain on window loop" (alxl; CC-BY 4.0, CC-BY 3.0, OGA-BY 3.0 + CC0), "Battle Sound Effects" (Ogrebane; CC-BY, CC-BY-SA, GPL + CC0).
+**Used under CC0 (dual-licensed).** These five OpenGameArt pages list other licences beside CC0. We use each set under its CC0 option (the owner's "go with recommendations" rule, relayed by the coordinator on 2026-12-19); each `SOURCE.txt` says the same.
+
+| Set | Submitter | Page | Folder | Licences on the page | Used for (staged clip families) |
+|---|---|---|---|---|---|
+| Footsteps Leather, Cloth, Armor | HaelDB | https://opengameart.org/content/footsteps-leather-cloth-armor | `oga-haeldb-footsteps-leather-cloth-armor\` | OGA-BY 3.0, CC0. **Used under CC0 (dual-licensed).** | footstep-armour, footstep-cloth, footstep-leather |
+| Dog barking mono | HaelDB | https://opengameart.org/content/dog-barking-mono | `oga-haeldb-dog-barking-mono\` | OGA-BY 3.0, CC0. **Used under CC0 (dual-licensed).** | animal-dog-bark, dogs |
+| Spell Sounds | HaelDB | https://opengameart.org/content/spell-sounds | `oga-haeldb-spell-sounds\` | OGA-BY 3.0, CC0. **Used under CC0 (dual-licensed).** | cast-arcane, cast-divine, spell-electricity |
+| Rain on window loop | alxl | https://opengameart.org/content/rain-on-window-loop | `oga-alxl-rain-on-window-loop\` | CC-BY 4.0, CC-BY 3.0, OGA-BY 3.0, CC0. **Used under CC0 (dual-licensed).** | rain-window |
+| Battle Sound Effects | Ogrebane | https://opengameart.org/content/battle-sound-effects | `oga-ogrebane-battle-sound-effects\` | CC-BY 3.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0, CC0. **Used under CC0 (dual-licensed).** | bow-shot, weapon-miss |
 
 **Not CC0, so not taken:** the Sonniss GDC bundles (their own royalty-free licence, not a public-domain dedication). **Needs an account, so left for the owner:** Freesound (its CC0 filter has hens, horses, owls, pigs, goats and tavern crowds, but downloads need a sign-in). Wikimedia Commons refused unidentified scripted searches.
 

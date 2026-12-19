@@ -10,7 +10,7 @@ animation or package goes into Git or LFS: it lives in a git-ignored folder list
 and `.mat` files Unity needs to keep GUIDs stable. What LFS already holds stays (nothing is deleted or rewritten);
 the numbers below are from before the decision.
 
-**Staged sounds (2026-12-19).** The QB-9 sound candidates are 225 small processed `.ogg` files, 8.5 MB in all. They
+**Staged sounds (2026-12-19).** The QB-9 sound candidates are 250 small processed `.ogg` files, 8.8 MB in all. They
 are **laptop-only**, in `C:\Users\antho\CRPG-audio-staged\`, because every `.ogg` in the repository goes to LFS and
 a `.gitattributes` rule to keep them in plain Git was not approved in the session that made them. They can be rebuilt
 from `Tools/Audio/manifest-staged.json` (`Tools/Audio/README.md`, "Staged sounds"). Their CC0 originals (about

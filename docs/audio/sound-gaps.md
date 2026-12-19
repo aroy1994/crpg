@@ -4,8 +4,8 @@ What the game's sound still lacks, what was found for it, and which staged file 
 
 **Read this first**
 - **Nobody has listened to any of these.** Clips were chosen from file names, lengths and measured levels, then cut, layered and levelled by script. Every row below wants an ear in the game before it stays.
-- **The staged files are laptop-only**, in `C:\Users\antho\CRPG-audio-staged\` (225 Ogg Vorbis files, 8.5 MB). They are not in the repository. `Tools/Audio/manifest-staged.json` rebuilds them with one command (`Tools/Audio/README.md`, "Staged sounds"); `Tools/Audio/last-run-staged.json` has each file's measured length and loudness.
-- **Every source is CC0**, and CC0 was the only licence on its page on 2026-12-19. `docs/third-party-assets.md` lists each one.
+- **The staged files are laptop-only**, in `C:\Users\antho\CRPG-audio-staged\` (250 Ogg Vorbis files, 8.8 MB). They are not in the repository. `Tools/Audio/manifest-staged.json` rebuilds them with one command (`Tools/Audio/README.md`, "Staged sounds"); `Tools/Audio/last-run-staged.json` has each file's measured length and loudness.
+- **Every source is used under CC0.** For all but five sets, CC0 was the only licence on the page on 2026-12-19. Five sets are dual-licensed and are used under their CC0 option (the owner's "go with recommendations" rule, relayed by the coordinator the same day). `docs/third-party-assets.md` lists each one.
 - **Teen rating:** hits are thuds, steel and wood. Nothing wet was used.
 
 ## Why the files are not in `Audio/Processed` or in Git
@@ -13,7 +13,7 @@ What the game's sound still lacks, what was found for it, and which staged file 
 2. `.gitattributes` sends every `.ogg` to Git LFS, and the owner's rule is no more LFS. A one-line rule to keep these in plain Git was blocked by this session's permission mode, so nothing was changed.
 
 **Decision needed when wiring (recommendation first):**
-- **Recommended:** add one line to `.gitattributes` so new processed sounds stay in plain Git, for example `Assets/_Project/Audio/Processed/**/*.ogg -filter -diff -merge -text`. The 198 files already in LFS would then show as changed and move to plain Git on their next commit (11 MB); LFS keeps its old copies. 8.5 MB more in plain Git is small.
+- **Recommended:** add one line to `.gitattributes` so new processed sounds stay in plain Git, for example `Assets/_Project/Audio/Processed/**/*.ogg -filter -diff -merge -text`. The 198 files already in LFS would then show as changed and move to plain Git on their next commit (11 MB); LFS keeps its old copies. 8.8 MB more in plain Git is small.
 - Or keep new sounds laptop-only and have the build machine rebuild them from the manifests. This breaks `SoundTests` on a fresh checkout once cues name the files.
 
 ## How to wire a staged file
@@ -35,6 +35,7 @@ File names below are relative to `C:\Users\antho\CRPG-audio-staged\`. "01-06" me
 | `sfx/footstep-wood` 06-10 (-22) | add to `audio.sfx.footstep-wood` | Same. |
 | `sfx/footstep-mud` 06-07 (-22) | add to `audio.sfx.footstep-mud` | One recording at two speeds. |
 | `sfx/footstep-boot` 01-04 (-22) | **new** `audio.sfx.footstep-boot` | Leather boot steps: a layer under any surface for booted or armoured walkers. |
+| `sfx/footstep-cloth` 01-04, `sfx/footstep-leather` 01-04, `sfx/footstep-armour` 01-04 (-23 to -22) | **new** `audio.sfx.footstep-cloth`, `-leather`, `-armour` | A step layer by what the walker wears (robes and soft shoes, leather, metal), played with the surface step. The sources are very quiet recordings turned up a long way, so listen for hiss. Dual-licensed set, used under CC0. |
 
 **By size (halfling to dwarf):** no separate recordings were found, and none are needed. Recommendation: one number per ancestry in the footstep player, applied to the surface cue as pitch and volume: halfling about +12 % pitch and -3 dB, elf +4 %, human 0, dwarf -8 % and +2 dB with the boot layer always on. That is code and data for QB-9, not new files.
 
@@ -63,7 +64,7 @@ File names below are relative to `C:\Users\antho\CRPG-audio-staged\`. "01-06" me
 | `sfx/pickup-gem` 01-03 (-22 to -19) | **new** `audio.sfx.pickup-gem` | Gems and silver ore. |
 | `sfx/coins` 05-06, `sfx/pickup-paper` 05-06 | add to `audio.sfx.coins`, `audio.sfx.pickup-paper` | |
 
-**Still missing:** a real bow release (still the BB-3 stand-in), eating, a mug set down, a rope or ladder, climbing.
+**Still missing:** eating, a mug set down, a rope or ladder, climbing.
 
 ## 3. Ambience zones
 
@@ -87,6 +88,8 @@ File names below are relative to `C:\Users\antho\CRPG-audio-staged\`. "01-06" me
 | `ambience/woods_02` (**-31**, 34 s) | add to `audio.ambience.woods` | Forest birds and a breeze. Seven LU under target: the birdsong is too peaky for the limiter. Raise the cue's `volume` or leave it as a quiet bed. |
 | `place/rain_02` (-24, 34 s) | **rain on roofs**: add to `audio.place.rain` | |
 | `place/rain-gutter_01` (-24, 26 s) | **new** `audio.place.rain-gutter` | Water running off eaves. |
+| `place/rain-window_01` (-24, 9 s) | **new** `audio.place.rain-window` | Rain on glass, for indoors while it rains (the tavern, the chapel). A short loop. Dual-licensed set, used under CC0. |
+| `place/dogs_02` (-24, 9.7 s) | add to `audio.place.dogs` | A run of barks, muffled and with reverb to sit far off. Dual-licensed set, used under CC0. |
 | `sfx/thunder_01` (-18), `_02` (-22, far off) | **new** `audio.sfx.thunder` | For the weather system. |
 | `place/crows_01` (-24, 9 s) | **new** `audio.place.crows` | Several crows; the fields, the Burnt Mill. One-shot, not a loop. |
 | `place/horse-trot_01` (-24, 10 s) | **new** `audio.place.horse-trot` | Hooves on a road, looped; for a rider or cart passing. |
@@ -124,7 +127,7 @@ File names below are relative to `C:\Users\antho\CRPG-audio-staged\`. "01-06" me
 | `sfx/rockfall` 01-03 (-20 to -16) | **new** `audio.sfx.rockfall` | Smaller falls during the escape and in the Upper Workings. |
 | `sfx/rock-break` 01-04 (-24 to -17) | **new** `audio.sfx.rock-break` | A pick or a boulder breaking; rubble cleared. |
 | `sfx/mark-swell` 01-02 (-20, 12.9 s, stereo) | **the Mark's cold whisper swell**: add to `audio.sfx.mark-whisper`, or **new** `audio.sfx.mark-swell` for the big moments | An eerie pad rising over 3 s, two reversed and slowed breaths, a slowed ice crack, a low hum. No words. |
-| `sfx/animal-dog-bark` 01-04, `-growl` 01-04, `-whine` 01 (-20) | **new** `audio.sfx.animal-dog` (bark), `-dog-growl`, `-dog-whine` | Close-up dog, for the town dog. `audio.place.dogs` stays the far-off one. |
+| `sfx/animal-dog-bark` 01-05, `-growl` 01-04, `-whine` 01 (-20) | **new** `audio.sfx.animal-dog` (bark), `-dog-growl`, `-dog-whine` | Close-up dog, for the town dog. `audio.place.dogs` stays the far-off one. `bark_05` is a two-second run of barks from a dual-licensed set, used under CC0. |
 | `sfx/animal-cat` 01-04 (-20) | **new** `audio.sfx.animal-cat` | Three mews and a kitten. |
 | `sfx/animal-crow` 01-03 (-20) | **new** `audio.sfx.animal-crow` | Single caws. |
 | `sfx/animal-sheep` 01-02, `-boar` 01-02, `-bat` 01-03, `-frog` 01-03 (-20) | **new** `audio.sfx.animal-sheep`, `-boar`, `-bat`, `-frog` | One recording each for sheep and boar, at two speeds. |
@@ -144,12 +147,12 @@ File names below are relative to `C:\Users\antho\CRPG-audio-staged\`. "01-06" me
 
 | Staged file | For | Notes |
 |---|---|---|
-| `sfx/cast-arcane` 01-03 (-16) | **new** `audio.sfx.cast-arcane` | Bright magic shimmers and a teleport. |
-| `sfx/cast-divine` 01-03 (-16) | **new** `audio.sfx.cast-divine` | Soft healing chimes. |
+| `sfx/cast-arcane` 01-05 (-16) | **new** `audio.sfx.cast-arcane` | Bright magic shimmers and teleports. `_04` and `_05` are from a dual-licensed set, used under CC0. |
+| `sfx/cast-divine` 01-05 (-16) | **new** `audio.sfx.cast-divine` | Soft healing chimes. `_04` and `_05` are from a dual-licensed set, used under CC0. |
 | `sfx/cast-occult` 01-03 (-16) | **new** `audio.sfx.cast-occult` | Dark, breathy. |
 | `sfx/cast-primal` 01-03 (-16) | **new** `audio.sfx.cast-primal` | Earth, and wind through leaves. |
 | `sfx/spell-cold` 03-05 | add to `audio.sfx.spell-cold` | `_04` measures **-30**, far under target (a sharp crack with little body); raise it or drop it. |
-| `sfx/spell-fire` 03-05, `sfx/spell-electricity` 03-04, `sfx/spell-vitality` 03-04, `sfx/spell-void` 03, `sfx/spell-force` 03, `sfx/spell-mental` 03 | add to the cue of the same name | |
+| `sfx/spell-fire` 03-05, `sfx/spell-electricity` 03-06, `sfx/spell-vitality` 03-04, `sfx/spell-void` 03, `sfx/spell-force` 03, `sfx/spell-mental` 03 | add to the cue of the same name | |
 
 The cast cue would be picked from the spell's tradition in its data, with `audio.sfx.spell-cast` as the fallback. **Still missing:** more for acid, poison and sonic; a counterspell fizzle; a sustained-spell loop.
 
@@ -159,19 +162,34 @@ The cast cue would be picked from the spell's tradition in its data, with `audio
 |---|---|---|
 | `sfx/weapon-hit` 05-07 (-16) | add to `audio.sfx.weapon-hit` | Blunt body thuds. |
 | `sfx/weapon-parry` 01-04 (-19 to -17) | **new** `audio.sfx.weapon-parry` | Steel on steel, for a miss against an armed defender. |
-| `sfx/weapon-miss` 04-06 (-17 to -16) | add to `audio.sfx.weapon-miss` | Short swishes. |
+| `sfx/weapon-miss` 04-09 (-20 to -16) | add to `audio.sfx.weapon-miss` | Short swishes. `_07` to `_09` are from a dual-licensed set, used under CC0. |
+| `sfx/bow-shot_04` (-18, 0.33 s) | add to `audio.sfx.bow-shot` | **A real bow release.** It can replace the three BB-3 stand-ins if it sounds right. Dual-licensed set, used under CC0. |
 | `sfx/weapon-critical` 04-05 (-16) | add to `audio.sfx.weapon-critical` | A heavy thud with a clash on top. |
 | `sfx/shield-block` 04-06 (**-26 to -21**) | add to `audio.sfx.shield-block` | Short of target; raise the cue's volume if kept. |
 | `sfx/unarmed-hit` 01-03 (-16) | **new** `audio.sfx.unarmed-hit` | Fists and kicks. |
 
-**Still missing:** hits by weapon type (blunt, blade, arrow into wood or shield), armour taking a blow, a real bow. The two Asset Store packs in `docs/third-party-assets.md` are still the best free fix and need the owner's sign-in.
+**Still missing:** hits by weapon type (blunt, blade, arrow into wood or shield), armour taking a blow, more than one bow release. The two Asset Store packs in `docs/third-party-assets.md` are still the best free fix and need the owner's sign-in.
 
 ## Clips that missed their loudness target
 The processor leaves a clip quiet when reaching the target would mean squashing its peaks. Besides those flagged above, these are 3 LU or more under: several door, sheath, gem and rock-break clicks (`door-open_04`, `_06`, `door-close_01`, `_02`, `_04`, `_05`, `weapon-draw_01`, `weapon-sheathe_01`-`_04`, `potion_01`, `pickup-gem_01`-`_03`, `coins_05`, `rock-break_02`-`_04`), `footstep-stone_10`, `rockfall_02`, `_03` and `spell-electricity_03`. Balance each with its cue's `volume`.
 
 ## Not taken, and why
-- **Other licences beside CC0 on the page** (OpenGameArt): "Footsteps Leather, Cloth, Armor", "Dog barking mono", "Spell Sounds" (all HaelDB), "Rain on window loop" (alxl), "Battle Sound Effects" (Ogrebane). Each could be used under its CC0 option; the instruction was plainly-CC0 only, so they were left.
 - **Too large for a first pass** (CC0, OpenGameArt): MedicineStorm's "Medieval Sound Effects" weapon impacts and textures (332 MB in four archives; the best free answer to hits by weapon type), "Park Ambiences" (260 MB), "Droning sound effects" (318 MB), "Creepy incoherent chanting" (72 MB; would suit the Mark, but may have recognisable words).
 - **Sonniss GDC bundles:** their licence is a royalty-free game-audio licence, not CC0. Not taken.
-- **Freesound:** has CC0 hens, horses, owls, farm animals and tavern crowds, but downloading needs an account. For the owner: sign in, filter by "Creative Commons 0", and drop the files in `C:\Users\antho\CRPG-audio-extra\freesound-<name>\` with a `SOURCE.txt`.
+- **Freesound:** downloading needs an account, so it stays with the owner (next section).
 - **Wikimedia Commons:** refused scripted searches without contact details. The owner can browse it by hand; check each file's licence.
+
+## Owner: Freesound
+Freesound (freesound.org) needs a sign-in to download, so these are for the owner. Search with the licence filter set to "Creative Commons 0", put each download in its own folder `C:\Users\antho\CRPG-audio-extra\freesound-<name>\` with a `SOURCE.txt` (title, author, page, licence, date), and tell Claude; the processing and staging are the same as above.
+
+| Wanted | For |
+|---|---|
+| Hens clucking (a few birds, close) | `audio.place.chickens`, which is still on the silent list |
+| A rooster crowing | the morning sound, the farms |
+| A horse's whinny and a snort | horses in town and on the road |
+| Pigs grunting | the farms, the market |
+| Goats bleating | the farms |
+| Cows lowing | the fields |
+| An owl (a tawny owl's hoot is the classic one) | the night layer; `ambience/night-insects_01` has no real owl |
+| A quiet tavern murmur (a dozen people, no music, no shouting) | `audio.ambience.tavern`; the staged crowd is lively |
+| Bow releases (three or four, with the string's snap) | `audio.sfx.bow-shot`; one real release is staged, a set would be better |
