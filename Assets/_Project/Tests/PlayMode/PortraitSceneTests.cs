@@ -47,7 +47,16 @@ namespace Crpg.Tests.PlayMode
             var middle = picture.GetPixel(picture.width / 2, picture.height / 2);
             Assert.Greater(Mathf.Abs(middle.r - corner.r) + Mathf.Abs(middle.g - corner.g) + Mathf.Abs(middle.b - corner.b), 0.1f, "a face in the middle, not just background");
             Assert.AreSame(picture, PortraitLibrary.For(build), "kept until the appearance changes");
-            build.Appearance.HairColor = "#d0c080";
+            // HH-14: the quick-start heroes have a generated look, which is what the portrait shows (and keys on).
+            if (build.Appearance.Look != null)
+            {
+                build.Appearance.Look.HairColor = build.Appearance.Look.HairColor == "#d0c080" ? "#202020" : "#d0c080";
+            }
+            else
+            {
+                build.Appearance.HairColor = "#d0c080";
+            }
+
             Assert.AreNotSame(picture, PortraitLibrary.For(build));
         }
     }

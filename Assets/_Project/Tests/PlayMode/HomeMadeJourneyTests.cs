@@ -126,7 +126,9 @@ namespace Crpg.Tests.PlayMode
             }
 
             // Out by the ladder, with a real click.
-            var ladder = Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None).Single(i => i.Kind == Crpg.Unity.World.InteractableKind.Walk);
+            var ladder = Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None)
+                // PT-2 added "Into the mine" at the mine mouth, so the opening has two walk spots now.
+                .Single(i => i.Kind == Crpg.Unity.World.InteractableKind.Walk && i.DisplayName == "Ladder up");
             // The pointer was left wherever the last button was; at a screen edge it pans the camera away while the
             // test waits. Park it mid-screen and look at the hero again, as a player would before clicking the ladder.
             yield return VirtualInput.Point(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f));

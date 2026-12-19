@@ -41,8 +41,8 @@ namespace Crpg.UI.Creation.Appearance
             ["body"] = "Body",
         };
 
-        /// <summary>The folder the player's saved looks go in.</summary>
-        public static string PresetFolder => System.IO.Path.Combine(Application.persistentDataPath, "Looks");
+        /// <summary>The folder the player's saved looks go in (beside the options, so -saveRoot moves it too).</summary>
+        public static string PresetFolder => System.IO.Path.Combine(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath), "Looks");
 
         /// <summary>
         /// The hook for <see cref="CreationView"/>'s appearance step: draws the generator for the draft and returns

@@ -74,9 +74,20 @@ namespace Crpg.UI.Menu
                 party.Flags.Set(flag, true);
             }
 
-            foreach (var companion in new[] { "companion.wren-ashby", "companion.tobias-underhill", "companion.aurelian-vance" })
+            if (Environment.GetCommandLineArgs().Contains("-perfheroes"))
             {
-                party.JoinParty(companion);
+                // HH-14: four generated (UMA) heroes instead of the companions' fixed models, the heaviest party to draw.
+                foreach (var hero in new[] { "build.quickstart-rogue", "build.quickstart-cleric", "build.quickstart-sorcerer" })
+                {
+                    party.Add(registry.Get<BuildData>(hero).Clone());
+                }
+            }
+            else
+            {
+                foreach (var companion in new[] { "companion.wren-ashby", "companion.tobias-underhill", "companion.aurelian-vance" })
+                {
+                    party.JoinParty(companion);
+                }
             }
 
             party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, 12));
@@ -95,6 +106,8 @@ namespace Crpg.UI.Menu
             header.AppendLine($"# Frame rate: {GameLog.VersionLine}");
             header.AppendLine();
             header.AppendLine($"{SystemInfo.graphicsDeviceName} · {SystemInfo.processorType} · {SystemInfo.systemMemorySize} MB · {Screen.width}×{Screen.height} · vsync off · {DateTime.Now:yyyy-MM-dd HH:mm}");
+            header.AppendLine();
+            header.AppendLine("Party: " + string.Join(", ", party.Members.Select(m => m.Name)) + (Environment.GetCommandLineArgs().Contains("-perfheroes") ? " (four generated heroes)" : ""));
             header.AppendLine();
             // FF-17: "-perfhours 8,14,21" measures each place at those hours; "-perfareas" also visits every area box
             // in a scene (the valley's fields, wood, graveyard, river...), not only where the party arrives; "-perfquick"

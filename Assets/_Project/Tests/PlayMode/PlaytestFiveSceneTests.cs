@@ -329,23 +329,32 @@ namespace Crpg.Tests.PlayMode
 
         private static IEnumerator ClickGroundAtTheRight(string where)
         {
+            // PT-2: an arrival walks the party in and eases the camera; until that ends the camera moves under the
+            // probe and undoes the pans below.
+            yield return Until(() => !SceneTransition.Busy && !SceneTransition.CameraEasing, 10f);
             // Let hints and arrival toasts go, so the right-hand column is as empty as it gets.
             Screens.Hints.Dismiss();
             yield return new WaitForSeconds(0.5f);
             var camera = Camera.main;
             var rig = Object.FindAnyObjectByType<IsometricCameraRig>();
+            // Camera follow is on when a scene starts and would pull the view back onto the leader after each pan.
+            rig.SetFollowTarget(null);
             Vector2? spot = null;
+            var tried = new List<string>();
             for (var pan = 0; pan < 4 && spot == null; pan++)
             {
                 foreach (var y in new[] { 0.5f, 0.4f, 0.6f, 0.3f, 0.7f })
                 {
                     var screen = new Vector2(Screen.width * 0.95f, Screen.height * y);
-                    if (WorldPick.Raycast(camera.ScreenPointToRay(screen), out var hit) && !WorldPick.IsActor(hit.collider) && WorldPick.NearGround(hit.point)
+                    var picked = WorldPick.Raycast(camera.ScreenPointToRay(screen), out var hit);
+                    if (picked && !WorldPick.IsActor(hit.collider) && WorldPick.NearGround(hit.point)
                         && !UiPointer.IsOver(screen) && Vector3.Distance(hit.point, Party.Leader.transform.position) > 2f)
                     {
                         spot = screen;
                         break;
                     }
+
+                    tried.Add($"pan {pan} y {y:0.0}: " + (!picked ? "no hit" : $"{hit.collider.name} at {hit.point} actor {WorldPick.IsActor(hit.collider)} ground {WorldPick.NearGround(hit.point)} ui {UiPointer.IsOver(screen)} dist {Vector3.Distance(hit.point, Party.Leader.transform.position):0.0}"));
                 }
 
                 if (spot == null)
@@ -356,7 +365,7 @@ namespace Crpg.Tests.PlayMode
                 }
             }
 
-            Assert.IsTrue(spot.HasValue, $"{where}: walkable ground under the right edge of the screen (95% of its width) that no panel covers");
+            Assert.IsTrue(spot.HasValue, $"{where}: walkable ground under the right edge of the screen (95% of its width) that no panel covers. Leader at {Party.Leader.transform.position}. Tried:\n" + string.Join("\n", tried));
             var leader = Party.Leader;
             var from = leader.transform.position;
             yield return VirtualInput.Click(spot.Value);

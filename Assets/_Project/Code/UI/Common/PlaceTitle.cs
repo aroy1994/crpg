@@ -88,7 +88,8 @@ namespace Crpg.UI.Common
             _label = UiKit.Label(string.Empty, "loading-title");
             _label.pickingMode = PickingMode.Ignore;
             _label.style.position = Position.Absolute;
-            _label.style.top = Length.Percent(14);
+            // QA 0.1.10: below the quest and standing toasts (top 84 px, just right of centre), which it used to cover.
+            _label.style.top = Length.Percent(26);
             _label.style.display = DisplayStyle.None;
             root.Add(_label);
             return true;

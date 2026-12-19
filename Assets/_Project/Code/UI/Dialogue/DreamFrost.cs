@@ -104,8 +104,15 @@ namespace Crpg.UI.Dialogue
                     var fine = Mathf.PerlinNoise((px * 2.7f) + 11.3f, (py * 2.7f) + 5.2f);
                     var fronds = 1f - Mathf.Abs((2f * Mathf.PerlinNoise((px * 5.3f) + 1.9f, (py * 5.3f) + 23.1f)) - 1f);
                     _pattern[i] = Mathf.Clamp01((broad * 0.55f) + (fine * 0.3f) + ((1f - fronds) * 0.25f) - 0.05f);
-                    var streak = 1f - Mathf.Abs((2f * Mathf.PerlinNoise((px * 9f) + 40.4f, (py * 9f) + 2.6f)) - 1f);
-                    _crystal[i] = Mathf.Pow(streak, 3f);
+                    // QA 0.1.10: the veins were ridged noise at a high frequency, cubed, which tiled the ice into a
+                    // maze once the small texture was stretched to the screen. Now they are stretched along the line
+                    // to the screen's centre (fast round the screen, slow inward), so they read as fronds of frost
+                    // growing in from the edge. Sampled on a circle, so there is no seam.
+                    var angle = Mathf.Atan2((v - 0.5f) * Height / Width, u - 0.5f);
+                    var inward = 1f - _edge[i];
+                    var streak = 1f - Mathf.Abs((2f * Mathf.PerlinNoise((Mathf.Cos(angle) * 9f) + (inward * 2.6f) + 40.4f, (Mathf.Sin(angle) * 9f) + (inward * 1.9f) + 2.6f)) - 1f);
+                    // Broken up by the broad noise, so fronds vary in length and strength instead of ringing the screen.
+                    _crystal[i] = Mathf.Pow(streak, 7f) * Mathf.Clamp01((broad * 1.6f) - 0.35f);
                 }
             }
         }
@@ -145,7 +152,10 @@ namespace Crpg.UI.Dialogue
                 var front = cover * (1f - cover) * 4f;
                 var crystal = _crystal[i];
                 var colour = Color.Lerp(Color.Lerp(Deep, Ice, (cover * 0.6f) + (crystal * 0.4f)), Front, front * 0.7f);
-                colour.a = Mathf.Clamp01((cover * (0.3f + (0.5f * crystal))) + (front * 0.35f));
+                // Thickest at the screen's edge, thinning towards the front, where the scene shows through.
+                var thick = Mathf.Clamp01(1f - (_edge[i] * 2.2f));
+                var mottle = 0.75f + (0.5f * (_pattern[i] - 0.5f));
+                colour.a = Mathf.Clamp01((cover * ((0.24f + (0.32f * thick)) * mottle + (0.3f * crystal))) + (front * 0.3f));
                 _pixels[i] = colour;
             }
 
