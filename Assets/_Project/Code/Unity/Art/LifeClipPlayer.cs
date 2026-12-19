@@ -67,7 +67,8 @@ namespace Crpg.Unity.Art
                 if (now.normalizedTime >= EnterDone)
                 {
                     _entering = false;
-                    _animator.CrossFadeInFixedTime(_idle, 0.25f, 0);
+                    // QB-7: a longer blend from sitting down into sitting, so the settle doesn't pop.
+                    _animator.CrossFadeInFixedTime(_idle, 0.35f, 0);
                 }
 
                 return;
@@ -96,7 +97,42 @@ namespace Crpg.Unity.Art
                 return;
             }
 
-            _animator.CrossFadeInFixedTime(CanPlay(exit) ? exit : HumanoidAnimatorParameters.LocomotionState, fade, 0);
+            _exiting = CanPlay(exit) ? Animator.StringToHash(exit) : 0;
+            _exitAskedAt = Time.time;
+            _animator.CrossFadeInFixedTime(_exiting != 0 ? exit : HumanoidAnimatorParameters.LocomotionState, fade, 0);
+        }
+
+        private int _exiting;
+        private float _exitAskedAt;
+
+        /// <summary>
+        /// QB-7: true while the exit clip (getting up) is still blending in or playing, so the body stands before it walks
+        /// off instead of gliding away seated.
+        /// </summary>
+        public bool GettingUp
+        {
+            get
+            {
+                if (_exiting == 0 || Active || _animator == null || !_animator.isActiveAndEnabled)
+                {
+                    return false;
+                }
+
+                // The cross-fade only starts on the animator's next update.
+                if (Time.time - _exitAskedAt < 0.15f || (_animator.IsInTransition(0) && _animator.GetNextAnimatorStateInfo(0).shortNameHash == _exiting))
+                {
+                    return true;
+                }
+
+                var now = _animator.GetCurrentAnimatorStateInfo(0);
+                if (now.shortNameHash == _exiting && now.normalizedTime < EnterDone)
+                {
+                    return true;
+                }
+
+                _exiting = 0;
+                return false;
+            }
         }
     }
 }

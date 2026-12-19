@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Animation;
 using Crpg.Unity.Art;
 using Crpg.Unity.Content;
 using Crpg.Unity.Movement;
@@ -27,7 +28,25 @@ namespace Crpg.Unity.World
             public float Look, Rain, Fire, Phase;
             public Vector3 LastPrint;
             public bool LeftFoot;
+
+            // QB-7: the body that owns the figure, its own way of standing, its next small fidget, and where its eyes go.
+            public Transform Owner;
+            public float Posture;
+            public float NextFidget, FidgetStart = -100f;
+            public int FidgetKind;
+            public float EyeYaw, EyePitch;
         }
+
+        /// <summary>QB-7: the small things a standing figure does now and then (each lasts a second or two).</summary>
+        private enum Fidget
+        {
+            LookDown = 0,
+            Stretch = 1,
+            ShiftWeight = 2,
+            GlanceBack = 3,
+        }
+
+        private static readonly float[] FidgetSeconds = { 1.8f, 2.2f, 2.6f, 1.4f };
 
         private readonly Dictionary<Animator, Life> _lives = new Dictionary<Animator, Life>();
         private readonly List<Transform> _fires = new List<Transform>();
@@ -51,7 +70,25 @@ namespace Crpg.Unity.World
         private static IdleLifeData Settings =>
             ContentSource.Registry?.OfType<SettingsData>().Select(s => s.WorldLife?.Animation?.Idle).FirstOrDefault(a => a != null) ?? new IdleLifeData();
 
-        private void Awake() => Instance = this;
+        private void Awake()
+        {
+            Instance = this;
+            // QB-7: feet on the ground goes wherever the small life does (after it, and after conversations turn people).
+            if (GetComponent<FootGrounding>() == null)
+            {
+                gameObject.AddComponent<FootGrounding>();
+            }
+        }
+
+        /// <summary>
+        /// QB-7: where a figure's eyes are turned now, beyond the head (degrees; yaw right, pitch down), for a face that
+        /// has eyes to move (the UMA bodies). (0, 0) for a figure without the small life.
+        /// </summary>
+        public (float yaw, float pitch) EyeAim(Animator animator) =>
+            animator != null && _lives.TryGetValue(animator, out var life) ? (life.EyeYaw, life.EyePitch) : (0f, 0f);
+
+        /// <summary>QB-7: true while the figure is turned to someone in a conversation or a bark (the face listens or speaks).</summary>
+        public bool InConversation(Animator animator) => animator != null && _lives.TryGetValue(animator, out var life) && life.TalkTo != null;
 
         private void OnDestroy()
         {
@@ -71,7 +108,8 @@ namespace Crpg.Unity.World
             }
 
             var camera = Camera.main;
-            var focus = camera != null ? camera.transform.position + (camera.transform.forward * 20f) : Vector3.zero;
+            // QB-7: measured from where the camera looks on the ground, so zooming in or out keeps the same figures alive.
+            var focus = camera != null ? FootGrounding.LookPoint(camera) : Vector3.zero;
             var rain = WeatherDirector.Instance != null ? Mathf.Clamp01(WeatherDirector.Instance.RainAmount) : 0f;
             var talking = Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
             var soft = WeatherDirector.Wetness >= settings.PrintWetness || TownStateDirector.Frost;
@@ -106,7 +144,9 @@ namespace Crpg.Unity.World
 
                 // Only over a pose the clip has just written: a culled Animator leaves its bones alone, and turning them
                 // again every frame would wind them round.
-                Apply(life, settings, rain, talking, moving, life.Skin != null && life.Skin.isVisible && life.Animator.speed > 0f);
+                // QB-7: the looks (head, eyes) only for figures near the middle of the view; breathing and weight for all in range.
+                var detail = flat.sqrMagnitude <= settings.DetailRange * settings.DetailRange;
+                Apply(life, settings, rain, talking, moving, life.Skin != null && life.Skin.isVisible && life.Animator.speed > 0f, detail);
             }
 
             FadePrints(settings);
@@ -147,6 +187,9 @@ namespace Crpg.Unity.World
             Phase = Random.value * 10f,
             NextLook = Time.time + Random.Range(0.5f, 4f),
             LastPrint = animator.transform.position,
+            Owner = Crpg.Unity.Dialogue.ConversationFacing.BodyOf(animator.transform),
+            Posture = Random.Range(-1f, 1f),
+            NextFidget = Time.time + Random.Range(4f, 16f),
         };
 
         private static bool Moving(Animator animator)
@@ -162,7 +205,7 @@ namespace Crpg.Unity.World
         public Transform TalkLook(Animator animator) =>
             animator != null && _lives.TryGetValue(animator, out var life) ? life.TalkTo : null;
 
-        private void Apply(Life life, IdleLifeData s, float rain, bool talking, bool moving, bool pose)
+        private void Apply(Life life, IdleLifeData s, float rain, bool talking, bool moving, bool pose, bool detail)
         {
             var body = life.Animator.transform;
             var dt = Time.deltaTime * s.Blend;
@@ -184,15 +227,34 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            if (!moving && life.Hips != null)
+            // QB-7: a still figure now and then does some small thing (looks at their feet, stretches, shifts their weight,
+            // glances over a shoulder); never while walking, seated, talking or warming their hands.
+            var seated = Crpg.Unity.Dialogue.ConversationFacing.KeepsPose(life.Owner);
+            var fidget = Fidgeting(life, s, !moving && !seated && talkTo == null && life.Fire < 0.01f);
+
+            if (!moving && life.Hips != null && !seated)
             {
-                // The weight shifts from foot to foot.
-                var sway = Mathf.Sin((Time.time + life.Phase) * Mathf.PI * 2f / Mathf.Max(1f, s.SwaySeconds));
+                // The weight shifts from foot to foot, unevenly (a slow wander, not a metronome), more in a weight-shift fidget.
+                var t = (Time.time + life.Phase) * Mathf.PI * 2f / Mathf.Max(1f, s.SwaySeconds);
+                var sway = (Mathf.Sin(t) * 0.75f) + ((Mathf.PerlinNoise(life.Phase, Time.time * 0.11f) - 0.5f) * 0.9f);
+                sway += fidget.kind == Fidget.ShiftWeight ? fidget.amount * 2.2f * Mathf.Sign(life.Posture + 0.01f) : 0f;
                 life.Hips.position += body.right * (sway * s.SwayMeters);
                 life.Hips.rotation = Quaternion.AngleAxis(sway * 1.5f, body.forward) * life.Hips.rotation;
             }
 
             var back = life.Chest != null ? life.Chest : life.Spine;
+            if (back != null)
+            {
+                // QB-7: breathing: the chest rises and settles (less while walking), and a stretch arches the back.
+                var breath = Mathf.Sin((Time.time + (life.Phase * 1.7f)) * Mathf.PI * 2f / Mathf.Max(1f, s.BreathSeconds));
+                var arch = (breath * s.BreathDegrees * (moving ? 0.4f : 1f)) + (fidget.kind == Fidget.Stretch ? fidget.amount * 5f : 0f);
+                back.rotation = Quaternion.AngleAxis(-arch, body.right) * back.rotation;
+                if (life.Spine != null && life.Spine != back)
+                {
+                    life.Spine.rotation = Quaternion.AngleAxis(-arch * 0.35f, body.right) * life.Spine.rotation;
+                }
+            }
+
             if (back != null && life.Rain > 0.01f)
             {
                 back.rotation = Quaternion.AngleAxis(s.RainHunch * life.Rain, body.right) * back.rotation;
@@ -228,26 +290,74 @@ namespace Crpg.Unity.World
                 }
             }
 
+            life.EyeYaw = Mathf.MoveTowards(life.EyeYaw, 0f, Time.deltaTime * 60f);
+            life.EyePitch = Mathf.MoveTowards(life.EyePitch, 0f, Time.deltaTime * 60f);
             var head = life.Head != null ? life.Head : life.Neck;
             if (head != null)
             {
-                var down = (s.RainHeadDown * life.Rain) + (8f * life.Fire);
-                if (down > 0.01f)
+                var down = (s.RainHeadDown * life.Rain) + (8f * life.Fire) + (fidget.kind == Fidget.LookDown ? fidget.amount * 16f : 0f)
+                    - (fidget.kind == Fidget.Stretch ? fidget.amount * 7f : 0f);
+                if (Mathf.Abs(down) > 0.01f)
                 {
                     head.rotation = Quaternion.AngleAxis(down, body.right) * head.rotation;
                 }
 
-                if (life.Look > 0.01f && talkTo != null)
+                // QB-7: each face holds its head a little its own way (a slight tilt), drifting slowly.
+                var tilt = (life.Posture * s.PostureDegrees) + ((Mathf.PerlinNoise(Time.time * 0.07f, life.Phase) - 0.5f) * 2f);
+                head.rotation = Quaternion.AngleAxis(tilt, body.forward) * head.rotation;
+
+                if (detail && life.Look > 0.01f && talkTo != null)
                 {
-                    LookRound(life, body, head, talkTo, s);
+                    Look(life, body, head, talkTo, LimitsFor(s, talk: true));
                 }
-                else if (life.Look > 0.01f && life.LookAt != null)
+                else if (detail && life.Look > 0.01f && life.LookAt != null)
                 {
-                    var to = Flat(life.LookAt.position - body.position);
-                    var yaw = Mathf.Clamp(Vector3.SignedAngle(Flat(body.forward), to, Vector3.up), -s.LookMaxYaw, s.LookMaxYaw);
-                    head.rotation = Quaternion.AngleAxis(yaw * life.Look, Vector3.up) * head.rotation;
+                    Look(life, body, head, life.LookAt, LimitsFor(s, talk: false));
+                }
+                else if (fidget.kind == Fidget.GlanceBack)
+                {
+                    var yaw = fidget.amount * 55f * Mathf.Sign(life.Posture + 0.01f);
+                    head.rotation = Quaternion.AngleAxis(yaw, Vector3.up) * head.rotation;
+                    life.EyeYaw = yaw * 0.3f;
                 }
             }
+        }
+
+        /// <summary>QB-7: the look limits from the settings: a glance turns eyes and head; a talk brings the shoulders round too.</summary>
+        private static LookLimits LimitsFor(IdleLifeData s, bool talk)
+        {
+            var limits = talk ? LookLimits.Talk : LookLimits.Glance;
+            limits.MaxHeadYaw = s.LookMaxYaw;
+            if (talk)
+            {
+                limits.MaxChestYaw = ShoulderYaw;
+            }
+
+            return limits;
+        }
+
+        /// <summary>
+        /// QB-7: the small fidget playing now and how far into it (0 to 1 and back), starting a new one now and then for a
+        /// figure that may (standing still, nothing else going on).
+        /// </summary>
+        private static (Fidget kind, float amount) Fidgeting(Life life, IdleLifeData s, bool may)
+        {
+            var kind = (Fidget)life.FidgetKind;
+            var into = Time.time - life.FidgetStart;
+            var length = FidgetSeconds[life.FidgetKind];
+            if (into < length)
+            {
+                return (kind, Mathf.Sin(Mathf.PI * into / length) * (may ? 1f : 0f));
+            }
+
+            if (may && Time.time >= life.NextFidget)
+            {
+                life.FidgetKind = Random.Range(0, FidgetSeconds.Length);
+                life.FidgetStart = Time.time;
+                life.NextFidget = Time.time + Random.Range(s.FidgetEveryMin, s.FidgetEveryMax);
+            }
+
+            return ((Fidget)(-1), 0f);
         }
 
         /// <summary>
@@ -279,29 +389,38 @@ namespace Crpg.Unity.World
         /// <summary>
         /// Playtest #3: the head and shoulders turn to someone being talked with. A standing figure has already been
         /// turned to face them, so this is small; a seated or kneeling one (who isn't spun on the spot) twists to look.
+        /// QB-7: shared out by <see cref="HeadLook"/> within limits: the eyes lead, the head follows, then the shoulders, and
+        /// the head tips up or down to the other's face (a child, someone seated, someone on the steps).
         /// </summary>
-        private static void LookRound(Life life, Transform body, Transform head, Transform target, IdleLifeData s)
+        private static void Look(Life life, Transform body, Transform head, Transform target, LookLimits limits)
         {
-            var to = Flat(target.position - head.position);
+            var offset = target.position - head.position;
+            var to = Flat(offset);
             if (to.sqrMagnitude < 0.01f)
             {
                 return;
             }
 
-            var total = Mathf.Clamp(Vector3.SignedAngle(Flat(body.forward), to, Vector3.up), -(s.LookMaxYaw + ShoulderYaw), s.LookMaxYaw + ShoulderYaw);
-            var shoulders = Mathf.Clamp(total * 0.4f, -ShoulderYaw, ShoulderYaw);
+            var yaw = Vector3.SignedAngle(Flat(body.forward), to, Vector3.up);
+            var pitch = Mathf.Atan2(-offset.y, to.magnitude) * Mathf.Rad2Deg;
+            var look = HeadLook.Split(yaw, pitch, limits);
             var back = life.Chest != null ? life.Chest : life.Spine;
+            var chest = look.ChestYaw;
             if (back != null && back != head)
             {
-                back.rotation = Quaternion.AngleAxis(shoulders * life.Look, Vector3.up) * back.rotation;
+                back.rotation = Quaternion.AngleAxis(chest * life.Look, Vector3.up) * back.rotation;
             }
             else
             {
-                shoulders = 0f;
+                chest = 0f;
             }
 
-            var neck = Mathf.Clamp(total - shoulders, -s.LookMaxYaw, s.LookMaxYaw);
-            head.rotation = Quaternion.AngleAxis(neck * life.Look, Vector3.up) * head.rotation;
+            // A chest that can't turn leaves its share to the head (as far as the head goes).
+            var headYaw = Mathf.Clamp(look.HeadYaw + (look.ChestYaw - chest), -limits.MaxHeadYaw, limits.MaxHeadYaw);
+            head.rotation = Quaternion.AngleAxis(headYaw * life.Look, Vector3.up) * head.rotation;
+            head.rotation = Quaternion.AngleAxis(look.HeadPitch * life.Look, Quaternion.AngleAxis(headYaw * life.Look, Vector3.up) * body.right) * head.rotation;
+            life.EyeYaw = look.EyeYaw * life.Look;
+            life.EyePitch = look.EyePitch * life.Look;
         }
 
         /// <summary>Someone (or failing that, something to use) near this figure, other than itself.</summary>

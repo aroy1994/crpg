@@ -140,6 +140,7 @@ namespace Crpg.Unity.World
             }
 
             TickUse();
+            WalkWhenUp();
             if (_walking && _agent != null && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance + 0.3f)
             {
                 Arrive();
@@ -246,7 +247,7 @@ namespace Crpg.Unity.World
             {
                 // Out of the party's sight (or just arrived in the scene): they're simply there.
                 Place(step.Spot);
-                Show(!step.Indoors);
+                Show(!Hidden);
                 return;
             }
 
@@ -262,7 +263,7 @@ namespace Crpg.Unity.World
         }
 
         /// <summary>FF-A: the place, or a free spot to use near it (a bench, the anvil).</summary>
-        private Vector3 PointOf(string spotId) => UsePoint(spotId, PlaceOf(spotId));
+        private Vector3 PointOf(string spotId) => CrowdPoint(spotId) ?? UsePoint(spotId, PlaceOf(spotId));
 
         private Vector3 PlaceOf(string spotId)
         {
@@ -297,6 +298,7 @@ namespace Crpg.Unity.World
         private void Place(string spotId)
         {
             StopWalking();
+            _walkAfter = null;
             var at = PointOf(spotId);
             if (at == _post)
             {
@@ -309,7 +311,8 @@ namespace Crpg.Unity.World
             }
 
             transform.position = spotId == ScheduleData.Post ? _post : at;
-            transform.rotation = spotId == ScheduleData.Post ? _postTurn : Quaternion.Euler(0f, (_seed * 47) % 360, 0f);
+            transform.rotation = spotId == ScheduleData.Post ? _postTurn : _faceYaw != null ? Quaternion.Euler(0f, _faceYaw.Value, 0f) : Quaternion.Euler(0f, (_seed * 47) % 360, 0f);
+            _faceYaw = null;
             _goingTo = spotId;
             SettleIntoUse(true);
         }
@@ -319,11 +322,16 @@ namespace Crpg.Unity.World
 
         private void WalkTo(string spotId)
         {
+            if (StandUpFirst(spotId))
+            {
+                return;
+            }
+
             var at = PointOf(spotId);
             if (!NavMesh.SamplePosition(at, out var hit, 3f, NavMesh.AllAreas))
             {
                 Place(spotId);
-                Show(!Step.Indoors);
+                Show(!Hidden);
                 return;
             }
 
@@ -341,6 +349,8 @@ namespace Crpg.Unity.World
                 _agent.height = 1.8f;
                 _agent.baseOffset = _post.y - FeetHeight();
                 _agent.avoidancePriority = 70 + (_seed % 20);
+                // QB-7: they turn like a person (on the spot first when the way is behind them), never spin.
+                Movement.TurnInPlace.Ensure(gameObject, Crpg.Game.Animation.TurnSettings.Townsfolk);
                 var figure = transform.Find("Figure");
                 if (figure != null && figure.GetComponent<FigureMotion>() == null && figure.GetComponent<FigureAnimator>() == null)
                 {
@@ -358,7 +368,7 @@ namespace Crpg.Unity.World
             {
                 _agent.enabled = false;
                 Place(spotId);
-                Show(!Step.Indoors);
+                Show(!Hidden);
                 return;
             }
 
@@ -375,7 +385,7 @@ namespace Crpg.Unity.World
                 transform.rotation = _postTurn;
             }
 
-            if (Step != null && Step.Indoors)
+            if (Hidden)
             {
                 Show(false);
             }

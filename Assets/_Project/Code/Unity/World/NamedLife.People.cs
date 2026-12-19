@@ -41,6 +41,7 @@ namespace Crpg.Unity.World
         private void OnDisable()
         {
             Living.Remove(this);
+            CrowdPlaces.Release(this);
             ReleaseUse();
         }
 
@@ -215,7 +216,8 @@ namespace Crpg.Unity.World
             to.y = 0f;
             if (to.sqrMagnitude > 0.01f)
             {
-                transform.rotation = Quaternion.LookRotation(to);
+                // QB-7: a smooth turn to them (TickUse), not a snap.
+                _faceYaw = Quaternion.LookRotation(to).eulerAngles.y;
             }
         }
 

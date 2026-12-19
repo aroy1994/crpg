@@ -166,6 +166,11 @@ namespace Crpg.Uma
             {
                 var driver = holder.AddComponent<FigureAnimator>();
                 driver.StrideScale = recipe.Height / ClipHeight;
+                if (Application.isPlaying)
+                {
+                    // QB-7: a body in the world blinks (portraits and the creation preview stay still).
+                    avatarObject.AddComponent<UmaFaceLife>();
+                }
             }
 
             holder.AddComponent<UmaBodyMark>().Look = recipe.Look.Key();

@@ -166,12 +166,37 @@ namespace Crpg.Unity.Movement
         private float _frameBlend;
         private bool _middleDragOnUi;
         private Vector3 _framePoint;
+        private float _shotSwing;
+        private float _frameHeight;
+
+        /// <summary>QB-7: the conversation shot's numbers (swing, tilt, push-in, face height).</summary>
+        public static readonly Crpg.Game.Animation.DialogueFramingSettings ShotSettings = Crpg.Game.Animation.DialogueFramingSettings.Default;
 
         /// <summary>FF-8: how far into conversation framing the view is (0 to 1).</summary>
         public float FrameBlend => _frameBlend;
 
+        /// <summary>QB-7: how far the view has swung round toward a three-quarter view of the speaker now (degrees).</summary>
+        public float ShotSwing => _shotSwing;
+
         /// <summary>The distance the camera actually stands at now (the zoom, eased in for a conversation).</summary>
-        public float ViewDistance => Mathf.Lerp(distance, Mathf.Min(distance, Mathf.Max(ConversationMinDistance, distance * ConversationZoom)), Smooth(_frameBlend));
+        public float ViewDistance => Shot().Distance;
+
+        /// <summary>
+        /// QB-7: the view now: the player's own (fixed angle, their zoom) blended toward the conversation shot. At blend 0
+        /// it is exactly the player's, so a conversation hands the view back as it found it.
+        /// </summary>
+        private Crpg.Game.Animation.CameraShot Shot()
+        {
+            var player = new Crpg.Game.Animation.CameraShot(yaw, pitch, distance, 0f);
+            if (_frameBlend <= 0f)
+            {
+                return player;
+            }
+
+            var talk = Crpg.Game.Animation.DialogueFraming.Shot(yaw, pitch, distance, null, ShotSettings);
+            talk = new Crpg.Game.Animation.CameraShot(yaw + _shotSwing, talk.Pitch, talk.Distance, talk.LookHeight);
+            return Crpg.Game.Animation.DialogueFraming.Blend(player, talk, _frameBlend);
+        }
 
         private static float Smooth(float t) => t * t * (3f - (2f * t));
 
@@ -234,8 +259,11 @@ namespace Crpg.Unity.Movement
         }
 
         /// <summary>
-        /// FF-8: in a conversation the view eases in a little and slides toward whoever speaks (zoom and pan only: the
-        /// angle never changes), and eases back after. The rig's own position and zoom are untouched, so nothing is lost.
+        /// FF-8: in a conversation the view eases in a little and slides toward whoever speaks, and eases back after. The
+        /// rig's own position and zoom are untouched, so nothing is lost.
+        /// QB-7: it also swings a little round (at most <see cref="Crpg.Game.Animation.DialogueFramingSettings.MaxSwing"/>)
+        /// toward a three-quarter view of the speaker's face, tips up and looks at faces, not feet; the swing follows each
+        /// new speaker smoothly and the angle returns exactly to the player's fixed one when the talk ends.
         /// </summary>
         private void Frame()
         {
@@ -243,13 +271,42 @@ namespace Crpg.Unity.Movement
             if (talking)
             {
                 var from = _followTarget != null ? _followTarget.position : transform.position;
-                var near = ConversationFocus != null && Vector3.Distance(from, ConversationFocus.position) <= ConversationReach;
-                var to = near ? Vector3.Lerp(from, ConversationFocus.position, ConversationLean) : from;
+                // Narration (nobody seen speaking) keeps to whoever the hero is talking with.
+                var focus = ConversationFocus != null ? ConversationFocus : Crpg.Unity.Dialogue.ConversationFacing.Partner;
+                var near = focus != null && Vector3.Distance(from, focus.position) <= ConversationReach;
+                var to = near ? Vector3.Lerp(from, focus.position, ConversationLean) : from;
                 var aim = new Vector3(to.x, 0f, to.z);
-                _framePoint = _frameBlend <= 0f ? aim : Vector3.Lerp(_framePoint, aim, 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime));
+                var ease = 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime);
+                _framePoint = _frameBlend <= 0f ? aim : Vector3.Lerp(_framePoint, aim, ease);
+                // The faces stand on the ground there (a slope, the mine floor), not on the rig's level plane.
+                var ground = UnityEngine.AI.NavMesh.SamplePosition(new Vector3(to.x, from.y, to.z), out var hit, 2.5f, UnityEngine.AI.NavMesh.AllAreas) ? hit.position.y : 0f;
+                _frameHeight = _frameBlend <= 0f ? ground : Mathf.Lerp(_frameHeight, ground, ease);
+                if (near)
+                {
+                    var swing = Crpg.Game.Animation.DialogueFraming.Swing(yaw, FacingOf(focus), ShotSettings);
+                    _shotSwing = _frameBlend <= 0f ? swing : Mathf.Lerp(_shotSwing, swing, ease * 0.6f);
+                }
             }
 
             _frameBlend = Mathf.MoveTowards(_frameBlend, talking ? 1f : 0f, Time.unscaledDeltaTime / ConversationEaseSeconds);
+            if (_frameBlend <= 0f)
+            {
+                _shotSwing = 0f;
+            }
+        }
+
+        /// <summary>The way a speaker faces (degrees), or null when they're lying or have no clear facing.</summary>
+        private static float? FacingOf(Transform speaker)
+        {
+            var body = Crpg.Unity.Dialogue.ConversationFacing.BodyOf(speaker);
+            if (body == null || Vector3.Dot(body.up, Vector3.up) < 0.9f)
+            {
+                return null;
+            }
+
+            var forward = body.forward;
+            forward.y = 0f;
+            return forward.sqrMagnitude < 0.01f ? (float?)null : Quaternion.LookRotation(forward).eulerAngles.y;
         }
 
         private void Zoom(Mouse mouse)
@@ -326,7 +383,8 @@ namespace Crpg.Unity.Movement
                 return;
             }
 
-            var rotation = Quaternion.Euler(pitch, yaw, 0f);
+            var shot = Shot();
+            var rotation = Quaternion.Euler(shot.Pitch, shot.Yaw, 0f);
             var shake = Vector3.zero;
             var left = ShakeLeft();
             if (left > 0f)
@@ -337,8 +395,11 @@ namespace Crpg.Unity.Movement
                 shake = (rotation * Vector3.right * (Mathf.PerlinNoise(t, 0.3f) - 0.5f) * 2f + rotation * Vector3.up * (Mathf.PerlinNoise(0.7f, t) - 0.5f) * 2f) * amount;
             }
 
-            var look = _frameBlend > 0f ? Vector3.Lerp(transform.position, ClampToBounds(_framePoint), Smooth(_frameBlend)) : transform.position;
-            viewCamera.transform.SetPositionAndRotation(look - (rotation * Vector3.forward * ViewDistance) + shake, rotation);
+            var look = _frameBlend > 0f
+                ? Vector3.Lerp(transform.position, ClampToBounds(_framePoint), Smooth(_frameBlend)) + (Vector3.up * (shot.LookHeight + (_frameHeight * Smooth(_frameBlend))))
+                : transform.position;
+            viewCamera.transform.SetPositionAndRotation(look - (rotation * Vector3.forward * shot.Distance) + shake, rotation);
+            Crpg.Unity.Dialogue.DialogueDepthOfField.Follow(viewCamera, _frameBlend, look, shot.Distance);
         }
 
         private Vector3 ClampToBounds(Vector3 position)

@@ -34,7 +34,7 @@ namespace Crpg.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AConversation_FramesTheSpeaker_WithoutTurning()
+        public IEnumerator AConversation_FramesTheSpeaker_AndHandsTheViewBackExactly()
         {
             TownLifeSceneTests.TownAt(12);
             yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
@@ -58,12 +58,19 @@ namespace Crpg.Tests.PlayMode
             Assert.That(DialogueController.IsAnyOpen, Is.True, talker.YarnNode);
             Assert.That(rig.FrameBlend, Is.EqualTo(1f).Within(0.001f));
             Assert.That(rig.ViewDistance, Is.LessThan(rig.Distance + 0.001f), "eases in (or holds when already close)");
-            Assert.That(Quaternion.Angle(camera.transform.rotation, rotation), Is.LessThan(0.5f), "the angle never changes");
+            // QB-7: the conversation shot swings a little toward a three-quarter view of the speaker and tips up to see faces,
+            // within its limits; the player's fixed angle comes back exactly afterwards.
+            var shot = IsometricCameraRig.ShotSettings;
+            Assert.That(Quaternion.Angle(camera.transform.rotation, rotation), Is.LessThanOrEqualTo(shot.MaxSwing + shot.PitchDrop + 0.5f), "only a slight swing and tilt");
+            Assert.That(Mathf.Abs(rig.ShotSwing), Is.LessThanOrEqualTo(shot.MaxSwing + 0.01f));
+            Assert.That(Crpg.Unity.Dialogue.DialogueDepthOfField.Weight, Is.GreaterThan(0.99f), "the background softens");
 
             DialogueController.Active.Runner.Stop();
             yield return new WaitForSecondsRealtime(IsometricCameraRig.ConversationEaseSeconds + 0.5f);
             Assert.That(rig.FrameBlend, Is.Zero, "eases back after");
             Assert.That(Vector3.Distance(camera.transform.position, rig.transform.position), Is.EqualTo(before).Within(0.6f));
+            Assert.That(Quaternion.Angle(camera.transform.rotation, rotation), Is.LessThan(0.01f), "the player's angle, exactly");
+            Assert.That(Crpg.Unity.Dialogue.DialogueDepthOfField.Weight, Is.Zero, "and a sharp background again");
         }
 
         [UnityTest]

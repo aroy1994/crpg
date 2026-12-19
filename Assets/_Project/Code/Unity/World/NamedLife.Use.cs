@@ -33,6 +33,13 @@ namespace Crpg.Unity.World
         private string _lifeEnter;
         private string _lifeIdle;
         private string _lifeExit;
+        private float _lifeEnterFade = 0.3f;
+        private float _lifeExitFade = 0.3f;
+        private string _walkAfter;
+        private float _walkGiveUp;
+        private float? _faceYaw;
+        private bool _crowdHome;
+        private bool _inCrowd;
 
         /// <summary>The spot they're using now (null when walking, indoors or simply standing).</summary>
         public UseSpot Using => _using;
@@ -165,6 +172,55 @@ namespace Crpg.Unity.World
             return spot.transform.position;
         }
 
+        /// <summary>Indoors for their step, or sent home from a gathering that was full.</summary>
+        private bool Hidden => (Step != null && Step.Indoors) || _crowdHome;
+
+        /// <summary>
+        /// QB-7: at a gathering place (the Lucky Strike): a seat or a patch of floor of their own (<see cref="CrowdPlaces"/>),
+        /// or home when it and its overflow are full. Null for any other place (the old way: a free spot near it, else a
+        /// point within it).
+        /// </summary>
+        private Vector3? CrowdPoint(string spotId)
+        {
+            _crowdHome = false;
+            _inCrowd = false;
+            CrowdPlaces.Release(this);
+            if (Step == null || Step.Indoors || !CrowdPlaces.IsCrowdPlace(spotId))
+            {
+                return null;
+            }
+
+            ReleaseUse();
+            var place = CrowdPlaces.Claim(this, spotId, _seed, wantsSeat: true, force: Step.Pinned);
+            if (place == null)
+            {
+                return null;
+            }
+
+            if (place.Value.Home)
+            {
+                _crowdHome = true;
+                return HomePoint();
+            }
+
+            _inCrowd = true;
+            if (place.Value.Seat != null && place.Value.Seat.TryClaim(this))
+            {
+                _using = place.Value.Seat;
+                return place.Value.Point;
+            }
+
+            _faceYaw = place.Value.Yaw;
+            return place.Value.Point;
+        }
+
+        /// <summary>Their own door (the place they sleep), for an evening the tavern was too full for.</summary>
+        private Vector3 HomePoint()
+        {
+            var home = _schedule?.Slots.FirstOrDefault(s => s.Activity == ScheduleData.Sleep)?.Spots.FirstOrDefault();
+            return string.IsNullOrEmpty(home) || home == ScheduleData.Post ? _post : PlaceOf(home);
+        }
+
         private void ReleaseUse()
         {
             if (_using != null)
@@ -179,6 +235,13 @@ namespace Crpg.Unity.World
         /// <summary>At the spot: turn to its way and settle (at once when simply put there).</summary>
         private void SettleIntoUse(bool instant)
         {
+            if (_using == null && _inCrowd)
+            {
+                // QB-7: standing in a crowd they stand easy; a word with a neighbour (Mingle) moves their hands now and then.
+                SetStandIn("idle");
+                return;
+            }
+
             if (_using == null)
             {
                 // The smith hammering where he stands still gets the hammering clip, when it's in.
@@ -199,6 +262,8 @@ namespace Crpg.Unity.World
             }
 
             var pose = Animation.Pose(_using.Kind);
+            _lifeEnterFade = pose?.EnterFade ?? 0.3f;
+            _lifeExitFade = pose?.ExitFade ?? 0.3f;
             if (pose != null && UseLife(Animation.Clip(pose.Enter)?.State, Animation.Clip(pose.IdleFor(_person?.Id, _using.Id))?.State, Animation.Clip(pose.Exit)?.State))
             {
                 SetStandIn(Life);
@@ -241,6 +306,17 @@ namespace Crpg.Unity.World
         /// <summary>Every frame while standing: finish settling, keep the clip going, talk when talking.</summary>
         private void TickUse()
         {
+            if (_faceYaw != null && !_walking && _settleStart < 0f && !Crpg.Unity.Dialogue.ConversationFacing.IsTurning(transform))
+            {
+                // QB-7: turning to a neighbour or into the room is a smooth turn, never a snap.
+                var yaw = Crpg.Game.Movement.Facing.Step(transform.eulerAngles.y, _faceYaw.Value, Time.deltaTime);
+                transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                if (Mathf.Abs(Crpg.Game.Movement.Facing.Delta(yaw, _faceYaw.Value)) <= Crpg.Game.Movement.Facing.Settled)
+                {
+                    _faceYaw = null;
+                }
+            }
+
             if (_settleStart >= 0f && _using != null)
             {
                 var t = Mathf.Clamp01((Time.time - _settleStart) / Mathf.Max(0.05f, Animation.SettleSeconds));
@@ -266,6 +342,47 @@ namespace Crpg.Unity.World
 
         private void SetStandIn(string standIn) => _standIn = standIn;
 
+        /// <summary>
+        /// QB-7: someone seated (or at any pose with a getting-up clip) gets up through it before walking off, instead of
+        /// sliding away while the clip blends out. True while they're still getting up (the walk waits); the walk is
+        /// remembered and made once they're up (or after the pose's <see cref="UsePoseData.ExitSeconds"/> at most).
+        /// </summary>
+        private bool StandUpFirst(string spotId)
+        {
+            if (_walkAfter != null)
+            {
+                _walkAfter = spotId;
+                if ((_life != null && _life.GettingUp) && Time.time < _walkGiveUp)
+                {
+                    return true;
+                }
+
+                _walkAfter = null;
+                return false;
+            }
+
+            if (_walking || !_shown || _life == null || !_life.Active || string.IsNullOrEmpty(_lifeExit) || !_life.CanPlay(_lifeExit))
+            {
+                return false;
+            }
+
+            var pose = _using != null ? Animation.Pose(_using.Kind) : null;
+            _life.Stop(_lifeExit, _lifeExitFade);
+            SetStandIn("idle");
+            _walkAfter = spotId;
+            _walkGiveUp = Time.time + (pose?.ExitSeconds ?? 1.6f);
+            return true;
+        }
+
+        /// <summary>QB-7: once up from a seat, off they go to where they were going.</summary>
+        private void WalkWhenUp()
+        {
+            if (_walkAfter != null && (_life == null || !_life.GettingUp || Time.time >= _walkGiveUp))
+            {
+                WalkTo(_walkAfter);
+            }
+        }
+
         /// <summary>A word with a neighbour: hands move for a few seconds.</summary>
         private void TalkFor(float seconds) => _talkUntil = Time.time + seconds;
 
@@ -282,7 +399,7 @@ namespace Crpg.Unity.World
                 SetBool(animator, HumanoidAnimatorParameters.Kneel, false);
                 SetBool(animator, HumanoidAnimatorParameters.Pray, false);
                 SetBool(animator, HumanoidAnimatorParameters.Talk, false);
-                _life.Play(_lifeEnter, _lifeIdle);
+                _life.Play(_lifeEnter, _lifeIdle, _lifeEnterFade);
                 _life.Tick();
                 if (_using != null && _using.Kind == UseKinds.Anvil && Time.time >= _nextStrike)
                 {
@@ -295,7 +412,7 @@ namespace Crpg.Unity.World
             }
 
             // Walking off, far away or back to a stand-in: stand up (through the exit clip when standing still).
-            _life?.Stop(_walking ? null : _lifeExit);
+            _life?.Stop(_walking ? null : _lifeExit, _lifeExitFade);
             SetBool(animator, HumanoidAnimatorParameters.Kneel, play == "kneel" || play == "pray");
             SetBool(animator, HumanoidAnimatorParameters.Pray, play == "pray");
             SetBool(animator, HumanoidAnimatorParameters.Talk, play == "talk");

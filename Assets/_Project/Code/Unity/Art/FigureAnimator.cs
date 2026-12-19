@@ -199,6 +199,8 @@ namespace Crpg.Unity.Art
             }
 
             var speed = _agent != null && _agent.enabled ? _agent.velocity.magnitude : 0f;
+            // QB-7: turning on the spot before setting off, the legs step round instead of the body spinning on idle feet.
+            speed = Mathf.Max(speed, Crpg.Unity.Movement.TurnInPlace.StepFor(_agent));
             _locomotion.Apply(speed, transform.lossyScale.y * strideScale, Time.deltaTime);
 
             var combatant = _view != null ? _view.Combatant : null;

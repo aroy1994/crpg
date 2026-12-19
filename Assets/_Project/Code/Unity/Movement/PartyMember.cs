@@ -40,6 +40,12 @@ namespace Crpg.Unity.Movement
         /// <summary>True while walking somewhere.</summary>
         public bool IsMoving => Agent.pathPending || (Agent.hasPath && Agent.remainingDistance > Agent.stoppingDistance + 0.05f);
 
+        private void Start()
+        {
+            // QB-7: a quick turn toward where they're sent (on the spot only when it's well behind them), never a spin.
+            TurnInPlace.Ensure(gameObject, Crpg.Game.Animation.TurnSettings.Party);
+        }
+
         public void SetSelected(bool selected)
         {
             if (selectionRing != null)

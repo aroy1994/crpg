@@ -329,6 +329,23 @@
       "fullAnimationRange": 40,
       "spotSearchRange": 6,
       "settleSeconds": 0.6,
+      "gatherings": [
+        {
+          "spot": "silverdell.lucky-strike",
+          "cap": 14,
+          "reach": 4.5,
+          "spacing": 1.0,
+          "seatKinds": ["bench", "chair", "stool", "fire"],
+          "overflow": "silverdell.tavern-front"
+        },
+        {
+          "spot": "silverdell.tavern-front",
+          "cap": 6,
+          "reach": 3,
+          "spacing": 1.2,
+          "seatKinds": ["bench", "stool", "steps"]
+        }
+      ],
       "idle": {
         "range": 30,
         "lookRange": 6,
@@ -346,7 +363,13 @@
         "printSeconds": 40,
         "printStep": 0.7,
         "maxPrints": 160,
-        "printWetness": 0.25
+        "printWetness": 0.25,
+        "detailRange": 16,
+        "breathSeconds": 4.5,
+        "breathDegrees": 1.4,
+        "postureDegrees": 3,
+        "fidgetEveryMin": 9,
+        "fidgetEveryMax": 22
       },
       "poses": [
         {

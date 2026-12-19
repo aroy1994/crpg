@@ -134,6 +134,15 @@ namespace Crpg.Data
         /// <summary>FF-8: the small life layered over standing figures (looking about, hunching in rain, warming hands).</summary>
         public IdleLifeData Idle { get; set; } = new IdleLifeData();
 
+        /// <summary>
+        /// QB-7: places many people go at once (the tavern of an evening): each comer gets a seat or a patch of floor of
+        /// their own, up to a cap; the rest go to the overflow place, or home.
+        /// </summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<CrowdPlaceData> Gatherings { get; set; } = new List<CrowdPlaceData>();
+
+        public CrowdPlaceData Gathering(string spot) => spot == null ? null : Gatherings.FirstOrDefault(g => g.Spot == spot);
+
         public UsePoseData Pose(string kind) => Poses.FirstOrDefault(p => p.Kind == kind);
 
         public LifeClipData Clip(string id) => Clips.FirstOrDefault(c => c.Id == id);
@@ -165,7 +174,52 @@ namespace Crpg.Data
             {
                 yield return $"animation: clip {twice.Key} twice";
             }
+
+            foreach (var gathering in Gatherings)
+            {
+                if (string.IsNullOrWhiteSpace(gathering.Spot) || gathering.Cap < 1 || gathering.Reach <= 0f || gathering.Spacing < 0.5f)
+                {
+                    yield return $"animation: gathering \"{gathering.Spot}\" needs a spot, a cap of at least 1, a reach and a spacing of at least 0.5 m";
+                }
+
+                if (gathering.SeatKinds.Any(k => !UseKinds.All.Contains(k)))
+                {
+                    yield return $"animation: gathering {gathering.Spot} names an unknown seat kind";
+                }
+
+                if (gathering.Overflow == gathering.Spot && gathering.Spot != null)
+                {
+                    yield return $"animation: gathering {gathering.Spot} overflows into itself";
+                }
+            }
         }
+    }
+
+    /// <summary>
+    /// QB-7: a place many people go at once (data, so its numbers can be tuned): the routine spot it is, how many it holds,
+    /// how far round it people may sit or stand, how far apart they stand, which use spots count as its seats, and where
+    /// the rest go when it's full.
+    /// </summary>
+    public sealed class CrowdPlaceData
+    {
+        /// <summary>The routine spot's id ("silverdell.lucky-strike").</summary>
+        public string Spot { get; set; }
+
+        /// <summary>The most people in it at once (seated and standing together).</summary>
+        public int Cap { get; set; } = 12;
+
+        /// <summary>Seats and standing room are found within this distance of the spot (meters).</summary>
+        public float Reach { get; set; } = 4.5f;
+
+        /// <summary>Standing people keep at least this far apart (meters), and this far from a seat.</summary>
+        public float Spacing { get; set; } = 1.0f;
+
+        /// <summary>The use spots that are its seats.</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> SeatKinds { get; set; } = new List<string> { UseKinds.Bench, UseKinds.Chair, UseKinds.Stool, UseKinds.Fire };
+
+        /// <summary>Where those who find it full go instead (another routine spot), or null: home.</summary>
+        public string Overflow { get; set; }
     }
 
     /// <summary>
@@ -218,6 +272,22 @@ namespace Crpg.Data
 
         /// <summary>Prints show once the ground is at least this wet (0 to 1) or frost lies.</summary>
         public float PrintWetness { get; set; } = 0.25f;
+
+        /// <summary>QB-7: only figures this near the middle of the view turn their heads and eyes to look (meters).</summary>
+        public float DetailRange { get; set; } = 16f;
+
+        /// <summary>QB-7: one breath takes this long (seconds), and the chest rises this far with it (degrees).</summary>
+        public float BreathSeconds { get; set; } = 4.5f;
+
+        public float BreathDegrees { get; set; } = 1.4f;
+
+        /// <summary>QB-7: each figure holds its head tilted its own way, up to this far (degrees).</summary>
+        public float PostureDegrees { get; set; } = 3f;
+
+        /// <summary>QB-7: seconds between a still figure's small fidgets (looking down, a stretch, a weight shift, a glance back).</summary>
+        public float FidgetEveryMin { get; set; } = 9f;
+
+        public float FidgetEveryMax { get; set; } = 22f;
     }
 
     public sealed class UsePoseData
@@ -232,6 +302,14 @@ namespace Crpg.Data
 
         /// <summary>What the activity there is called (for the journal and barks): "sitting", "at the anvil".</summary>
         public string Doing { get; set; }
+
+        /// <summary>QB-7: seconds to blend from standing into the enter clip, and from the clip back to standing.</summary>
+        public float EnterFade { get; set; } = 0.45f;
+
+        public float ExitFade { get; set; } = 0.4f;
+
+        /// <summary>QB-7: someone leaving waits this long at most for the exit clip (getting up) before they walk off.</summary>
+        public float ExitSeconds { get; set; } = 1.6f;
 
         /// <summary>
         /// FF-A: other idle clips for variety (drinking, talking, laughing at a tavern table). Each body that uses a spot

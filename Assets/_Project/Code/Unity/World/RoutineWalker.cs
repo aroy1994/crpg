@@ -49,7 +49,41 @@ namespace Crpg.Unity.World
 
         private void OnEnable() => Out.Add(this);
 
-        private void OnDisable() => Out.Remove(this);
+        private void OnDisable()
+        {
+            Out.Remove(this);
+            CrowdPlaces.Release(this);
+        }
+
+        // QB-7: a place of their own at a gathering (the Lucky Strike), or home when it was full; the way to face there.
+        private bool _crowdHome;
+        private float? _crowdYaw;
+        private float? _faceYaw;
+        private bool _inCrowd;
+        private float _nextNeighbourCheck;
+        private bool _hasNeighbour;
+
+        /// <summary>
+        /// QB-7: at a gathering place, a patch of floor of their own (they stand: the named townsfolk take the seats), or
+        /// home when it and its overflow are full. Null elsewhere (a point within the spot, as before).
+        /// </summary>
+        private Vector3? CrowdPoint(string spotId)
+        {
+            _crowdHome = false;
+            _inCrowd = false;
+            _crowdYaw = null;
+            CrowdPlaces.Release(this);
+            var place = CrowdPlaces.Claim(this, spotId, seed, wantsSeat: false);
+            if (place == null)
+            {
+                return null;
+            }
+
+            _crowdHome = place.Value.Home;
+            _inCrowd = !place.Value.Home;
+            _crowdYaw = place.Value.Yaw;
+            return place.Value.Point;
+        }
 
         private static bool Raining()
         {
@@ -98,6 +132,8 @@ namespace Crpg.Unity.World
             _agent.speed = walkSpeed;
             // Townsfolk give way: the party never has to step around a passer-by.
             _agent.avoidancePriority = 80 + (seed % 19);
+            // QB-7: they turn like a person (on the spot first when the way is behind them), never spin.
+            Movement.TurnInPlace.Ensure(gameObject, Crpg.Game.Animation.TurnSettings.Townsfolk);
             _animator = GetComponentInChildren<Animator>();
             ContentSource.Registry?.TryGet(routineId, out _routine);
             Choose(true);
@@ -126,6 +162,17 @@ namespace Crpg.Unity.World
             }
 
             DoTask();
+            if (_faceYaw != null && _arrived && !Crpg.Unity.Dialogue.ConversationFacing.IsTurning(transform))
+            {
+                // QB-7: standing in a gathering they turn to a neighbour or the room, smoothly.
+                var yaw = Crpg.Game.Movement.Facing.Step(transform.eulerAngles.y, _faceYaw.Value, Time.deltaTime);
+                transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                if (Mathf.Abs(Crpg.Game.Movement.Facing.Delta(yaw, _faceYaw.Value)) <= Crpg.Game.Movement.Facing.Settled)
+                {
+                    _faceYaw = null;
+                }
+            }
+
             Greet();
             if (_slot == null || !_agent.isOnNavMesh || _agent.pathPending)
             {
@@ -183,7 +230,8 @@ namespace Crpg.Unity.World
             if (_animator != null && _animator.runtimeAnimatorController != null)
             {
                 SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Kneel, task == "kneel");
-                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Talk, task == "talk" || task == "buy" || (task == "call" && Time.time < _nextCall - 6f));
+                // QB-7: in a crowd only someone with a neighbour to talk to talks (not a whole room gesturing at nobody).
+                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Talk, (task == "talk" && (!_inCrowd || HasNeighbour())) || task == "buy" || (task == "call" && Time.time < _nextCall - 6f));
             }
 
             // EE-3: a shopper at a stall faces the nearest seller and haggles now and then.
@@ -231,6 +279,21 @@ namespace Crpg.Unity.World
             }
         }
 
+        /// <summary>QB-7: someone (a walker or a townsperson) stands within a couple of paces; looked at once a second.</summary>
+        private bool HasNeighbour()
+        {
+            if (Time.time < _nextNeighbourCheck)
+            {
+                return _hasNeighbour;
+            }
+
+            _nextNeighbourCheck = Time.time + 1f;
+            var here = transform.position;
+            _hasNeighbour = Out.Exists(o => o != this && o._shown && (o.transform.position - here).sqrMagnitude < 2.2f * 2.2f)
+                || NamedLife.Everyone.Any(n => n != null && n.IsShown && (n.transform.position - here).sqrMagnitude < 2.2f * 2.2f);
+            return _hasNeighbour;
+        }
+
         private void SetBool(string name, bool on)
         {
             if (HasParameter(name) && _animator.GetBool(name) != on)
@@ -266,6 +329,7 @@ namespace Crpg.Unity.World
             _spotIndex = slot == null ? 0 : Mathf.Abs(seed) % slot.Spots.Count;
             if (slot == null)
             {
+                CrowdPlaces.Release(this);
                 Show(false);
                 return;
             }
@@ -274,15 +338,16 @@ namespace Crpg.Unity.World
             {
                 // Already there when the scene opens: at home means indoors, otherwise standing at the spot.
                 var spot = RoutineSpot.Find(slot.Spots[_spotIndex]);
-                if (spot != null && NavMesh.SamplePosition(spot.PointFor(seed), out var hit, 3f, NavMesh.AllAreas))
+                var crowd = slot.Activity != RoutineData.Home ? CrowdPoint(slot.Spots[_spotIndex]) : null;
+                if (spot != null && NavMesh.SamplePosition(crowd ?? spot.PointFor(seed), out var hit, 3f, NavMesh.AllAreas))
                 {
                     _agent.Warp(hit.position);
-                    transform.rotation = Quaternion.Euler(0f, (seed * 47) % 360, 0f);
+                    transform.rotation = Quaternion.Euler(0f, _crowdYaw ?? (seed * 47) % 360, 0f);
                 }
 
                 _arrived = true;
                 _waitUntil = Time.time + Random.Range(0f, 6f);
-                Show(slot.Activity != RoutineData.Home);
+                Show(slot.Activity != RoutineData.Home && !_crowdHome);
                 return;
             }
 
@@ -301,7 +366,7 @@ namespace Crpg.Unity.World
             }
 
             // Working spots are the same point each time; wandering picks a new point within the spot.
-            var point = spot.PointFor(_slot.Activity == RoutineData.Work || firstOfSlot ? seed : seed + Mathf.RoundToInt(Time.time));
+            var point = CrowdPoint(_slot.Spots[_spotIndex]) ?? spot.PointFor(_slot.Activity == RoutineData.Work || firstOfSlot ? seed : seed + Mathf.RoundToInt(Time.time));
             if (NavMesh.SamplePosition(point, out var hit, 3f, NavMesh.AllAreas))
             {
                 _agent.SetDestination(hit.position);
@@ -313,9 +378,10 @@ namespace Crpg.Unity.World
         {
             _arrived = true;
             _agent.ResetPath();
+            _faceYaw = _crowdYaw;
             _waitUntil = Time.time + (_slot.Task == "play" ? Random.Range(0.5f, 2f)
                 : _slot.Activity == RoutineData.Patrol || _slot.Task == "sweep" ? Random.Range(2f, 5f) : Random.Range(5f, 14f));
-            if (_slot.Activity == RoutineData.Home)
+            if (_slot.Activity == RoutineData.Home || _crowdHome)
             {
                 Show(false);
             }

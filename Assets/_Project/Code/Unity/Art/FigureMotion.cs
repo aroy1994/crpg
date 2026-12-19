@@ -31,6 +31,7 @@ namespace Crpg.Unity.Art
             }
 
             var speed = _agent.enabled ? _agent.velocity.magnitude : 0f;
+            speed = Mathf.Max(speed, Crpg.Unity.Movement.TurnInPlace.StepFor(_agent)); // QB-7: steps through a turn on the spot
             // Z-6: the same planner as FigureAnimator (which replaces this on newly built figures), so a scene built
             // before Z-6 still walks properly once its figures use the shared humanoid controller.
             _locomotion ??= new FigureLocomotion(_animator, new Crpg.Game.Animation.LocomotionProfile { WalkClipSpeed = walkClipSpeed });
