@@ -652,7 +652,8 @@ namespace Crpg.Game.Combat
                 return;
             }
 
-            if (!Enemies.Any(e => e.CanFight))
+            // Q-8: a sleeping or stunned enemy keeps the fight going; the party side still loses once nobody can act.
+            if (!Enemies.Any(e => e.InTheFight))
             {
                 Finish(EncounterState.Victory);
             }

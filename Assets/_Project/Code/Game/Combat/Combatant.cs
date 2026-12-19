@@ -297,6 +297,13 @@ namespace Crpg.Game.Combat
         /// <summary>Able to take part: not removed, conscious and not stunned out of acting.</summary>
         public bool CanFight => !HasFled && Creature.CanAct;
 
+        /// <summary>
+        /// Q-8 (owner, 2026-12-19): still a threat, so the fight goes on. A creature that is only asleep, stunned or
+        /// paralysed is still in it; one at 0 Hit Points, fled or gone is out. (Nobody surrenders yet; when someone
+        /// can, that belongs here too.)
+        /// </summary>
+        public bool InTheFight => !IsRemoved && Creature.HitPoints > 0;
+
         public bool IsDying => !Creature.IsDead && Creature.IsDying;
 
         public CombatWeapon MeleeWeapon => Weapons.FirstOrDefault(w => !w.IsRanged);

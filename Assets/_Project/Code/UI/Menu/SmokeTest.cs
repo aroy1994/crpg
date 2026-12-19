@@ -272,7 +272,7 @@ namespace Crpg.UI.Menu
                 {
                     // Long enough to have exercised both sides; finish the fight so the route can go on.
                     Write("  Round 7 reached: ending the fight");
-                    foreach (var enemy in combat.Encounter.Enemies.Where(e => e.CanFight).ToList())
+                    foreach (var enemy in combat.Encounter.Enemies.Where(e => e.InTheFight).ToList())
                     {
                         enemy.Creature.TakeDamage(enemy.Creature.HitPoints + 1000);
                     }

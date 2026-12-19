@@ -72,5 +72,7 @@ Also not pickable: the summoner (no eidolon) and the gunslinger (firearms off).
 ## Left for Batch 16
 - Cutting UMA's sample content out of the build (owner: to be decided).
 - The art for tattoos, face paint and non-human features (MQ-15 to MQ-17), then showing them in the generator.
+- **Q-7 (owner, 19 Dec, from the 0.1.10 QA):** track down the "Failed to create agent because there is no valid NavMesh" warnings. 0.1.10's smoke run logged 41: 19 on arriving in Silverdell, and 11 each on entering the Upper Workings and on loading the quicksave there. Log which objects they are, then move them onto the walkable mesh. Details in `docs/qa-0.1.10.md`.
+- **Q-11 (owner, 19 Dec, from the 0.1.10 QA):** look into the arrival stutter on High. The worst frame fell to 3–4 fps once in the Chapel (both fps tours) and once in the Breach (the 0.1.10.1 tour). Medium and Low don't have it; probably a one-time shader or texture load.
 
-G4 battle forms, familiars, focus cantrips and lessons, the eidolon, the firearm rules, the Diggings draw-call pass, door-opening clips (the Mixamo ones walk 2 m), arm-wrestling, dance and children's clips, death clips for rigged animals, and the HH-15 freeze.
+G4 battle forms, familiars, focus cantrips and lessons, the eidolon, the firearm rules, the Diggings draw-call pass, door-opening clips (the Mixamo ones walk 2 m), arm-wrestling, dance and children's clips, and death clips for rigged animals. (The HH-15 freeze was fixed by the QA session in 0.1.10.1: see `docs/qa-0.1.10.md`.)

@@ -330,7 +330,7 @@ namespace Crpg.UI.Combat
                     tile.Add(tag);
                 }
 
-                var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
+                var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? (c.InTheFight ? "can't act" : "down") : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
                 tile.Add(UiKit.Label($"{status}  ({c.Initiative})", "combat-tile-status"));
                 if (c.IsDelaying)
                 {

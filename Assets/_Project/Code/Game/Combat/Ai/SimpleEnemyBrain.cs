@@ -131,7 +131,7 @@ namespace Crpg.Game.Combat.Ai
         private static Combatant PickTarget(Encounter encounter, Combatant self)
         {
             return encounter.FoesOf(self)
-                .Where(f => f.CanFight && encounter.Detection.Of(self, f) != Awareness.Undetected)
+                .Where(f => f.InTheFight && encounter.Detection.Of(self, f) != Awareness.Undetected)
                 .Where(f => !float.IsInfinity(encounter.Terrain.PathLengthFeet(self.Position, f.Position)) || encounter.Terrain.HasLineOfSight(self.Position, f.Position))
                 .OrderBy(f => TargetScore(encounter, self, f))
                 .ThenBy(f => f.Order)

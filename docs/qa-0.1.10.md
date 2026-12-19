@@ -22,11 +22,7 @@ or rough), **polish** (looks or wording).
 
   fps holds above 90 on High everywhere, also with four generated heroes.
 - **Not done:** hands-on play and its screenshots: computer-use access not approved. If the owner says yes in the QA session, it runs then as a follow-up.
-- **Open questions for the owner:**
-  - Q-8: does a sleeping enemy end the fight?
-  - Q-9: Unity Analytics on?
-  - Q-12: the version number;
-  - Q-6: UMA's own tests.
+- **Owner decisions (19 Dec, "Approve all recommendations"):** see section 5. Q-8, Q-9 and Q-6 are done (they ship with the next build); Q-7 and Q-11 are on the Batch 16 list; Q-12 is done.
 - **New playtest copy:** `C:\Users\antho\CRPG-Playtest\0.1.10.1\`, with the desktop shortcut "CRPG 0.1.10.1 playtest".
 
 ## 1. Automated checks
@@ -104,7 +100,7 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 - Saved looks went to the real data folder even in test runs, where everything else goes to the test folder.
 - Now they go beside the options.
 
-### Q-6 Minor (tests): UMA's own bundled tests now run in the EditMode suite, and 29 of them fail. Not fixed
+### Q-6 Minor (tests): UMA's own bundled tests now run in the EditMode suite, and 29 of them fail. **Owner decision: done (install script)**
 - Since UMA was installed, its 1,164 editor tests run with ours. 29 fail: library auto-registration, recipe validation, a missing `UMAKeepChain` tag, a Shader Graph export.
 - They test UMA's own editor tools, not our game, and UMA is third-party (never edited).
 - Some of them write to UMA's Global Library, then restore it from a backup.
@@ -112,17 +108,17 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 - **Warning:** `-assemblyNames Crpg.Tests.EditMode` looks like the way to leave UMA's tests out, but it also runs our Explicit fixture writers. Like a `-testFilter`, it rewrote the 25 permanent save fixtures; I restored them from git.
 - **Suggestion:** run the suites unfiltered and read our results by the `Crpg.` prefix. Or remove UMA's `Tests` folders from the install script, if the owner agrees.
 
-### Q-7 Minor: "Failed to create agent because there is no valid NavMesh", 41 times in a smoke run. Not fixed
+### Q-7 Minor: "Failed to create agent because there is no valid NavMesh", 41 times in a smoke run. **Owner decision: Batch 16**
 - In 0.1.10's smoke test: 19 on arriving in Silverdell, 11 on entering the Upper Workings, 11 more on loading the quicksave there. 0.1.9's opening logged 6.
 - Something with a NavMeshAgent is placed off the walkable mesh as the scene loads. That figure can't walk until it is moved back onto the mesh.
 - The smoke run's party moved and fought normally, so it's probably animals or townsfolk spawned at a bad point.
 - **Next step:** log which objects these are (Unity doesn't name them); left for Batch 16 or the owner's call.
 
-### Q-8 Question: an enemy that can't act (asleep, stunned, unconscious) ends the fight as a Victory
+### Q-8 Question: an enemy that can't act (asleep, stunned, unconscious) ends the fight as a Victory. **Owner decision: changed**
 - Seen in the every-class fight test: a psychic and a cleric won with the rat still at 2 HP, because it could no longer act.
 - It's by design (`Encounter.CheckForEnd`: no enemy that can fight). Is that what the owner wants, or should an asleep or stunned enemy keep the fight going?
 
-### Q-9 Question: Unity Analytics is switched on in the working copy
+### Q-9 Question: Unity Analytics is switched on in the working copy. **Owner decision: switched off**
 - `ProjectSettings/UnityConnectSettings.asset` has `m_Enabled: 1` in the working copy. It's an uncommitted change from 17 December; the committed value is 0.
 - Builds use the working copy. The 0.1.10 player wrote Unity Analytics and Insights files into `AppData\LocalLow\Roy Games\CRPG\Unity\`.
 - Not changed (ProjectSettings needs the owner's OK). Keep it on, or put it back to 0?
@@ -131,7 +127,7 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 - It dropped `SENTIS_ANALYTICS_ENABLED` from the Standalone define list (known behaviour).
 - Not committed. The committed file still has it.
 
-### Q-11 Polish: one big hitch on arrival on High, in some scenes
+### Q-11 Polish: one big hitch on arrival on High, in some scenes. **Owner decision: Batch 16**
 - In the fps tours, the worst frame on High fell to 3–4 fps once:
   - in the Chapel in both runs;
   - in the Breach in the 0.1.10.1 run only.
@@ -160,3 +156,27 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 - **12 HH-14 hero screenshots.** No capture test for them exists (Batch 15 never wrote one).
 - **`PlaytestMapKeyTests` (2).** They need a test player built for StandaloneWindows64. That build switches the product name in ProjectSettings for its run, which I didn't want to risk here.
 - **fps with 4 generated heroes on 0.1.10.** 0.1.10 can't make that party. 0.1.10.1 adds `-perfheroes` for it (results below).
+
+## 5. Owner decisions (19 December 2026)
+
+The owner approved every recommendation ("Approve all recommendations", relayed by the coordinator session).
+
+- **Q-8, changed.**
+  - **Rule:** the fight goes on while an enemy is only asleep, stunned or paralysed. It ends when every enemy is at 0 HP, has fled or has surrendered.
+  - **Code:** a new `Combatant.InTheFight` (not dead, fled or banished, and above 0 HP) decides victory in `Encounter.CheckForEnd`.
+  - **Also updated:** the combat AI's target pick, so heroes and companions attack a sleeping enemy rather than wait; the smoke test's round-7 finish; the PlayMode tests' target picks; and the HUD tile, which reads "can't act" for a held enemy and "down" at 0 HP.
+  - **Unchanged:** the party side still loses once nobody in it can act.
+  - **Surrender:** the game has no surrender yet. When someone can surrender, it belongs in `InTheFight`.
+  - **Tests:** `FightEndTests` (6) checks each of asleep, stunned and paralysed, then 0 HP, then one down and one stunned, then the party side. `EveryHeroFightsTests` now checks the new rule.
+  - **Paralysed:** the engine never treated it as "can't act" (it still allows purely mental actions), so it never ended a fight; the test confirms that.
+  - **Test runs:** full EditMode in Unity: our 2,676 tests, 2,672 passed and 3 skipped. The one failure was that paralysed test's own wrong assumption; it was fixed and rerun with the combat tests outside Unity (162 passed). PlayMode was not rerun; its changes only switch which enemy the scripts pick.
+- **Q-9, switched off.** `ProjectSettings/UnityConnectSettings.asset` is back to the committed `m_Enabled: 0`. The working-copy change was never committed, so there's nothing to commit; only the working copy was restored. The owner's OK covered this one change.
+- **Q-6, done in our install script only.** `Tools/Setup/install-uma.ps1` now removes UMA's three test folders after importing: `Core/Editor/Tests`, `Core/Tests` and `UMA3/Tests`. UMA's test-window back end stays. UMA's files were not edited.
+  - **Owner action:** the current install on this laptop still has the folders. To clean it, run:
+
+    `powershell -NoProfile -ExecutionPolicy Bypass -File Tools\Setup\install-uma.ps1 -RemoveTestsOnly`
+
+    It deletes those three folders, which is why I didn't run it unasked.
+- **Q-7, Batch 16:** the NavMesh agent warnings. Listed under "Left for Batch 16" in `docs/batch-15-summary.md`.
+- **Q-11, Batch 16:** the arrival stutter on High. Listed in the same place.
+- **Q-12:** `bundleVersion` is 0.1.10.1 (commit d041024d).

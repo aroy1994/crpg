@@ -163,7 +163,7 @@ namespace Crpg.Tests.PlayMode
                 }
 
                 var encounter = _combat.Encounter;
-                var foe = encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+                var foe = encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
                 if (CombatGeometry.Distance(actor, foe) <= feet && actor.Creature.Turn.ActionsRemaining >= 2)
                 {
                     ready(foe, actor);

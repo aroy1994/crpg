@@ -143,7 +143,7 @@ namespace Crpg.Tests.PlayMode
 
                 var actor = _combat.ActiveCombatant;
                 var encounter = _combat.Encounter;
-                var foes = encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
+                var foes = encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
                 var strike = foes
                     .Select(f => (foe: f, action: _combat.DefaultStrike(actor, f)))
                     .FirstOrDefault(s => s.action != null && s.action.WhyNot(encounter, actor, ActionTarget.For(s.foe)) == null && s.action.Cost(encounter, actor, ActionTarget.For(s.foe)) <= actor.Creature.Turn.ActionsRemaining);

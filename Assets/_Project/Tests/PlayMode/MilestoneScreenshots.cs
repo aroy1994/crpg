@@ -295,7 +295,7 @@ namespace Crpg.Tests.PlayMode
             hud.SpellListOpen = false;
             combat.DiceRoller = new LoadedDice();
             var actor = combat.ActiveCombatant;
-            var foe = combat.Encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+            var foe = combat.Encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
             var spell = CastSpellActionFor(actor, "spell.force-barrage") ?? (ICombatAction)combat.DefaultStrike(actor, foe);
             combat.TryPerform(spell, ActionTarget.For(foe), out _);
             yield return new WaitForSeconds(0.5f);
@@ -667,7 +667,7 @@ namespace Crpg.Tests.PlayMode
             var vance = combat.ActiveCombatant;
             var cast = Crpg.Game.Combat.Spells.CastSpellAction.For(vance).First(a => a.Spell.Id == "spell.breathe-fire" && a.Option.Usable);
             combat.ChooseAction(cast);
-            var foe = combat.Encounter.FoesOf(vance).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(vance, f)).First();
+            var foe = combat.Encounter.FoesOf(vance).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(vance, f)).First();
             var aim = combat.ViewOf(foe).transform.position;
             for (var i = 0; i < 40; i++)
             {
@@ -925,7 +925,7 @@ namespace Crpg.Tests.PlayMode
                     continue;
                 }
 
-                var foe = combat.Encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+                var foe = combat.Encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
                 if (CombatGeometry.Distance(actor, foe) <= 13f && actor.Creature.Turn.ActionsRemaining == 3)
                 {
                     yield return new WaitForSeconds(0.4f);
@@ -1018,7 +1018,7 @@ namespace Crpg.Tests.PlayMode
             {
                 var actor = combat.ActiveCombatant;
                 var encounter = combat.Encounter;
-                var foes = encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
+                var foes = encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
                 if (foes.Count == 0 || actor.Creature.Turn.ActionsRemaining == 0)
                 {
                     yield break;

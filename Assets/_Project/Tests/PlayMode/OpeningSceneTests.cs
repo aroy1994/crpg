@@ -309,7 +309,7 @@ namespace Crpg.Tests.PlayMode
                 if (combat.IsPlayerTurn && !combat.IsBusy)
                 {
                     var actor = combat.ActiveCombatant;
-                    var foe = combat.Encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).FirstOrDefault();
+                    var foe = combat.Encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).FirstOrDefault();
                     var strike = foe == null ? null : combat.DefaultStrike(actor, foe);
                     if (strike == null || !combat.TryPerform(strike, ActionTarget.For(foe), out _))
                     {

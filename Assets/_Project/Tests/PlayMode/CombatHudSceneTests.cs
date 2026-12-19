@@ -100,7 +100,7 @@ namespace Crpg.Tests.PlayMode
                 yield return null; // let the bar catch up with this turn
                 var actor = _combat.ActiveCombatant;
                 var encounter = _combat.Encounter;
-                var foes = encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
+                var foes = encounter.FoesOf(actor).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
                 var strikeButton = Buttons(root).FirstOrDefault(b => b.text.StartsWith("Strike") && b.enabledSelf);
                 var target = foes.FirstOrDefault(f => _combat.DefaultStrike(actor, f) is ICombatAction s && s.WhyNot(encounter, actor, ActionTarget.For(f)) == null);
                 if (strikeButton != null && target != null && actor.Creature.Turn.ActionsRemaining > 0)

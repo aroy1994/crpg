@@ -22,7 +22,7 @@ namespace Crpg.Tests.PlayMode
             yield return VanceTurnNearEnemies(c => combat = c);
             var vance = combat.ActiveCombatant;
             var view = combat.ViewOf(vance);
-            var foe = combat.Encounter.FoesOf(vance).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(vance, f)).First();
+            var foe = combat.Encounter.FoesOf(vance).Where(f => f.InTheFight).OrderBy(f => CombatGeometry.Distance(vance, f)).First();
 
             // A patch of rubble behind Vance (away from the foe), shown as a flat brown slab for the picture.
             var away = view.transform.position - combat.ViewOf(foe).transform.position;

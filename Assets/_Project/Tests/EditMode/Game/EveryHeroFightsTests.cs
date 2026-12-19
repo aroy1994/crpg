@@ -179,11 +179,12 @@ namespace Crpg.Tests.EditMode.Game
 
             var ended = !encounter.IsActive;
 
-            // "Down" as the encounter counts it: dead, fled, unconscious (a Sleep spell) or stunned out of acting.
-            var oneSideDown = !rat.CanFight || encounter.Party.All(c => !c.CanFight);
-            if (ended && encounter.State == EncounterState.Victory && rat.CanFight)
+            // Q-8: the rat is out only at 0 HP or fled (asleep or stunned it is still in the fight); the party is out
+            // once nobody in it can act.
+            var oneSideDown = !rat.InTheFight || encounter.Party.All(c => !c.CanFight);
+            if (ended && encounter.State == EncounterState.Victory && rat.InTheFight)
             {
-                failures.Add($"{label}: the fight was won with the rat still able to fight ({rat.Creature.HitPoints} HP)");
+                failures.Add($"{label}: the fight was won with the rat still in it ({rat.Creature.HitPoints} HP)");
             }
 
             if (!ended && oneSideDown)
