@@ -62,3 +62,7 @@
 # under Processed/cc0/ in plain Git. The .ogg files already in LFS elsewhere under Processed stay there, untouched,
 # which is why the rule names its own folder rather than every processed clip.
 Assets/_Project/Audio/Processed/cc0/**/*.[Oo][Gg][Gg]  -filter -diff -merge -text
+
+# The Batch 16 quality-bar contact sheets (one 6x4 JPG per task, time and phase, about 0.3-0.5 MB each) are in plain
+# Git so the PM and the Fable chat can see them; the full-size shots stay laptop-only in CRPG-shots (owner, 2026-12-19).
+docs/screenshots/qb/*.[Jj][Pp][Gg]  -filter -diff -merge -text

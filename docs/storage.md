@@ -12,6 +12,8 @@ the numbers below are from before the decision.
 
 **Wired sounds in plain Git (owner, 2026-12-19).** The owner approved keeping the QB-9 sound clips in plain Git, not LFS: they are small (about 9 MB for 250 clips) and LFS has about 20 MB left. `.gitattributes` turns LFS off for `Assets/_Project/Audio/Processed/cc0/**/*.ogg`; QB-9 copies each clip it wires into a cue there. The 198 `.ogg` files already in LFS under `Processed/ambience`, `music`, `place`, `sfx` and `voice` stay in LFS, unchanged, so the rule names its own folder.
 
+**QB contact sheets in plain Git (owner, 2026-12-19).** The Batch 16 quality-bar contact sheets in `docs/screenshots/qb/` (one 6×4 JPG per task, time of day and phase, about 0.3–0.5 MB each) are in plain Git, so the PM and the Fable chat can see them; `.gitattributes` turns LFS off for `docs/screenshots/qb/*.jpg`. The full-size shots and recorded runs stay laptop-only in `CRPG-shots\qb\`.
+
 **Staged sounds (2026-12-19).** The QB-9 sound candidates are 250 small processed `.ogg` files, 8.8 MB in all. They
 are **laptop-only**, in `C:\Users\antho\CRPG-audio-staged\`, because every `.ogg` in the repository goes to LFS and
 a `.gitattributes` rule to keep them in plain Git was not approved in the session that made them. They can be rebuilt
