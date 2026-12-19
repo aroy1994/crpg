@@ -399,7 +399,7 @@ namespace Crpg.UI.Combat
         private static string TileTip(Combatant c)
         {
             var tagged = string.IsNullOrEmpty(c.AdjustmentTag) ? string.Empty : $"  <size=13><color=#d6b262>{c.AdjustmentTag}</color></size>";
-            var lines = new List<string> { $"<b>{Crpg.Game.Text.Sentences.Start(c.Name)}</b>{tagged}", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
+            var lines = new List<string> { $"<b>{Crpg.Game.Text.Sentences.Start(c.Name)}</b>{tagged}", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.ArmorClass().Dc}" };
             var conditions = ConditionsText(c);
             if (conditions.Length > 0)
             {

@@ -647,7 +647,7 @@ namespace Crpg.Game.Characters
             {
                 if (!Subclasses.TryGetValue(choice.Key, out var id) || id == null)
                 {
-                    yield return $"Choose a {choice.Name.ToLowerInvariant()}.";
+                    yield return $"Choose {Crpg.Game.Text.Sentences.WithArticle(choice.Name.ToLowerInvariant())}.";
                 }
             }
 
@@ -765,7 +765,7 @@ namespace Crpg.Game.Characters
                 var id = FeatAt(i);
                 if (id == null)
                 {
-                    yield return $"Choose a {slots[i].Type} feat.";
+                    yield return $"Choose {Crpg.Game.Text.Sentences.WithArticle(slots[i].Type + " feat")}.";
                     continue;
                 }
 

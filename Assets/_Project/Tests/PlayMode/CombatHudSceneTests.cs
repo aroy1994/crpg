@@ -177,6 +177,22 @@ namespace Crpg.Tests.PlayMode
             StringAssert.Contains("[1]", first.text, "slot keys show on the buttons");
         }
 
+        /// <summary>QA 0.1.10.1 H-10: hovering a turn-order card threw (it asked for AC as a named statistic), so no tip showed.</summary>
+        [UnityTest]
+        public IEnumerator TurnOrderTips_BuildForEveryCombatant_WithTheirArmorClass()
+        {
+            _combat.Brain = new PassiveBrain();
+            _combat.StartCombat("hud test");
+            yield return null;
+            var tileTip = typeof(CombatHudView).GetMethod("TileTip", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(tileTip, "CombatHudView.TileTip");
+            foreach (var combatant in _combat.Encounter.OrderForDisplay)
+            {
+                var tip = (string)tileTip.Invoke(null, new object[] { combatant });
+                StringAssert.Contains($"AC {combatant.Creature.ArmorClass().Dc}", tip, combatant.Name);
+            }
+        }
+
         private static System.Collections.Generic.IEnumerable<Button> Buttons(VisualElement root) =>
             root.Query<Button>().ToList().Where(b => IsShown(b));
 

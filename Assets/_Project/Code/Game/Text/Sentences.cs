@@ -45,5 +45,19 @@ namespace Crpg.Game.Text
             var bare = name.StartsWith("the ", System.StringComparison.OrdinalIgnoreCase) && name.Length > 4 ? name.Substring(4) : name;
             return Start(bare);
         }
+
+        /// <summary>
+        /// QA 0.1.10.1 H-3: "a" or "an" before a word by its first letter ("an ancestry feat", "a class feat"). Good enough
+        /// for our own short labels; it doesn't know words like "hour" or "unique".
+        /// </summary>
+        public static string WithArticle(string words)
+        {
+            if (string.IsNullOrEmpty(words))
+            {
+                return words;
+            }
+
+            return ("aeiouAEIOU".IndexOf(words[0]) >= 0 ? "an " : "a ") + words;
+        }
     }
 }

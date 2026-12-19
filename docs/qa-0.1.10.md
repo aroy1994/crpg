@@ -21,7 +21,7 @@ or rough), **polish** (looks or wording).
   - both smoke tests.
 
   fps holds above 90 on High everywhere, also with four generated heroes.
-- **Not done:** hands-on play and its screenshots: computer-use access not approved. If the owner says yes in the QA session, it runs then as a follow-up.
+- **Hands-on play (19 Dec, after the owner's yes):** done on 0.1.10.1, from the main menu to Old Dell. See section 6. 16 findings, none a blocker; the worst is H-10, where hovering a turn-order card threw an error and showed no tip. H-3, H-8 and H-10 are fixed for the next build. The rest wait on the owner or Batch 16.
 - **Owner decisions (19 Dec, "Approve all recommendations"):** see section 5. Q-8, Q-9 and Q-6 are done (they ship with the next build); Q-7 and Q-11 are on the Batch 16 list; Q-12 is done.
 - **New playtest copy:** `C:\Users\antho\CRPG-Playtest\0.1.10.1\`, with the desktop shortcut "CRPG 0.1.10.1 playtest".
 
@@ -141,7 +141,8 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 
 ## 4. Skipped checks
 
-- **Hands-on play and its screenshots (step 4): not done: computer-use access not approved.** The access card for the game window timed out unanswered twice (18 and 19 December). None of this was played by hand:
+- **Hands-on play: done later on 19 December** (section 6), after the owner said yes. This bullet records what stood before then. **Not played by hand even then:** the Barnaby shop, resting somewhere safe, the Meshy animals and Mixamo clips up close, and the offering box (see H-15).
+- **Before the owner's yes: not done: computer-use access not approved.** The access card for the game window timed out unanswered twice (18 and 19 December). None of this was played by hand:
   - the opening walk, blast and collapse; the chapel wake-up;
   - Silverdell: transitions, NPC facing, glow, shops (Barnaby, the offering box), sneaking, resting, save and load;
   - creation with every option and the UMA generator;
@@ -180,3 +181,58 @@ The owner approved every recommendation ("Approve all recommendations", relayed 
 - **Q-7, Batch 16:** the NavMesh agent warnings. Listed under "Left for Batch 16" in `docs/batch-15-summary.md`.
 - **Q-11, Batch 16:** the arrival stutter on High. Listed in the same place.
 - **Q-12:** `bundleVersion` is 0.1.10.1 (commit d041024d).
+
+## 6. Hands-on play of 0.1.10.1 (19 December 2026)
+
+Played by hand with computer use on the 0.1.10.1 build, with a test save folder (`-saveRoot`), never the owner's saves. Route: main menu, a new Rock Dwarf Cleric ("Kettil Orefinder") with the UMA generator, the opening, the blast, the Mark, the first fight, Dace, the chapel wake-up, then out to Old Dell. Screenshots are `docs/screenshots/qa-0.1.10-hands-<n>.jpg`.
+
+**Test setup, not a game bug:** the right side of the game seemed to ignore clicks. That was the Claude app's own window lying on top of the game. Running the game in a window beside it fixed it.
+
+### Verified by hand
+
+- **Menu:** the main menu shows Version 0.1.10.1.
+- **Creation:** the difficulty pick, then every creation step: boosts, skills, the Cleric's doctrine and saint.
+- **UMA generator:** the dwarf preview, Randomise, Undo, the head-size slider, beard and age. A saved look lands in the test save folder (the Q-5 fix holds). The random name works.
+- **Opening:** the narration and toasts; Coombs facing the hero as they talk; the headframe and the portal fading under the cursor; the walk into The Deep Gallery; the blast.
+- **The Mark (hands-6, hands-7):** the frost pulses in as each Mark line starts, then fades. There is no flicker.
+- **The first fight:**
+  - the turn order and action bar;
+  - Stride, Strike, the hero-point reroll prompt, casting Heal, Rat Fever and its stages;
+  - Victory with the XP line, and the autosave after the fight.
+- **F1 (hands-9):** on a hovered rat it opens the encyclopedia at the Tunnel Rat page.
+- **Quicksave and quickload:** F5 shows "Saved (quicksave)."; after walking away, F9 reloads to the saved spot.
+- **Sneak:** turns on and off from the area panel, with its message.
+- **Rest:** correctly refused where it isn't safe (the mine, the chapel's cots, Old Dell).
+- **Dace:** the Cleric's "(Cast heal)" answer shows, and the faction toast appears.
+- **Chapel (hands-12):** the wake-up, Father Tobin's talk, the steal tooltips, and the door's "Shift-click: Travel".
+- **Old Dell:** the transition, the place title, the autosave on arrival, and the townsfolk barks.
+
+### Findings
+
+| # | Severity | What | Steps | Screenshot | Status |
+|---|---|---|---|---|---|
+| H-1 | minor | In creation the page jumps up and down between steps; from Background on, the step list overlaps the "Create Your Character" title. | New game, step through creation. | hands-1 | open |
+| H-2 | minor | Some language notes end in "Draft." on screen (Gnomish, Goblin, Orcish, Rootspeech, Catfolk…). | Creation, languages. | hands-2 | **owner:** is "Draft." a marker that should be hidden in game? Not changed (world text). |
+| H-3 | polish | "Choose a ancestry feat." | Creation, leave the ancestry feat empty. | — | **fixed** (`Sentences.WithArticle`, with tests) |
+| H-4 | polish | Appearance, Face view: the camera is too close, starts in profile, and the figure runs under the slider panel. | Creation, Appearance, Face. | hands-3 | open |
+| H-5 | minor | The hint panel overlaps the area panel at the top right. | Any hint while the area panel shows (The Deep Gallery). | hands-4, hands-8 | open |
+| H-6 | polish | For a few seconds after the opening narration, clicks seemed ignored. It may have been the Claude-window issue above. | — | — | unsure; recheck |
+| H-7 | polish | At the blast, Coombs stands untouched beside the fallen hero. | The opening, the blast. | hands-5 | open (story staging) |
+| H-8 | polish | The strike tooltip read "10% to hit: +-4" with a negative bonus. | Strike again after a miss (MAP). | — | **fixed** (signed number) |
+| H-9 | note | The first fight is tough on a Cleric: two weak tunnel rats took Kettil to 4/20 HP with Rat Fever stage 2. The rat bites, then Takes Cover by the rubble each turn (rules-correct: it stands beside a cover feature). | The first fight. | — | balance note for the owner |
+| H-10 | **major** | Hovering a turn-order card threw `Unknown statistic "ac"` (6 times in the log), so the card showed no tip (HP, AC, conditions, Rat Fever). | Any fight; hover a card at the top. | — | **fixed** (`CombatHudView.TileTip` uses `ArmorClass()`), PlayMode test added |
+| H-11 | minor | Conversation facing: Dace lies hidden behind a rock pillar (only his "!" shows), and the hero faces the camera; in the chapel the hero faces away from Father Tobin. | Talk to Dace; wake in the chapel. | hands-10 | open (PT-2 facing) |
+| H-12 | polish | After healing Dace (he says he can climb behind you), the narration still says "with Dace on your back". | Dace, choose "(Cast heal)". | hands-11 | open (dialogue) |
+| H-13 | polish | The chapel wake-up: the hero lies on the bare floor beside a mat, not on a cot. | Wake in the chapel. | hands-12 | open |
+| H-14 | polish | The speaker's highlight light makes Father Tobin's white robe glow hot while he talks; it goes when the talk ends. | Wake in the chapel. | hands-13 | open (the "no glow" check) |
+| H-15 | minor | The chapel's activity spots (altar, candles, tithe box) gave no hover tip and I couldn't open one by clicking. Other things (doors, steal targets) showed tips. The tithe box is in the scene data at (-1.4, 5.4). | Chapel, hover and click near the altar. | — | open: recheck; may be discoverability, may be a bug |
+| H-16 | minor | Stepping out into Old Dell in daylight, two townsfolk barked the stealth alert line "Intruders!" at the hero, who wasn't sneaking. The area line also said "This area is dangerous for your level." | Leave the chapel by its door. | hands-14 | open: needs a look at the Silverdell watchers |
+
+Also asked about earlier, for the owner:
+- the default portrait in creation is the "Ember" silhouette, not the hero's look;
+- Scale Mail is in the Cleric's kit, but the preview shows a tunic or robe. This ties to the UMA clothing decision.
+
+**Tests for the fixes:**
+- `SentencesTests` (5) passed outside Unity, along with the 194 creation, level-up and combat tests.
+- The full offline EditMode run: 2,167 passed. Its 19 failures are the known limits of the outside-Unity runner (string-array test cases, `UnityEngine.Application`, fixture paths), none in the changed code.
+- The two UI edits and the new PlayMode test `TurnOrderTips_BuildForEveryCombatant_WithTheirArmorClass` compile (checked outside Unity with Unity's own compiler settings). The test itself has not run yet: Unity was busy with another session's PlayMode run on this project.

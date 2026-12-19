@@ -160,7 +160,7 @@ namespace Crpg.Game.Characters
                 var id = FeatAt(i);
                 if (id == null)
                 {
-                    yield return $"Choose a {FeatSlots[i]} feat.";
+                    yield return $"Choose {Crpg.Game.Text.Sentences.WithArticle(FeatSlots[i] + " feat")}.";
                     continue;
                 }
 

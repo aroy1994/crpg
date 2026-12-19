@@ -80,7 +80,7 @@ namespace Crpg.Game.Characters
             {
                 if (!SubclassPicks.TryGetValue(choice.Key, out var pick) || pick == null)
                 {
-                    yield return $"Choose a {choice.Name.ToLowerInvariant()}.";
+                    yield return $"Choose {Crpg.Game.Text.Sentences.WithArticle(choice.Name.ToLowerInvariant())}.";
                 }
                 else if (SubclassOptions(choice.Key).All(s => s.Id != pick))
                 {

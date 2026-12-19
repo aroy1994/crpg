@@ -830,7 +830,7 @@ namespace Crpg.Unity.Combat
             if (action is StrikeAction strike)
             {
                 var preview = strike.Preview(Encounter, actor, target);
-                HoverText += $"\n{Mathf.RoundToInt(preview.HitChance * 100)}% to hit: +{preview.Attack.Modifier} vs AC {preview.ArmorClass.Dc}";
+                HoverText += $"\n{Mathf.RoundToInt(preview.HitChance * 100)}% to hit: {preview.Attack.Modifier:+0;-0;+0} vs AC {preview.ArmorClass.Dc}";
                 if (preview.Flanked)
                 {
                     HoverText += " (flanked)";
