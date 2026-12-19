@@ -197,6 +197,13 @@ namespace Crpg.Unity.World
         /// <summary>DD-5: someone says a line now (a theft seen, a theft missed).</summary>
         public void Say(Transform speaker, string line) => Show(speaker, line);
 
+        /// <summary>PT-2 (item 7): a line said to the party (a greeting): the speaker faces the hero and the party turns to them.</summary>
+        public void SayToParty(Transform speaker, string line)
+        {
+            Show(speaker, line);
+            Crpg.Unity.Dialogue.ConversationFacing.BarkAtParty(speaker);
+        }
+
         /// <summary>FF-2: a reply a moment later (two townsfolk talking).</summary>
         public void SayLater(Transform speaker, string line, float seconds) => StartCoroutine(Later(speaker, line, seconds));
 
@@ -262,6 +269,12 @@ namespace Crpg.Unity.World
 
             _speaker = speaker;
             _shownAt = Time.time;
+            if (speaker != null && speaker.GetComponentInParent<PartyMember>() != null)
+            {
+                // PT-2 (item 7): a companion talking to the party: the others turn to them.
+                Crpg.Unity.Dialogue.ConversationFacing.PartyBark(speaker);
+            }
+
             _text.text = Wrap(line, 34);
             _text.gameObject.SetActive(true);
             UpdateText();

@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.joined-thick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Joined, thick",
+  "description": "HH-11: brows (joined, thick).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Unibrow_Bushy"
+    ],
+    "type-2": [
+      "Eyebrows_Unibrow_Bushy"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Reached Coombs's camp",
-  "description": "M1: the player reached Foreman Coombs's camp at the mine gate (the opening's first scene).",
+  "description": "M1: the player reached Foreman Coombs at the mine mouth (the first scene of the opening); he then leads the way down the adit.",
   "type": "bool",
   "default": false,
   "setBy": "The opening's arrival trigger (Opening_Arrival)."

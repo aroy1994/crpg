@@ -75,7 +75,7 @@ namespace Crpg.Unity.Session
                 return TalkReason;
             }
 
-            if (Story.Stage.PendingTravel != null || Story.Stage.FadeAmount > 0.01f)
+            if (Story.Stage.PendingTravel != null || Story.Stage.FadeAmount > 0.01f || SceneTransition.Busy)
             {
                 return SceneReason;
             }
@@ -115,7 +115,8 @@ namespace Crpg.Unity.Session
 
             GameSession.Party.Clock.Advance(option.Minutes);
             Debug.Log($"EE-1: travel to {option.Area.Id} ({option.Minutes} min)");
-            GameSession.Travel(option.Area.Scene, option.Area.Travel.Spawn);
+            // PT-2 (item 8): a fade to black, then the road (the clock has already moved on).
+            SceneTransition.Cut(option.Area.Scene, option.Area.Travel.Spawn);
             return null;
         }
 

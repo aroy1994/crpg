@@ -1,0 +1,13 @@
+{
+  "id": "look.beard.rounded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rounded beard",
+  "description": "HH-11: facial hair (rounded beard).",
+  "kind": "beard",
+  "recipes": {
+    "type-1": [
+      "Beard_Circle"
+    ]
+  }
+}

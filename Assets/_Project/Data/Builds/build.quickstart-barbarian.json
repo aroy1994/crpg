@@ -48,7 +48,16 @@
     "skinColor": "#b07850",
     "hairColor": "#6a3a1e",
     "eyeColor": "#3b2a1a",
-    "clothingColor": "#5a4a3a"
+    "clothingColor": "#5a4a3a",
+    "look": {
+      "version": 1,
+      "ancestry": "ancestry.dwarf",
+      "bodyType": "type-2",
+      "seed": 1132600188,
+      "skin": "#b98563",
+      "hairColor": "#7a3a1f",
+      "eyeColor": "#4a2f1c"
+    }
   },
   "portrait": "portrait.placeholder-4"
 }

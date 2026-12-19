@@ -1,0 +1,19 @@
+{
+  "id": "merchant.lucky-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Lucky Strike",
+  "description": "Owner, 2026-12-18 (Batch 14 question 3): Barnaby Crook's taproom. He sells meals and drink, and buys food, game and fish for Dewberry's kitchen. Meal prices follow the Player Core square and poor meal (as settings.economy's living table).",
+  "keeper": "person.barnaby-crook",
+  "level": 1,
+  "buys": [
+    "food",
+    "game"
+  ],
+  "stock": [
+    "item.food-square-meal",
+    "item.food-poor-meal",
+    "item.food-cider-jug",
+    "item.rations"
+  ]
+}

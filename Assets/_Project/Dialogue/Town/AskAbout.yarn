@@ -1567,6 +1567,11 @@ title: Ask_NellHesketh_Menu
     Nell Hesketh: A trader! Then you'll understand why lamp oil costs what it costs. Merrow road's not safe, so the carters charge danger money.
     Nell Hesketh: Bring me a cart that came through clean and I'll pay you for the route.
     <<jump Ask_NellHesketh_Menu>>
+-> Ask about the long mirror.
+    Nell Hesketh: Came up from Avonmere wrapped in three blankets, and not a crack in it. Look all you like.
+    Nell Hesketh: If you don't like what looks back, I keep shears, combs and dyes in the back room. Five silver, and only if you change something.
+    <<mirror 50>>
+    <<jump Ask_NellHesketh_Menu>>
 -> A warm coat, child's size. (1 sp) <<if quest_state("quest.favour-lark-coat") == "active" and !flag("flag.favour-lark-coat-have") and copper() >= 10>>
     <<pay_copper 10>>
     Nell Hesketh: Good wool, that. For Lark? Don't tell her I said so, but about time.

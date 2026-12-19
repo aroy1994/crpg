@@ -312,7 +312,7 @@ namespace Crpg.UI.Party
                     var name = picked.Count > 0 ? $"{feat.Name}: {string.Join(", ", picked)}" : feat.Name;
                     var line = UiKit.Label($"{name} <color=#9a9080>(level {feat.Level}){(feat.NeedsEngineSupport ? " · rules not automated yet" : string.Empty)}</color>", "feat-line");
                     line.enableRichText = true;
-                    _screens.Tip.Attach(line, () => $"<b>{feat.Name}</b>\n{feat.Description}");
+                    _screens.Tip.Attach(line, () => $"<b>{feat.Name}</b>\n{feat.Description}", () => feat.Id);
                     scroll.Add(line);
                 }
             }
@@ -334,7 +334,7 @@ namespace Crpg.UI.Party
             }
 
             var heritageLine = UiKit.Label($"{heritage.Name} (heritage)", "feat-line");
-            _screens.Tip.Attach(heritageLine, () => $"<b>{heritage.Name}</b>\n{heritage.Description}");
+            _screens.Tip.Attach(heritageLine, () => $"<b>{heritage.Name}</b>\n{heritage.Description}", () => heritage.Id);
             scroll.Add(heritageLine);
             _content.Add(scroll);
         }
@@ -470,7 +470,7 @@ namespace Crpg.UI.Party
             var text = notes.Count > 0 ? $"{option.Spell.Name} <color=#9a9080>({string.Join(", ", notes)})</color>" : option.Spell.Name;
             var line = UiKit.Label(text, "feat-line");
             line.enableRichText = true;
-            _screens.Tip.Attach(line, () => SpellbookView.Describe(option.Spell));
+            _screens.Tip.Attach(line, () => SpellbookView.Describe(option.Spell), () => option.Spell.Id);
             if (_screens.InCombat || !option.Usable || !OutOfCombatCasting.CanQuickCast(option))
             {
                 return line;
@@ -515,7 +515,8 @@ namespace Crpg.UI.Party
             {
                 var line = UiKit.Label(Names.Title(condition.DisplayName), "feat-line");
                 var description = _registry.TryGet<ConditionData>(condition.Id, out var data) ? data.Description : string.Empty;
-                _screens.Tip.Attach(line, () => $"<b>{Names.Title(condition.DisplayName)}</b>\n{description}");
+                var conditionId = condition.Id;
+                _screens.Tip.Attach(line, () => $"<b>{Names.Title(condition.DisplayName)}</b>\n{description}", () => conditionId);
                 _content.Add(line);
             }
         }

@@ -227,11 +227,20 @@ namespace Crpg.UI.Common
         /// </summary>
         public bool BesideElement { get; set; }
 
-        public void Attach(VisualElement element, Func<string> text)
+        public void Attach(VisualElement element, Func<string> text) => Attach(element, text, null);
+
+        /// <summary>
+        /// A hover box for a content item (<paramref name="contentId"/> gives its ID, or a page ID): when the party has
+        /// its Encyclopedia page open, the box says "More (F1)" and the More key opens the page while it's up.
+        /// </summary>
+        public void Attach(VisualElement element, Func<string> text, Func<string> contentId)
         {
+            string page = null;
             element.RegisterCallback<PointerEnterEvent>(e =>
             {
-                Show(text(), e.position);
+                page = contentId == null ? null : Crpg.UI.Story.EncyclopediaMore.PageFor(contentId());
+                Crpg.UI.Story.EncyclopediaMore.PointAt(page);
+                Show(Crpg.UI.Story.EncyclopediaMore.WithHint(text(), page), e.position);
                 if (BesideElement)
                 {
                     PlaceBeside(element);
@@ -244,7 +253,14 @@ namespace Crpg.UI.Common
                     Move(e.position);
                 }
             });
-            element.RegisterCallback<PointerLeaveEvent>(_ => Hide());
+            element.RegisterCallback<PointerLeaveEvent>(_ =>
+            {
+                Crpg.UI.Story.EncyclopediaMore.Leave(page);
+                Hide();
+            });
+
+            // A screen closed under the pointer: the key mustn't open a page for a box that's gone.
+            element.RegisterCallback<DetachFromPanelEvent>(_ => Crpg.UI.Story.EncyclopediaMore.Leave(page));
         }
 
         private void PlaceBeside(VisualElement element)

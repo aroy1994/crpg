@@ -1,0 +1,20 @@
+{
+    "name": "Crpg.Uma",
+    "rootNamespace": "Crpg.Uma",
+    "references": [
+        "Crpg.Rules",
+        "Crpg.Data",
+        "Crpg.Game",
+        "Crpg.Unity",
+        "UMA_Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

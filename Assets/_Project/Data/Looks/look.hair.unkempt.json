@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.unkempt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unkempt",
+  "description": "HH-11: a hairstyle (unkempt).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "HairMessyUp_Recipe"
+    ],
+    "type-2": [
+      "HairMessyUp_Recipe"
+    ]
+  }
+}

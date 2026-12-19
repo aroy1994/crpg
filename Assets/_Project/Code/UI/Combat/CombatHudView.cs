@@ -358,7 +358,7 @@ namespace Crpg.UI.Combat
                 hp.style.width = Length.Percent(c.Creature.MaxHitPoints <= 0 ? 0f : 100f * Mathf.Clamp01((float)c.Creature.HitPoints / c.Creature.MaxHitPoints));
                 tile.Add(hp);
                 var combatant = c;
-                _tip.Attach(tile, () => TileTip(combatant));
+                _tip.Attach(tile, () => TileTip(combatant), () => combatant.StatBlock?.Id);
                 _turnOrder.Add(tile);
             }
         }
@@ -831,7 +831,7 @@ namespace Crpg.UI.Combat
                     row.EnableInClassList("combat-action--selected", entries.Any(e => e.spell.Id == pending));
                     var why = main.why;
                     var blocked = main.blocked;
-                    _tip.Attach(row, () => !spell.IsSupported ? (spell.IsReaction ? spell.UnsupportedReason : $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md).") : blocked ? why : Tip(spell));
+                    _tip.Attach(row, () => !spell.IsSupported ? (spell.IsReaction ? spell.UnsupportedReason : $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md).") : blocked ? why : Tip(spell), () => spell.Spell?.Id);
                     rowBox.Add(row);
                     if (byCost.Count > 1)
                     {
@@ -841,7 +841,7 @@ namespace Crpg.UI.Combat
                             var costButton = UiKit.Button(CombatController.Pips(choice.cost), () => ChooseSpell(pick), "combat-spell-cost");
                             costButton.SetEnabled(choice.usable);
                             costButton.EnableInClassList("combat-action--selected", pending == pick.Id);
-                            _tip.Attach(costButton, () => Tip(pick));
+                            _tip.Attach(costButton, () => Tip(pick), () => pick.Spell?.Id);
                             rowBox.Add(costButton);
                         }
                     }
@@ -1006,7 +1006,10 @@ namespace Crpg.UI.Combat
 
         private void UpdateHover()
         {
-            var text = _controller.HoverText;
+            // The More key: the creature under the pointer opens its page (once faced, which every foe in the fight is).
+            var page = Crpg.UI.Story.EncyclopediaMore.PageFor(_controller.HoverContentId);
+            Crpg.UI.Story.EncyclopediaMore.PointInWorld(page);
+            var text = Crpg.UI.Story.EncyclopediaMore.WithHint(_controller.HoverText, page);
             var mouse = UnityEngine.InputSystem.Mouse.current;
             if (string.IsNullOrEmpty(text) || mouse == null || _container.panel == null)
             {

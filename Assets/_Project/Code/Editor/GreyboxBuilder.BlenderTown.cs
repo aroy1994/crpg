@@ -86,7 +86,9 @@ namespace Crpg.Editor
             // Yard fences: the six T-2 split-rail sections make way for picket runs on the same lines.
             TownRemove(env, "Fence");
             // Stops a metre short of where Bishop Anselm stands at the council (the old run went through his spot).
-            TownFence(env, "Old Dell north yard", new Vector3(-35f, 0f, 13f), new Vector3(-29f, 0f, 13f), "fence_picket_panel", "fence_post");
+            var yard = TownFence(env, "Old Dell north yard", new Vector3(-35f, 0f, 13f), new Vector3(-29f, 0f, 13f), "fence_picket_panel", "fence_post");
+            // MQ-12: the yard's gate is r3's wicket with its posts, against the manor wall (the fence gives up 1 m for it).
+            R3Placer.OldDellWicket(yard.transform, env.transform, null);
             TownFence(env, "Old Dell south yard", new Vector3(-21f, 0f, -14.5f), new Vector3(-11f, 0f, -14.5f), "fence_picket_panel", "fence_post");
             TownFence(env, "Old Dell south yard west", new Vector3(-21f, 0f, -14.5f), new Vector3(-21f, 0f, -10.5f), "fence_picket_panel", "fence_post", firstPost: false);
             TownFence(env, "Old Dell south yard east", new Vector3(-11f, 0f, -14.5f), new Vector3(-11f, 0f, -10.5f), "fence_picket_panel", "fence_post", firstPost: false);

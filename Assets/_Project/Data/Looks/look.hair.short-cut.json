@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.short-cut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Short cut",
+  "description": "HH-11: a hairstyle (short cut).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "bb_male_haircut_Recipe"
+    ],
+    "type-2": [
+      "bb_male_haircut_Recipe"
+    ]
+  }
+}

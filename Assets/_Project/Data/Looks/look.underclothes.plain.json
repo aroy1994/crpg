@@ -1,0 +1,17 @@
+{
+  "id": "look.underclothes.plain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plain underclothes",
+  "description": "Teen rating: every generated body always wears these, under everything else, in every view.",
+  "kind": "underclothes",
+  "recipes": {
+    "type-1": [
+      "male_underpants_granit_Recipe"
+    ],
+    "type-2": [
+      "underwear_white_granit_bottom_Recipe",
+      "underwear_white_granit_top_Recipe"
+    ]
+  }
+}

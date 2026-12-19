@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.arched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arched",
+  "description": "HH-11: brows (arched).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Arched_Average"
+    ],
+    "type-2": [
+      "Eyebrows_Arched_Average"
+    ]
+  }
+}

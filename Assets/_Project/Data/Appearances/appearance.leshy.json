@@ -1,0 +1,352 @@
+{
+  "id": "appearance.leshy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sprigling looks",
+  "description": "HH-9 to HH-11: what the character generator offers a sprigling hero.",
+  "ancestryId": "ancestry.leshy",
+  "bodyTypes": [
+    {
+      "id": "type-1",
+      "name": "Body type 1",
+      "umaRace": "Human Male 3.0",
+      "femaleClips": false,
+      "heightMin": 0.8,
+      "heightMax": 1
+    },
+    {
+      "id": "type-2",
+      "name": "Body type 2",
+      "umaRace": "Human Female 3.0",
+      "femaleClips": true,
+      "heightMin": 0.78,
+      "heightMax": 0.98
+    }
+  ],
+  "sliders": {
+    "look.slider.head-size": {
+      "min": 0.58,
+      "max": 0.8,
+      "default": 0.68
+    },
+    "look.slider.head-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.forehead": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.forehead-slope": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.neck": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-spacing": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-depth": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.brow-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-size": {
+      "min": 0.3,
+      "max": 0.55,
+      "default": 0.42
+    },
+    "look.slider.nose-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-length": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-curve": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-flat": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-broken": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.mouth-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.lips": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jaw-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jaw-position": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-prominence": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jawline": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheekbones": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheek-fullness": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheek-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.low-cheeks": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-size": {
+      "min": 0.3,
+      "max": 0.6,
+      "default": 0.45
+    },
+    "look.slider.ear-angle": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-flare": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.height": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "look.slider.weight": {
+      "min": 0.2,
+      "max": 0.5,
+      "default": 0.35
+    },
+    "look.slider.muscle": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.shoulders": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.waist": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.belly": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.arms": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.legs": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.hands": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    }
+  },
+  "skinLabel": "Bark",
+  "skinTones": [
+    {
+      "id": "oak",
+      "name": "Oak bark",
+      "color": "#6a5a3a"
+    },
+    {
+      "id": "birch",
+      "name": "Birch",
+      "color": "#8a7a4a"
+    },
+    {
+      "id": "moss",
+      "name": "Mossy",
+      "color": "#5a6a3a"
+    },
+    {
+      "id": "sapling",
+      "name": "Sapling",
+      "color": "#7a8a4a"
+    },
+    {
+      "id": "dry-wood",
+      "name": "Dry wood",
+      "color": "#a08a5a"
+    }
+  ],
+  "hairColors": [
+    {
+      "id": "leaf",
+      "name": "Leaf green",
+      "color": "#4a6a2a"
+    },
+    {
+      "id": "spring",
+      "name": "Spring green",
+      "color": "#6a8a3a"
+    },
+    {
+      "id": "autumn",
+      "name": "Autumn gold",
+      "color": "#8a6a2a"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "color": "#a0502a"
+    },
+    {
+      "id": "lichen",
+      "name": "Lichen",
+      "color": "#8a9a7a"
+    }
+  ],
+  "eyeColors": [
+    {
+      "id": "amber",
+      "name": "Amber",
+      "color": "#8a6a2a"
+    },
+    {
+      "id": "sap",
+      "name": "Sap green",
+      "color": "#6a8a2a"
+    },
+    {
+      "id": "berry",
+      "name": "Berry",
+      "color": "#6a2a3a"
+    },
+    {
+      "id": "pale",
+      "name": "Pale gold",
+      "color": "#c8b07a"
+    }
+  ],
+  "hair": [
+    "look.hair.unkempt",
+    "look.hair.tousled-crest",
+    "look.hair.long-swept",
+    "look.hair.cropped",
+    "look.hair.bun",
+    "look.hair.shoulder-waves"
+  ],
+  "beards": [],
+  "brows": [
+    "look.brows.thin",
+    "look.brows.plain"
+  ],
+  "marks": [
+    "look.mark.tattoo-brow",
+    "look.mark.tattoo-cheek",
+    "look.mark.paint-eyes",
+    "look.mark.paint-stripes"
+  ],
+  "ages": [
+    "look.age.young",
+    "look.age.adult",
+    "look.age.old"
+  ],
+  "notYetShown": [
+    "leaves, bark, roots or fungus growing from the body"
+  ]
+}

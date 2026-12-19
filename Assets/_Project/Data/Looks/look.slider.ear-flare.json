@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.ear-flare",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ear flare",
+  "description": "HH-10: ear flare, in the ears group of the character generator.",
+  "kind": "slider",
+  "group": "ears",
+  "dna": [
+    {
+      "name": "earsYaw",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.75,
+  "default": 0.5
+}

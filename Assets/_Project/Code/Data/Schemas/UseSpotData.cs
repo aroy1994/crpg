@@ -147,7 +147,7 @@ namespace Crpg.Data
 
             foreach (var pose in Poses)
             {
-                foreach (var clip in new[] { pose.Enter, pose.Idle, pose.Exit })
+                foreach (var clip in new[] { pose.Enter, pose.Idle, pose.Exit }.Concat(pose.Variants))
                 {
                     if (string.IsNullOrEmpty(clip) || Clip(clip) == null)
                     {
@@ -232,6 +232,33 @@ namespace Crpg.Data
 
         /// <summary>What the activity there is called (for the journal and barks): "sitting", "at the anvil".</summary>
         public string Doing { get; set; }
+
+        /// <summary>
+        /// FF-A: other idle clips for variety (drinking, talking, laughing at a tavern table). Each body that uses a spot
+        /// of this kind keeps one, picked by who they are and which spot; empty means always <see cref="Idle"/>.
+        /// </summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> Variants { get; set; } = new List<string>();
+
+        /// <summary>The idle clip for one body at one spot (stable, so a sitter doesn't change clip each time they settle).</summary>
+        public string IdleFor(string who, string spotId)
+        {
+            if (Variants == null || Variants.Count == 0)
+            {
+                return Idle;
+            }
+
+            unchecked
+            {
+                var hash = 17;
+                foreach (var c in (who ?? string.Empty) + "|" + (spotId ?? string.Empty))
+                {
+                    hash = (hash * 31) + c;
+                }
+
+                return Variants[(hash & 0x7fffffff) % Variants.Count];
+            }
+        }
     }
 
     public sealed class LifeClipData

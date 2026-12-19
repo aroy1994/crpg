@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.mouth-width",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mouth width",
+  "description": "HH-10: mouth width, in the mouth group of the character generator.",
+  "kind": "slider",
+  "group": "mouth",
+  "dna": [
+    {
+      "name": "mouthSize",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.95,
+  "default": 0.5
+}

@@ -15,7 +15,9 @@ namespace Crpg.Editor
     /// FF-18: puts the r3 pieces where Silverdell had stand-ins, keeping where each stood (Tools/Blender/r3/SUMMARY.md):
     ///  - the lychgate (two gate posts and a roof ridge before), its lamp moved to the lamp's panes;
     ///  - the street lamps (lantern-post-standing) as the r3 lantern post, the light in its lantern;
-    ///  - the Old Dell field gate as the hinged gate (its origin is the hinge, which GateTouch now uses);
+    ///  - the Old Dell field gate: MQ-12's wicket and its posts against the manor wall, the yard's picket fence
+    ///    shortened to make room (<see cref="OldDellWicket"/>; the greybox rebuild does the same); any other old
+    ///    bot field gate as the hinged five-bar gate (its origin is the hinge, which GateTouch uses);
     ///  - the open shutters beside each closed pair (TouchDirector shows one or the other);
     ///  - the job board and the memorial's painted board (boxes before).
     /// The lamps get a <see cref="LampGlass"/>, so their panes go dark with the light. The greybox builders use the same
@@ -142,8 +144,113 @@ namespace Crpg.Editor
             }
         }
 
+        // ---- MQ-12: the Old Dell wicket ----
+
+        /// <summary>The fence run the wicket opens (GreyboxBuilder.BlenderTown names it so).</summary>
+        public const string OldDellYardFence = "BM Fence Old Dell north yard";
+
+        /// <summary>
+        /// The wicket's hinge axis: the hanging post (0.14 m, its inner face 0.03 m behind the axis) stands against the
+        /// manor wall's east face (x = -35.7), so the pair reaches to x = -34.01. The yard fence starts at x = -35 with
+        /// 2 m panels, so its first post goes and its first panel is cut to 1 m (x -34 to -33).
+        /// </summary>
+        public static readonly Vector3 OldDellWicketHinge = new Vector3(-35.53f, 0f, 13f);
+
+        /// <summary>Where the wicket's two posts stand along its line (their middles), and their size (r3 SUMMARY.md).</summary>
+        private static readonly float[] WicketPostMiddles = { -0.10f, 1.45f };
+        private static readonly Vector3 WicketPostSize = new Vector3(0.14f, 1.3f, 0.14f);
+
+        /// <summary>The old bot gate swapped out (it stood across the wall's end at x -36.7 to -35.3).</summary>
+        private static readonly Vector3 OldDellBotGate = new Vector3(-36f, 0f, 13f);
+
+        /// <summary>True when the wicket's two pieces are imported (they're laptop-only).</summary>
+        public static bool HasWicket => KitLibrary.Has(GateTouch.WicketName) && KitLibrary.Has(GateTouch.WicketPostsName);
+
+        /// <summary>
+        /// MQ-12: puts the wicket and its posts in the Old Dell yard fence's west end, takes out the old gate there, and
+        /// trims the fence (its first post goes, its first panel is halved and moved up to the shutting post). Safe to
+        /// run again: a fence that already has the wicket is left alone. Returns the leaf, or null.
+        /// </summary>
+        public static GameObject OldDellWicket(Transform fence, Transform scene, StringBuilder report)
+        {
+            if (fence == null || !HasWicket)
+            {
+                report?.AppendLine(fence == null ? "!! wicket: no Old Dell yard fence" : "!! wicket: field_gate_wicket not imported (CRPG > Art > Import r3 Pieces)");
+                return null;
+            }
+
+            if (fence.parent != null && fence.parent.Find(GateTouch.WicketName) != null)
+            {
+                report?.AppendLine("wicket: already in");
+                return null;
+            }
+
+            foreach (var old in scene.GetComponentsInChildren<Transform>(true)
+                .Where(t => (t.name == "wood-fence-gate" || t.name == GateTouch.HingedName) && Flat(t.position - OldDellBotGate) < 2f).ToList())
+            {
+                Object.DestroyImmediate(old.gameObject);
+            }
+
+            // The fence runs along its own x from -3 (world -35) in 2 m panels: lose the first post, halve the first panel.
+            var start = fence.InverseTransformPoint(new Vector3(-35f, 0f, 13f)).x;
+            foreach (Transform piece in fence.Cast<Transform>().ToList())
+            {
+                var x = piece.localPosition.x;
+                if (piece.name.EndsWith("fence_post") && Mathf.Abs(x - start) < 0.2f)
+                {
+                    Object.DestroyImmediate(piece.gameObject);
+                }
+                else if (piece.name.EndsWith("panel") && Mathf.Abs(x - (start + 1f)) < 0.2f)
+                {
+                    piece.localPosition = new Vector3(start + 1.5f, piece.localPosition.y, piece.localPosition.z);
+                    piece.localScale = Vector3.Scale(piece.localScale, new Vector3(0.5f, 1f, 1f));
+                }
+            }
+
+            if (fence.GetComponent<BoxCollider>() is BoxCollider box)
+            {
+                var end = box.center.x + (box.size.x / 2f);
+                var from = start + 1f;
+                box.center = new Vector3((from + end) / 2f, box.center.y, box.center.z);
+                box.size = new Vector3(end - from, box.size.y, box.size.z);
+            }
+
+            var parent = fence.parent;
+            var yaw = fence.eulerAngles.y;
+            var turn = Quaternion.Euler(0f, yaw, 0f);
+            var posts = Put(GateTouch.WicketPostsName, parent, OldDellWicketHinge, yaw);
+            posts.name = GateTouch.WicketPostsName;
+            foreach (var middle in WicketPostMiddles)
+            {
+                var block = new GameObject("Wicket Post Collider").transform;
+                block.SetParent(posts.transform, false);
+                block.SetPositionAndRotation(OldDellWicketHinge + (turn * new Vector3(middle, WicketPostSize.y / 2f, 0f)), turn);
+                block.gameObject.AddComponent<BoxCollider>().size = new Vector3(WicketPostSize.x / Mathf.Abs(posts.transform.lossyScale.x), WicketPostSize.y / Mathf.Abs(posts.transform.lossyScale.y), WicketPostSize.z / Mathf.Abs(posts.transform.lossyScale.z));
+                block.gameObject.isStatic = true;
+            }
+
+            // The leaf swings, so it isn't static (static batching would freeze it); it blocks the way while shut.
+            var leaf = Put(GateTouch.WicketName, parent, OldDellWicketHinge, yaw);
+            leaf.name = GateTouch.WicketName;
+            leaf.isStatic = false;
+            var bounds = Bounds(leaf);
+            var collider = leaf.AddComponent<BoxCollider>();
+            collider.center = leaf.transform.InverseTransformPoint(bounds.center);
+            var size = leaf.transform.InverseTransformVector(bounds.size);
+            collider.size = new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z));
+            report?.AppendLine($"wicket at {OldDellWicketHinge.x:0.00},{OldDellWicketHinge.z:0.00} (leaf {bounds.size.x:0.00} x {bounds.size.z:0.00}); yard fence's first post out, first panel halved");
+            return leaf;
+        }
+
         private static void FieldGate(List<Transform> all, StringBuilder report)
         {
+            var yard = all.FirstOrDefault(t => t != null && t.name == OldDellYardFence);
+            if (yard != null && HasWicket)
+            {
+                OldDellWicket(yard, yard.root, report);
+                all.RemoveAll(t => t == null);
+            }
+
             foreach (var old in all.Where(t => t != null && t.name == "wood-fence-gate").ToList())
             {
                 var bounds = Bounds(old.gameObject);

@@ -1,0 +1,24 @@
+{
+  "id": "look.outfit.clothes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Travelling clothes",
+  "description": "HH-13: what a hero wears with no armour, or with unarmoured clothing: a long robe, wrapped trousers and boots.",
+  "kind": "outfit",
+  "armorCategories": [
+    "none",
+    "unarmored"
+  ],
+  "recipes": {
+    "type-1": [
+      "M_Freebie Robeset Robe_Recipe",
+      "M_Wrapped Pants_Recipe",
+      "M_F_Freebie Robeset Boots_Recipe"
+    ],
+    "type-2": [
+      "F_Freebie Robeset Robe_Recipe",
+      "F_Wrapped Pants_Recipe",
+      "M_F_Freebie Robeset Boots_Recipe"
+    ]
+  }
+}

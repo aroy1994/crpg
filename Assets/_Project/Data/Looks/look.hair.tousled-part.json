@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.tousled-part",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tousled, parted",
+  "description": "HH-11: a hairstyle (tousled, parted).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_MessyRightPart_Recipe"
+    ],
+    "type-2": [
+      "Hair_MessyRightPart_Recipe"
+    ]
+  }
+}

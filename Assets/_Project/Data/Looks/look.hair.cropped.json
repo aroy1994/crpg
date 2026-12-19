@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.cropped",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cropped",
+  "description": "HH-11: a hairstyle (cropped).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_VeryShort_Recipe"
+    ],
+    "type-2": [
+      "Hair_VeryShort_Recipe"
+    ]
+  }
+}

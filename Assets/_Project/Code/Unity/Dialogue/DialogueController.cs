@@ -51,6 +51,10 @@ namespace Crpg.Unity.Dialogue
             var tracker = gameObject.AddComponent<ConversationTracker>();
             tracker.Ended = OnComplete;
             _runner.AddPresenter(tracker);
+            // PT-2 (item 7): speakers and listeners turn to each other, line by line.
+            var facing = gameObject.AddComponent<FacingPresenter>();
+            facing.Quiet = () => IsDream;
+            _runner.AddPresenter(facing);
 
             DialogueBindings.EnsureRegistered(_runner);
         }
@@ -137,6 +141,12 @@ namespace Crpg.Unity.Dialogue
             ConversationNumber++;
             DialogueBindings.Current = Api;
             Api.ForgetLastCheck();
+            if (!IsDream)
+            {
+                // PT-2 (item 7): the person and the hero turn smoothly to face each other.
+                ConversationFacing.Began(partner);
+            }
+
             _runner.StartDialogue(node);
             RunningChanged?.Invoke(true);
         }
@@ -147,6 +157,7 @@ namespace Crpg.Unity.Dialogue
         private void OnComplete()
         {
             IsDream = false;
+            ConversationFacing.Ended();
             if (Active == this)
             {
                 Active = null;

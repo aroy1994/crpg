@@ -85,6 +85,10 @@ namespace Crpg.Data
             new ContentType("Books", "book", typeof(BookData)),
             new ContentType("Maps", "map", typeof(MapData)),
             new ContentType("Bodies", "body", typeof(HeroBodyData)),
+
+            // HH-9 to HH-11: the character generator's pieces and each ancestry's profile.
+            new ContentType("Looks", "look", typeof(LookData)),
+            new ContentType("Appearances", "appearance", typeof(AppearanceProfileData)),
             new ContentType("Atlases", "atlas", typeof(AtlasData)),
             new ContentType("WorldObjects", "worldobjects", typeof(WorldObjectSetData)),
             new ContentType("Examines", "examines", typeof(ExamineSetData)),

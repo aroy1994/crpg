@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Chapel of St. Wendel activities",
-  "description": "FF-4: St. Wendel's altar, St. Hilde's side altar and the candles for the dead.",
+  "description": "FF-4: St. Wendel's altar, St. Hilde's side altar and the candles for the dead. Owner, 2026-12-18: the tithe box by the altar rail (Batch 14 question 4).",
   "scene": "Chapel_StWendel",
   "spots": [
     {
@@ -38,6 +38,17 @@
       "z": 6,
       "yaw": 0,
       "model": "candlestick_iron",
+      "finds": []
+    },
+    {
+      "id": "act.chapel.tithe-box",
+      "kind": "offering",
+      "name": "Tithe box",
+      "node": "Act_Tithe",
+      "x": -1.4,
+      "z": 5.4,
+      "yaw": 0,
+      "model": "coin_box",
       "finds": []
     }
   ]

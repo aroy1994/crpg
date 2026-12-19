@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.nose-size",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nose size",
+  "description": "HH-10: nose size, in the nose group of the character generator.",
+  "kind": "slider",
+  "group": "nose",
+  "dna": [
+    {
+      "name": "noseSize",
+      "invert": false
+    }
+  ],
+  "min": 0.2,
+  "max": 0.95,
+  "default": 0.5
+}

@@ -1,0 +1,13 @@
+{
+  "id": "look.beard.full-trimmed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Full beard, trimmed",
+  "description": "HH-11: facial hair (full beard, trimmed).",
+  "kind": "beard",
+  "recipes": {
+    "type-1": [
+      "Beard_Trimmed"
+    ]
+  }
+}

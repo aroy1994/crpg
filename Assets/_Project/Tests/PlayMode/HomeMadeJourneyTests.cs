@@ -87,8 +87,8 @@ namespace Crpg.Tests.PlayMode
             Assert.Greater(party.Purse.Copper, 0, "and money");
 
             yield return OpeningSceneTests.Talk("the opening's first lines", OpeningSceneTests.Prefer());
-            OpeningSceneTests.Warp(new Vector3(-19f, 0f, 1f));
-            yield return OpeningSceneTests.Talk("Coombs and the blast", OpeningSceneTests.Prefer("Lady Thorne's order"));
+            // PT-2: Coombs at the mine mouth, in through the adit, and the blast at the face.
+            yield return OpeningSceneTests.ThroughTheBlast();
             Assert.IsTrue(party.Flags.GetBool("flag.m1-blast"));
 
             // A manual save in the Deep Gallery, before the rats.

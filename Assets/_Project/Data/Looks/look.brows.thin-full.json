@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.thin-full",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thin, full",
+  "description": "HH-11: brows (thin, full).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Thin_Bushy"
+    ],
+    "type-2": [
+      "Eyebrows_Thin_Bushy"
+    ]
+  }
+}

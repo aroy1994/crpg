@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.plain-thick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plain, thick",
+  "description": "HH-11: brows (plain, thick).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Average_Bushy"
+    ],
+    "type-2": [
+      "Eyebrows_Average_Bushy"
+    ]
+  }
+}

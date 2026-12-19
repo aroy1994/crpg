@@ -91,9 +91,20 @@ namespace Crpg.Unity.Movement
             }
             else
             {
-                PlaceAtSpawn(Session.GameSession.TakePendingSpawn());
+                var spawnId = Session.GameSession.TakePendingSpawn();
+                PlaceAtSpawn(spawnId);
+                // PT-2 (item 8): arriving through a way in, the party walks in (or wakes) rather than standing there.
+                var spawn = FindSpawn(spawnId);
+                if (spawn != null)
+                {
+                    Session.SceneTransition.Arrive(this, spawn);
+                }
             }
         }
+
+        private static World.SpawnPoint FindSpawn(string spawnId) => string.IsNullOrEmpty(spawnId)
+            ? null
+            : FindObjectsByType<World.SpawnPoint>(FindObjectsInactive.Exclude).FirstOrDefault(s => s.Id == spawnId);
 
         /// <summary>
         /// M8a: arriving through an exit, the party stands around the spawn point with that id, facing its way.
@@ -149,8 +160,9 @@ namespace Crpg.Unity.Movement
 
         private void Update()
         {
-            if (Interface.UiPointer.IsMenuOpen())
+            if (Interface.UiPointer.IsMenuOpen() || Session.SceneTransition.Busy)
             {
+                // PT-2: no new orders while the hero goes through a door to another scene.
                 return;
             }
 

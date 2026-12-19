@@ -150,6 +150,9 @@ namespace Crpg.Unity.Combat
         /// <summary>Hover hint near the mouse ("Stride: 2 actions, 35 ft").</summary>
         public string HoverText { get; private set; }
 
+        /// <summary>The creature under the pointer (its content ID), for the More key; null when none.</summary>
+        public string HoverContentId { get; private set; }
+
         /// <summary>Set by the HUD: true when the mouse is over a panel, so clicks don't fall through to the map.</summary>
         public Func<Vector2, bool> IsPointerOverUi { get; set; }
 
@@ -684,6 +687,7 @@ namespace Crpg.Unity.Combat
 
             ShowRangeRing(actor);
             HoverText = null;
+            HoverContentId = null;
             ClearAreaPreview();
             if (mouse == null || viewCamera == null)
             {
@@ -773,6 +777,7 @@ namespace Crpg.Unity.Combat
 
         private void HoverCreature(Combatant actor, Combatant target, bool clicked)
         {
+            HoverContentId = target.StatBlock?.Id;
             ICombatAction action;
             if (PendingAction is CastSpellAction spell)
             {
@@ -1693,6 +1698,7 @@ namespace Crpg.Unity.Combat
             HidePath();
             ClearAreaPreview();
             HoverText = null;
+            HoverContentId = null;
             if (rangeRing != null)
             {
                 rangeRing.enabled = false;

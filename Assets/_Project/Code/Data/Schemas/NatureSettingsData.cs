@@ -10,7 +10,7 @@ namespace Crpg.Data
     /// </summary>
     public sealed class NatureSettingsData
     {
-        /// <summary>The party day (day 1 = 3 Leaffall 812) of a full moon; the moon's phase counts from it.</summary>
+        /// <summary>The party day (day 1 = 3 Leaffall 812) of a full moon (day 5, owner 2026-12-18); the phase counts from it.</summary>
         public int FullMoonDay { get; set; } = 5;
 
         /// <summary>Days from one full moon to the next.</summary>

@@ -87,9 +87,10 @@ namespace Crpg.Tests.PlayMode
                 yield return afterFirstLines();
             }
 
-            // Coombs's camp, then the blast throws the player into the deep gallery.
-            Warp(new Vector3(-19f, 0f, 1f));
-            yield return Talk("Coombs and the blast", Prefer("Lady Thorne's order"), capture, "gallery", whenText: "The cold settles");
+            // PT-2 (item 9): Coombs at the mine mouth (nothing blows up out here), in with him, and the blast at the face.
+            yield return ThroughTheBlast(capture, checks: true);
+            Assert.IsTrue(party.Flags.GetBool("flag.m1-face"));
+            Assert.IsTrue(Marker("adit-collapse").activeSelf, "the adit came down behind");
             Assert.IsTrue(party.Flags.GetBool("flag.m1-blast"));
             Assert.IsTrue(party.Flags.GetBool("flag.m1-marked"));
             Assert.AreEqual("escape", party.Quests.StageOf("quest.unwritten-door"));
@@ -143,6 +144,45 @@ namespace Crpg.Tests.PlayMode
         }
 
         // ---- Helpers ----
+
+        /// <summary>
+        /// PT-2 (item 9): from the camp to waking in the deep gallery: Coombs at the mine mouth, through the mouth into
+        /// the adit after him, down to the working face, and the blast (its conversation runs on to the waking).
+        /// </summary>
+        internal static IEnumerator ThroughTheBlast(Func<string, IEnumerator> capture = null, bool checks = false, Func<IEnumerator> inAdit = null)
+        {
+            var party = GameSession.PartyForScene();
+            Warp(new Vector3(-17f, 0f, 1f));
+            yield return Talk("Coombs at the mine mouth", Prefer("Lady Thorne's order"));
+            if (checks)
+            {
+                Assert.IsTrue(party.Flags.GetBool("flag.m1-arrived"));
+                Assert.IsFalse(party.Flags.GetBool("flag.m1-blast"), "no blast at the mouth");
+                yield return WaitFor(() => !Marker("coombs").activeSelf, "Coombs gone in through the mouth", 20f);
+            }
+
+            // Through the mouth (a fade and a walk in) to the top of the adit.
+            Warp(new Vector3(-11.2f, 0f, 0f));
+            yield return WaitFor(() => Vector3.Distance(Leader.transform.position, new Vector3(31f, 0f, 38f)) < 4f, "the party in the adit");
+            yield return WaitFor(() => Stage.FadeAmount < 0.01f, "the fade lifting in the adit");
+            if (checks)
+            {
+                Assert.IsTrue(Marker("coombs-face").activeInHierarchy, "Coombs waits at the face");
+            }
+
+            if (inAdit != null)
+            {
+                yield return inAdit();
+            }
+
+            // Down the adit to the face: the blast throws the runner toward the deep gallery, and the adit falls behind.
+            Warp(new Vector3(54.5f, 0f, 38f));
+            yield return Talk("the face and the blast", Prefer(), capture, "gallery", whenText: "The cold settles");
+            if (checks)
+            {
+                Assert.IsTrue(Marker("adit-collapse").activeSelf, "the adit came down behind");
+            }
+        }
 
         private static PartyMember Leader => Object.FindAnyObjectByType<PartyController>().Leader;
 

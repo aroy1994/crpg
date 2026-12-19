@@ -1,0 +1,438 @@
+{
+  "id": "appearance.elf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elf looks",
+  "description": "HH-9 to HH-11: what the character generator offers a elf hero.",
+  "ancestryId": "ancestry.elf",
+  "bodyTypes": [
+    {
+      "id": "type-1",
+      "name": "Body type 1",
+      "umaRace": "ElfMale30",
+      "femaleClips": false,
+      "heightMin": 1.75,
+      "heightMax": 1.98
+    },
+    {
+      "id": "type-2",
+      "name": "Body type 2",
+      "umaRace": "ElfFemale30",
+      "femaleClips": true,
+      "heightMin": 1.68,
+      "heightMax": 1.9
+    }
+  ],
+  "sliders": {
+    "look.slider.head-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.head-width": {
+      "min": 0.3,
+      "max": 0.5,
+      "default": 0.42
+    },
+    "look.slider.forehead": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.forehead-slope": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.neck": {
+      "min": 0.3,
+      "max": 0.5,
+      "default": 0.4
+    },
+    "look.slider.eye-size": {
+      "min": 0.5,
+      "max": 0.7,
+      "default": 0.58
+    },
+    "look.slider.eye-spacing": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-depth": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.brow-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-width": {
+      "min": 0.3,
+      "max": 0.5,
+      "default": 0.42
+    },
+    "look.slider.nose-length": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-curve": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-flat": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-broken": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.mouth-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.lips": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jaw-size": {
+      "min": 0.3,
+      "max": 0.5,
+      "default": 0.4
+    },
+    "look.slider.jaw-position": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-size": {
+      "min": 0.3,
+      "max": 0.55,
+      "default": 0.42
+    },
+    "look.slider.chin-prominence": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jawline": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheekbones": {
+      "min": 0.55,
+      "max": 0.85,
+      "default": 0.68
+    },
+    "look.slider.cheek-fullness": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheek-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.low-cheeks": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-size": {
+      "min": 0.65,
+      "max": 0.95,
+      "default": 0.8
+    },
+    "look.slider.ear-angle": {
+      "min": 0.5,
+      "max": 0.8,
+      "default": 0.62
+    },
+    "look.slider.ear-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-flare": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.height": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "look.slider.weight": {
+      "min": 0.2,
+      "max": 0.45,
+      "default": 0.32
+    },
+    "look.slider.muscle": {
+      "min": 0.2,
+      "max": 0.5,
+      "default": 0.35
+    },
+    "look.slider.shoulders": {
+      "min": 0.3,
+      "max": 0.55,
+      "default": 0.42
+    },
+    "look.slider.waist": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.belly": {
+      "min": 0.1,
+      "max": 0.4,
+      "default": 0.25
+    },
+    "look.slider.arms": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.legs": {
+      "min": 0.5,
+      "max": 0.75,
+      "default": 0.62
+    },
+    "look.slider.hands": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    }
+  },
+  "skinLabel": "Skin",
+  "skinTones": [
+    {
+      "id": "moonpale",
+      "name": "Moon-pale",
+      "color": "#f3dcc8"
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory",
+      "color": "#e8c9a9"
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "color": "#d7b28e"
+    },
+    {
+      "id": "russet",
+      "name": "Russet",
+      "color": "#b9926e"
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "color": "#8e6a52"
+    },
+    {
+      "id": "twilight",
+      "name": "Twilight",
+      "color": "#6a5068"
+    }
+  ],
+  "hairColors": [
+    {
+      "id": "black",
+      "name": "Black",
+      "color": "#1f1a17"
+    },
+    {
+      "id": "dark-brown",
+      "name": "Dark brown",
+      "color": "#3b2a1e"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "color": "#5a3d28"
+    },
+    {
+      "id": "auburn",
+      "name": "Auburn",
+      "color": "#7a3a1f"
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "color": "#a3542a"
+    },
+    {
+      "id": "sandy",
+      "name": "Sandy",
+      "color": "#b08a5a"
+    },
+    {
+      "id": "blond",
+      "name": "Blond",
+      "color": "#cfae74"
+    },
+    {
+      "id": "ash",
+      "name": "Ash",
+      "color": "#9a9288"
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "color": "#8a8680"
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "color": "#d8d4cc"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "color": "#c8c8cc"
+    },
+    {
+      "id": "pale-gold",
+      "name": "Pale gold",
+      "color": "#e2cf9a"
+    }
+  ],
+  "eyeColors": [
+    {
+      "id": "brown",
+      "name": "Brown",
+      "color": "#4a2f1c"
+    },
+    {
+      "id": "hazel",
+      "name": "Hazel",
+      "color": "#6a5a2a"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "color": "#4a6a3a"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "color": "#4a6a8a"
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "color": "#6a7078"
+    },
+    {
+      "id": "amber",
+      "name": "Amber",
+      "color": "#8a6a2a"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "color": "#6a4a8a"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "color": "#b08a3a"
+    }
+  ],
+  "hair": [
+    "look.hair.bob",
+    "look.hair.bun",
+    "look.hair.curled-under",
+    "look.hair.side-part",
+    "look.hair.long-swept",
+    "look.hair.tousled-crest",
+    "look.hair.tousled-part",
+    "look.hair.pulled-back",
+    "look.hair.straight",
+    "look.hair.straight-tied",
+    "look.hair.top-knot",
+    "look.hair.cropped",
+    "look.hair.ponytail",
+    "look.hair.unkempt",
+    "look.hair.soldier-cut",
+    "look.hair.short-cut",
+    "look.hair.shoulder-waves",
+    "look.hair.twin-tails"
+  ],
+  "beards": [],
+  "brows": [
+    "look.brows.arched",
+    "look.brows.arched-thick",
+    "look.brows.plain",
+    "look.brows.plain-thick",
+    "look.brows.heavy",
+    "look.brows.heavy-thick",
+    "look.brows.end-arch",
+    "look.brows.end-arch-thick",
+    "look.brows.thin",
+    "look.brows.thin-full",
+    "look.brows.joined",
+    "look.brows.joined-thick"
+  ],
+  "marks": [
+    "look.mark.scar-old",
+    "look.mark.scar-deep",
+    "look.mark.scar-battle",
+    "look.mark.scar-fine",
+    "look.mark.freckles-light",
+    "look.mark.freckles-heavy",
+    "look.mark.tattoo-brow",
+    "look.mark.tattoo-cheek",
+    "look.mark.paint-eyes",
+    "look.mark.paint-stripes"
+  ],
+  "ages": [
+    "look.age.young",
+    "look.age.adult",
+    "look.age.old"
+  ],
+  "notYetShown": []
+}

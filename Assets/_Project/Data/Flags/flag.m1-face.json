@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-face",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reached the working face",
+  "description": "M1 (PT-2): the player walked down the adit with Foreman Coombs and reached the working face, where the blast goes off.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The face trigger in the adit (Opening_Face), or speaking to Coombs there (Opening_CoombsFace)."
+}

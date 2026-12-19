@@ -1,5 +1,7 @@
 # Building the Windows player (B-2)
 
+A fresh clone can't build on its own: the art packs, the Mixamo clips, UMA and the Blender output are laptop-only (owner, 2026-12-18: no more Git LFS). To set up a working copy from Git plus those folders (or the backup), follow `docs/storage.md`, "A working copy from Git plus the laptop-only folders".
+
 ## Build
 
 In the editor: **CRPG → Build → Windows Player** (or **Windows Player With Test DLC**).

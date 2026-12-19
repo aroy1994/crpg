@@ -88,6 +88,9 @@ namespace Crpg.Tests.PlayMode
                 var second = marks[1];
                 StandAt(second.transform.position - (second.transform.forward * 1.2f));
                 yield return null;
+                var leader = Object.FindAnyObjectByType<PartyController>().Leader;
+                Assert.LessOrEqual(Vector3.Distance(leader.transform.position, second.transform.position), Crpg.UI.Party.PartyScreens.CrimeReach, "still beside the second mark");
+                Assert.AreNotEqual(mark.Person.Id, second.Person.Id, "two different people");
                 Screens.PickPocket(second);
                 Assert.IsTrue(Screens.LastCrime.Caught, "a fumble is caught");
                 Assert.IsTrue(Screens.LastTheft.Seen, "the DD-5 theft rules: standing falls");

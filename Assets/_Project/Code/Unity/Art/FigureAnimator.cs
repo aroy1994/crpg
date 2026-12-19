@@ -47,6 +47,7 @@ namespace Crpg.Unity.Art
         private bool _storyDown;
         private bool _storySnap;
         private int _storyVariant = -1;
+        private bool _isParty;
 
         /// <summary>The last one-off movement asked for (tests read it; a trigger itself is used up within a frame).</summary>
         public AnimationCue LastCue { get; private set; }
@@ -80,10 +81,49 @@ namespace Crpg.Unity.Art
             _agent = GetComponentInParent<NavMeshAgent>();
             _animator = GetComponentInChildren<Animator>();
             _view = GetComponentInParent<CombatantView>();
+            JoinPartyPose();
+        }
+
+        /// <summary>
+        /// PT-2: while a story scene has the party lying down (waking in the dark), a body made for a member after
+        /// that (a generated body is built a frame or two into the scene) starts lying too, instead of standing in
+        /// the dark until the next story command.
+        /// </summary>
+        public static bool PartyLying { get; private set; }
+
+        private static int _partyLyingVariant = -1;
+
+        /// <summary>Called by the story stage whenever it lays the party down or gets it up.</summary>
+        public static void SetPartyLying(bool lying, int variant)
+        {
+            PartyLying = lying;
+            _partyLyingVariant = variant;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            PartyLying = false;
+            _partyLyingVariant = -1;
+            // Leaving a scene forgets it: the next one starts with the party up (a wake arrival lays it down again as
+            // that scene starts), so a save loaded after a lying scene never leaves its bodies on the floor.
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded -= OnSceneUnloaded;
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded += OnSceneUnloaded;
+        }
+
+        private static void OnSceneUnloaded(UnityEngine.SceneManagement.Scene scene) => PartyLying = false;
+
+        private void JoinPartyPose()
+        {
+            if (PartyLying && !_storyDown && GetComponentInParent<Crpg.Unity.Movement.PartyMember>() != null)
+            {
+                SetStoryDown(true, true, _partyLyingVariant);
+            }
         }
 
         private void Start()
         {
+            JoinPartyPose(); // again, for a body put under a member after it woke
             if (_animator == null || _animator.runtimeAnimatorController == null)
             {
                 // Not a figure this can drive (a capsule, a creature with its own rig): leave it alone.
@@ -105,6 +145,7 @@ namespace Crpg.Unity.Art
             }
 
             _controller = FindAnyObjectByType<CombatController>();
+            _isParty = GetComponentInParent<Crpg.Unity.Movement.PartyMember>() != null;
             _ready = true;
             Subscribe();
             SetPose(_pose);
@@ -164,6 +205,8 @@ namespace Crpg.Unity.Art
             FollowState(combatant);
             Set(HumanoidAnimatorParameters.Combat, HumanoidAnimatorParameters.CombatHash, combatant != null && !_down && _controller != null && _controller.InCombat && !combatant.IsRemoved);
             Set(HumanoidAnimatorParameters.Talk, HumanoidAnimatorParameters.TalkHash, Talking && !_down && speed < 0.1f);
+            // FF-A: the party creeps with the sneak walk while sneaking (GG-1), never in a fight.
+            Set(HumanoidAnimatorParameters.Sneak, HumanoidAnimatorParameters.SneakHash, _isParty && Crpg.Game.Sneaking.SneakMode.On && !_down && (_controller == null || !_controller.InCombat));
 
             for (var i = _pending.Count - 1; i >= 0; i--)
             {

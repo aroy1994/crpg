@@ -1,0 +1,15 @@
+{
+  "id": "look.mark.scar-fine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fine scars",
+  "description": "HH-11: a mark on the face (fine scars).",
+  "kind": "mark",
+  "group": "scar",
+  "recipes": {
+    "type-1": [
+      "Scar2_M_Wardrobe"
+    ]
+  },
+  "generated": false
+}

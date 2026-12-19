@@ -13,15 +13,15 @@
       "objectives": [
         {
           "id": "reach-coombs",
-          "text": "Bring the order to Foreman Coombs at the mine gate",
-          "where": "East along the main tunnel, to the gate.",
+          "text": "Bring the order to Foreman Coombs at the mine mouth",
+          "where": "East past the camp fire, to the mine mouth.",
           "completeOnFlag": "flag.m1-arrived"
         }
       ]
     },
     {
       "id": "escape",
-      "journal": "The mine blew up as I arrived. I was thrown down into the deep gallery, and the carvings split open. Something cold went through me. Now I have to find a way back up.",
+      "journal": "Coombs took me down the adit to the working face. The blast came up from deeper in and threw me down the new incline toward the deep gallery, where the carvings split open. Something cold went through me. The adit fell in behind me, so I have to find another way up.",
       "objectives": [
         {
           "id": "reach-surface",

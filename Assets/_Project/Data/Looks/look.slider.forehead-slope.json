@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.forehead-slope",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forehead slope",
+  "description": "HH-10: forehead slope, in the head group of the character generator.",
+  "kind": "slider",
+  "group": "head",
+  "dna": [
+    {
+      "name": "foreheadPosition",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.75,
+  "default": 0.5
+}

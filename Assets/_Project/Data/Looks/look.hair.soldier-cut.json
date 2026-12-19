@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.soldier-cut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soldier's cut",
+  "description": "HH-11: a hairstyle (soldier's cut).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "bb_Male_Military_Hair_Recipe"
+    ],
+    "type-2": [
+      "bb_Male_Military_Hair_Recipe"
+    ]
+  }
+}

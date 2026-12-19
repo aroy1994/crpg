@@ -149,6 +149,7 @@ namespace Crpg.UI.Party
             CombatController.HoldEnemyTurns = () => Hints != null && Hints.Showing != null;
             Reading = new Crpg.UI.Story.ReadablePanel(_safe);
             Ending = new Crpg.UI.Story.EndPanel(_safe);
+            Mirror = new Crpg.UI.Creation.Appearance.MirrorPanel(_safe);
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
             // The Esc menu and conversations both stop the game taking clicks and keys.
             UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen
@@ -226,12 +227,16 @@ namespace Crpg.UI.Party
         /// <summary>T-6: the end screen of the first release.</summary>
         public Crpg.UI.Story.EndPanel Ending { get; private set; }
 
+        /// <summary>HH-13: Hesketh's mirror (the look generator after creation).</summary>
+        public Crpg.UI.Creation.Appearance.MirrorPanel Mirror { get; private set; }
+
         private void OnDisable()
         {
             Hints?.Detach();
             CombatController.HoldEnemyTurns = null;
             Reading?.Detach();
             Ending?.Detach();
+            Mirror?.Detach();
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
             UiPointer.IsMenuOpen = () => false;
@@ -500,6 +505,12 @@ namespace Crpg.UI.Party
                 if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Menu))
                 {
                     OnEscape();
+                }
+
+                // Owner, 2026-12-18: More (F1) opens the Encyclopedia page for whatever is under the pointer.
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.More) && !_gameMenu.IsOpen)
+                {
+                    Crpg.UI.Story.EncyclopediaMore.TryOpen();
                 }
             }
 
@@ -949,6 +960,14 @@ namespace Crpg.UI.Party
                 }
 
                 name = hovered != null ? hovered.HoverText : Crpg.Unity.World.WorldPick.PlaceUnder(ray)?.DisplayName;
+            }
+
+            // The More key: a person or creature pointed at opens its page (combat sets its own, from the target).
+            if (!InCombat)
+            {
+                var page = hovered != null ? Crpg.UI.Story.EncyclopediaMore.PageNamed(hovered.DisplayName) : null;
+                Crpg.UI.Story.EncyclopediaMore.PointInWorld(page);
+                name = Crpg.UI.Story.EncyclopediaMore.WithHint(name, page);
             }
 
             ShowHoverName(name, screen);
@@ -1564,7 +1583,9 @@ namespace Crpg.UI.Party
             else if (interactable.Kind == InteractableKind.Exit)
             {
                 CloseAll();
-                Crpg.Unity.Session.GameSession.Travel(interactable.TargetScene, interactable.TargetSpawn);
+                // PT-2 (item 8): the hero walks to the way out and opens, climbs or walks through it, then the screen fades.
+                Crpg.Unity.Session.SceneTransition.Leave(interactable.TargetScene, interactable.TargetSpawn, interactable.transform,
+                    Crpg.Game.Travel.Passages.Resolve(Crpg.Game.Travel.PassageKind.Auto, interactable.DisplayName, interactable.name));
             }
             else if (interactable.Kind == InteractableKind.Walk)
             {

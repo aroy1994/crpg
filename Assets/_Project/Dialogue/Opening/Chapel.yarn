@@ -9,9 +9,12 @@ title: Chapel_Waking
 // Z-4 (D7): the care and the clock in one step, so the journal's day matches Father Tobin's count: the blast was the
 // evening of day 1, and the hero wakes at nine on day 4 (the old three commands made it day 5).
 <<recover 3 9>>
+// PT-2 (item 8): the scene opens on black, the hero lying on a pallet; the light comes, then they get up.
 Candlelight. Rough wool. Someone nearby is praying under their breath, the same few words over and over.
+<<fade_in 2.5>>
 <<meet individual.father-tobin>>
 Father Tobin: Easy. Easy, now. You've been asleep three days. You're in the Chapel of St. Wendel.
+<<party_get_up 2.4>>
 Father Tobin: They brought you up with the others. Fewer than went down.
 <<jump Chapel_WakingAsk>>
 ===
@@ -40,7 +43,7 @@ title: Chapel_WakingAsk
 
 title: Chapel_WakingNews
 ---
-Father Tobin: Foreman Coombs didn't come up. They found him at the gate.
+Father Tobin: Foreman Coombs didn't come up. They found him in the adit, near the face.
 <<if has_item("item.sealed-order")>>
     Lady Thorne's order is still in your coat. The green wax cracked when you fell. It never reached him.
 <<endif>>

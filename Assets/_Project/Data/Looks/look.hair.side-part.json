@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.side-part",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Side part",
+  "description": "HH-11: a hairstyle (side part).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_LeftPart_Recipe"
+    ],
+    "type-2": [
+      "Hair_LeftPart_Recipe"
+    ]
+  }
+}

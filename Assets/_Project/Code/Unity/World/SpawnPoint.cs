@@ -17,6 +17,16 @@ namespace Crpg.Unity.World
             set => id = value;
         }
 
+        [SerializeField, Tooltip("PT-2: how the party comes in here (Auto: from the id, e.g. a ladder or a door; Wake: the scene opens on black and the hero gets up).")]
+        private Crpg.Game.Travel.PassageKind arrival;
+
+        /// <summary>PT-2: how the party comes in here (see <see cref="Crpg.Unity.Session.SceneTransition"/>).</summary>
+        public Crpg.Game.Travel.PassageKind Arrival
+        {
+            get => arrival;
+            set => arrival = value;
+        }
+
         private void OnDrawGizmos()
         {
             Gizmos.color = new Color(0.3f, 0.9f, 0.5f);

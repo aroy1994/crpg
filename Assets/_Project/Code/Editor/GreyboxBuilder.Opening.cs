@@ -11,9 +11,10 @@ namespace Crpg.Editor
 {
     /// <summary>
     /// T-3: the opening (M1) and the chapel.
-    /// Opening_Deepdelve: the track up to the mine and Foreman Coombs's camp at the gate (outdoors, west), and, well
-    /// east of the ridge and never joined to it, the deep gallery and the broken tunnels the player climbs out through: the
-    /// carvings, a collapse, two vermin fights, the injured miner, and a ladder up to daylight.
+    /// Opening_Deepdelve: Foreman Coombs's camp by the mine mouth (outdoors, west); PT-2: through the mouth (a fade and
+    /// a walk in, <see cref="StoryPassage"/>), the adit down to the working face, where the blast throws the runner down
+    /// the new incline; and, well east of the ridge and never joined to either, the deep gallery and the broken tunnels
+    /// the player climbs out through: the carvings, a collapse, two vermin fights, the injured miner, and a ladder up.
     /// Chapel_StWendel: the chapel's nave full of cots, where the player wakes; its door opens onto Old Dell.
     /// The scripted beats are Yarn nodes (Dialogue/Opening) started by story triggers; staged props are StageMarkers.
     /// </summary>
@@ -22,6 +23,8 @@ namespace Crpg.Editor
         public const string OpeningTrackSpawn = "opening.track";
         public const string OpeningGallerySpawn = "opening.gallery";
         public const string OpeningCoombsSpawn = "opening.coombs";
+        public const string OpeningAditSpawn = "opening.adit";
+        public const string OpeningFaceSpawn = "opening.face";
         public const string ChapelCotSpawn = "chapel.cot";
         public const string ChapelDoorSpawn = "chapel.door";
         public const string SilverdellChapelSpawn = "silverdell.chapel";
@@ -76,36 +79,42 @@ namespace Crpg.Editor
             Lamp(lights, "Gate Lantern", new Vector3(-12.5f, 0f, -3.6f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
             Label(labels, "The Deepdelve mine", new Vector3(-12f, 9f, 0f), 1.4f, new Color(0.85f, 0.8f, 0.6f));
 
-            var coombs = Person(people, "Foreman Jory Coombs", new Vector3(-15.5f, 0f, 2.5f), "Opening_CoombsAgain", new Color(0.4f, 0.32f, 0.22f));
+            // PT-2 (item 9): Coombs waits at the mine mouth, by the camp fire, and walks in ahead of the runner.
+            var coombs = Person(people, "Foreman Jory Coombs", new Vector3(-13.6f, 0f, 1.6f), "Opening_CoombsAgain", new Color(0.4f, 0.32f, 0.22f));
             coombs.AddComponent<StageMarker>().Id = "coombs";
+            var coombsPath = new GameObject("Coombs's Path (into the mine)");
+            coombsPath.transform.SetParent(staging.transform, false);
+            coombsPath.transform.position = new Vector3(-11.6f, 0f, 0.6f);
+            coombsPath.AddComponent<StageMarker>().Id = "coombs-path";
+            foreach (var point in new[] { new Vector3(-12.4f, 0f, 0.8f), new Vector3(-11.2f, 0f, 0.3f), new Vector3(-10.4f, 0f, 0f) })
+            {
+                var step = new GameObject("Point");
+                step.transform.SetParent(coombsPath.transform, false);
+                step.transform.position = point;
+            }
+
             StandingFigure(people, "Miner at the Gate", false, PlainClothes, new Color(0.33f, 0.29f, 0.24f), new Vector3(-13f, 0f, 4.5f), 250f);
             StandingFigure(people, "Miner by the Fire", false, CleanShaven, new Color(0.3f, 0.3f, 0.26f), new Vector3(-23.5f, 0f, 3.2f), 120f);
 
-            var start = Spawn(spawns, OpeningTrackSpawn, new Vector3(-40f, 0f, -2f), 90f);
+            // PT-2: the runner starts by the camp, a short walk from Coombs at the mouth (was the foot of the track).
+            var start = Spawn(spawns, OpeningTrackSpawn, new Vector3(-25f, 0f, -1.2f), 90f);
             // P-4 fix 25: where the party stands for Coombs's scene (beside him, facing him, never inside him).
-            Spawn(spawns, OpeningCoombsSpawn, new Vector3(-18f, 0f, 1.2f), 65f);
-            Trigger(story, "Opening_Start", new Vector3(-40f, 1f, -2f), new Vector3(6f, 4f, 8f), "flag.m1-start");
-            Trigger(story, "Opening_Arrival", new Vector3(-19f, 1f, 1f), new Vector3(8f, 4f, 16f), "flag.m1-arrived", "flag.m1-start");
+            Spawn(spawns, OpeningCoombsSpawn, new Vector3(-16.3f, 0f, 0.6f), 70f);
+            Trigger(story, "Opening_Start", new Vector3(-25f, 1f, -1.2f), new Vector3(6f, 4f, 8f), "flag.m1-start");
+            Trigger(story, "Opening_Arrival", new Vector3(-17f, 1f, 1f), new Vector3(5f, 4f, 14f), "flag.m1-arrived", "flag.m1-start");
 
-            // The blast: a burst of dust and smoke out of the gate (played by the Yarn script).
-            var blast = new GameObject("Blast");
-            blast.transform.SetParent(staging.transform, false);
-            blast.transform.position = new Vector3(-11.5f, 1.5f, 0f);
-            blast.AddComponent<StageMarker>().Id = "blast";
-            for (var i = 0; i < 3; i++)
-            {
-                var puff = Particles(blast, $"Blast Smoke {i}", new Vector3(-11.5f - i, 1.5f + (i * 0.6f), (i - 1) * 1.5f), ParticleLook.Smoke, 2.5f);
-                OneShot(puff, 40);
-            }
-
-            var flame = Particles(blast, "Blast Flame", new Vector3(-11.5f, 1.5f, 0f), ParticleLook.Fire, 3f);
-            OneShot(flame, 60);
-            // PT-1: a wall of dust rolling out of the gate along the ground, and stone and grit coming down over it.
-            BlastDust(blast, new Vector3(-12.5f, 0.6f, 0f));
-            FallingRock(blast, "Blast Falling Rock", new Vector3(-11f, 6f, 0f), new Vector3(5f, 1f, 7f), 90, 2.5f);
-            var wreck = Decor(staging, "collapse_pile", "Gate Collapse", new Vector3(-11.5f, 0f, 0f), 90f, 1.1f);
-            wreck.AddComponent<StageMarker>().Id = "gate-collapse";
-            wreck.SetActive(false);
+            // PT-2: into the mine, once Coombs has led the way: the mouth fades through to the top of the adit.
+            var wayIn = Gate(story, "Into the Mine (after Coombs)", "flag.m1-arrived", true);
+            var mouth = new GameObject("Into the Mine");
+            mouth.transform.SetParent(wayIn.transform, false);
+            mouth.transform.position = new Vector3(-11.2f, 1.75f, 0f);
+            var mouthBox = mouth.AddComponent<BoxCollider>();
+            mouthBox.isTrigger = true;
+            mouthBox.size = new Vector3(1.6f, 3.5f, 4.4f);
+            mouth.AddComponent<Interactable>().MakeWalk("Into the mine", new Vector3(-0.1f, -1.75f, 0f));
+            var passage = mouth.AddComponent<StoryPassage>();
+            passage.TargetSpawn = OpeningAditSpawn;
+            passage.Size = new Vector3(2.4f, 5f, 4.6f);
 
             // ---- Inside: the deep gallery and the way out ----
             var rooms = new List<Rect>
@@ -186,9 +195,12 @@ namespace Crpg.Editor
             Label(labels, "Daylight above", new Vector3(19f, 4.5f, -3.5f), 0.9f, new Color(0.9f, 0.9f, 0.85f));
 
             MineKitOpening(env, props, lights);
+            OpeningAdit(env, props, lights, people, spawns, staging, story, floor, rock, dark);
             Area(areas, "area.deepdelve-deep-gallery", new Vector3(47f, 1f, 0f), new Vector3(64f, 10f, 24f));
+            // PT-2: the adit belongs with the mine, not the camp outside (dim, mine music).
+            Area(areas, "area.deepdelve-deep-gallery", new Vector3(46f, 1f, 38f), new Vector3(40f, 10f, 16f));
             Area(areas, "area.deepdelve-approach", Vector3.zero, Vector3.zero);
-            FinishScene(scene, SceneNames.Opening, env, new Rect(-46f, -16f, 126f, 32f), start);
+            FinishScene(scene, SceneNames.Opening, env, new Rect(-46f, -16f, 126f, 62f), start);
         }
 
         private static void BuildChapel()
@@ -259,6 +271,10 @@ namespace Crpg.Editor
             // Z-4 (R5-25): the hero wakes standing in the aisle, turned to Father Tobin, clear of the cots and the wall
             // (was beside the first cot, with the party pressed against the west wall).
             var start = Spawn(spawns, ChapelCotSpawn, new Vector3(0.3f, 0f, -5.4f), 325f);
+            // PT-2 (item 8): arriving here is waking: the scene opens on black with the runner lying on a pallet.
+            start.Arrival = Crpg.Game.Travel.PassageKind.Wake;
+            var pallet = Box(props, "Pallet (wool blanket)", new Vector3(0.3f, 0.03f, -5.4f), new Vector3(0.95f, 0.06f, 2.1f), Mat("Wool Blanket", new Color(0.42f, 0.36f, 0.3f)), 325f + 90f);
+            UnityEngine.Object.DestroyImmediate(pallet.GetComponent<Collider>());
             Spawn(spawns, ChapelDoorSpawn, new Vector3(0f, 0f, -7.6f), 0f);
             Trigger(story, "Chapel_Waking", new Vector3(0f, 1f, -5f), new Vector3(8f, 4f, 8f), "flag.m1-woke");
 
@@ -273,6 +289,108 @@ namespace Crpg.Editor
             ChapelBooks();
             ChapelBlenderKit(env, props);
             FinishScene(scene, SceneNames.Chapel, env, new Rect(-6f, -11f, 12f, 22f), start);
+        }
+
+        /// <summary>
+        /// PT-2 (item 9): the adit from the mine mouth down to the working face, north of the deep level and never
+        /// joined to it (the mouth outside fades through to its top). Coombs waits at the face; the blast comes up the
+        /// new incline in the face's east wall and throws the runner down it toward the deep gallery, and the adit
+        /// comes down behind them (staged: "blast", "incline", "cold-up", "adit-collapse", "adit-dust").
+        /// </summary>
+        private static void OpeningAdit(GameObject env, GameObject props, GameObject lights, GameObject people, GameObject spawns,
+            GameObject staging, GameObject story, Material floor, Material rock, Material dark)
+        {
+            var rooms = new List<Rect>
+            {
+                new Rect(28f, 36f, 22f, 4f),    // the adit, running east from the mouth
+                new Rect(50f, 32f, 12f, 12f),   // the working face
+                new Rect(62f, 36.5f, 2f, 3f),   // the head of the new incline, down to the deep gallery
+            };
+            for (var i = 0; i < rooms.Count; i++)
+            {
+                Floor(env, $"Adit Floor {i + 1}", rooms[i], floor);
+            }
+
+            WallsAround(env, rooms, rock, MineRock);
+            Spawn(spawns, OpeningAditSpawn, new Vector3(31f, 0f, 38f), 90f);
+            Spawn(spawns, OpeningFaceSpawn, new Vector3(55.2f, 0f, 37.6f), 80f);
+            Label(Root("Labels (adit)"), "The adit", new Vector3(38f, 5f, 38f), 1f, new Color(0.85f, 0.8f, 0.6f));
+
+            // The mouth behind: grey evening light where the runner came in.
+            Box(env, "Adit Mouth (dusk)", new Vector3(27.8f, 1.6f, 38f), new Vector3(0.4f, 3.2f, 4f), Mat("Adit Dusk", new Color(0.32f, 0.34f, 0.4f), 0.1f, new Color(0.12f, 0.13f, 0.17f)));
+            Lamp(lights, "Adit Mouth Light", new Vector3(29f, 1.5f, 38f), new Color(0.6f, 0.65f, 0.8f), 6f);
+            Lamp(lights, "Adit Lamp", new Vector3(37f, 0f, 36.6f), LampWarm, 8f);
+            Lamp(lights, "Adit Lamp", new Vector3(45f, 0f, 39.4f), LampWarm, 8f);
+            Lamp(lights, "Face Lamp", new Vector3(52.5f, 0f, 33f), LampWarm, 9f);
+            Lamp(lights, "Face Lamp", new Vector3(59f, 0f, 42.8f), LampWarm, 9f);
+            foreach (var x in new[] { 33f, 39f, 45f })
+            {
+                MineKitPost(props, new Vector3(x, 0f, 36.3f));
+                MineKitPost(props, new Vector3(x, 0f, 39.7f));
+            }
+
+            MineKitRails(props, 30f, 56f, 37.1f);
+            Kit(props, "tools_rack", "Tool Rack", new Vector3(51f, 0f, 43.4f), 180f);
+            Kit(props, "barrel", "Barrel", new Vector3(60.8f, 0f, 33f));
+            Decor(props, "rubble_small", "Spoil", new Vector3(57f, 0f, 33.2f), 20f);
+            Decor(props, "pickaxe", "Pick", new Vector3(53f, 0f, 42.6f), 70f);
+
+            // The new incline: a black drop in the east wall, framed, with a cold that isn't the draught's.
+            Box(env, "The New Incline (dark)", new Vector3(64.2f, 1.6f, 38f), new Vector3(0.4f, 3.2f, 3f), dark);
+            MineKitPost(props, new Vector3(62.2f, 0f, 36.4f));
+            MineKitPost(props, new Vector3(62.2f, 0f, 39.6f));
+            var incline = new GameObject("Incline");
+            incline.transform.SetParent(staging.transform, false);
+            incline.transform.position = new Vector3(63.6f, 0f, 38f);
+            incline.AddComponent<StageMarker>().Id = "incline";
+
+            // Coombs, already down here once he has walked in ahead of the runner.
+            var coombsGate = Gate(people, "Coombs at the face (after the mouth)", "flag.m1-arrived", true);
+            var coombs = Person(coombsGate, "Foreman Jory Coombs", new Vector3(58f, 0f, 38.6f), "Opening_CoombsFace", new Color(0.4f, 0.32f, 0.22f));
+            coombs.transform.rotation = Quaternion.Euler(0f, 260f, 0f);
+            coombs.AddComponent<StageMarker>().Id = "coombs-face";
+            Trigger(story, "Opening_Face", new Vector3(54.5f, 1f, 38f), new Vector3(3f, 4f, 12f), "flag.m1-face", "flag.m1-arrived");
+
+            // The blast, coming up the incline into the face (PT-1's smoke, flame, dust and falling rock, re-staged).
+            var blast = new GameObject("Blast");
+            blast.transform.SetParent(staging.transform, false);
+            blast.transform.position = new Vector3(61.5f, 1.5f, 38f);
+            blast.AddComponent<StageMarker>().Id = "blast";
+            for (var i = 0; i < 3; i++)
+            {
+                var puff = Particles(blast, $"Blast Smoke {i}", new Vector3(61.5f - i, 1.5f + (i * 0.6f), 38f + ((i - 1) * 1.5f)), ParticleLook.Smoke, 2.5f);
+                OneShot(puff, 40);
+            }
+
+            OneShot(Particles(blast, "Blast Flame", new Vector3(62.5f, 1.5f, 38f), ParticleLook.Fire, 3f), 60);
+            BlastDust(blast, new Vector3(61f, 0.6f, 38f));
+            FallingRock(blast, "Blast Falling Rock", new Vector3(56f, 6f, 38f), new Vector3(10f, 1f, 10f), 90, 2.5f);
+
+            // The Mark: cold coming up the incline as the runner goes down it.
+            var cold = new GameObject("Cold Coming Up");
+            cold.transform.SetParent(staging.transform, false);
+            cold.transform.position = new Vector3(62.8f, 1.2f, 38f);
+            cold.AddComponent<StageMarker>().Id = "cold-up";
+            OneShot(Particles(cold, "Cold Up Sparks", new Vector3(62.8f, 1.2f, 38f), ParticleLook.Embers, 1.2f), 50);
+            var coldGlow = new GameObject("Cold Glow").AddComponent<Light>();
+            coldGlow.transform.SetParent(cold.transform, false);
+            coldGlow.transform.localPosition = new Vector3(0.6f, 0.4f, 0f);
+            coldGlow.type = LightType.Point;
+            coldGlow.color = WardViolet;
+            coldGlow.range = 9f;
+            coldGlow.intensity = 1.8f;
+            coldGlow.gameObject.AddComponent<LightFlicker>();
+            cold.SetActive(false);
+
+            // The adit coming down behind (shown in the dark, after the throw: it is never seen from outside).
+            var fall = Decor(staging, "collapse_pile", "Adit Collapse", new Vector3(46f, 0f, 38f), 90f, 1.1f);
+            fall.AddComponent<StageMarker>().Id = "adit-collapse";
+            fall.SetActive(false);
+            var fallDust = new GameObject("Adit Collapse Dust");
+            fallDust.transform.SetParent(staging.transform, false);
+            fallDust.transform.position = new Vector3(46f, 1.5f, 38f);
+            fallDust.AddComponent<StageMarker>().Id = "adit-dust";
+            OneShot(Particles(fallDust, "Adit Collapse Smoke", new Vector3(46f, 1.5f, 38f), ParticleLook.Smoke, 1.6f), 30);
         }
 
         // ---- Helpers ----

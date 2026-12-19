@@ -401,3 +401,62 @@ def graveyard_shrine(seed=14700):
         parts.append(rod_between("broomtwig", (-0.1 + 0.01 * k, -0.12, 0.91), (-0.16 + 0.03 * k, -0.05, 1.08 + 0.01 * (k % 2)), 0.003, segs=4, seed=seed + 40 + k))
         parts.append(blob("herbdry", (0.04, 0.035, 0.035), seed=seed + 45 + k, lumpy=0.005).move(-0.16 + 0.03 * k, -0.05, 1.06 + 0.01 * (k % 2)))
     return ground_trim(parts)
+
+
+# ---- MQ-12: narrow field gate (wicket) and its posts ----------------------------------------------------------------
+# Both pieces share one origin, the hinge axis at the ground: place them at the same transform, then swing the leaf
+# about its own up axis. The posts are a separate piece so they stay put while the leaf turns.
+WK_L = 1.35            # leaf length, hinge axis to the head stile's outer face
+WK_HINGE_Z = (0.2, 1.05)
+
+
+@piece("field_gate_wicket", "mq", **T(size=1024))
+def field_gate_wicket(seed=14800):
+    """MQ-12: a three-bar oak wicket for Old Dell's narrow field gaps, 1.35 m long and 1.1 m tall. Pivot: the hinge
+    axis at the ground, running toward +X. Heel and head stiles, three bars (the top one heavier), one brace from the
+    heel's foot to the head's top, strap hinges with eyes on the axis, a drop latch rod at the head."""
+    parts = []
+    parts.append(post(WOODW, 0.06, 0, 0.06, 1.16, 0.085, d=0.095, seed=seed))                # heel (hanging stile)
+    parts.append(post(WOODW, WK_L - 0.034, 0, 0.08, 1.12, 0.065, d=0.075, seed=seed + 1))   # head (shutting stile)
+    for i, z in enumerate((0.2, 0.6, 1.05)):
+        top = i == 2
+        parts.append(beam_between(WOODW, (0.07, 0, z), (WK_L - 0.02, 0, z), 0.055 if top else 0.035, 0.085 if top else 0.07,
+                                  up=(0, 0, 1), seed=seed + 2 + i, chamfer=0.008, chip=0.008))
+    parts.append(beam_between(WOODW, (0.12, 0.03, 0.2), (WK_L - 0.09, 0.03, 1.04), 0.07, 0.028, up=(0, 1, 0), seed=seed + 10,
+                              chamfer=0.006, chip=0.008))
+    for i, z in enumerate(WK_HINGE_Z):
+        yo = 0.02 if i == 0 else 0.03
+        parts.append(strap("ironw", [(0.0, -yo, z), (0.42, -yo, z)], 0.038, 0.007, n_lo=2, up=(0, 1, 0), seed=seed + 20 + i))
+        parts.append(hoop("ironw", 0.022, z - 0.022, 0.044, t=0.008, segs=10, seed=seed + 24 + i))
+        parts += nails([(x, -yo - 0.004, z) for x in (0.11, 0.25, 0.37)], "-y", seed + 30 + 4 * i)
+    # latch: a flat iron bar on a pin, its tip dropping onto the catch on the shutting post
+    parts.append(beam_between("ironw", (WK_L - 0.16, -0.045, 0.95), (WK_L + 0.045, -0.045, 0.95), 0.012, 0.03, up=(0, 0, 1),
+                              seed=seed + 40, chamfer=0.003, chip=0.002))
+    parts += nails([(WK_L - 0.15, -0.052, 0.95)], "-y", seed + 41, r=0.01)
+    parts.append(strap("ironw", [(WK_L - 0.06, -0.04, 0.9), (WK_L - 0.06, -0.04, 1.0)], 0.03, 0.006, n_lo=2, up=(0, 1, 0), seed=seed + 42))
+    return parts
+
+
+@piece("field_gate_wicket_posts", "mq", **T(size=1024))
+def field_gate_wicket_posts(seed=14850):
+    """MQ-12: the wicket's own pair of oak posts, 0.14 m square and 1.3 m out of the ground, with the iron pintles the
+    leaf hangs on and the latch catch. Same origin as field_gate_wicket (the hinge axis at the ground): the hanging
+    post stands behind the axis (-X), the shutting post 1.38 m beyond it, a 1.41 m clear opening."""
+    parts = []
+    w = 0.14
+    xs = (-0.03 - w / 2, WK_L + 0.03 + w / 2)
+    for i, x in enumerate(xs):
+        parts.append(post(WOODW, x, 0, -0.04, 1.3, w, seed=seed + i))
+        parts.append(post(WOODW, x, 0, 1.285, 1.325, w + 0.03, seed=seed + 3 + i, chip=0.006))   # weathering cap
+    for i, z in enumerate(WK_HINGE_Z):
+        parts.append(beam_between("ironw", (xs[0] + 0.02, 0, z - 0.034), (0.0, 0, z - 0.034), 0.022, 0.018, up=(0, 0, 1),
+                                  seed=seed + 10 + i, chamfer=0.003, chip=0.002))             # pintle arm
+        parts.append(rod_between("ironw", (0, 0, z - 0.043), (0, 0, z + 0.032), 0.012, segs=8, seed=seed + 12 + i))
+    x = xs[1] - w / 2
+    parts.append(beam_between("ironw", (x - 0.025, -0.045, 0.925), (x + 0.03, -0.045, 0.925), 0.03, 0.03, up=(0, 0, 1),
+                              seed=seed + 20, chamfer=0.004, chip=0.002))                      # catch: notched block
+    parts.append(beam_between("ironw", (x - 0.025, -0.045, 0.96), (x - 0.01, -0.045, 0.96), 0.03, 0.04, up=(0, 0, 1),
+                              seed=seed + 21, chamfer=0.003, chip=0.002))                      # its lip
+    parts += nails([(x + 0.015, -w / 2 - 0.004, 0.925)], "-y", seed + 22, r=0.009)
+    return parts
+

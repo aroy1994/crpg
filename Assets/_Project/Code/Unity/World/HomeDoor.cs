@@ -84,6 +84,14 @@ namespace Crpg.Unity.World
             }
 
             Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Door, transform.position);
+            // PT-2 (item 8): the hero turns to the door and opens it (the Mixamo clip, when the controller has it).
+            Crpg.Unity.Dialogue.ConversationFacing.TurnTo(leader.transform, transform);
+            var animator = StoryClips.Of(leader);
+            if (StoryClips.Has(animator, StoryClips.OpenDoor))
+            {
+                yield return StoryClips.Play(animator, StoryClips.OpenDoor, 0.6f);
+            }
+
             yield return Stage.Fade(1f, FadeSeconds);
             StepThrough(party.Members.Select(m => m.Agent).ToList(), through.position);
             FindAnyObjectByType<IsometricCameraRig>()?.LookAt(through.position);

@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.joined",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Joined",
+  "description": "HH-11: brows (joined).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Unibrow_Average"
+    ],
+    "type-2": [
+      "Eyebrows_Unibrow_Average"
+    ]
+  }
+}

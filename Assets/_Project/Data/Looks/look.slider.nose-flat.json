@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.nose-flat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nose flatness",
+  "description": "HH-10: nose flatness, in the nose group of the character generator.",
+  "kind": "slider",
+  "group": "nose",
+  "dna": [
+    {
+      "name": "noseFlatten",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.9,
+  "default": 0.5
+}

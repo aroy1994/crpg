@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "The blast went off",
-  "description": "M1: the blast at the mine; the player was thrown into the deep gallery.",
+  "description": "M1: the blast at the mine, deeper in than the working face; the player was thrown down the new incline toward the deep gallery.",
   "type": "bool",
   "default": false,
-  "setBy": "Opening_Arrival, at the blast."
+  "setBy": "Opening_Face, at the blast."
 }

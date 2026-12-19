@@ -64,10 +64,10 @@ namespace Crpg.Game.Saves
     /// </summary>
     public static class SaveMigrations
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
 
         /// <summary>Version N to N+1 steps, in order.</summary>
-        public static readonly IReadOnlyList<ISaveMigration> Steps = new ISaveMigration[] { new PlaythroughMigration() };
+        public static readonly IReadOnlyList<ISaveMigration> Steps = new ISaveMigration[] { new PlaythroughMigration(), new AppearanceLookMigration() };
 
         public static int VersionOf(JObject save) => save.Value<int?>("saveVersion") ?? throw new InvalidOperationException("Not a save file: it has no saveVersion.");
 

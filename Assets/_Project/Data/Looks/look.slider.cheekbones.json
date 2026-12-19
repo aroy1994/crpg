@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.cheekbones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheekbones",
+  "description": "HH-10: cheekbones, in the jaw group of the character generator.",
+  "kind": "slider",
+  "group": "jaw",
+  "dna": [
+    {
+      "name": "cheekPronounced",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.85,
+  "default": 0.5
+}

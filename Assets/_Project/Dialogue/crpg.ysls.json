@@ -604,6 +604,55 @@
       "parameters": []
     },
     {
+      "yarnName": "party_thrown",
+      "definitionName": "party_thrown",
+      "language": "csharp",
+      "documentation": "PT-2: the blast throws the party a little way toward a stage marker; they fall forward.",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": "The stage marker they're thrown toward."
+        }
+      ]
+    },
+    {
+      "yarnName": "npc_walk",
+      "definitionName": "npc_walk",
+      "language": "csharp",
+      "documentation": "PT-2: a staged person walks a path (the children of a path marker, in order); the conversation goes on meanwhile.",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": "The stage marker on the person."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "documentation": "The stage marker whose children are the points to walk through."
+        },
+        {
+          "name": "hide",
+          "type": "bool",
+          "documentation": "True: they're gone at the end (into a doorway or a mine mouth)."
+        }
+      ]
+    },
+    {
+      "yarnName": "hero_clip",
+      "definitionName": "hero_clip",
+      "language": "csharp",
+      "documentation": "PT-2: the hero plays a passage clip and the conversation waits: door, gate, climb-start, climb-top, get-up or stand-up (skipped when the clip isn't imported).",
+      "parameters": [
+        {
+          "name": "clip",
+          "type": "string",
+          "documentation": "door, gate, climb-start, climb-top, get-up or stand-up."
+        }
+      ]
+    },
+    {
       "yarnName": "party_lie",
       "definitionName": "party_lie",
       "language": "csharp",
@@ -1636,6 +1685,32 @@
       ],
       "return": {
         "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_tithe",
+      "definitionName": "act_tithe",
+      "language": "csharp",
+      "documentation": "Owner 2026-12-18: pays the tithe into the chapel offering box (once a day); raises standing with the Church.",
+      "parameters": [
+        {
+          "name": "spot",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "act_tithe_copper",
+      "definitionName": "act_tithe_copper",
+      "language": "csharp",
+      "documentation": "Owner 2026-12-18: the tithe's price in copper (the cost of living's living.tithe).",
+      "parameters": [],
+      "return": {
+        "type": "number"
       }
     },
     {

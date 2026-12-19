@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.tattoo-brow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brow tattoo",
+  "description": "HH-11: a mark on the face (brow tattoo).",
+  "kind": "mark",
+  "group": "tattoo",
+  "recipes": {
+    "type-1": [
+      "CRPG_Tattoo_Brow_Recipe"
+    ],
+    "type-2": [
+      "CRPG_Tattoo_Brow_Recipe"
+    ]
+  },
+  "generated": true
+}

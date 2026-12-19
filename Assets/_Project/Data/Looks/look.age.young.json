@@ -1,0 +1,18 @@
+{
+  "id": "look.age.young",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Young",
+  "description": "HH-11: a young adult: smooth skin.",
+  "kind": "age",
+  "recipes": {
+    "type-1": [
+      "TeenFace_1_Wardrobe"
+    ],
+    "type-2": [
+      "TeenFace_1_Wardrobe"
+    ]
+  },
+  "dnaOffsets": {},
+  "hairGrey": 0
+}

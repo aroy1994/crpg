@@ -1,0 +1,22 @@
+{
+  "id": "look.age.old",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old",
+  "description": "HH-11: lined skin, greying hair, a thinner neck and fuller lower cheeks.",
+  "kind": "age",
+  "recipes": {
+    "type-1": [
+      "MatureFace_2_Wardrobe"
+    ],
+    "type-2": [
+      "MatureFace_2_Wardrobe"
+    ]
+  },
+  "dnaOffsets": {
+    "neckThickness": -0.06,
+    "lowCheekPronounced": 0.08,
+    "upperMuscle": -0.08
+  },
+  "hairGrey": 0.65
+}

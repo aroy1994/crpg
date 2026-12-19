@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 
 namespace Crpg.Editor
@@ -17,11 +18,12 @@ namespace Crpg.Editor
         // Mixamo names its take "mixamo.com". Files downloaded "with skin" also carry an empty "Take 001".
         private const string MixamoTake = "mixamo.com";
 
-        // Clips that hold a pose and should repeat. Everything else plays once.
-        private static readonly HashSet<string> Looping = new HashSet<string>
+        // Clips that hold a pose and should repeat. Everything else plays once. FF-A's life clips (in Life/) add theirs
+        // from LifeClipLibrary.Copies, where each is listed once with its source file.
+        private static readonly HashSet<string> Looping = new HashSet<string>(new[]
         {
             "Idle_Injured", "Kneel_Idle", "Pray_Kneeling",
-        };
+        }.Concat(LifeClipLibrary.LoopingNames));
 
         private static readonly HashSet<string> FirstImport = new HashSet<string>();
 

@@ -27,22 +27,10 @@
     "xMin": -46.3,
     "zMin": -22.3,
     "xMax": 78.5,
-    "zMax": 22.5
+    "zMax": 46.3
   },
   "places": [],
   "points": [
-    {
-      "id": "trigger.opening-start",
-      "name": "Opening_Start",
-      "x": -40.0,
-      "z": -2.0
-    },
-    {
-      "id": "spawn.opening-track",
-      "name": "opening.track",
-      "x": -40.0,
-      "z": -2.0
-    },
     {
       "id": "walk.mess-tent-crate",
       "name": "Mess Tent Crate",
@@ -62,6 +50,18 @@
       "z": -7.4
     },
     {
+      "id": "trigger.opening-start",
+      "name": "Opening_Start",
+      "x": -25.0,
+      "z": -1.2
+    },
+    {
+      "id": "spawn.opening-track",
+      "name": "opening.track",
+      "x": -25.0,
+      "z": -1.2
+    },
+    {
       "id": "walk.miners-tin-cup",
       "name": "Miner's Tin Cup",
       "x": -21.0,
@@ -70,14 +70,8 @@
     {
       "id": "trigger.opening-arrival",
       "name": "Opening_Arrival",
-      "x": -19.0,
+      "x": -17.0,
       "z": 1.0
-    },
-    {
-      "id": "spawn.opening-coombs",
-      "name": "opening.coombs",
-      "x": -18.0,
-      "z": 1.2
     },
     {
       "id": "walk.whetstone",
@@ -86,27 +80,33 @@
       "z": 8.4
     },
     {
+      "id": "spawn.opening-coombs",
+      "name": "opening.coombs",
+      "x": -16.3,
+      "z": 0.6
+    },
+    {
       "id": "person.foreman-jory-coombs",
       "name": "Foreman Jory Coombs",
-      "x": -15.5,
-      "z": 2.5
+      "x": -13.6,
+      "z": 1.6
     },
     {
       "id": "marker.coombs",
       "name": "coombs",
-      "x": -15.5,
-      "z": 2.5
+      "x": -13.6,
+      "z": 1.6
     },
     {
-      "id": "marker.blast",
-      "name": "blast",
-      "x": -11.5,
-      "z": 0.0
+      "id": "marker.coombs-path",
+      "name": "coombs-path",
+      "x": -11.6,
+      "z": 0.6
     },
     {
-      "id": "marker.gate-collapse",
-      "name": "gate-collapse",
-      "x": -11.5,
+      "id": "walk.into-the-mine",
+      "name": "Into the mine",
+      "x": -11.2,
       "z": 0.0
     },
     {
@@ -158,6 +158,12 @@
       "z": 1.2
     },
     {
+      "id": "spawn.opening-adit",
+      "name": "opening.adit",
+      "x": 31.0,
+      "z": 38.0
+    },
+    {
       "id": "walk.lamp-oil-flask",
       "name": "Lamp-Oil Flask",
       "x": 34.6,
@@ -194,6 +200,18 @@
       "z": 4.4
     },
     {
+      "id": "marker.adit-collapse",
+      "name": "adit-collapse",
+      "x": 46.0,
+      "z": 38.0
+    },
+    {
+      "id": "marker.adit-dust",
+      "name": "adit-dust",
+      "x": 46.0,
+      "z": 38.0
+    },
+    {
       "id": "walk.candle-stub",
       "name": "Candle Stub",
       "x": 50.4,
@@ -206,10 +224,22 @@
       "z": 0.0
     },
     {
+      "id": "trigger.opening-face",
+      "name": "Opening_Face",
+      "x": 54.5,
+      "z": 38.0
+    },
+    {
       "id": "walk.shift-strongbox-key",
       "name": "Shift Strongbox Key",
       "x": 54.6,
       "z": 1.5
+    },
+    {
+      "id": "spawn.opening-face",
+      "name": "opening.face",
+      "x": 55.2,
+      "z": 37.6
     },
     {
       "id": "marker.collapse-dust",
@@ -224,16 +254,46 @@
       "z": 0.0
     },
     {
+      "id": "person.foreman-jory-coombs-2",
+      "name": "Foreman Jory Coombs",
+      "x": 58.0,
+      "z": 38.6
+    },
+    {
+      "id": "marker.coombs-face",
+      "name": "coombs-face",
+      "x": 58.0,
+      "z": 38.6
+    },
+    {
+      "id": "marker.blast",
+      "name": "blast",
+      "x": 61.5,
+      "z": 38.0
+    },
+    {
       "id": "walk.gallery-tool-crate",
       "name": "Gallery Tool Crate",
       "x": 62.6,
       "z": -5.6
     },
     {
+      "id": "marker.cold-up",
+      "name": "cold-up",
+      "x": 62.8,
+      "z": 38.0
+    },
+    {
       "id": "walk.guttering-candle",
       "name": "Guttering Candle",
       "x": 63.6,
       "z": -3.8
+    },
+    {
+      "id": "marker.incline",
+      "name": "incline",
+      "x": 63.6,
+      "z": 38.0
     },
     {
       "id": "walk.cutters-chalk",
@@ -282,6 +342,12 @@
       "name": "Spilled Coins",
       "x": 73.4,
       "z": 0.2
+    },
+    {
+      "id": "marker.way-back",
+      "name": "way-back",
+      "x": 74.3,
+      "z": -2.0
     }
   ],
   "exits": []

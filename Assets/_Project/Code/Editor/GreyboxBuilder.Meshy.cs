@@ -119,9 +119,13 @@ namespace Crpg.Editor
         }
 
         /// <summary>
-        /// The Lucky Strike's keeper and cook (the table's "tavernStaff"): people of the place with no dialogue yet, so
-        /// they only stand at the bar. They have no stand-in: without their models nobody is added.
+        /// The Lucky Strike's keeper and cook (the table's "tavernStaff"), at the bar. The keeper (the first) is the
+        /// tavern's merchant (owner, 2026-12-18): click him to buy meals and drink and to sell food, game and fish; without
+        /// his model a shopkeeper figure stands in his spot. The cook has no stand-in.
         /// </summary>
+        private const string TavernName = "The Lucky Strike";
+        private const string TavernMerchantId = "merchant.lucky-strike";
+
         private static void TavernStaff(GameObject parent)
         {
             // The bar runs along the back wall (world z about 13.4, x 14 to 20) with no room behind it, so they stand
@@ -133,10 +137,32 @@ namespace Crpg.Editor
                 var figure = MeshyCast.Spawn(staff[i].model, staff[i].tint);
                 if (figure == null)
                 {
+                    if (i == 0)
+                    {
+                        Shop(parent, TavernName, spots[i].at, TavernMerchantId, new Color(0.45f, 0.32f, 0.2f));
+                    }
+
                     continue;
                 }
 
-                figure.name = staff[i].name;
+                if (i == 0)
+                {
+                    // Not his person name: NamedLife gives a day to any clickable in "People" named after someone
+                    // with a schedule, which would send this bar figure walking as a second Barnaby.
+                    figure.name = TavernName + " (keeper)";
+                    var click = figure.AddComponent<CapsuleCollider>();
+                    click.isTrigger = true;
+                    click.center = new Vector3(0f, 0.6f, 0f);
+                    click.height = 1.2f;
+                    click.radius = 0.4f;
+                    TestMovementSceneBuilder.Interactable(figure, Crpg.Unity.World.InteractableKind.Merchant, TavernName, new string[0], merchantId: TavernMerchantId);
+                }
+
+                if (i != 0)
+                {
+                    figure.name = staff[i].name;
+                }
+
                 figure.transform.SetPositionAndRotation(spots[i].at, Quaternion.Euler(0f, spots[i].yaw, 0f));
                 figure.transform.SetParent(parent.transform, true);
 

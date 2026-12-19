@@ -101,8 +101,14 @@ namespace Crpg.Tests.PlayMode
             return party;
         }
 
+        /// <summary>
+        /// HH-12 (replaces BB-5's model-body check, now that the appearance step is the generator): every pickable
+        /// ancestry's new hero stands in the preview as a generated body of that ancestry, for both body types, in
+        /// clothes; skin is a color of the body (no clothes tint is offered), so changing it rebuilds the same body
+        /// in place with the same clothes and only the skin color changed.
+        /// </summary>
         [UnityTest]
-        public IEnumerator Creation_ShowsARealModel_ForEachAncestry_AndOnlyClothesCanBeTinted()
+        public IEnumerator Creation_ShowsAGeneratedBody_ForEachAncestry_AndSkinIsNotAClothesTint()
         {
 #if UNITY_EDITOR
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(CreationScenePath, new LoadSceneParameters(LoadSceneMode.Single));
@@ -110,9 +116,9 @@ namespace Crpg.Tests.PlayMode
             SceneManager.LoadScene(SceneNames.CharacterCreation);
 #endif
             yield return OpeningSceneTests.WaitFor(() => Object.FindAnyObjectByType<CharacterCreationScreen>()?.View != null, "character creation");
-            if (!EveryAncestryHasAModelHere)
+            if (!GeneratedBodies.Ready)
             {
-                Assert.Ignore(NoModels);
+                Assert.Ignore("No generated bodies here: UMA isn't imported, or its UMAIgnore tag is missing.");
             }
 
             var screen = Object.FindAnyObjectByType<CharacterCreationScreen>();
@@ -120,58 +126,73 @@ namespace Crpg.Tests.PlayMode
             var draft = view.Draft;
             var root = screen.GetComponent<UIDocument>().rootVisualElement;
             Assert.IsNotNull(screen.PreviewFigure, "the preview figure");
+            var ancestries = draft.AncestryOptions.Select(a => a.Id).ToList();
+            Assert.IsNotEmpty(ancestries);
 
-            foreach (var (ancestry, _) in Heroes)
+            foreach (var ancestry in ancestries)
             {
                 draft.SetAncestry(ancestry);
                 view.Go(CreationStep.Appearance);
                 yield return null;
 
-                var offered = draft.OfferedBodies;
-                CollectionAssert.AreEquivalent(Showable(ancestry).Select(b => b.Id).ToList(), offered.Select(o => o.Id).ToList(), ancestry);
-                Assert.IsTrue(draft.HasModelBody, $"{ancestry}: a new hero starts in a model body");
-                var model = screen.PreviewFigure.Model;
-                Assert.IsNotNull(model, $"{ancestry}: the preview shows the model");
-                Assert.IsNotEmpty(model.GetComponentsInChildren<SkinnedMeshRenderer>(true), ancestry);
-                Assert.IsNull(model.GetComponent<FigureAnimator>(), "the preview only stands: no walk-and-fight driver");
-                Assert.IsFalse(screen.PreviewFigure.BodyRenderer.enabled, $"{ancestry}: the capsule is put away");
-                Assert.IsNull(screen.PreviewFigure.transform.Find("Appearance"), $"{ancestry}: no stand-in head or hair");
+                // Read the look afresh after every redraw: the generator swaps in a completed copy whenever fitting it
+                // to the ancestry or body type changes something (a type-2 body drops a beard, for one).
+                var look = draft.Appearance.Look;
+                Assert.IsNotNull(look, $"{ancestry}: the generator made a look");
+                Assert.AreEqual(ancestry, look.Ancestry);
+                Assert.IsFalse(draft.HasModelBody, $"{ancestry}: no ready-made model body (it would win over the look in play)");
+                Assert.IsEmpty(Crpg.Game.Characters.Looks.LookGenerator.Problems(GeneratedBodies.Book, look, ancestry), ancestry);
 
-                // The rows that shape the stand-in figure are gone; Body and Clothing remain.
                 var sections = root.Query<Label>(className: "section-title").ToList().Select(l => l.text).ToList();
-                CollectionAssert.Contains(sections, "Body");
-                CollectionAssert.DoesNotContain(sections, "Head");
-                CollectionAssert.DoesNotContain(sections, "Hair");
-                CollectionAssert.DoesNotContain(sections, "Hair color");
-                CollectionAssert.DoesNotContain(sections, "Skin");
-                CollectionAssert.DoesNotContain(sections, "Eyes");
+                CollectionAssert.Contains(sections, "Body type", ancestry);
+                CollectionAssert.Contains(sections, "Colors", ancestry);
+                CollectionAssert.Contains(sections, "Ears", ancestry);
+                CollectionAssert.DoesNotContain(sections, "Clothing", $"{ancestry}: no clothes tint row");
+                CollectionAssert.DoesNotContain(sections, "Hair color", $"{ancestry}: not the stand-in rows");
 
-                // Every body on offer shows, and a tint changes the material without replacing anything else.
-                foreach (var option in offered)
+                foreach (var body in GeneratedBodies.Book.ProfileFor(ancestry).BodyTypes)
                 {
-                    draft.SetBody(option.Id);
+                    var name = $"{ancestry} {body.Id}";
+                    draft.Appearance.Look.BodyType = body.Id;
                     view.Go(CreationStep.Appearance);
                     yield return null;
-                    Assert.IsNotNull(screen.PreviewFigure.Model, option.Id);
-                    Assert.AreEqual(PartyFigures.WearKey(draft.Appearance), screen.PreviewFigure.Model.GetComponent<PartyFigure>().Wears, option.Id);
+
+                    var recipe = GeneratedBodies.RecipeOf(draft.Appearance);
+                    Assert.IsNotNull(recipe, name);
+                    Assert.AreEqual(body.UmaRace, recipe.Race, name);
+                    var model = screen.PreviewFigure.Model;
+                    Assert.IsNotNull(model, $"{name}: the preview shows a generated body");
+                    Assert.AreEqual(GeneratedBodies.WearKey(recipe), model.GetComponent<PartyFigure>().Wears, name);
+                    Assert.IsNotEmpty(model.GetComponentsInChildren<SkinnedMeshRenderer>(true), name);
+                    var animator = model.GetComponentInChildren<Animator>();
+                    Assert.IsTrue(animator != null && animator.isHuman && animator.runtimeAnimatorController != null, $"{name}: humanoid, on the shared controller");
+                    Assert.IsNull(model.GetComponent<FigureAnimator>(), "the preview only stands: no walk-and-fight driver");
+                    Assert.IsFalse(screen.PreviewFigure.BodyRenderer.enabled, $"{name}: the capsule is put away");
+                    Assert.IsNull(screen.PreviewFigure.transform.Find("Appearance"), $"{name}: no stand-in head or hair");
+                    Assert.Greater(recipe.Wardrobe.Count, recipe.Underclothes.Count, $"{name}: dressed over the underclothes");
                 }
 
-                var tints = draft.OfferedClothingTints;
-                if (tints.Count > 0)
+                // Skin is the body's color, not a tint on the clothes: a new skin rebuilds the same body in place,
+                // with the same clothes and pieces, and only the skin color changed.
+                var skins = GeneratedBodies.Book.ProfileFor(ancestry).SkinTones;
+                look = draft.Appearance.Look;
+                var other = skins.Select(t => t.Color).FirstOrDefault(c => !string.Equals(c, look.Skin, System.StringComparison.OrdinalIgnoreCase));
+                if (other != null)
                 {
-                    CollectionAssert.Contains(root.Query<Label>(className: "section-title").ToList().Select(l => l.text).ToList(), "Clothing");
-                    var plain = screen.PreviewFigure.Model.GetComponentInChildren<SkinnedMeshRenderer>(true).sharedMaterial;
-                    Assert.IsNotNull(root.Q<Button>("clothing-tint-" + tints[0].Id), "the tint's swatch");
-                    draft.Appearance.ClothingTint = tints[0].Id;
+                    var before = GeneratedBodies.RecipeOf(draft.Appearance);
+                    var shown = screen.PreviewFigure.Model;
+                    look.Skin = other;
                     view.Go(CreationStep.Appearance);
                     yield return null;
-                    var tinted = screen.PreviewFigure.Model.GetComponentInChildren<SkinnedMeshRenderer>(true).sharedMaterial;
-                    Assert.AreNotSame(plain, tinted, $"{draft.Appearance.Body}: the {tints[0].Id} tint is another material");
-                    Assert.IsTrue(tinted.IsKeywordEnabled("_CLOTH_TINT"), "the clothes-only tint");
-                    draft.Appearance.ClothingTint = null;
+                    var after = GeneratedBodies.RecipeOf(draft.Appearance);
+                    Assert.AreEqual(other, after.Colors[Crpg.Game.Characters.Looks.LookRecipe.SkinColor], ancestry);
+                    Assert.AreNotEqual(before.Colors[Crpg.Game.Characters.Looks.LookRecipe.SkinColor], after.Colors[Crpg.Game.Characters.Looks.LookRecipe.SkinColor], ancestry);
+                    CollectionAssert.AreEqual(before.Wardrobe, after.Wardrobe, $"{ancestry}: the clothes are untouched");
+                    Assert.AreSame(shown, screen.PreviewFigure.Model, $"{ancestry}: rebuilt in place, not respawned");
+                    Assert.AreEqual(GeneratedBodies.WearKey(after), screen.PreviewFigure.Model.GetComponent<PartyFigure>().Wears, ancestry);
                 }
 
-                // The portrait from the appearance is taken of the model (nothing to render without a graphics device).
+                // The portrait from the appearance is taken of the generated body (nothing to render without a graphics device).
                 var portrait = AppearancePortraits.Get(CreationCatalog.AppearancePortraits[0].Id, draft.Appearance, draft.Ancestry);
                 if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
                 {
@@ -179,15 +200,6 @@ namespace Crpg.Tests.PlayMode
                     Assert.AreEqual(PortraitStudio.ShotWidth, portrait.width);
                 }
             }
-
-            // Back to an ancestry with no bodies: the capsule figure returns.
-            draft.SetAncestry("ancestry.reedfolk");
-            view.Go(CreationStep.Appearance);
-            yield return null;
-            Assert.IsNull(screen.PreviewFigure.Model);
-            Assert.IsTrue(screen.PreviewFigure.BodyRenderer.enabled, "the capsule is back");
-            Assert.IsNotNull(screen.PreviewFigure.transform.Find("Appearance"), "with its head and hair");
-            CollectionAssert.Contains(root.Query<Label>(className: "section-title").ToList().Select(l => l.text).ToList(), "Head");
         }
 
         [UnityTest]
@@ -245,8 +257,25 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>HH-13: with no generated bodies on this computer (UMA not set up), the stand-in figures still show.</summary>
         [UnityTest]
         public IEnumerator AHeroWithAStandInBody_OrABodyThisSceneLacks_KeepsTheCapsuleFigure()
+        {
+            var provider = GeneratedBodies.Provider;
+            GeneratedBodies.Provider = null;
+            GeneratedBodies.Reset();
+            try
+            {
+                yield return StandInsShow();
+            }
+            finally
+            {
+                GeneratedBodies.Provider = provider;
+                GeneratedBodies.Reset();
+            }
+        }
+
+        private static IEnumerator StandInsShow()
         {
             var party = MainQuestTownSceneTests.AfterTheOpening();
             var second = ContentSource.Registry.Get<BuildData>("build.quickstart-rogue").Clone();

@@ -483,10 +483,7 @@ namespace Crpg.Unity.World
             }
 
             _greeted = true;
-            if (toParty.sqrMagnitude > 0.01f)
-            {
-                transform.rotation = Quaternion.LookRotation(toParty);
-            }
+            // PT-2 (item 7): the greeting turns them to the party smoothly (and the party to them), not in one snap.
 
             var reaction = DailyLife.ReactionTo(GameSession.PartyForScene(), gameObject.scene.name);
             var lines = DailyLife.LinesFor(reaction, Clock);
@@ -509,7 +506,7 @@ namespace Crpg.Unity.World
             }
 
             LastSaid = lines[Mathf.Abs(_seed + (int)Time.time) % lines.Count];
-            FindAnyObjectByType<AmbientBarks>()?.Say(transform, LastSaid);
+            FindAnyObjectByType<AmbientBarks>()?.SayToParty(transform, LastSaid);
             if (greeting == Crpg.Game.World.Greeting.Fearful)
             {
                 // FF-A: the Mark has been seen; the street talks of it from now on.

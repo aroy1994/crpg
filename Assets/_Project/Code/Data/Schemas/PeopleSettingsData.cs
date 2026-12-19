@@ -17,7 +17,7 @@ namespace Crpg.Data
             "Aldricsday", "Marasday", "Corvinsday", "Wendelsday", "Isoldesday", "Gerardsday", "Hildesday",
         };
 
-        /// <summary>The weekday of the party's day 1 (3 Leaffall 812). A draft for the owner.</summary>
+        /// <summary>The weekday of the party's day 1 (3 Leaffall 812): a Marasday (owner, 2026-12-18).</summary>
         public string FirstWeekday { get; set; } = "Marasday";
 
         // ---- FF-17: how often a townsperson looks at their day (seconds); spread out so they don't all think on one frame ----

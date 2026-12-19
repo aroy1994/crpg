@@ -226,7 +226,7 @@ namespace Crpg.UI.Party
                 box.Add(count);
             }
 
-            _screens.Tip.Attach(box, () => Describe(item));
+            _screens.Tip.Attach(box, () => Describe(item), () => item.Item?.Id);
             return box;
         }
 
@@ -298,7 +298,7 @@ namespace Crpg.UI.Party
                 row.Add(UiKit.Label(extra, "item-extra"));
             }
 
-            _screens.Tip.Attach(row, () => Describe(item));
+            _screens.Tip.Attach(row, () => Describe(item), () => item.Item?.Id);
             _screens.Drag.MakeDraggable(row, source, onDoubleClick);
             return row;
         }

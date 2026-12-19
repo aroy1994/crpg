@@ -1,0 +1,13 @@
+{
+  "id": "look.beard.drover",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drover's beard",
+  "description": "HH-11: facial hair (drover's beard).",
+  "kind": "beard",
+  "recipes": {
+    "type-1": [
+      "Beard_Gunslinger"
+    ]
+  }
+}

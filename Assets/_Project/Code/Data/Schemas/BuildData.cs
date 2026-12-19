@@ -305,6 +305,12 @@ namespace Crpg.Data
         /// the tint's ID; null or empty is the model's own colors. Builds and saves from before BB-5 have none.
         /// </summary>
         public string ClothingTint { get; set; }
+
+        /// <summary>
+        /// HH-13: the generated (UMA) look; when the UMA library is built, it is what the hero is shown as. Null in builds
+        /// and saves from before HH-13 (the save migration gives them a default look by ancestry).
+        /// </summary>
+        public AppearanceLookData Look { get; set; }
     }
 
     /// <summary>The attribute boosts chosen at creation (all at once, as the rules do it).</summary>

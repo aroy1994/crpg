@@ -1,0 +1,25 @@
+{
+  "id": "look.outfit.light-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light armour",
+  "description": "HH-13: worn for any light armour: a robe over wrapped trousers, with gloves and tall boots.",
+  "kind": "outfit",
+  "armorCategories": [
+    "light"
+  ],
+  "recipes": {
+    "type-1": [
+      "M_Freebie Robeset Robe_Recipe",
+      "M_Wrapped Pants_Recipe",
+      "M_ChallengerBoots_Recipe",
+      "M_F_ChallengerGloves_Recipe"
+    ],
+    "type-2": [
+      "F_Freebie Robeset Robe_Recipe",
+      "F_Wrapped Pants_Recipe",
+      "F_ChallengerBoots_Recipe",
+      "M_F_ChallengerGloves_Recipe"
+    ]
+  }
+}

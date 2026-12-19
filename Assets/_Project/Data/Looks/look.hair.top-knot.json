@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.top-knot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Top knot",
+  "description": "HH-11: a hairstyle (top knot).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_UpwardBun_Recipe"
+    ],
+    "type-2": [
+      "Hair_UpwardBun_Recipe"
+    ]
+  }
+}

@@ -110,9 +110,16 @@ No new pieces since FF-18 (`CRPG-blender-out/r3/SUMMARY.md` is unchanged since 0
 ## Questions for the owner (each with a recommendation)
 1. **The 31 drafted world pages** (there was no `docs/world/encyclopedia.md`). *Recommendation:* read the ring-people, the Mark and the Hollow Banners pages first. They touch the mystery, and are written to hint without answering.
 2. **Encyclopedia links in tooltips, the character sheet, level-up and character creation.** Hover boxes can't hold links that can be clicked. *Recommendation:* add a "More (F1)" key that opens the page for whatever is under the cursor, in Batch 15.
+   Answered 2026-12-18: yes: a "More (F1)" key (rebindable, Controls) opens the Encyclopedia page for whatever is under the pointer; hover boxes with a page say "More (F1)".
 3. **A tavern shop.** "The tavern buys game and fish" needs one. *Recommendation:* make the Lucky Strike's keeper a merchant who buys food, game and fish and sells meals and drink.
+   Answered 2026-12-18: yes: the Lucky Strike's keeper is a merchant (`merchant.lucky-strike`): meals and drink for sale, food, game and fish bought.
 4. **The bathhouse, tithe and Collegium licence** have prices but nowhere to pay them. *Recommendation:* a chapel offering box for the tithe; the bathhouse and licence when those places get rooms.
+   Answered 2026-12-18: the chapel's tithe box now (`act.chapel.tithe-box`, the tithe from `living.tithe`, +1 standing with the Church, once a day); the bathhouse and the licence wait for their rooms.
 5. **Crouch and sleep poses.** Sneaking figures walk upright, and sleepers stand. *Recommendation:* add crouch-walk and lie-down clips when Mixamo clips are next fetched (MQ queue); nothing is blocked.
+   Answered 2026-12-18: crouch-walk and lie-down clips come from the Mixamo download.
 6. **Loan size.** The limits are 5, 10 and 20 crowns by level. *Recommendation:* keep them; they're about one good weapon at each level.
+   Answered 2026-12-18: the loan limits stay at 5, 10 and 20 crowns.
 7. **A street lamp near the market** looks as if it lies on its side in `GG-9-3`. *Recommendation:* the next batch checks whether it is a knocked-over lamp from a fight test or a misplaced post, and stands it up if it's the latter.
+   Answered 2026-12-18: checked: the lamp stands upright. It is the post at the left edge of the frame, leaning only by the camera's perspective; every street lamp and lantern is placed with a turn about the vertical only, so no data changed.
 8. **The Diggings frame rate** sits at 60 on Medium (963 draw calls, the most of any place). *Recommendation:* the draw-call pass Batch 13 suggested (batching the tents and shacks) in Batch 15 or before 1.0.
+   Answered 2026-12-18: the Diggings draw-call pass happens before 1.0 (not in Batch 15).

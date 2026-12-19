@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.ponytail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ponytail",
+  "description": "HH-11: a hairstyle (ponytail).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "HairPonytail_Recipe"
+    ],
+    "type-2": [
+      "HairPonytail_Recipe"
+    ]
+  }
+}

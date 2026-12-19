@@ -48,7 +48,16 @@
     "skinColor": "#c9a07a",
     "hairColor": "#5a3a1a",
     "eyeColor": "#4a6a3a",
-    "clothingColor": "#4a5a3a"
+    "clothingColor": "#4a5a3a",
+    "look": {
+      "version": 1,
+      "ancestry": "ancestry.halfling",
+      "bodyType": "type-2",
+      "seed": 1660412293,
+      "skin": "#c9966f",
+      "hairColor": "#5a3d28",
+      "eyeColor": "#4a6a3a"
+    }
   },
   "portrait": "portrait.placeholder-5"
 }

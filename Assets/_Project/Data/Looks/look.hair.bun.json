@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.bun",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Low bun",
+  "description": "HH-11: a hairstyle (low bun).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_Bun_Recipe"
+    ],
+    "type-2": [
+      "Hair_Bun_Recipe"
+    ]
+  }
+}

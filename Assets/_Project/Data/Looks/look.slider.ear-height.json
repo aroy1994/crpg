@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.ear-height",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ear height",
+  "description": "HH-10: ear height, in the ears group of the character generator.",
+  "kind": "slider",
+  "group": "ears",
+  "dna": [
+    {
+      "name": "earsPosition",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.75,
+  "default": 0.5
+}

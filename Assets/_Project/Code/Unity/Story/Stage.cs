@@ -259,22 +259,157 @@ namespace Crpg.Unity.Story
         /// <summary>PT-1: the party is knocked off its feet (the blast): each figure falls backwards.</summary>
         public static void PartyFall() => PartyDown(true, false);
 
+        /// <summary>
+        /// PT-2 (item 9): the blast throws the party toward a marker (the opening: down toward the deep gallery): each
+        /// figure is flung a little way that way and falls forward.
+        /// </summary>
+        public static void PartyThrown(string markerId)
+        {
+            var marker = Instance.Marker(markerId);
+            var party = FindAnyObjectByType<PartyController>();
+            if (party == null)
+            {
+                return;
+            }
+
+            Crpg.Unity.Art.FigureAnimator.SetPartyLying(true, 0);
+            foreach (var member in party.Members)
+            {
+                if (member == null)
+                {
+                    continue;
+                }
+
+                if (marker != null)
+                {
+                    Instance.StartCoroutine(Fling(member, marker.transform.position));
+                }
+
+                foreach (var figure in member.GetComponentsInChildren<Crpg.Unity.Art.FigureAnimator>(true))
+                {
+                    // Face down, the way they were thrown (the first death clip falls forward).
+                    figure.SetStoryDown(true, false, 0);
+                }
+            }
+        }
+
+        /// <summary>How far the blast throws someone (meters) and how long it takes (seconds).</summary>
+        public const float ThrowMeters = 1.8f;
+
+        public const float ThrowSeconds = 0.45f;
+
+        private static IEnumerator Fling(PartyMember member, Vector3 toward)
+        {
+            var flat = toward - member.transform.position;
+            flat.y = 0f;
+            if (flat.sqrMagnitude < 0.01f)
+            {
+                yield break;
+            }
+
+            var direction = flat.normalized;
+            // The white flash covers the turn: they're thrown facing the way they go.
+            member.transform.rotation = Quaternion.LookRotation(direction);
+            var agent = member.Agent;
+            if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+            }
+
+            for (var t = 0f; t < ThrowSeconds && member != null; t += Time.deltaTime)
+            {
+                // Fast at first, then skidding to a stop.
+                var speed = (ThrowMeters / ThrowSeconds) * 2f * (1f - (t / ThrowSeconds));
+                if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+                {
+                    agent.Move(direction * speed * Time.deltaTime);
+                }
+
+                yield return null;
+            }
+        }
+
+        /// <summary>
+        /// PT-2 (item 8): the hero plays one of the passage clips (door, gate, climb-start, climb-top, get-up,
+        /// stand-up); the conversation waits for it. Nothing happens when the controller doesn't have the clip yet.
+        /// </summary>
+        public static IEnumerator HeroClip(string name)
+        {
+            var state = name switch
+            {
+                "door" => StoryClips.OpenDoor,
+                "gate" => StoryClips.OpenGate,
+                "climb-start" => StoryClips.ClimbStart,
+                "climb-top" => StoryClips.ClimbTop,
+                "get-up" => StoryClips.GettingUp,
+                "stand-up" => StoryClips.StandingUp,
+                _ => null,
+            };
+            var leader = FindAnyObjectByType<PartyController>()?.Leader;
+            if (state == null || leader == null)
+            {
+                yield break;
+            }
+
+            yield return StoryClips.Play(StoryClips.Of(leader), state, 0.8f);
+        }
+
+        /// <summary>PT-2 (item 9): someone in a story scene walks a path (the children of a path marker), and is gone at the end if <paramref name="hide"/>.</summary>
+        public static void NpcWalk(string markerId, string pathId, bool hide)
+        {
+            var body = Instance.Marker(markerId);
+            var path = Instance.Marker(pathId);
+            if (body != null && path != null)
+            {
+                StoryWalker.Walk(body.gameObject, path.transform, hide);
+            }
+        }
+
         /// <summary>PT-1: the party lies where it is, at once (the screen is black: waking on the floor).</summary>
         public static void PartyLie() => PartyDown(true, true);
+
+        /// <summary>
+        /// Lays this party down at once. A scene that has just started passes its own party: the last scene's party can
+        /// still be about for a frame while it unloads, and a search could find that one instead.
+        /// </summary>
+        public static void PartyLie(PartyController party) => PartyDown(true, true, party);
+
+        /// <summary>Counts get-ups, so a scene keeping its party lying in the dark stops once one has begun.</summary>
+        public static int GetUps { get; private set; }
 
         /// <summary>PT-1: the party gets back up; the conversation waits while they do.</summary>
         public static IEnumerator PartyGetUp(float seconds)
         {
+            GetUps++;
             PartyDown(false, false);
+            // PT-2 (item 8): the Mixamo "Getting Up" clip when the controller has it (else the fight stand-up plays).
+            yield return null;
+            var party = FindAnyObjectByType<PartyController>();
+            if (party != null)
+            {
+                foreach (var member in party.Members)
+                {
+                    var animator = StoryClips.Of(member);
+                    if (StoryClips.Has(animator, StoryClips.GettingUp))
+                    {
+                        Instance.StartCoroutine(StoryClips.Play(animator, StoryClips.GettingUp));
+                    }
+                }
+            }
+
             for (var t = 0f; t < seconds; t += Time.deltaTime)
             {
                 yield return null;
             }
         }
 
-        private static void PartyDown(bool down, bool snap)
+        /// <summary>PT-2: sets the fade at once (a wake-up scene opens on black).</summary>
+        public static void SetFade(float amount) => Instance._fade = Mathf.Clamp01(amount);
+
+        private static void PartyDown(bool down, bool snap, PartyController party = null)
         {
-            var party = FindAnyObjectByType<PartyController>();
+            Crpg.Unity.Art.FigureAnimator.SetPartyLying(down, 1);
+            party = party != null ? party : FindAnyObjectByType<PartyController>();
             if (party == null)
             {
                 return;
@@ -282,8 +417,14 @@ namespace Crpg.Unity.Story
 
             foreach (var member in party.Members)
             {
-                var figure = member != null ? member.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>() : null;
-                if (figure != null)
+                if (member == null)
+                {
+                    continue;
+                }
+
+                // PT-2: every body the member has, shown or not: the party's figures may swap to another body (the
+                // character's own model) just after a scene starts, and that one must be lying down too.
+                foreach (var figure in member.GetComponentsInChildren<Crpg.Unity.Art.FigureAnimator>(true))
                 {
                     // The fall backwards (the second death clip) reads as thrown by the blast.
                     figure.SetStoryDown(down, snap, 1);
@@ -357,7 +498,8 @@ namespace Crpg.Unity.Story
             {
                 var (scene, spawn) = _travel.Value;
                 _travel = null;
-                GameSession.Travel(scene, spawn);
+                // PT-2 (item 8): through the scene transition (a fade, unless the script already faded to black).
+                SceneTransition.Cut(scene, spawn);
             }
         }
 
@@ -392,7 +534,8 @@ namespace Crpg.Unity.Story
                 GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
             }
 
-            if (_fade > 0f)
+            // PT-2: the loading card shows over a fade (a wake-up scene is black under it until the card goes).
+            if (_fade > 0f && !Crpg.Unity.Interface.HudLayout.Loading)
             {
                 GUI.color = new Color(0f, 0f, 0f, _fade);
                 GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);

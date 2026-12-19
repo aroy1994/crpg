@@ -1,0 +1,349 @@
+{
+  "id": "appearance.ratfolk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ratfolk looks",
+  "description": "HH-9 to HH-11: what the character generator offers a ratfolk hero.",
+  "ancestryId": "ancestry.ratfolk",
+  "bodyTypes": [
+    {
+      "id": "type-1",
+      "name": "Body type 1",
+      "umaRace": "Human Male 3.0",
+      "femaleClips": false,
+      "heightMin": 0.85,
+      "heightMax": 1.05
+    },
+    {
+      "id": "type-2",
+      "name": "Body type 2",
+      "umaRace": "Human Female 3.0",
+      "femaleClips": true,
+      "heightMin": 0.82,
+      "heightMax": 1
+    }
+  ],
+  "sliders": {
+    "look.slider.head-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.head-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.forehead": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.forehead-slope": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.neck": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-size": {
+      "min": 0.55,
+      "max": 0.8,
+      "default": 0.65
+    },
+    "look.slider.eye-spacing": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-depth": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.eye-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.brow-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-size": {
+      "min": 0.55,
+      "max": 0.85,
+      "default": 0.68
+    },
+    "look.slider.nose-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-length": {
+      "min": 0.65,
+      "max": 0.95,
+      "default": 0.8
+    },
+    "look.slider.nose-curve": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-flat": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-tilt": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.nose-broken": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.mouth-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.lips": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jaw-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jaw-position": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-size": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-prominence": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.chin-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.jawline": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheekbones": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheek-fullness": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.cheek-width": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.low-cheeks": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-size": {
+      "min": 0.7,
+      "max": 1,
+      "default": 0.85
+    },
+    "look.slider.ear-angle": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-height": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.ear-flare": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.height": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "look.slider.weight": {
+      "min": 0.2,
+      "max": 0.5,
+      "default": 0.35
+    },
+    "look.slider.muscle": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.shoulders": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.waist": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.belly": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.arms": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    },
+    "look.slider.legs": {
+      "min": 0.25,
+      "max": 0.45,
+      "default": 0.35
+    },
+    "look.slider.hands": {
+      "min": 0.25,
+      "max": 0.75,
+      "default": 0.5
+    }
+  },
+  "skinLabel": "Fur",
+  "skinTones": [
+    {
+      "id": "grey",
+      "name": "Grey",
+      "color": "#8a7a6a"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "color": "#6a5a4a"
+    },
+    {
+      "id": "fawn",
+      "name": "Fawn",
+      "color": "#b0a090"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "color": "#4a3a30"
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "color": "#d8d0c4"
+    }
+  ],
+  "hairColors": [
+    {
+      "id": "grey",
+      "name": "Grey",
+      "color": "#8a7a6a"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "color": "#5a3d28"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "color": "#2a2420"
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "color": "#d8d4cc"
+    }
+  ],
+  "eyeColors": [
+    {
+      "id": "black",
+      "name": "Black",
+      "color": "#1a1614"
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "color": "#8a2a2a"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "color": "#4a2f1c"
+    }
+  ],
+  "hair": [
+    "look.hair.cropped",
+    "look.hair.unkempt",
+    "look.hair.ponytail",
+    "look.hair.short-cut",
+    "look.hair.tousled-part",
+    "look.hair.bun"
+  ],
+  "beards": [],
+  "brows": [
+    "look.brows.thin",
+    "look.brows.plain"
+  ],
+  "marks": [
+    "look.mark.scar-old",
+    "look.mark.scar-deep",
+    "look.mark.scar-battle",
+    "look.mark.scar-fine",
+    "look.mark.tattoo-brow",
+    "look.mark.tattoo-cheek",
+    "look.mark.paint-eyes",
+    "look.mark.paint-stripes"
+  ],
+  "ages": [
+    "look.age.young",
+    "look.age.adult",
+    "look.age.old"
+  ],
+  "notYetShown": [
+    "a rat's muzzle and whiskers",
+    "round ears on top of the head",
+    "a tail",
+    "fur over the body"
+  ]
+}

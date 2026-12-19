@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.shoulder-waves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shoulder-length waves",
+  "description": "HH-11: a hairstyle (shoulder-length waves).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "bb_female_hair_Recipe"
+    ],
+    "type-2": [
+      "bb_female_hair_Recipe"
+    ]
+  }
+}

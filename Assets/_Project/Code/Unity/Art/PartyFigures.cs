@@ -224,14 +224,16 @@ namespace Crpg.Unity.Art
             var worn = view.Body.GetComponentInChildren<PartyFigure>(true);
             var isCompanion = !string.IsNullOrEmpty(build.CompanionId);
             var template = isCompanion && Library != null ? Library.TemplateFor(build.CompanionId) : null;
-            var heroBody = !isCompanion && build.Appearance != null && CanShow(build.Appearance.Body);
-            if (template == null && !heroBody)
+            // HH-13: a hero with a generated look wears that body (in their equipped armour's outfit).
+            var generated = isCompanion ? null : GeneratedBodies.RecipeOf(build);
+            var heroBody = !isCompanion && generated == null && build.Appearance != null && CanShow(build.Appearance.Body);
+            if (template == null && !heroBody && generated == null)
             {
                 Undress(view, worn);
                 return false;
             }
 
-            var wears = isCompanion ? build.CompanionId : WearKey(build.Appearance);
+            var wears = isCompanion ? build.CompanionId : generated != null ? GeneratedBodies.WearKey(generated) : WearKey(build.Appearance);
             if (worn != null && worn.Wears == wears)
             {
                 return true; // already wearing it (this runs again after every level-up and equipment change)
@@ -254,6 +256,17 @@ namespace Crpg.Unity.Art
                 var mark = figure.AddComponent<PartyFigure>();
                 mark.CompanionId = build.CompanionId;
                 mark.Wears = wears;
+            }
+            else if (generated != null)
+            {
+                figure = GeneratedBodies.Spawn(generated, body, true);
+                if (figure == null)
+                {
+                    return false; // the body couldn't be built here: the creation figure shows
+                }
+
+                figure.name = FigureName;
+                figure.AddComponent<PartyFigure>().Wears = wears;
             }
             else
             {

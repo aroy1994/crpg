@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.straight-tied",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Straight, tied back",
+  "description": "HH-11: a hairstyle (straight, tied back).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_StraigntPulledBack_Recipe"
+    ],
+    "type-2": [
+      "Hair_StraigntPulledBack_Recipe"
+    ]
+  }
+}

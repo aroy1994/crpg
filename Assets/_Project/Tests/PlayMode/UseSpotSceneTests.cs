@@ -103,7 +103,7 @@ namespace Crpg.Tests.PlayMode
             var smith = Lives().First(l => l.Person != null && l.Person.Id == "person.durgan-ironvein");
             Assert.That(smith.Using, Is.Not.Null, "at work at ten");
             Assert.That(smith.Using.Kind, Is.EqualTo(UseKinds.Anvil));
-            Assert.That(smith.Playing, Is.EqualTo("strike"), "the hammering clip's stand-in");
+            Assert.That(smith.Playing, Is.EqualTo("strike").Or.EqualTo("Life_Work_Hammer"), "the hammering clip, or its stand-in when the clips aren't imported");
         }
     }
 }

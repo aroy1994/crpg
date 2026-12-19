@@ -13,7 +13,8 @@ pivots on the base centre unless a row says otherwise. Sizes below are Unity ord
 | 1 Ground cover (12) | done, 3 review rounds |
 | 2 Missing props (19) | done, 2–3 review rounds |
 | 3 Banners (3) | done, 2 review rounds |
-| 4 Model queue (2026-12-18) | MQ-2 to MQ-6 done (7 pieces), plus the graveyard's lychgate and shrine (FF-0), 2–3 review rounds; MQ-1 and MQ-7 **held for the owner** |
+| 4 Model queue (2026-12-18) | MQ-2 to MQ-6 and MQ-12 done (9 pieces), plus the graveyard's lychgate and shrine (FF-0), 2–3 review rounds; MQ-1 and MQ-7 then made through Meshy (section 5) |
+| 5 Meshy animals (2026-12-18) | MQ-7, MQ-13 (all 14 companions) and MQ-1 done: 27 pieces, 9 of the companions rigged with idle, walk, attack and hit; 695 credits; 3 review rounds |
 
 ## 1. Ground cover — replaces `Assets/_Project/Art/Generated/GroundCover/gc_*.fbx` (EE-2, `Tools/Blender/build_ground_cover.py`)
 
@@ -149,21 +150,20 @@ by name". (`r3/props/build.py` adds the slot when a piece is registered with `gl
 | MQ-2 | house_shutter_leaf_r | 0.51 × 1.20 × 0.07 | 492 | 1024 | **Pivot on the hinge line**: the left leaf's mirror, running to −x; rotate +180° to open. Place the pair's pivots at x = ±0.5 from the window centre. |
 | MQ-3 | lantern_post | 0.50 × 2.60 × 0.26 | 752 | 1024 | Base centre. Oak post on a chamfered foot, iron bands, a cross-arm for the lamplighter's ladder, a square iron lantern with four horn panes (**Glass slot**), iron hood and brass finial. The light itself stays a Unity light. |
 | MQ-4 | field_gate_hinged | 3.07 × 1.12 × 0.12 | 948 | 1024 | **Pivot on the hinge axis at the ground**; the gate runs to +x (head at x = 3.0, latch pin to 3.04) and its bottom rail is 0.12 m up. Five bars, heel and head stiles, a diagonal brace from the heel's foot to the top rail, a middle stile, strap hinges with eyes round the axis. No posts: the fence's gate posts hang it. |
+| MQ-12 | field_gate_wicket | 1.43 × 1.10 × 0.10 | 648 | 1024 | **Pivot on the hinge axis at the ground**, running to +x like MQ-4. A three-bar oak wicket (oak_weathered, iron_worn) for Old Dell's 1.35 m field gaps. The leaf is 1.35 m from the axis to the head stile; the hinge eyes and the latch tip take the size to 1.43. Bars at 0.2, 0.6 and 1.05 m (the top one heavier), the bottom of the leaf 0.06 m off the ground. One brace from the heel's foot up to the head's top. Strap hinges with eyes round the axis. A flat drop-latch bar at 0.95 m. |
+| MQ-12 | field_gate_wicket_posts | 1.72 × 1.37 × 0.17 | 336 | 1024 | **Same origin as the leaf** (the hinge axis at the ground): place both at one transform and swing only the leaf. Two 0.14 m oak posts standing 1.3 m out of the ground, 0.04 m below it, with end-grain caps. The hanging post's inner face is at x = −0.03, carrying two iron pintles on the axis at the hinge heights. The shutting post's face is at x = 1.38, carrying the iron latch catch, so the clear opening is 1.41 m. Fit checked shut and swung 65° open (`props/review/mq12_wicket_set.png`). |
 | MQ-5 | job_board | 1.64 × 2.23 × 0.45 | 1352 | 1024 | Base centre. Boarded panel on two oak posts under a little boarded gable roof; eight blank notices (paper and linen) nailed up, four torn stubs. No text. The notices are baked into the board's maps (no separate meshes). |
 | MQ-6 | memorial_board | 0.86 × 1.30 × 0.14 | 1144 | 1024 | Base centre between the two stakes, which go **into Brannoc Stone's cairn** (set the stakes' feet among the stones, about 0.3 m down). Dark painted board, pegged; pale paint: a border, St. Wendel's pick crossed with a wheat stalk, and seven short strokes for the seven names (no letters). Dried posy and a tallow stub at its foot. |
 | FF-0 | lychgate | 3.39 × 3.76 × 2.68 | 7348 / 3674 | 2048 | Base centre. **The path runs along z (Unity) through it; the graveyard wall meets it along x at z = 0.** Four oak posts on stone pads 2.5 m apart across the gap (the greybox's posts are 2.4 m apart: scale x by 0.96 or leave it), stone-slated gable roof, open trusses, bearers' benches each side. St. Corvin's niche with his iron key on the outer left post (−x, −z); on the outer right post an iron bracket and a small lamp (**Glass slot**; the greybox's "St. Corvin's Lamp" light belongs at its panes, about (1.25, 1.7, −1.25) local). Replaces the two `fence_gate_post`s and the `house_roof_ridge`. |
 | FF-0 | graveyard_shrine | 0.80 × 1.75 × 0.71 | 1043 | 1024 | Base centre, niche facing −z (Unity). St. Corvin's shrine: rubble-stone pillar on a step, niche with his key (ring-shaped bow) cut in the back wall, tallow stubs in a clay dish and a dried posy on the ledge, gabled cap stone. Cold. The greybox has no shrine yet: set it by the yew or inside the lychgate's line of sight. |
 
-**Held for the owner** (animals need rigs or animation, which this Blender pass does not do):
-- **MQ-1** wildlife set (crow, sparrow, owl, chicken, heron, squirrel, fish, frog): rebuild at the Blender 2 standard
-  with the moving parts `Head`, `WingL`, `WingR`, `Tail`. Whether that is a separate-parts Blender build or Meshy is the
-  owner's call.
-- **MQ-7** cat (asleep, sitting), dog (lying, standing), hen (standing, pecking): the owner decides Blender or Meshy.
+**MQ-1 and MQ-7** were held here for the owner, who chose Meshy ("Use Meshy"): they are built in section 5.
 
 **Defaults picked (no questions asked):**
 - Shutters: ledged, Z-braced oak with strap hinges, 3 boards a leaf. When open, the plain face shows and the ledges face the wall.
 - The lantern panes are amber horn, not glass. The post is oak (`oak_weathered`) with iron (`iron_worn`) and a brass finial (`brass`).
 - The gate is a five-bar gate with one brace (Old Dell field gates); bars are sawn, not riven.
+- Wicket (MQ-12): the posts are a second piece sharing the leaf's origin, so the leaf can swing on its own. The clear opening between the posts is 1.41 m: the hinge eyes need a 0.03 m gap at the hanging post and the latch needs one at the shutting post. Post caps are flat oak blocks; a sloped or pointed top was the alternative.
 - The job board has a gable roof (rain off both faces); all notices are blank.
 - The memorial board is dark green-black paint with pale strokes; St. Wendel's sign because he is the miners' saint and the chapel's.
 - Lychgate: the ridge runs along the path so a gable faces the visitor. The roof is stone slate in three tones, matching Old Dell's stone; the alternative was thatch.
@@ -175,3 +175,139 @@ by name". (`r3/props/build.py` adds the slot when a piece is registered with `gl
 - The shrine's base corners still carry a faint dark line from the bake.
 - The memorial's posy is small at game distance.
 - Nothing here has been seen from the game camera under scene lighting.
+
+
+## 5. Meshy animals — MQ-7, MQ-13, MQ-1 (2026-12-18)
+
+Made through the **Meshy API v2** (not the web app), then cleaned up in Blender: scale, pivot, triangle budget, LOD1 and
+our export axes. Nothing was modelled, posed or animated in Blender. Everything is in `r3\meshy\`:
+
+- `meshy.ps1`: the API runner (Text to 3D, then Rigging, then Animations; resumes a paid rig with `-RigTaskId`).
+- `run_batch.ps1` and `jobs_b*.ps1`: the exact prompts and clip ids.
+- `animals.py`: rigged and static cleanup. `wildlife_parts.py`: MQ-1's moving parts.
+- `<slug>\`: Meshy's own downloads (model, rig and clip GLB/FBX, thumbnails), plus `tasks.json` with every task id,
+  its `consumed_credits` and the balance before and after.
+- `credits.log`: one line per call. `out\<slug>\<slug>.fbx` (+ `.glb` for the statics) and `.json` reports.
+- `out\maps\T_<slug>_BaseColor.png` (2048 px; wildlife wings `T_<name>_Wing_BaseColor.png`).
+- Previews: `previews\<slug>.png` and `<slug>_clips.png` (each clip at 4 moments), plus the wildlife's `<name>_parts.png`.
+- Contact sheet: `r3\previews\meshy_animals_contact.png`.
+
+Meshy deletes API results after 3 days, so the downloads in `<slug>\` are the only copy.
+
+**Credits: 695 of the 800 allowed** (balance 1,610 → 915), as follows:
+- **36 Text to 3D at 15:** 540. 31 models are used. 5 were discarded: two cats that wouldn't rig, and the first
+  crow, dromaeosaur and squirrel.
+- **13 Rigging at 5:** 65. Three of these were the failed cat rigs.
+- **30 animations at 3:** 90.
+
+All generation used `ai_model: meshy-t2.5` with `texture_model: meshy-7` and a painted-texture prompt. `meshy-n1`, the
+pipeline doc's texture model, only textures from reference images, so the API refused it for a text prompt.
+
+### Rigging result
+Meshy's API **now rigs quadrupeds**: `animation_type: quadruped`, added 2026-11-18. Its animation library has 127
+quadruped clips (cat, dog, wolf, leopard, horse and others), and a rig takes clips of its own type. Birds, snakes,
+scorpions and other body plans have no rig type.
+
+| Result | Pieces |
+|---|---|
+| Quadruped rig + clips | dog, wolf, bear, lynx, boar, badger, crocodile, horse, riding drake |
+| Biped rig (Mixamo bones) + clips | ape |
+| **Static** (no rig type) | hawk, bat, snake, scorpion, dromaeosaur, all of MQ-1, the hen |
+| **Static** (rig failed) | **cat**: Meshy rigged two different cat models three times and returned a generic `joint_NN` skeleton with no walk each time, and then refuses clips. MQ-7 only asks for the cat asleep and sitting, so those are two static models. |
+
+**Clips in each rigged FBX** (one take each, named `<slug>|<clip>`; Meshy's walk comes free with the rig):
+
+| Pieces | idle | attack | hit |
+|---|---|---|---|
+| wolf | Wolf-Idle01 | Leopard-Pounce01 | Leopard-Cower |
+| bear, boar, badger, crocodile, drake | Leopard-Idle01 | Leopard-Pounce01 | Leopard-Cower |
+| lynx | Cat-Idle | Leopard-Pounce01 | Leopard-Cower |
+| horse | Horse-Idle01 | Horse-Walk Jump (stand-in) | Leopard-Cower |
+| ape | Idle | Punch Forward with Both Fists | Hit Reaction |
+| dog | Dog-Idle03 | — | — |
+
+- **Hit is always Leopard-Cower**, because the quadruped library has no hit reaction.
+- The dog also has `lie` (Leopard-Lie Down, held on its side; MQ-7's "lying") and `wag` (Dog-Wag Tail). Its standing
+  pose is the rest pose and `idle`.
+- Every rigged FBX also has `walk`, in place.
+- No clip shows blood or wounds.
+- Unity import: **Generic** rig (Humanoid only for the ape), avatar from this model, no root motion.
+
+### Pieces (Unity x × y(up) × z, metres; triangles LOD0 / LOD1)
+Every piece faces Unity +Z (Blender −Y) with its **pivot at the base centre** unless noted. The rigged pieces export
+like the Meshy characters: armature + `<slug>_LOD0` / `_LOD1` skinned to `<slug>_Rig`, Y up, −Z forward, no leaf bones.
+
+| Queue | Piece | Size | Tris | Notes |
+|---|---|---|---|---|
+| MQ-7 | dog (rigged) | 0.29 × 0.62 × 0.80 | 8000 / 4000 | Brown mutt; 41 bones. Standing = rest / idle; lying = `lie`. |
+| MQ-7 | cat_sitting | 0.15 × 0.30 × 0.20 | 5246 / 2623 | Grey tabby, tail round its feet. For the bakehouse stool. |
+| MQ-7 | cat_asleep | 0.39 × 0.23 × 0.36 | 3917 / 1958 | Curled on its side. |
+| MQ-7 | hen | 0.13 × 0.40 × 0.26 | 4000 / 2000 | Standing. |
+| MQ-7 | hen_pecking | 0.16 × 0.32 × 0.40 | 3697 / 1848 | A second Meshy model, head down to the ground, so nothing was posed in Blender. |
+| MQ-13 | wolf (rigged) | 0.63 × 0.80 × 1.10 | 10479 / 5239 | The level-1 druid's companion. 34 bones. |
+| MQ-13 | bear | 0.76 × 0.87 × 1.30 | 10183 / 5091 | Half-grown brown bear. |
+| MQ-13 | lynx (the "cat") | 0.48 × 0.85 × 0.95 | 9363 / 4681 | Rigged first try, unlike the house cat. |
+| MQ-13 | boar | 0.32 × 0.66 × 1.10 | 8210 / 4105 | Short tusks. |
+| MQ-13 | badger | 0.27 × 0.44 × 0.80 | 8396 / 4198 | |
+| MQ-13 | ape (biped) | 0.89 × 1.10 × 0.69 | 9999 / 4998 | Young great ape, 28 Mixamo bones. |
+| MQ-13 | crocodile | 0.41 × 0.75 × 1.80 | 10303 / 5151 | Walks high on its legs; **the mouth is open** although the prompt asked for it closed (teeth show, no gore). |
+| MQ-13 | horse (Medium) | 0.60 × 1.60 × 1.40 | 11991 / 5995 | Young bay, no tack; 1.60 m to the ears. |
+| MQ-13 | drake (Large) | 1.54 × 1.57 × 3.60 | 12362 / 6180 | **Has wings** although the prompt said wingless; the quadruped rig doesn't drive them, so they stay folded up stiffly. |
+| MQ-13 | hawk (static) | 0.25 × 0.55 × 0.35 | 6201 / 3099 | Perched, wings folded. |
+| MQ-13 | bat (static, parts) | 1.40 × 0.43 × 0.32 | 6525 total | Wings spread; its own wings are cut into `WingL` / `WingR` (pivots at the shoulders, ±0.154 m), so `CreatureParts` can flap them. One FBX: `Body` + wings. |
+| MQ-13 | snake (static) | 1.25 × 0.51 × 1.00 | 6283 / 3140 | Coiled, head raised; size is the coil's footprint. |
+| MQ-13 | scorpion (static) | 0.80 × 0.65 × 1.00 | 8262 / 4131 | Eight legs, tail over the back. |
+| MQ-13 | dromaeosaur (static) | 0.30 × 0.79 × 1.60 | 10156 / 5078 | Second try. Reads more like a small theropod than a feathered raptor. |
+| MQ-1 | crow | 0.12 × 0.34 × 0.29 (span 0.69) | 3477 | Head, WingL, WingR. |
+| MQ-1 | sparrow | 0.05 × 0.10 × 0.15 (span 0.32) | 1936 | Head, WingL, WingR. |
+| MQ-1 | owl | 0.21 × 0.40 × 0.21 (span 0.60) | 3644 | Head (pivot under it, for its slow turn), WingL, WingR. |
+| MQ-1 | chicken | 0.14 × 0.42 × 0.27 (span 0.58) | 3318 | Body is the MQ-7 hen; Head, WingL, WingR. |
+| MQ-1 | heron | 0.26 × 1.00 × 0.54 (span 1.49) | 4525 | Head (for its strike), WingL, WingR. |
+| MQ-1 | squirrel | 0.14 × 0.21 × 0.40 | 3182 | **Tail only**: its head sits low between the front paws, where no clean cut separates them. AnimalLife finds forward from the tail. |
+| MQ-1 | fish | 0.05 × 0.12 × 0.35 | 2164 | **Pivot at the body centre** (MQ-1); Tail. |
+| MQ-1 | frog | 0.07 × 0.06 × 0.10 | 1574 | Body only (as before). |
+
+**MQ-1 structure.** The names stay the same: `<name>.fbx` with the root `Body` and its children `Head`, `WingL`, `WingR`
+and `Tail`, each pivoted where it joins and with the cut faces capped.
+- **Body:** the Meshy model at rest, with its own folded wings.
+- **WingL / WingR:** the spread wings of a second Meshy model of the same bird in flight, set on the shoulders. AnimalLife
+  shows them only in flight.
+- **No `Folded` part:** AnimalLife treats it as optional. In flight, the folded wings stay visible inside the body.
+- **Facing:** −Y in Blender (Unity +Z), as every other r3 piece. FF-1's wildlife faced +Y, but AnimalLife works out
+  forward from `Head` against `Body` (or from `Tail`), so it doesn't matter.
+- **Export:** same settings as FF-1's `wildlife.py` (`bake_space_transform`).
+- **Materials:** two for birds (`M_<name>` and `M_<name>_Wing`), one texture each.
+- **Files:** they replace `Assets/_Project/Art/Generated/Wildlife/Resources/Wildlife/*.fbx` with the same names.
+
+**Defaults picked (no questions asked):**
+- Young companions are Small:
+  - wolf 1.1 m long;
+  - bear 1.3;
+  - lynx 0.95;
+  - boar 1.1;
+  - badger 0.8;
+  - crocodile 1.8;
+  - dromaeosaur 1.6;
+  - scorpion 1.0;
+  - ape 1.1 tall;
+  - hawk 0.55 tall;
+  - bat 1.4 wingspan.
+- Horse (Medium): 1.6 m to the ears. Drake (Large): 3.6 m long.
+- Wildlife sizes as MQ-1, except the crow, which is scaled to 0.34 m tall: the new model stands upright, so 0.46 m in
+  length would have made it 0.55 m tall.
+- Colours: grey tabby cat, brown mutt, brown hen, grey wolf, bay horse, green-brown drake.
+- Static companions are in neutral standing poses; the bat is hovering with its wings spread.
+
+**Still off / to check in Unity:**
+- **Nothing has been imported or seen from the game camera.**
+- Cross-species clips are retargeted by Meshy:
+  - the horse's "attack" is a jump;
+  - "hit" is a cower on every quadruped;
+  - the dog's "lie" lies on its side with its head raised.
+  Judge them in play.
+- Some textures are not as painterly as the Blender props: they read closer to realistic. The hen_pecking texture has
+  a few light seams.
+- In flight, the birds' folded wings stay visible.
+- The chicken's comb has a thin spike above it, from Meshy's own model.
+- The rigged animals' clips have no root motion: walk is in place.
+- A reference image from the owner would have helped the drake (wings or none) and the dromaeosaur.

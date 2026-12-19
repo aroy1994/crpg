@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.heavy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heavy",
+  "description": "HH-11: brows (heavy).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Bushy_Average"
+    ],
+    "type-2": [
+      "Eyebrows_Bushy_Average"
+    ]
+  }
+}

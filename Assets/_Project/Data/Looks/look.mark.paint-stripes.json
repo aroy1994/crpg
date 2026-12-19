@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.paint-stripes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Striped face paint",
+  "description": "HH-11: a mark on the face (striped face paint).",
+  "kind": "mark",
+  "group": "paint",
+  "recipes": {
+    "type-1": [
+      "CRPG_Paint_Stripes_Recipe"
+    ],
+    "type-2": [
+      "CRPG_Paint_Stripes_Recipe"
+    ]
+  },
+  "generated": true
+}

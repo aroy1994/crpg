@@ -175,7 +175,7 @@ namespace Crpg.UI.Party
                         }, "side-haggle"));
                     }
                 }
-                _screens.Tip.Attach(row, () => InventoryView.Describe(item));
+                _screens.Tip.Attach(row, () => InventoryView.Describe(item), () => item.Id);
                 _screens.Drag.MakeDraggable(row, () => ItemSource.InShop(offer));
                 list.Add(row);
             }

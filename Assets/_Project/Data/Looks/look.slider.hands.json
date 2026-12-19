@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.hands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hand size",
+  "description": "HH-10: hand size, in the body group of the character generator.",
+  "kind": "slider",
+  "group": "body",
+  "dna": [
+    {
+      "name": "handsSize",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.8,
+  "default": 0.5
+}

@@ -217,6 +217,11 @@ namespace Crpg.Game.Characters
 
             AncestryId = id;
             FitBody(); // BB-5: a dwarf doesn't keep a human's body
+            if (Appearance.Look != null && Appearance.Look.Ancestry != id)
+            {
+                Appearance.Look = null; // HH-12: the generator makes a fresh look for the new ancestry
+            }
+
             HeritageId = null;
             HeritageSkill = null;
             AncestryFreeBoosts.Clear();
@@ -1024,6 +1029,7 @@ namespace Crpg.Game.Characters
                 draft.Appearance.EyeColor = build.Appearance.EyeColor;
                 draft.Appearance.ClothingColor = build.Appearance.ClothingColor;
                 draft.Appearance.ClothingTint = build.Appearance.ClothingTint;
+                draft.Appearance.Look = build.Appearance.Look?.Clone();
             }
 
             draft.Portrait = build.Portrait ?? draft.Portrait;

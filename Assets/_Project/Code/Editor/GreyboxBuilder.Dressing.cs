@@ -332,6 +332,7 @@ namespace Crpg.Editor
 
             Bot(env, Home, "grain-sack-cluster", new Vector3(-48.5f, 0f, -5.4f), 60f, 1f, true);
             Bot(dressing, Village, "coiled-rope", new Vector3(-26.4f, 0f, 10.4f), 15f);
+            // The bot gate stands in until MQ-12's wicket is imported; R3Placer.OldDellWicket swaps it when the town is built.
             Bot(env, Craft, "wood-fence-gate", new Vector3(-36f, 0f, 13f), 0f, 1f, true);
 
             // The market: produce crates, sacks and a barrow beside the stalls.

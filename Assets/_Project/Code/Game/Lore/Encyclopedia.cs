@@ -210,6 +210,39 @@ namespace Crpg.Game.Lore
             return def == null || !def.Open(party) ? null : Page(def, party);
         }
 
+        /// <summary>
+        /// The "More" key (owner, 2026-12-18): the open page about a content item, given its ID ("condition.frightened")
+        /// or a page ID ("ency.calendar"); null when there is no such page or the party hasn't opened it yet.
+        /// </summary>
+        public static string PageAbout(PartyState party, string id)
+        {
+            if (party == null || string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+
+            var pageId = id.StartsWith("ency.", StringComparison.Ordinal) ? id : PageIdFor(id);
+            return Find(party, pageId) != null ? pageId : null;
+        }
+
+        /// <summary>
+        /// The open page whose title is exactly this name (a person or creature pointed at in the world, which knows
+        /// only its shown name), or null. Rules pages are left out: a name in the world is never a rule.
+        /// </summary>
+        public static string PageTitled(PartyState party, string name)
+        {
+            if (party == null || string.IsNullOrWhiteSpace(name))
+            {
+                return null;
+            }
+
+            var trimmed = name.Trim();
+            return Defs(party.Registry).FirstOrDefault(d => !d.Rules && string.Equals(d.Title, trimmed, StringComparison.OrdinalIgnoreCase) && d.Open(party))?.Id;
+        }
+
+        /// <summary>The line a hover box adds when its thing has a page: "More (F1)", with the key as bound now.</summary>
+        public static string MoreHint(string keys) => $"More ({(string.IsNullOrWhiteSpace(keys) ? "F1" : keys)})";
+
         /// <summary>All page IDs that exist (open or not), for checks.</summary>
         public static IEnumerable<string> AllIds(ContentRegistry registry) => Defs(registry).Select(d => d.Id);
 

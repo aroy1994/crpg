@@ -96,7 +96,10 @@ namespace Crpg.Data
         public const string Well = "well";
         public const string Book = "book";
 
-        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter, Stall, Cook, Bunk, Well, Book };
+        /// <summary>Owner, 2026-12-18: the chapel's offering box, where the tithe is paid.</summary>
+        public const string Offering = "offering";
+
+        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter, Stall, Cook, Bunk, Well, Book, Offering };
 
         /// <summary>The Silverrun above the mine, its Deep Pool, the grey water below the mine, and the Clearspring.</summary>
         public const string Above = "above";
@@ -189,6 +192,16 @@ namespace Crpg.Data
         public List<BlessingSettingData> Blessings { get; set; } = new List<BlessingSettingData>();
 
         public int CandleCopper { get; set; } = 1;
+
+        /// <summary>
+        /// The tithe (owner, 2026-12-18): its price is this cost of living (settings.economy), paid once a day at the
+        /// offering box, and it raises standing with this faction by this much.
+        /// </summary>
+        public string TitheLiving { get; set; } = "living.tithe";
+
+        public string TitheFaction { get; set; } = "faction.church";
+
+        public int TitheStanding { get; set; } = 1;
 
         /// <summary>The hours the chapel bell is rung (dawn shift and the evening bell).</summary>
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]

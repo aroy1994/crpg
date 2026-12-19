@@ -49,8 +49,8 @@ namespace Crpg.Tests.PlayMode
             yield return OpeningSceneTests.WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Opening && Party != null, "the opening");
             HeroPointQuiet.ForSceneParty();
             yield return OpeningSceneTests.Talk("the opening's first lines", OpeningSceneTests.Prefer());
-            OpeningSceneTests.Warp(new Vector3(-19f, 0f, 1f));
-            yield return OpeningSceneTests.Talk("Coombs and the blast", OpeningSceneTests.Prefer("Lady Thorne's order"));
+            // PT-2: Coombs at the mine mouth, in through the adit, and the blast at the face.
+            yield return OpeningSceneTests.ThroughTheBlast();
             OpeningSceneTests.Warp(new Vector3(51f, 0f, 0f));
             yield return OpeningSceneTests.Talk("the collapse", OpeningSceneTests.Prefer());
             yield return OpeningSceneTests.Fight("encounter.opening-rat", required: true);
@@ -259,8 +259,8 @@ namespace Crpg.Tests.PlayMode
             yield return OpeningSceneTests.WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Opening && Party != null, "the opening");
             HeroPointQuiet.ForSceneParty();
             yield return OpeningSceneTests.Talk("the opening's first lines", OpeningSceneTests.Prefer());
-            OpeningSceneTests.Warp(new Vector3(-19f, 0f, 1f));
-            yield return OpeningSceneTests.Talk("Coombs and the blast", OpeningSceneTests.Prefer("Lady Thorne's order"));
+            // PT-2: Coombs at the mine mouth, in through the adit, and the blast at the face.
+            yield return OpeningSceneTests.ThroughTheBlast();
             OpeningSceneTests.Warp(new Vector3(51f, 0f, 0f));
             yield return OpeningSceneTests.Talk("the collapse", OpeningSceneTests.Prefer());
 
@@ -302,8 +302,8 @@ namespace Crpg.Tests.PlayMode
             yield return OpeningSceneTests.WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Opening && Party != null, "the opening");
             HeroPointQuiet.ForSceneParty();
             yield return OpeningSceneTests.Talk("the opening's first lines", OpeningSceneTests.Prefer());
-            OpeningSceneTests.Warp(new Vector3(-19f, 0f, 1f));
-            yield return OpeningSceneTests.Talk("Coombs and the blast", OpeningSceneTests.Prefer("Lady Thorne's order"));
+            // PT-2: Coombs at the mine mouth, in through the adit, and the blast at the face.
+            yield return OpeningSceneTests.ThroughTheBlast();
             OpeningSceneTests.Warp(new Vector3(51f, 0f, 0f));
             yield return OpeningSceneTests.Talk("the collapse", OpeningSceneTests.Prefer());
 

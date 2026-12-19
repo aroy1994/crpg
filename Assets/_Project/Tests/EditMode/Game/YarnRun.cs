@@ -324,6 +324,8 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("act_sell", (Func<string, float>)((a0) => (float)(Api.ActivitySell(a0))));
             library.Fn("act_pray", (Func<string, string>)((a0) => Api.ActivityPray(a0)));
             library.Fn("act_candle", (Func<string, bool>)((a0) => Api.ActivityCandle(a0)));
+            library.Fn("act_tithe", (Func<string, bool>)((a0) => Api.ActivityTithe(a0)));
+            library.Fn("act_tithe_copper", (Func<float>)(() => (float)(Api.ActivityTitheCopper())));
             library.Fn("act_give", (Func<bool, bool>)((a0) => Api.ActivityGive(a0)));
             library.Fn("act_job", (Func<string, float>)((a0) => (float)(Api.ActivityJob(a0))));
             library.Fn("act_dice", (Func<float, float>)((a0) => (float)(Api.ActivityDice((int)a0))));

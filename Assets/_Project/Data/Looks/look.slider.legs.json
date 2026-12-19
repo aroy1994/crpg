@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.legs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leg length",
+  "description": "HH-10: leg length, in the body group of the character generator.",
+  "kind": "slider",
+  "group": "body",
+  "dna": [
+    {
+      "name": "legsSize",
+      "invert": false
+    }
+  ],
+  "min": 0.15,
+  "max": 0.75,
+  "default": 0.5
+}

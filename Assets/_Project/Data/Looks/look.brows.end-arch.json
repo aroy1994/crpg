@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.end-arch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arched at the ends",
+  "description": "HH-11: brows (arched at the ends).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_EndArch_Average"
+    ],
+    "type-2": [
+      "Eyebrows_EndArch_Average"
+    ]
+  }
+}

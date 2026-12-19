@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.bob",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bob",
+  "description": "HH-11: a hairstyle (bob).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_Bob_Recipe"
+    ],
+    "type-2": [
+      "Hair_Bob_Recipe"
+    ]
+  }
+}

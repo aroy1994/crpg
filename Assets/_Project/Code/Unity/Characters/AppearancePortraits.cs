@@ -31,6 +31,25 @@ namespace Crpg.Unity.Characters
                 return null;
             }
 
+            // HH-12: a generated look is photographed as its body, in travelling clothes.
+            var generated = GeneratedBodies.RecipeOf(appearance);
+            if (generated != null)
+            {
+                var generatedKey = $"{portrait}|{GeneratedBodies.WearKey(generated)}";
+                if (Cache.TryGetValue(generatedKey, out var generatedShot) && generatedShot != null)
+                {
+                    return generatedShot;
+                }
+
+                var backdrop = Backgrounds.TryGetValue(portrait ?? string.Empty, out var c) ? c : Backgrounds["appearance:hearth"];
+                generatedShot = RenderGenerated(generated, backdrop, Mathf.Abs(generatedKey.GetHashCode() % 97));
+                if (generatedShot != null)
+                {
+                    Cache[generatedKey] = generatedShot;
+                    return generatedShot;
+                }
+            }
+
             // BB-5: the owner's painted portrait of a model body wins, whatever the background or tint.
             var model = appearance != null && Crpg.Unity.Art.PartyFigures.CanShow(appearance.Body);
             var painted = Crpg.Game.Characters.HeroBodies.IsModel(appearance?.Body) ? PaintedPortraits.For(PaintedIdFor(appearance.Body)) : null;
@@ -86,6 +105,47 @@ namespace Crpg.Unity.Characters
                 }
 
                 var at = head != null ? head.position + (Vector3.up * 0.08f * scale) : OutOfSight + new Vector3(0f, modelHeight * 0.92f, 0f);
+                return PortraitStudio.Shoot(at, scale, background, seed);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        /// <summary>
+        /// HH-12: a generated body in its idle pose, framed on its head by its own height, under the portrait
+        /// studio's lights. Null if the body can't be built here.
+        /// </summary>
+        public static Texture2D RenderGenerated(Crpg.Game.Characters.Looks.LookRecipe recipe, Color background, int seed)
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null || recipe == null)
+            {
+                return null;
+            }
+
+            var root = new GameObject("Generated Portrait Figure");
+            try
+            {
+                root.transform.position = OutOfSight;
+                var figure = GeneratedBodies.Spawn(recipe, root.transform, false);
+                if (figure == null)
+                {
+                    return null;
+                }
+
+                var scale = recipe.Height / 1.75f;
+                Transform head = null;
+                var animator = figure.GetComponentInChildren<Animator>();
+                if (animator != null)
+                {
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    animator.Rebind();
+                    animator.Update(0.6f); // into the idle pose: a rest pose has the arms straight out
+                    head = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+                }
+
+                var at = head != null ? head.position + (Vector3.up * 0.08f * scale) : OutOfSight + new Vector3(0f, recipe.Height * 0.92f, 0f);
                 return PortraitStudio.Shoot(at, scale, background, seed);
             }
             finally

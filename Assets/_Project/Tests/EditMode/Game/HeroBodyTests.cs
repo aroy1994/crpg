@@ -186,16 +186,16 @@ namespace Crpg.Tests.EditMode.Game
             CollectionAssert.AreEqual(CreationCatalog.Bodies.ToList(), reopened.OfferedBodies.ToList(), "but only the stand-ins are on offer here");
         }
 
+        /// <summary>HH-13: quick-start heroes wear generated looks now (no ready-made model body, which would win over the look).</summary>
         [Test]
-        public void QuickStartBuilds_KeepTheirStandInBodies()
+        public void QuickStartBuilds_CarryAGeneratedLook_AndNoModelBody()
         {
-            foreach (var id in new[] { "build.quickstart-cleric", "build.quickstart-fighter", "build.quickstart-rogue", "build.quickstart-sorcerer", "build.hero" })
+            foreach (var build in Registry.OfType<BuildData>().Where(b => b.Id.StartsWith("build.quickstart-")))
             {
-                var build = Registry.Get<BuildData>(id);
-                Assert.IsFalse(HeroBodies.IsModel(build.Appearance?.Body), id);
-                Assert.IsNull(build.Appearance?.ClothingTint, id);
+                Assert.IsFalse(HeroBodies.IsModel(build.Appearance?.Body), build.Id);
+                Assert.IsNotNull(build.Appearance?.Look, build.Id + " has a look");
                 var draft = CharacterDraft.FromBuild(build, Registry);
-                Assert.AreEqual(build.Appearance?.Body ?? "body.average", draft.Appearance.Body, id);
+                Assert.AreEqual(build.Appearance.Look.Key(), draft.Appearance.Look.Key(), build.Id + ": the draft keeps the look");
             }
         }
 

@@ -21,8 +21,8 @@ namespace Crpg.Tests.EditMode.Art
         private const string WomenController = "Assets/_Project/Art/Generated/Characters/Humanoid_Female.overrideController";
         private const string ApiRookFolder = "Assets/_Project/Art/Generated/Characters/matthias-rook";
         private const string TintShader = "Crpg/Art/MaskTint";
-        private const int TownExtras = 35;
-        private const int ChildExtras = 4;
+        private const int TownExtras = 42; // 2026-12-18: extras 36 to 42 (DD-9, DD-10) got Meshy looks too
+        private const int ChildExtras = 5;
 
         [Serializable]
         private sealed class Character
@@ -160,6 +160,36 @@ namespace Crpg.Tests.EditMode.Art
             var named = new HashSet<string>(table.characters.Where(c => !string.IsNullOrEmpty(c.portrait)).Select(c => c.slug));
             var borrowed = table.townsfolk.Where(e => named.Contains(e.model)).Select(e => $"extra {e.extra} wears {e.model}").ToList();
             Assert.IsEmpty(borrowed, string.Join("; ", borrowed));
+        }
+
+        [Test]
+        public void Townsfolk_RecastExtras_MatchThePeopleTheyBecame()
+        {
+            // Owner, 2026-12-18 (Batch 13 question 7): extras recast from the existing Meshy set to fit their person
+            // (docs/world/dell-valley.md). Women wear a woman's model, men a man's, halflings a halfling-sized one.
+            var table = Load();
+            var models = table.characters.ToDictionary(c => c.slug);
+            Character Of(int extra) => models[table.townsfolk.Single(e => e.extra == extra).model];
+
+            var women = new[] { 13, 15, 37, 40 }; // Lettice Ashworth, Faith Thatcher, Ada Moss, Wenna Hollis
+            var men = new[] { 6, 11, 32, 35, 39, 42 }; // Fenwick Tully, Rab Grieve, Nicolas Coldwell, Master Quill, Dunstan Pole, Ezra Coyle
+            var halflings = new[] { 7, 8, 25, 34, 36 }; // Quince Hayward, Dewberry, Barnaby, the Hobb twins, Wilber Tumblebank
+            foreach (var extra in women)
+            {
+                Assert.IsTrue(Of(extra).female, $"extra {extra} is a woman");
+            }
+
+            foreach (var extra in men)
+            {
+                Assert.IsFalse(Of(extra).female, $"extra {extra} is a man");
+            }
+
+            foreach (var extra in halflings)
+            {
+                Assert.Less(Of(extra).height, 1.2f, $"extra {extra} is a halfling");
+            }
+
+            Assert.AreEqual("elder", Of(32).slug, "the miller, as dell-valley.md casts him");
         }
 
         // ---- The built prefabs ----

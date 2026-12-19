@@ -25,6 +25,9 @@ namespace Crpg.Unity.Art
         public const string Kneel = "Kneel";
         public const string Pray = "Pray";
 
+        /// <summary>FF-A: a party member walking while the party sneaks (GG-1) plays the crouched sneak walk.</summary>
+        public const string Sneak = "Sneak";
+
         public const string AttackSlash = "AttackSlash";
         public const string AttackStab = "AttackStab";
         public const string AttackGreat = "AttackGreat";
@@ -47,6 +50,13 @@ namespace Crpg.Unity.Art
         public const string KneelDownState = "Kneel_Down";
         public const string KneelIdleState = "Kneel_Idle";
         public const string PrayState = "Pray_Kneeling";
+        public const string SneakState = "Sneak_Walk";
+
+        /// <summary>
+        /// FF-A: the life clips (sit, sleep, lean, work, carry ...) are states named "Life_…", one per clip, entered by
+        /// cross-fading from code (<see cref="LifeClipPlayer"/>); data names them (settings.world-life.json, animation.clips).
+        /// </summary>
+        public const string LifeStatePrefix = "Life_";
 
         /// <summary>The death states, by <see cref="DeathVariant"/>.</summary>
         public static readonly string[] DeathStates = { "Death_Dying", "Death_FallBack" };
@@ -60,6 +70,7 @@ namespace Crpg.Unity.Art
         public static readonly int DeathVariantHash = Animator.StringToHash(DeathVariant);
         public static readonly int KneelHash = Animator.StringToHash(Kneel);
         public static readonly int PrayHash = Animator.StringToHash(Pray);
+        public static readonly int SneakHash = Animator.StringToHash(Sneak);
 
         /// <summary>The trigger for a cue, or null for <see cref="AnimationCue.None"/>.</summary>
         public static string TriggerFor(AnimationCue cue)

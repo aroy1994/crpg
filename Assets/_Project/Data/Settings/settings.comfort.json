@@ -149,6 +149,12 @@
         "open": 7,
         "close": 20,
         "closedLine": "The stores are locked. Brother Kell opens them at {open}:00."
+      },
+      {
+        "merchant": "merchant.lucky-strike",
+        "open": 7,
+        "close": 23,
+        "closedLine": "Barnaby has the chairs up on the tables. The kitchen opens at {open}:00."
       }
     ],
     "nightLocks": [

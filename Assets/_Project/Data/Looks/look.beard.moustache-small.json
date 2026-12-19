@@ -1,0 +1,13 @@
+{
+  "id": "look.beard.moustache-small",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Small moustache",
+  "description": "HH-11: facial hair (small moustache).",
+  "kind": "beard",
+  "recipes": {
+    "type-1": [
+      "Mustache_Small"
+    ]
+  }
+}

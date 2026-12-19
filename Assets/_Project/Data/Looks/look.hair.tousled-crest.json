@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.tousled-crest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tousled crest",
+  "description": "HH-11: a hairstyle (tousled crest).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_MessyPomp_Recipe"
+    ],
+    "type-2": [
+      "Hair_MessyPomp_Recipe"
+    ]
+  }
+}

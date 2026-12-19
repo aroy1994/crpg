@@ -1,0 +1,30 @@
+{
+    "name": "Crpg.Tests.Uma",
+    "rootNamespace": "Crpg.Tests.Uma",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Crpg.Rules",
+        "Crpg.Data",
+        "Crpg.Game",
+        "Crpg.Unity",
+        "Crpg.Uma",
+        "UMA_Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

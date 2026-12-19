@@ -345,11 +345,19 @@ The in-game map (FF-2's `map.silverdell`); the layout is described in `docs/worl
 1. **Valley size.** *Answered (owner, 2026-12-18):* keep the valley at its current size (242 m end to end).
 2. **The river's course.** *Answered (owner, 2026-12-18):* the Silverrun stays where it is, round the north and west.
 3. **Full moon on day 5 (7 Leaffall).** *Recommendation:* keep day 5 unless a story beat should fall under it.
+   Answered 2026-12-18: the full moon stays on day 5 (7 Leaffall). Data already matched (`settings.world-life` nature.fullMoonDay); now pinned by OwnerAnswers1218Tests.
 4. **Frost from day 18.** *Recommendation:* keep it.
+   Answered 2026-12-18: frost starts on day 18, as drafted (nature.frostFromDay and `townstate.silverdell.frost`).
 5. **Is day 1 (3 Leaffall) a Marasday?** *Recommendation:* yes, as drafted.
+   Answered 2026-12-18: yes, day 1 (3 Leaffall) is a Marasday (people.firstWeekday).
 6. **Four new minor names:** Kit Varley, Dunstan Pole, Wenna Hollis, Ezra Coyle. *Recommendation:* approve them.
+   Answered 2026-12-18: all four names approved (Kit Varley, Dunstan Pole, Wenna Hollis, Ezra Coyle); their person data no longer calls them new or proposed.
 7. **Extras whose Meshy model doesn't match the person they became.** *Recommendation:* recast them from the existing Meshy set now; make new models only for the ones that still don't fit.
+   Answered 2026-12-18: recast them from the existing Meshy set now (`meshy-characters.json` townsfolk; extras 36 to 42 got looks too); the ones that still don't fit are MQ-14 in the Model queue.
 8. **Rules rulings without AoN numbers (FF-16):** concealment at 30 ft in fog and 60 ft in rain, −2 to ranged in strong wind (wind 0.7 or more), and "push a thing into someone" built from Shove. *Recommendation:* keep them; they are in settings and easy to tune.
+   Answered 2026-12-18: the FF-16 rulings stay: concealment at 30 ft in fog and 60 ft in rain, −2 to ranged in strong wind, and the push built from Shove.
 9. **Reference pictures:** a Dell heron and a Dellwood owl would help the wildlife; the r3 summary lists the rest. *Recommendation:* send them when convenient; nothing is blocked.
 10. **The field gate.** *Recommendation:* make MQ-12 (a narrow wicket gate) when models are made again; widening the gap would mean moving Old Dell's wall.
+   Answered 2026-12-18: MQ-12 (the wicket gate) is built by the art pass.
 11. **The Diggings frame rate** sits near 60 on Medium when the laptop runs slow. *Recommendation:* a short draw-call pass there in Batch 14 (batching the tents and shacks).
+   Answered 2026-12-18: the Diggings draw-call pass happens before 1.0.

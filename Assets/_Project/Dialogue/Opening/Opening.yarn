@@ -1,10 +1,15 @@
 // T-3: the opening (M1, The Sealed Order). Scene Opening_Deepdelve.
 // Story triggers start these nodes as the player walks; each trigger sets its own once-flag (see the scene builder).
+// PT-2 (owner playtest 0.1.10-s4, item 9): the runner meets Coombs at the mine mouth and walks in with him, down the
+// adit to the working face. The blast goes off deeper in and throws the runner down the new incline toward the deep
+// gallery (the Mark, then black); the adit comes down behind. The runner wakes inside, in the dark, the way back
+// sealed. The runner is never outside a fallen entrance.
 // Staging commands (camera_to, shake, flash, show, burst, move_party, travel) are listed in Dialogue/README.md.
 
 title: Opening_Start
 ---
 The track to the Deepdelve climbs out of the valley in the last of the light.
+At the top the camp fire is lit, and Foreman Coombs is waiting at the mine mouth.
 Inside your coat is Lady Thorne's order under green wax and three thorns, for Foreman Jory Coombs. It orders him to stop all digging in the new deep gallery.
 <<if pc_background() == "background.miner">>
     She sent you because you know Coombs. You dug beside him once. He might listen to someone who has.
@@ -32,7 +37,7 @@ Inside your coat is Lady Thorne's order under green wax and three thorns, for Fo
 <<give_item item.sealed-order>>
 <<quest_start quest.unwritten-door>>
 The miners found carvings down there, the messenger said. Old ones. Lady Thorne didn't say why that frightened her.
-<<hint "Click the ground to walk there. Pan the camera with WASD and zoom with the mouse wheel. Follow the track up to the mine.">>
+<<hint "Click the ground to walk there. Pan the camera with WASD and zoom with the mouse wheel. Walk up to Foreman Coombs at the mine mouth.">>
 ===
 
 title: Opening_Arrival
@@ -46,25 +51,53 @@ Foreman Coombs: You're Thorne's runner? Good. Come to tell me how to dig, I expe
 -> Lady Thorne's order. Stop work in the deep gallery. #line:op_arrival_order
     Foreman Coombs: Is it now. Sealed and all. She's never once set foot down there.
 -> I'm only the messenger. #line:op_arrival_messenger
-    Foreman Coombs: Aren't we all. Hand it here, then.
+    Foreman Coombs: Aren't we all.
 -> Why does the camp smell of fresh blasting powder? #line:op_arrival_powder
     <<set_flag flag.m1-smelled-powder true>>
     Foreman Coombs: Powder? We've not blasted in a week. Gas and damp, that's all you smell.
     Foreman Coombs: ...Though now you say it.
-Foreman Coombs: There's a man at the gate says the deep crew heard knocking. From the far side of the stone.
-Foreman Coombs: Miners' talk. Still. Give me the—
+Foreman Coombs: The deep crew sent a lad up. They hear knocking down there. From the far side of the stone.
+Foreman Coombs: Miners' talk, most likely. I'm going down to see for myself.
+Foreman Coombs: Walk down with me. You can give me Her Ladyship's letter at the face, where the whole camp isn't listening.
+<<npc_walk coombs coombs-path true>>
+<<camera_to_party 1>>
+<<hint "Follow Coombs into the mine.">>
+===
+
+title: Opening_Face
+---
+// PT-2: at the working face, down the adit. The blast comes up the new incline from the deep gallery below.
+<<hint "">>
+<<move_party opening.face>>
+<<camera_to coombs-face 1.2 0>>
+Lamps hang along the timbering. The air down here is warm and close, and it smells of powder.
+Foreman Coombs: This is the face. The new incline's through there, down to the deep gallery. That's where they found the carvings.
+Foreman Coombs: Listen. Hear that?
+Somewhere below, under the stone, something knocks. Slow. Patient.
+Foreman Coombs: Right. Give me the—
 <<set_flag flag.m1-blast true>>
-// PT-1: the blast is heard (a generated boom, rumble and falling rock), throws the runner down, and the gate comes in.
+// PT-1: the blast is heard (a generated boom, rumble and falling rock), with dust and the shake.
 <<sfx blast>>
 <<burst blast>>
 <<flash white 1.2>>
 <<shake 3 1.6>>
-<<party_fall>>
+<<party_thrown incline>>
 The mountain shouts.
-<<show gate-collapse>>
-<<sfx rockfall>>
-The ground goes out from under you. Dust, then the dark, then a long fall.
+The blast comes up out of the incline, and the floor of the face tips toward it. You go with it, down the incline, toward the deep gallery.
+<<hide carvings>>
+<<show carvings-split>>
+<<flash violet 1.5>>
+<<burst cold-up>>
+Far below you the carvings split. Something cold comes up out of the crack and goes straight through you.
+<<set_flag flag.m1-marked true>>
+<<mark marking>>
+There you are. #mark
 <<fade_out 0.8>>
+<<sfx rockfall>>
+<<shake 1.6 0.8>>
+<<show adit-collapse>>
+<<burst adit-dust>>
+Behind you, all the way back to the mouth, the adit comes down. Then nothing at all.
 <<move_party opening.gallery>>
 <<party_lie>>
 <<camera_to_party 0.1>>
@@ -73,26 +106,17 @@ The ground goes out from under you. Dust, then the dark, then a long fall.
 
 title: Opening_DeepGallery
 ---
-// PT-1: waking in the dark where the blast threw you: lying on the stone, then up, and the way back is gone.
+// PT-1, PT-2: waking in the dark where the blast threw you: lying on the stone, then up, and the way back is gone.
 <<fade_in 3>>
-You wake on broken stone. A lamp gutters somewhere. Your ears ring, and the air tastes of powder.
-<<party_get_up 2.2>>
+You wake on broken stone, in the dark. One lamp still gutters somewhere. Your ears ring, and the air tastes of powder.
+<<party_get_up 2.4>>
 <<camera_to way-back 1.6 0>>
 <<shake 0.8 0.3>>
-Behind you, the way you came down is a wall of broken rock and splintered timber. Grit still trickles from the roof.
+Behind you, the incline you came down is a wall of broken rock and splintered timber, packed solid. Grit still trickles from the roof. There is no way back up to the mouth.
 <<camera_to carvings 2 15>>
-The far wall is covered in carvings. Rings within rings, cut by hands that weren't in any hurry.
-<<shake 1.2 0.4>>
-A crack runs down the middle of them, slow as a drawn breath.
-<<hide carvings>>
-<<show carvings-split>>
-<<flash violet 1.5>>
 <<burst cold-rush>>
-Something cold comes out of the crack and goes straight through you.
-<<set_flag flag.m1-marked true>>
-<<mark marking>>
+The far wall is covered in carvings, rings within rings, cut by hands that weren't in any hurry. A crack runs down the middle of them now, and cold breathes out of it.
 <<quest_stage quest.unwritten-door escape>>
-There you are. #mark
 I have waited such a long time for someone to come down. #mark
 -> Who's there? #line:op_gallery_who
     Not yet. You'll want to know. That's a start. #mark
@@ -168,6 +192,8 @@ Dace: Ladder's in the corner. I can see the sky. Look at that. Grey, but it's th
 title: Opening_Daylight
 ---
 <<hint "">>
+// PT-2 (item 8): up the ladder (the Mixamo climb, when the controller has it), then the light.
+<<hero_clip climb-start>>
 <<if flag("flag.m1-miner-saved")>>
     You come up into cold grey air with Dace on your back, and hands reach for both of you.
 <<else>>
@@ -185,5 +211,16 @@ title: Opening_CoombsAgain
     Foreman Coombs: Well? Out with it.
 <<else>>
     <<jump Opening_Arrival>>
+<<endif>>
+===
+
+title: Opening_CoombsFace
+---
+// PT-2: Coombs at the working face. Speaking to him first starts the face scene (its trigger then stays quiet).
+<<if not flag("flag.m1-face")>>
+    <<set_flag flag.m1-face true>>
+    <<jump Opening_Face>>
+<<else>>
+    Foreman Coombs: Well? Out with it.
 <<endif>>
 ===

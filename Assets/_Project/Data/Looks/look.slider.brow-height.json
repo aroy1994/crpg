@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.brow-height",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brow ridge",
+  "description": "HH-10: brow ridge, in the eyes group of the character generator.",
+  "kind": "slider",
+  "group": "eyes",
+  "dna": [
+    {
+      "name": "BrowPosition",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.75,
+  "default": 0.5
+}

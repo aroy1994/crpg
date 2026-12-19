@@ -385,7 +385,8 @@ namespace Crpg.Editor
                 ("Villager", false, CleanShaven, villager, "routine.silverdell-old-dell-folk", 1.02f, false),
                 ("Child", false, CleanShaven, child, "routine.silverdell-child", 0.62f, false),
                 ("Child", true, WomanTravelling, childB, "routine.silverdell-child", 0.6f, false),
-                ("Child", false, CleanShaven, childB, "routine.silverdell-child", 0.58f, false),
+                // Extra 18 became Bess Thatcher (FF-2), a girl of five: recast as a girl (owner, 2026-12-18).
+                ("Child", true, WomanTravelling, childB, "routine.silverdell-child", 0.58f, false),
                 ("Child", true, WomanTravelling, child, "routine.silverdell-child", 0.64f, false),
                 ("Washerwoman", true, WomanTravelling, laundress, "routine.silverdell-laundress", 1f, false),
                 ("Town Guard", false, Armored, watch, "routine.silverdell-watch", 1f, true),

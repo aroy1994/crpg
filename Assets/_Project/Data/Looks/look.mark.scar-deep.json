@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.scar-deep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep scar",
+  "description": "HH-11: a mark on the face (deep scar).",
+  "kind": "mark",
+  "group": "scar",
+  "recipes": {
+    "type-1": [
+      "Scar4_U_Wardrobe"
+    ],
+    "type-2": [
+      "Scar4_U_Wardrobe"
+    ]
+  },
+  "generated": false
+}

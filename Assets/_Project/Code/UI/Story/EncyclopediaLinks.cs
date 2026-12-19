@@ -96,8 +96,17 @@ namespace Crpg.UI.Story
             term.style.marginLeft = term.style.marginRight = 0;
             term.style.paddingLeft = term.style.paddingRight = 0;
             term.style.whiteSpace = WhiteSpace.Pre;
-            term.RegisterCallback<PointerEnterEvent>(e => ShowTip(term, pageId, e.position));
-            term.RegisterCallback<PointerLeaveEvent>(_ => HideTip());
+            term.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                EncyclopediaMore.PointAt(pageId);
+                ShowTip(term, pageId, e.position);
+            });
+            term.RegisterCallback<PointerLeaveEvent>(_ =>
+            {
+                EncyclopediaMore.Leave(pageId);
+                HideTip();
+            });
+            term.RegisterCallback<DetachFromPanelEvent>(_ => EncyclopediaMore.Leave(pageId));
             term.RegisterCallback<PointerUpEvent>(e =>
             {
                 HideTip();
@@ -129,7 +138,8 @@ namespace Crpg.UI.Story
                 root = root.parent;
             }
 
-            var text = Definition(pageId);
+            // The More key opens the page too, as a click does.
+            var text = EncyclopediaMore.WithHint(Definition(pageId), pageId);
             if (root == null || text == null)
             {
                 return;

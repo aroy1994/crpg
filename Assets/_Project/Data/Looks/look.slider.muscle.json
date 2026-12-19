@@ -1,0 +1,22 @@
+{
+  "id": "look.slider.muscle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Muscle",
+  "description": "HH-10: muscle, in the body group of the character generator.",
+  "kind": "slider",
+  "group": "body",
+  "dna": [
+    {
+      "name": "upperMuscle",
+      "invert": false
+    },
+    {
+      "name": "lowerMuscle",
+      "invert": false
+    }
+  ],
+  "min": 0.2,
+  "max": 0.95,
+  "default": 0.5
+}

@@ -19,6 +19,7 @@ namespace Crpg.Unity.Characters
         private GameObject _model;
         private string _modelKey;
         private bool _hidBody;
+        private bool _generatedModel;
 
         /// <summary>BB-5: the real model standing in for the capsule, when the chosen body is one this scene can show.</summary>
         public GameObject Model => _model;
@@ -42,7 +43,7 @@ namespace Crpg.Unity.Characters
                 return;
             }
 
-            if (ShowModel(appearance))
+            if (ShowGenerated(appearance) || ShowModel(appearance))
             {
                 return;
             }
@@ -84,6 +85,7 @@ namespace Crpg.Unity.Characters
 
             _model = null;
             _modelKey = null;
+            _generatedModel = false;
             if (_hidBody && bodyRenderer != null)
             {
                 bodyRenderer.enabled = true;
@@ -127,6 +129,60 @@ namespace Crpg.Unity.Characters
             }
 
             _modelKey = key;
+            if (bodyRenderer != null && bodyRenderer.enabled)
+            {
+                bodyRenderer.enabled = false;
+                _hidBody = true;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// HH-12/HH-13: an appearance with a generated look is shown as that body, in travelling clothes. A body
+        /// already standing is rebuilt in place (a slider drag must not respawn it every step); false when no body can
+        /// be generated here, so the model body or the capsule figure is shown instead.
+        /// </summary>
+        private bool ShowGenerated(BuildAppearanceData appearance)
+        {
+            var recipe = GeneratedBodies.RecipeOf(appearance);
+            if (recipe == null)
+            {
+                return false;
+            }
+
+            var key = GeneratedBodies.WearKey(recipe);
+            if (_model != null && _modelKey == key)
+            {
+                return true;
+            }
+
+            if (_model != null && _generatedModel && GeneratedBodies.Apply(_model, recipe))
+            {
+                // Rebuilt in place: the figure's mark must name what it wears now, or PartyFigures.Dress (and anything
+                // else comparing wear keys) would take the old look for the current one.
+                _modelKey = key;
+                var mark = _model.GetComponent<Crpg.Unity.Art.PartyFigure>();
+                if (mark != null)
+                {
+                    mark.Wears = key;
+                }
+
+                return true;
+            }
+
+            Clear();
+            ClearRig();
+            _model = GeneratedBodies.Spawn(recipe, transform, false);
+            if (_model == null)
+            {
+                return false;
+            }
+
+            _model.name = Crpg.Unity.Art.PartyFigures.FigureName;
+            _model.AddComponent<Crpg.Unity.Art.PartyFigure>().Wears = key;
+            _modelKey = key;
+            _generatedModel = true;
             if (bodyRenderer != null && bodyRenderer.enabled)
             {
                 bodyRenderer.enabled = false;

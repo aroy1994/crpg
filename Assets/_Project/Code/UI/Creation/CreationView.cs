@@ -729,6 +729,12 @@ namespace Crpg.UI.Creation
 
         private void RenderAppearance()
         {
+            // HH-12: the UMA generator replaces the old picker when bodies are generated.
+            if (Crpg.UI.Creation.Appearance.AppearanceGeneratorView.Render(_options, Draft, _registry, Change))
+            {
+                return;
+            }
+
             var a = Draft.Appearance;
 
             // BB-5: the ancestry's real models when this computer has them, else the stand-in presets.

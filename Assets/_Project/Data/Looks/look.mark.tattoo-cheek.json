@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.tattoo-cheek",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheek tattoo",
+  "description": "HH-11: a mark on the face (cheek tattoo).",
+  "kind": "mark",
+  "group": "tattoo",
+  "recipes": {
+    "type-1": [
+      "CRPG_Tattoo_Cheek_Recipe"
+    ],
+    "type-2": [
+      "CRPG_Tattoo_Cheek_Recipe"
+    ]
+  },
+  "generated": true
+}

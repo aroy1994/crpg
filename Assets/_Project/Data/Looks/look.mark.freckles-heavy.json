@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.freckles-heavy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heavy freckles",
+  "description": "HH-11: a mark on the face (heavy freckles).",
+  "kind": "mark",
+  "group": "freckles",
+  "recipes": {
+    "type-1": [
+      "Freckled_More_U_Wardrobe"
+    ],
+    "type-2": [
+      "Freckled_More_U_Wardrobe"
+    ]
+  },
+  "generated": false
+}

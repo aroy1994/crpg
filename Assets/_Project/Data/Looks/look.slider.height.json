@@ -1,0 +1,13 @@
+{
+  "id": "look.slider.height",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Height",
+  "description": "HH-10: the figure's height, from the shortest to the tallest of its ancestry and body type.",
+  "kind": "slider",
+  "group": "body",
+  "dna": [],
+  "min": 0,
+  "max": 1,
+  "default": 0.5
+}

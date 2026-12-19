@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.paint-eyes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eye paint",
+  "description": "HH-11: a mark on the face (eye paint).",
+  "kind": "mark",
+  "group": "paint",
+  "recipes": {
+    "type-1": [
+      "CRPG_Paint_Eyes_Recipe"
+    ],
+    "type-2": [
+      "CRPG_Paint_Eyes_Recipe"
+    ]
+  },
+  "generated": true
+}

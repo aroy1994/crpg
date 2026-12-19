@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.freckles-light",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light freckles",
+  "description": "HH-11: a mark on the face (light freckles).",
+  "kind": "mark",
+  "group": "freckles",
+  "recipes": {
+    "type-1": [
+      "Freckled_Light_U_Wardrobe"
+    ],
+    "type-2": [
+      "Freckled_Light_U_Wardrobe"
+    ]
+  },
+  "generated": false
+}

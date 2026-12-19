@@ -124,6 +124,7 @@ namespace Crpg.Editor
             try
             {
                 MixamoClipVariants.MakeAll(); // Kneel_StandUp and the in-place great sword slash, when their sources are here
+                LifeClipLibrary.MakeVariants(); // FF-A: the seated, sleeping and keyframed work clips
             }
             catch (Exception e)
             {
@@ -165,7 +166,7 @@ namespace Crpg.Editor
             controller.AddParameter(P.Speed, AnimatorControllerParameterType.Float);
             controller.AddParameter(P.Gait, AnimatorControllerParameterType.Float);
             controller.AddParameter(new AnimatorControllerParameter { name = P.MoveRate, type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
-            foreach (var flag in new[] { P.Combat, P.Talk, P.Dead, P.Kneel, P.Pray })
+            foreach (var flag in new[] { P.Combat, P.Talk, P.Dead, P.Kneel, P.Pray, P.Sneak })
             {
                 controller.AddParameter(flag, AnimatorControllerParameterType.Bool);
             }
@@ -313,6 +314,9 @@ namespace Crpg.Editor
                 missing.Add("kneel (Kneel_Down and Kneel_Idle)");
             }
 
+            AddSneak(machine, locomotion, report, missing);
+            AddLife(machine, locomotion, report, missing);
+
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
             BuildFemaleOverride(controller, report);
@@ -326,6 +330,61 @@ namespace Crpg.Editor
 
             CheckClips();
             return controller;
+        }
+
+        // ---- FF-A: sneaking and the life clips ----
+
+        /// <summary>The crouched sneak walk, while the Sneak switch is on and the figure moves.</summary>
+        private static void AddSneak(AnimatorStateMachine machine, AnimatorState locomotion, StringBuilder report, List<string> missing)
+        {
+            var clip = LifeClipLibrary.Clip(P.SneakState);
+            if (clip == null)
+            {
+                missing.Add($"{P.SneakState} (the party walks normally while sneaking)");
+                return;
+            }
+
+            var sneak = machine.AddState(P.SneakState, new Vector2(300, -280));
+            sneak.motion = clip;
+            var enter = Transition(locomotion, sneak, false, 0.2f);
+            enter.AddCondition(AnimatorConditionMode.If, 0f, P.Sneak);
+            enter.AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
+            Transition(sneak, locomotion, false, 0.2f).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Sneak);
+            Transition(sneak, locomotion, false, 0.25f).AddCondition(AnimatorConditionMode.Less, 0.1f, P.Speed);
+            report.AppendLine($"  {P.SneakState}: {clip.name}");
+        }
+
+        /// <summary>
+        /// One state per life clip ("Life_…"), entered only by a cross-fade from code (LifeClipPlayer), so none needs a
+        /// switch. A clip that plays once goes back to standing when it ends, and moving always ends a life clip
+        /// (except the carrying and barrow walks, which are meant to be walked in).
+        /// </summary>
+        private static void AddLife(AnimatorStateMachine machine, AnimatorState locomotion, StringBuilder report, List<string> missing)
+        {
+            var count = 0;
+            foreach (var clip in LifeClipLibrary.StateClips())
+            {
+                var state = machine.AddState(clip.name, new Vector2(1000 + ((count / 30) * 260), (count % 30) * 50));
+                state.motion = clip;
+                if (!clip.isLooping)
+                {
+                    Transition(state, locomotion, true, 0.25f, exitTime: 0.95f);
+                }
+
+                if (!clip.name.Contains("Walk"))
+                {
+                    Transition(state, locomotion, false, 0.2f).AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
+                }
+
+                count++;
+            }
+
+            if (count == 0)
+            {
+                missing.Add("life clips (none imported: run CRPG > Art > Import Life Clips; townsfolk keep their stand-ins)");
+            }
+
+            report.AppendLine($"  life clips: {count} states (Life_…)");
         }
 
         // ---- The women's clips ----

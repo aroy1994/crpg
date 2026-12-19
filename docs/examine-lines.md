@@ -20,7 +20,7 @@ uses "ring-stone").
 | `examine.opening-tool-rack` | The Tool Rack (`Tool Rack`) | Picks, shovels and sledges hang in a row, worn bright where hands hold them. Every gap in the rack is a miner below. |
 | `examine.opening-mine-gate` | The Mine Gate (`Mine Kit: Mine Gate`) | A heavy timber frame across the way in, hung with a lantern. Every miner touches the post on the way down, for luck. |
 | `examine.opening-carvings` | The Carvings (`Carvings`) | The wall at the end of the gallery isn't rock. It is black and smooth as a church window, cut with rings no pick could make, and the lamps burn low beside it. |
-| `examine.opening-gate-collapse` | The Fall at the Gate (`Gate Collapse`) | Rock and broken props fill the way you came in. Whatever brought it down was no gas pocket. |
+| `examine.opening-gate-collapse` | The Fall in the Adit (`Adit Collapse`; PT-2 moved the fall inside, the ID stays) | Rock and broken props fill the way you came in. Whatever brought it down was no gas pocket. |
 
 ## Silverdell (`Silverdell`, 22 lines)
 

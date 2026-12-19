@@ -432,6 +432,33 @@ namespace Crpg.Game.World
             return true;
         }
 
+        // ---- The tithe ----
+
+        /// <summary>The tithe's price in copper, from the cost of living (0 when the data has none).</summary>
+        public static int TitheCopper(ContentRegistry registry)
+        {
+            var id = Settings(registry).TitheLiving;
+            return Crpg.Game.Trade.Economy.Settings(registry).Living.FirstOrDefault(l => l.Id == id)?.Copper ?? 0;
+        }
+
+        /// <summary>
+        /// Pays the tithe into the offering box (once a day): the coin goes, and standing with the Church rises.
+        /// False when it was paid today or the purse is short.
+        /// </summary>
+        public static bool PayTithe(PartyState party, string spotId)
+        {
+            var settings = Settings(party.Registry);
+            var copper = TitheCopper(party.Registry);
+            if (copper <= 0 || !CanUse(party, spotId) || !party.Purse.TrySpend(copper))
+            {
+                return false;
+            }
+
+            Use(party, spotId);
+            party.Standing.Change(settings.TitheFaction, settings.TitheStanding, "tithe");
+            return true;
+        }
+
         /// <summary>Is it one of the bell's hours (within the hour)?</summary>
         public static bool BellHour(PartyState party) => Settings(party.Registry).BellHours.Contains(Hour(party));
 

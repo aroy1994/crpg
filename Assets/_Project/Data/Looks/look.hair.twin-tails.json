@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.twin-tails",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin tails",
+  "description": "HH-11: a hairstyle (twin tails).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "HairPigtails_Recipe"
+    ],
+    "type-2": [
+      "HairPigtails_Recipe"
+    ]
+  }
+}

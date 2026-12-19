@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.long-swept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Long, swept back",
+  "description": "HH-11: a hairstyle (long, swept back).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_LongSwept_Recipe"
+    ],
+    "type-2": [
+      "Hair_LongSwept_Recipe"
+    ]
+  }
+}

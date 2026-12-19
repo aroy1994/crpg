@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.straight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Straight, shoulder length",
+  "description": "HH-11: a hairstyle (straight, shoulder length).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_Straight_Recipe"
+    ],
+    "type-2": [
+      "Hair_Straight_Recipe"
+    ]
+  }
+}

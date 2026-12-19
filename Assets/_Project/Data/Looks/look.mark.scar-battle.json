@@ -1,0 +1,15 @@
+{
+  "id": "look.mark.scar-battle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle scar",
+  "description": "HH-11: a mark on the face (battle scar).",
+  "kind": "mark",
+  "group": "scar",
+  "recipes": {
+    "type-1": [
+      "Scar_M_Wardrobe"
+    ]
+  },
+  "generated": false
+}

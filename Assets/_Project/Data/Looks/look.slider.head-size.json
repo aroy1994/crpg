@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.head-size",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Head size",
+  "description": "HH-10: head size, in the head group of the character generator.",
+  "kind": "slider",
+  "group": "head",
+  "dna": [
+    {
+      "name": "headSize",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.85,
+  "default": 0.5
+}

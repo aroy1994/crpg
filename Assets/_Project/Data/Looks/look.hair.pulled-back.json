@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.pulled-back",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pulled back",
+  "description": "HH-11: a hairstyle (pulled back).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_PulledBack_Recipe"
+    ],
+    "type-2": [
+      "Hair_PulledBack_Recipe"
+    ]
+  }
+}

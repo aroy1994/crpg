@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.end-arch-thick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arched at the ends, thick",
+  "description": "HH-11: brows (arched at the ends, thick).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_EndArch_Bushy"
+    ],
+    "type-2": [
+      "Eyebrows_EndArch_Bushy"
+    ]
+  }
+}

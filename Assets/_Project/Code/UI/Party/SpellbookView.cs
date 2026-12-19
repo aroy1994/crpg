@@ -31,7 +31,7 @@ namespace Crpg.UI.Party
                     var note = spell.Effect == null ? " <color=#9a9080>· not in combat yet</color>" : string.Empty;
                     var line = UiKit.Label($"{spell.Name}{note}", "feat-line");
                     line.enableRichText = true;
-                    tip.Attach(line, () => Describe(spell));
+                    tip.Attach(line, () => Describe(spell), () => spell.Id);
                     root.Add(line);
                 }
             }

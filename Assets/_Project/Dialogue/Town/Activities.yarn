@@ -632,6 +632,20 @@ St. Hilde's side altar, the ash of old offerings in a bowl. Rook prays here, som
 -> Leave.
 ===
 
+title: Act_Tithe
+---
+A plain oak box with an iron slot, chained to the altar rail. Burnt into the lid is St. Wendel's pick, and under it the word TITHE.
+<<if act_open("act.chapel.tithe-box")>>
+    -> Pay the tithe ({act_tithe_copper()} copper). <<if copper() >= act_tithe_copper()>>
+        <<if act_tithe("act.chapel.tithe-box")>>
+            The coins drop and ring on the others. Somewhere behind the screen, Father Tobin's pen scratches a line in the parish book.
+        <<endif>>
+    -> Not today.
+<<else>>
+    You've paid today. The Church asks a tithe of a household, not of every hour.
+<<endif>>
+===
+
 title: Act_Candles
 ---
 Tallow candles before the altar, one burning for each of the blast's dead, and room for more.

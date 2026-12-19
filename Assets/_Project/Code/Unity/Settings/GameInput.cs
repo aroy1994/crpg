@@ -39,6 +39,9 @@ namespace Crpg.Unity.Settings
         /// <summary>GG-1: toggles sneaking out of a fight.</summary>
         public static InputAction Sneak => Map["Sneak"];
 
+        /// <summary>Owner, 2026-12-18: opens the Encyclopedia page for whatever is under the pointer ("More (F1)").</summary>
+        public static InputAction More => Map["More"];
+
         /// <summary>B-9: combat shortcuts for the action bar's buttons in order (and the spell list's rows while it's open).</summary>
         public const int ActionSlotCount = 10;
 
@@ -67,6 +70,7 @@ namespace Crpg.Unity.Settings
             Button(map, "Interact", "<Keyboard>/e");
             Button(map, "Highlight", "<Keyboard>/leftAlt", "<Keyboard>/rightAlt");
             Button(map, "Sneak", "<Keyboard>/x");
+            Button(map, "More", "<Keyboard>/f1");
             for (var i = 1; i <= ActionSlotCount; i++)
             {
                 Button(map, "Action " + i, "<Keyboard>/" + (i % 10));

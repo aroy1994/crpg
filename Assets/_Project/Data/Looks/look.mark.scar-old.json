@@ -1,0 +1,18 @@
+{
+  "id": "look.mark.scar-old",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old scar",
+  "description": "HH-11: a mark on the face (old scar).",
+  "kind": "mark",
+  "group": "scar",
+  "recipes": {
+    "type-1": [
+      "Scar3_U_Wardrobe"
+    ],
+    "type-2": [
+      "Scar3_U_Wardrobe"
+    ]
+  },
+  "generated": false
+}

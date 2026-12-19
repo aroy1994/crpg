@@ -12,8 +12,9 @@ namespace Crpg.Unity.World
     /// <summary>
     /// FF-A: townsfolk use the place they're at: they sit on the bench, lean on the rail, warm up at the fire, work
     /// the anvil or the washing stone, kneel at a grave. They take a free spot near where their day sends them (never
-    /// one someone else has), walk up to it, turn and settle into it, and play its clips. Until the Mixamo clips are
-    /// in, each clip borrows a stand-in (kneel, pray, talk, idle or the old overhead strike); FF-17 wires the real ones.
+    /// one someone else has), walk up to it, turn and settle into it, and play its clips: the pose's enter clip, then its
+    /// idle (the Animator state each clip names in data). A clip the controller doesn't have (the Mixamo clips are
+    /// laptop-only, and a few aren't made yet) borrows its stand-in instead: kneel, pray, talk, idle or the old overhead strike.
     /// </summary>
     public sealed partial class NamedLife
     {
@@ -28,18 +29,28 @@ namespace Crpg.Unity.World
         private string _standIn;
         private float _nextStrike;
         private float _talkUntil;
+        private LifeClipPlayer _life;
+        private string _lifeEnter;
+        private string _lifeIdle;
+        private string _lifeExit;
 
         /// <summary>The spot they're using now (null when walking, indoors or simply standing).</summary>
         public UseSpot Using => _using;
 
-        /// <summary>What plays now: "kneel", "pray", "talk", "strike" or "idle" (for tests and the owner's checks).</summary>
-        public string Playing => _standIn ?? "idle";
+        /// <summary>What plays now: "kneel", "pray", "talk", "strike", "idle", or the life clip's state (for tests and the owner's checks).</summary>
+        public string Playing => _standIn == Life ? _lifeIdle : _standIn ?? "idle";
+
+        /// <summary>The stand-in word for "a real life clip plays".</summary>
+        private const string Life = "life";
 
         /// <summary>Using a spot, or busy at a task (work, talk, kneel) where they stand.</summary>
         public bool Occupied => _using != null || (Step != null && !string.IsNullOrEmpty(Step.Task) && !_walking && _shown);
 
         private static ContentRegistry _animationOf;
         private static AnimationLifeData _animation;
+
+        /// <summary>The use-spot poses and life clips (the party's seats read them too).</summary>
+        public static AnimationLifeData AnimationSettings => Animation;
 
         /// <summary>The settings, looked up once per registry (asked every frame).</summary>
         private static AnimationLifeData Animation
@@ -170,7 +181,9 @@ namespace Crpg.Unity.World
         {
             if (_using == null)
             {
-                SetStandIn(TaskStandIn());
+                // The smith hammering where he stands still gets the hammering clip, when it's in.
+                var task = TaskStandIn();
+                SetStandIn(task == "strike" && UseLife(null, Animation.Clip("work.hammer")?.State, null) ? Life : task);
                 return;
             }
 
@@ -186,7 +199,29 @@ namespace Crpg.Unity.World
             }
 
             var pose = Animation.Pose(_using.Kind);
+            if (pose != null && UseLife(Animation.Clip(pose.Enter)?.State, Animation.Clip(pose.IdleFor(_person?.Id, _using.Id))?.State, Animation.Clip(pose.Exit)?.State))
+            {
+                SetStandIn(Life);
+                return;
+            }
+
             SetStandIn(pose == null ? "idle" : Animation.Clip(pose.Idle)?.StandIn ?? "idle");
+        }
+
+        /// <summary>Remembers a pose's life clips when the figure's controller has the idle one.</summary>
+        private bool UseLife(string enter, string idle, string exit)
+        {
+            var animator = FigureAnimator();
+            _life ??= animator != null ? new LifeClipPlayer(animator) : null;
+            if (_life == null || !_life.CanPlay(idle))
+            {
+                return false;
+            }
+
+            _lifeEnter = enter;
+            _lifeIdle = idle;
+            _lifeExit = exit;
+            return true;
         }
 
         /// <summary>The stand-in for a slot's task where there's no spot to use.</summary>
@@ -225,7 +260,7 @@ namespace Crpg.Unity.World
             // Far from the party: idle only (and the Animator culls what's off screen).
             var leader = Leader();
             var near = leader == null || (leader.position - transform.position).sqrMagnitude <= Animation.FullAnimationRange * Animation.FullAnimationRange;
-            var play = Time.time < _talkUntil && _standIn != "strike" ? "talk" : _standIn ?? "idle";
+            var play = Time.time < _talkUntil && _standIn != "strike" && _standIn != Life ? "talk" : _standIn ?? "idle";
             Drive(near ? play : "idle");
         }
 
@@ -242,6 +277,25 @@ namespace Crpg.Unity.World
                 return;
             }
 
+            if (play == Life && _life != null)
+            {
+                SetBool(animator, HumanoidAnimatorParameters.Kneel, false);
+                SetBool(animator, HumanoidAnimatorParameters.Pray, false);
+                SetBool(animator, HumanoidAnimatorParameters.Talk, false);
+                _life.Play(_lifeEnter, _lifeIdle);
+                _life.Tick();
+                if (_using != null && _using.Kind == UseKinds.Anvil && Time.time >= _nextStrike)
+                {
+                    // The ring of metal, about once a blow of the hammering clip.
+                    _nextStrike = Time.time + Random.Range(0.9f, 1.3f);
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.WeaponHit, transform.position, 0.35f);
+                }
+
+                return;
+            }
+
+            // Walking off, far away or back to a stand-in: stand up (through the exit clip when standing still).
+            _life?.Stop(_walking ? null : _lifeExit);
             SetBool(animator, HumanoidAnimatorParameters.Kneel, play == "kneel" || play == "pray");
             SetBool(animator, HumanoidAnimatorParameters.Pray, play == "pray");
             SetBool(animator, HumanoidAnimatorParameters.Talk, play == "talk");

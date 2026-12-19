@@ -42,6 +42,7 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "atonement_cost", (Func<float>)(() => api().AtonementCost()));
             Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));
             Command(runner, "end_screen", (Func<System.Collections.IEnumerator>)(() => EndScreen(api())));
+            Command(runner, "mirror", (Func<int, System.Collections.IEnumerator>)(fee => Mirror(api(), fee)));
             Command(runner, "before_council", (Func<System.Collections.IEnumerator>)(() => BeforeCouncil(api())));
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
@@ -117,6 +118,10 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "sfx", (Action<string>)Story.Stage.Sound);
             Command(runner, "party_fall", (Action)Story.Stage.PartyFall);
             Command(runner, "party_lie", (Action)Story.Stage.PartyLie);
+            // PT-2: the blast throws the party toward the deep gallery; Coombs walks into the mine ahead of them.
+            Command(runner, "party_thrown", (Action<string>)Story.Stage.PartyThrown);
+            Command(runner, "npc_walk", (Action<string, string, bool>)Story.Stage.NpcWalk);
+            Command(runner, "hero_clip", (Func<string, System.Collections.IEnumerator>)Story.Stage.HeroClip);
             Command(runner, "party_get_up", (Func<float, System.Collections.IEnumerator>)Story.Stage.PartyGetUp);
             Function(runner, "has_item", (Func<string, bool>)(id => api().HasItem(id)));
             Function(runner, "can_cast", (Func<string, bool>)(id => api().CanCast(id)));
@@ -174,6 +179,8 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "act_sell", (Func<string, float>)((a0) => (float)(api().ActivitySell(a0))));
             Function(runner, "act_pray", (Func<string, string>)((a0) => api().ActivityPray(a0)));
             Function(runner, "act_candle", (Func<string, bool>)((a0) => api().ActivityCandle(a0)));
+            Function(runner, "act_tithe", (Func<string, bool>)((a0) => api().ActivityTithe(a0)));
+            Function(runner, "act_tithe_copper", (Func<float>)(() => (float)(api().ActivityTitheCopper())));
             Function(runner, "act_give", (Func<bool, bool>)((a0) => api().ActivityGive(a0)));
             Function(runner, "act_job", (Func<string, float>)((a0) => (float)(api().ActivityJob(a0))));
             Function(runner, "act_dice", (Func<float, float>)((a0) => (float)(api().ActivityDice((int)a0))));
@@ -224,6 +231,24 @@ namespace Crpg.Unity.Dialogue
         {
             Crpg.Game.Story.StoryEnding.Show(api.Party);
             while (Crpg.Game.Story.StoryEnding.HasViewer && Crpg.Game.Story.StoryEnding.Showing != null)
+            {
+                yield return null;
+            }
+        }
+
+        /// <summary>
+        /// HH-13: Hesketh's mirror: the generator for the main character's look, for a fee paid only for a change. The
+        /// conversation waits until the panel closes. Nothing opens without generated bodies or a panel to show it.
+        /// </summary>
+        private static System.Collections.IEnumerator Mirror(Crpg.Game.Dialogue.DialogueApi api, int feeCopper)
+        {
+            if (!Crpg.Unity.Characters.GeneratedBodies.Ready || !Crpg.Game.Characters.Looks.MirrorVisit.HasViewer)
+            {
+                yield break;
+            }
+
+            Crpg.Game.Characters.Looks.MirrorVisit.Open(api.Party, Crpg.Unity.Characters.GeneratedBodies.Book, feeCopper);
+            while (Crpg.Game.Characters.Looks.MirrorVisit.HasViewer && Crpg.Game.Characters.Looks.MirrorVisit.Showing != null)
             {
                 yield return null;
             }

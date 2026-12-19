@@ -47,7 +47,9 @@ namespace Crpg.Tests.PlayMode
             {
                 var mark = marks.FirstOrDefault(m => m.StateId == state.Id);
                 Assert.That(mark, Is.Not.Null, state.Id + " is built");
-                Assert.That(mark.GetComponentsInChildren<Animator>(true).Length, Is.EqualTo(state.People.Count), state.Id + ": its people");
+                // A vignette's Meshy animal (MQ-7: Tinker lying by the mine gate) has an animator too, but isn't one of its people.
+                var people = mark.GetComponentsInChildren<Animator>(true).Count(a => a.GetComponentsInParent<Transform>(true).All(t => !t.name.StartsWith("Vignette ")));
+                Assert.That(people, Is.EqualTo(state.People.Count), state.Id + ": its people");
                 if (state.Vignettes.Count + state.Wear.Count + state.People.Count > 0)
                 {
                     Assert.That(mark.GetComponentsInChildren<Renderer>(true).Length, Is.Positive, state.Id);

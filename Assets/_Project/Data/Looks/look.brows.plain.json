@@ -1,0 +1,16 @@
+{
+  "id": "look.brows.plain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plain",
+  "description": "HH-11: brows (plain).",
+  "kind": "brows",
+  "recipes": {
+    "type-1": [
+      "Eyebrows_Average_Average"
+    ],
+    "type-2": [
+      "Eyebrows_Average_Average"
+    ]
+  }
+}

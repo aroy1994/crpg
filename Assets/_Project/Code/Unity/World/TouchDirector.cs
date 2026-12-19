@@ -88,7 +88,7 @@ namespace Crpg.Unity.World
             }
 
             foreach (var gate in FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-                .Where(t => (t.name == "wood-fence-gate" || t.name == GateTouch.HingedName) && t.GetComponentInParent<GateTouch>() == null).ToList())
+                .Where(t => (t.name == "wood-fence-gate" || GateTouch.IsHinged(t.name)) && t.GetComponentInParent<GateTouch>() == null).ToList())
             {
                 gate.gameObject.AddComponent<GateTouch>();
             }
@@ -244,13 +244,18 @@ namespace Crpg.Unity.World
         }
     }
 
-    /// <summary>FF-6: walks a party member to a seat, sits them (kneeling stands in until real sitting clips come), and gets up when they move on.</summary>
+    /// <summary>
+    /// FF-6: walks a party member to a seat, sits them, and gets up when they move on. FF-A: they play the spot's
+    /// life clips (sit down then sit, lean on the rail, warm up at the fire); kneeling stands in when the clips aren't imported.
+    /// </summary>
     public sealed class PartySitter : MonoBehaviour
     {
         private Crpg.Unity.Movement.PartyMember _member;
         private UseSpot _seat;
         private bool _sit;
         private bool _settled;
+        private Crpg.Unity.Art.LifeClipPlayer _life;
+        private string _exit;
 
         public UseSpot Seat => _seat;
 
@@ -272,6 +277,7 @@ namespace Crpg.Unity.World
             {
                 _seat.Release(_member);
                 Pose(StoryPose.Standing);
+                _life?.Stop(_member != null && _member.IsMoving ? null : _exit);
             }
 
             _seat = null;
@@ -290,12 +296,35 @@ namespace Crpg.Unity.World
             {
                 _settled = true;
                 transform.rotation = Quaternion.Euler(0f, _seat.transform.eulerAngles.y, 0f);
-                Pose(_sit ? StoryPose.Kneeling : StoryPose.Standing);
+                if (!PlayLife())
+                {
+                    Pose(_sit ? StoryPose.Kneeling : StoryPose.Standing);
+                }
+            }
+            else if (_settled)
+            {
+                _life?.Tick();
             }
             else if (_settled && (!near || _member.IsMoving))
             {
                 Leave();
             }
+        }
+
+        /// <summary>The seat's life clips, when the figure's controller has them.</summary>
+        private bool PlayLife()
+        {
+            var settings = NamedLife.AnimationSettings;
+            var pose = settings.Pose(_seat.Kind);
+            var animator = GetComponentInChildren<FigureAnimator>()?.Animator;
+            if (pose == null || animator == null)
+            {
+                return false;
+            }
+
+            _life ??= new Crpg.Unity.Art.LifeClipPlayer(animator);
+            _exit = settings.Clip(pose.Exit)?.State;
+            return _life.Play(settings.Clip(pose.Enter)?.State, settings.Clip(pose.IdleFor(name, _seat.Id))?.State);
         }
 
         private void Pose(StoryPose pose)
@@ -353,6 +382,13 @@ namespace Crpg.Unity.World
         /// <summary>FF-18: the r3 field gate, whose own origin is its hinge.</summary>
         public const string HingedName = "field_gate_hinged";
 
+        /// <summary>MQ-12: r3's narrow wicket leaf (its origin is its hinge too), and its pair of posts, which don't swing.</summary>
+        public const string WicketName = "field_gate_wicket";
+        public const string WicketPostsName = "field_gate_wicket_posts";
+
+        /// <summary>A gate whose own origin is its hinge.</summary>
+        public static bool IsHinged(string name) => name == HingedName || name == WicketName;
+
         private Swing _swing;
         private PartyController _party;
 
@@ -376,7 +412,7 @@ namespace Crpg.Unity.World
             var hinge = new GameObject(name + " (hinge)").transform;
             hinge.SetParent(transform.parent, false);
             var alongX = bounds.size.x >= bounds.size.z;
-            hinge.position = name == HingedName ? transform.position
+            hinge.position = IsHinged(name) ? transform.position
                 : alongX ? new Vector3(bounds.min.x, transform.position.y, bounds.center.z) : new Vector3(bounds.center.x, transform.position.y, bounds.min.z);
             hinge.rotation = transform.rotation;
             transform.SetParent(hinge, true);

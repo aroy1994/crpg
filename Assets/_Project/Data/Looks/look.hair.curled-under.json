@@ -1,0 +1,16 @@
+{
+  "id": "look.hair.curled-under",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Curled under",
+  "description": "HH-11: a hairstyle (curled under).",
+  "kind": "hair",
+  "recipes": {
+    "type-1": [
+      "Hair_CurveUnder_Recipe"
+    ],
+    "type-2": [
+      "Hair_CurveUnder_Recipe"
+    ]
+  }
+}

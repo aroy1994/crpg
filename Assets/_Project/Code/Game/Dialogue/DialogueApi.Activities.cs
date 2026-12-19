@@ -118,6 +118,10 @@ namespace Crpg.Game.Dialogue
 
         public bool ActivityGive(bool stone) => Activities.Contribute(Party, stone);
 
+        public bool ActivityTithe(string spotId) => Activities.PayTithe(Party, spotId);
+
+        public int ActivityTitheCopper() => Activities.TitheCopper(Party.Registry);
+
         public int ActivityJob(string jobId) => Activities.DoJob(Party, jobId, LastCheck);
 
         public int ActivityDice(int stake) => Activities.DiceRound(Party, stake, Dice);

@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.ear-size",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ear size and point",
+  "description": "HH-10: ear size and point, in the ears group of the character generator.",
+  "kind": "slider",
+  "group": "ears",
+  "dna": [
+    {
+      "name": "earsSize",
+      "invert": false
+    }
+  ],
+  "min": 0.1,
+  "max": 1,
+  "default": 0.5
+}

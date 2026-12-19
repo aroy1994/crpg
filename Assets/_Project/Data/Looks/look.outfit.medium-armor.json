@@ -1,0 +1,25 @@
+{
+  "id": "look.outfit.medium-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium armour",
+  "description": "HH-13: worn for any medium armour: a fitted cuirass, gloves and boots.",
+  "kind": "outfit",
+  "armorCategories": [
+    "medium"
+  ],
+  "recipes": {
+    "type-1": [
+      "M_ChallengerTorsoArmor_Recipe",
+      "M_Wrapped Pants_Recipe",
+      "M_ChallengerBoots_Recipe",
+      "M_F_ChallengerGloves_Recipe"
+    ],
+    "type-2": [
+      "F_ChallengerTorsoArmor_Recipe",
+      "F_Wrapped Pants_Recipe",
+      "F_ChallengerBoots_Recipe",
+      "M_F_ChallengerGloves_Recipe"
+    ]
+  }
+}

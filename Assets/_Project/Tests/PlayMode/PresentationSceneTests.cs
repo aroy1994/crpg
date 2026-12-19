@@ -39,6 +39,8 @@ namespace Crpg.Tests.PlayMode
             TownLifeSceneTests.TownAt(12);
             yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             yield return new WaitForSeconds(0.5f);
+            // PT-2 (item 8): an arrival eases the camera in from further out; measure the settled view, not the ease.
+            yield return OpeningSceneTests.WaitFor(() => !Crpg.Unity.Session.SceneTransition.CameraEasing, "the arrival camera settles", 10f);
             var rig = Object.FindAnyObjectByType<IsometricCameraRig>();
             var camera = Camera.main;
             var rotation = camera.transform.rotation;

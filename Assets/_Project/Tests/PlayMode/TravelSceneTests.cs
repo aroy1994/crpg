@@ -63,6 +63,13 @@ namespace Crpg.Tests.PlayMode
         private static IEnumerator Arrive(string scene)
         {
             var start = Time.realtimeSinceStartup;
+            // PT-2: the travel map fades to black before the scene changes (a trip within one scene would otherwise
+            // look arrived before it left).
+            while (Crpg.Unity.Session.SceneTransition.Busy && Time.realtimeSinceStartup - start < 10f)
+            {
+                yield return null;
+            }
+
             while ((SceneManager.GetActiveScene().name != scene || Object.FindAnyObjectByType<PartyController>()?.Leader == null) && Time.realtimeSinceStartup - start < 30f)
             {
                 yield return null;

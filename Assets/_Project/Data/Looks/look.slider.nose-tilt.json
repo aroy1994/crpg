@@ -1,0 +1,18 @@
+{
+  "id": "look.slider.nose-tilt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nose tip tilt",
+  "description": "HH-10: nose tip tilt, in the nose group of the character generator.",
+  "kind": "slider",
+  "group": "nose",
+  "dna": [
+    {
+      "name": "noseInclination",
+      "invert": false
+    }
+  ],
+  "min": 0.25,
+  "max": 0.75,
+  "default": 0.5
+}

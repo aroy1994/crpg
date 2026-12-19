@@ -369,10 +369,76 @@
   ],
   "points": [
     {
+      "id": "person.a-hidden-camp",
+      "name": "A hidden camp",
+      "x": -110.0,
+      "z": 9.0
+    },
+    {
+      "id": "person.under-the-old-oaks",
+      "name": "Under the old oaks",
+      "x": -108.0,
+      "z": 44.0
+    },
+    {
+      "id": "person.under-the-beeches",
+      "name": "Under the beeches",
+      "x": -104.0,
+      "z": 8.0
+    },
+    {
+      "id": "person.mint-by-the-clearspring",
+      "name": "Mint by the Clearspring",
+      "x": -103.0,
+      "z": 33.0
+    },
+    {
       "id": "person.elsa-reed",
       "name": "Elsa Reed",
       "x": -101.0,
       "z": -82.5
+    },
+    {
+      "id": "person.offerings-at-the-hoar-stone",
+      "name": "Offerings at the Hoar Stone",
+      "x": -100.5,
+      "z": 19.6
+    },
+    {
+      "id": "person.the-clearspring",
+      "name": "The Clearspring",
+      "x": -98.0,
+      "z": 33.5
+    },
+    {
+      "id": "person.an-old-elder",
+      "name": "An old elder",
+      "x": -97.0,
+      "z": -52.0
+    },
+    {
+      "id": "person.a-sandy-bank",
+      "name": "A sandy bank",
+      "x": -93.0,
+      "z": -50.0
+    },
+    {
+      "id": "person.a-hollow-under-a-fallen-beech",
+      "name": "A hollow under a fallen beech",
+      "x": -92.0,
+      "z": -26.0
+    },
+    {
+      "id": "person.cut-stumps",
+      "name": "Cut stumps",
+      "x": -92.0,
+      "z": -24.0
+    },
+    {
+      "id": "person.beech-edge",
+      "name": "Beech edge",
+      "x": -90.0,
+      "z": 16.0
     },
     {
       "id": "person.jennet-carrow",
@@ -381,10 +447,40 @@
       "z": 41.0
     },
     {
+      "id": "person.elders-at-the-woods-edge",
+      "name": "Elders at the wood's edge",
+      "x": -85.4,
+      "z": -11.9
+    },
+    {
+      "id": "person.the-grey-water",
+      "name": "The grey water",
+      "x": -77.5,
+      "z": 4.0
+    },
+    {
+      "id": "person.damp-ditch",
+      "name": "Damp ditch",
+      "x": -61.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.orchard-hedge",
+      "name": "Orchard hedge",
+      "x": -57.0,
+      "z": -72.0
+    },
+    {
       "id": "walk.gerta-stones-house",
       "name": "Gerta Stone's House",
       "x": -52.0,
       "z": -6.5
+    },
+    {
+      "id": "walk.the-mill-bakehouse",
+      "name": "The Mill Bakehouse",
+      "x": -52.0,
+      "z": -4.0
     },
     {
       "id": "walk.guards-whetstone",
@@ -409,6 +505,12 @@
       "name": "Quince Hayward",
       "x": -48.0,
       "z": -79.0
+    },
+    {
+      "id": "person.the-stubble",
+      "name": "The stubble",
+      "x": -48.0,
+      "z": -56.0
     },
     {
       "id": "walk.spilled-meal",
@@ -459,6 +561,12 @@
       "z": 16.5
     },
     {
+      "id": "walk.thorne-manor-the-hall",
+      "name": "Thorne Manor: the hall",
+      "x": -46.0,
+      "z": 18.5
+    },
+    {
       "id": "person.gerta-stone",
       "name": "Gerta Stone",
       "x": -44.5,
@@ -481,6 +589,12 @@
       "name": "Candle",
       "x": -41.4,
       "z": 18.2
+    },
+    {
+      "id": "person.a-stake-with-a-paper-tag",
+      "name": "A stake with a paper tag",
+      "x": -40.0,
+      "z": -44.0
     },
     {
       "id": "walk.brother-osgoods-satchel",
@@ -507,6 +621,12 @@
       "z": -6.0
     },
     {
+      "id": "person.field-edge",
+      "name": "Field edge",
+      "x": -36.0,
+      "z": -44.0
+    },
+    {
       "id": "person.bess-thatcher",
       "name": "Bess Thatcher",
       "x": -32.0,
@@ -531,6 +651,12 @@
       "z": -4.5
     },
     {
+      "id": "walk.st-wendels-stores",
+      "name": "St. Wendel's Stores",
+      "x": -32.0,
+      "z": 16.5
+    },
+    {
       "id": "walk.egg-money-jar",
       "name": "Egg-Money Jar",
       "x": -31.0,
@@ -543,6 +669,12 @@
       "z": 21.4
     },
     {
+      "id": "walk.thatcher-farmhouse",
+      "name": "Thatcher Farmhouse",
+      "x": -31.0,
+      "z": 32.0
+    },
+    {
       "id": "walk.chapel-stores-cupboard",
       "name": "Chapel Stores Cupboard",
       "x": -30.6,
@@ -553,6 +685,12 @@
       "name": "Faith Thatcher",
       "x": -30.0,
       "z": -76.5
+    },
+    {
+      "id": "person.rabbit-runs",
+      "name": "Rabbit runs",
+      "x": -30.0,
+      "z": -37.0
     },
     {
       "id": "person.dorcas-heron",
@@ -577,6 +715,12 @@
       "name": "Thatcher's Tool Crate",
       "x": -29.6,
       "z": 4.4
+    },
+    {
+      "id": "person.the-town-well",
+      "name": "The town well",
+      "x": -29.5,
+      "z": -10.5
     },
     {
       "id": "walk.old-hamms-pipe",
@@ -625,6 +769,12 @@
       "name": "St. Wendel's Stores",
       "x": -28.0,
       "z": 16.5
+    },
+    {
+      "id": "person.st-maras-niche",
+      "name": "St. Mara's niche",
+      "x": -27.6,
+      "z": -13.6
     },
     {
       "id": "walk.farmers-lunch",
@@ -723,6 +873,12 @@
       "z": 15.5
     },
     {
+      "id": "person.the-chapel-bell-rope",
+      "name": "The chapel bell rope",
+      "x": -18.6,
+      "z": 3.8
+    },
+    {
       "id": "person.inquisitor-rook",
       "name": "Inquisitor Rook",
       "x": -18.5,
@@ -735,6 +891,12 @@
       "z": 17.6
     },
     {
+      "id": "walk.the-chapel-vestry",
+      "name": "The Chapel Vestry",
+      "x": -18.0,
+      "z": 26.0
+    },
+    {
       "id": "walk.the-coombs-home",
       "name": "The Coombs Home",
       "x": -16.0,
@@ -745,6 +907,12 @@
       "name": "Coombs Family Cupboard",
       "x": -15.6,
       "z": -6.0
+    },
+    {
+      "id": "walk.the-guardhouse",
+      "name": "The Guardhouse",
+      "x": -14.0,
+      "z": 5.0
     },
     {
       "id": "walk.bar-of-soap",
@@ -769,6 +937,24 @@
       "name": "Pip's Whistle",
       "x": -11.8,
       "z": -7.2
+    },
+    {
+      "id": "person.st-corvins-lamp",
+      "name": "St. Corvin's lamp",
+      "x": -11.4,
+      "z": 40.8
+    },
+    {
+      "id": "walk.heskeths-wares",
+      "name": "Hesketh's Wares",
+      "x": -11.0,
+      "z": -7.0
+    },
+    {
+      "id": "walk.the-larch-home",
+      "name": "The Larch Home",
+      "x": -9.0,
+      "z": 23.0
     },
     {
       "id": "walk.bundle-of-candles",
@@ -861,6 +1047,24 @@
       "z": -17.4
     },
     {
+      "id": "person.dorcass-cloth-stall",
+      "name": "Dorcas's cloth stall",
+      "x": -2.5,
+      "z": -13.4
+    },
+    {
+      "id": "person.sybils-pie-stall",
+      "name": "Sybil's pie stall",
+      "x": -2.5,
+      "z": -10.2
+    },
+    {
+      "id": "person.st-gerards-shrine",
+      "name": "St. Gerard's shrine",
+      "x": -2.4,
+      "z": -70.0
+    },
+    {
       "id": "walk.bruised-apples",
       "name": "Bruised Apples",
       "x": -2.4,
@@ -933,10 +1137,22 @@
       "z": -14.6
     },
     {
+      "id": "person.the-blast-memorial",
+      "name": "The blast memorial",
+      "x": 3.0,
+      "z": 25.0
+    },
+    {
       "id": "person.the-seven-rules-of-the-house",
       "name": "The Seven Rules of the House",
       "x": 3.2,
       "z": 20.4
+    },
+    {
+      "id": "person.road-verge",
+      "name": "Road verge",
+      "x": 3.5,
+      "z": -57.0
     },
     {
       "id": "sign.signpost-2",
@@ -1023,6 +1239,30 @@
       "z": -8.9
     },
     {
+      "id": "person.an-overturned-cart",
+      "name": "An overturned cart",
+      "x": 7.5,
+      "z": -55.0
+    },
+    {
+      "id": "walk.pikes-remedies",
+      "name": "Pike's Remedies",
+      "x": 8.2,
+      "z": -10.2
+    },
+    {
+      "id": "walk.pratts-supply",
+      "name": "Pratt's Supply",
+      "x": 8.2,
+      "z": -7.0
+    },
+    {
+      "id": "person.pikes-counter",
+      "name": "Pike's counter",
+      "x": 8.4,
+      "z": -11.0
+    },
+    {
       "id": "walk.money-changers-strongbox",
       "name": "Money-Changer's Strongbox",
       "x": 8.6,
@@ -1095,6 +1335,18 @@
       "z": 3.5
     },
     {
+      "id": "person.the-dice-table",
+      "name": "The dice table",
+      "x": 15.3,
+      "z": 8.4
+    },
+    {
+      "id": "merchant.the-lucky-strike",
+      "name": "The Lucky Strike",
+      "x": 15.3,
+      "z": 12.5
+    },
+    {
       "id": "walk.coin-under-the-bench",
       "name": "Coin under the Bench",
       "x": 15.6,
@@ -1119,6 +1371,12 @@
       "z": 9.0
     },
     {
+      "id": "person.the-lucky-strikes-bar",
+      "name": "The Lucky Strike's bar",
+      "x": 17.0,
+      "z": 11.2
+    },
+    {
       "id": "walk.prospectors-waterskin",
       "name": "Prospector's Waterskin",
       "x": 17.6,
@@ -1129,6 +1387,12 @@
       "name": "Bone Dice",
       "x": 18.2,
       "z": 10.6
+    },
+    {
+      "id": "person.the-arm-wrestling-table",
+      "name": "The arm-wrestling table",
+      "x": 19.6,
+      "z": 8.2
     },
     {
       "id": "walk.cheese-rind",
@@ -1155,6 +1419,18 @@
       "z": 21.8
     },
     {
+      "id": "walk.the-lucky-strike-upstairs",
+      "name": "The Lucky Strike, upstairs",
+      "x": 21.0,
+      "z": 10.0
+    },
+    {
+      "id": "person.the-fiddlers-stool",
+      "name": "The fiddler's stool",
+      "x": 21.0,
+      "z": 10.2
+    },
+    {
       "id": "walk.coffer-under-the-bedroll",
       "name": "Coffer under the Bedroll",
       "x": 21.2,
@@ -1177,6 +1453,12 @@
       "name": "Letter Home",
       "x": 22.1,
       "z": -32.3
+    },
+    {
+      "id": "person.job-board",
+      "name": "Job board",
+      "x": 22.5,
+      "z": 23.6
     },
     {
       "id": "walk.brooch-on-the-doorstep",
@@ -1245,14 +1527,32 @@
       "z": -20.1
     },
     {
+      "id": "person.a-bunk-in-a-company-tent",
+      "name": "A bunk in a Company tent",
+      "x": 25.2,
+      "z": -32.8
+    },
+    {
       "id": "person.tobs",
       "name": "Tobs",
       "x": 25.5,
       "z": -27.0
     },
     {
+      "id": "person.a-hollow-in-the-gorse",
+      "name": "A hollow in the gorse",
+      "x": 26.0,
+      "z": -48.0
+    },
+    {
       "id": "person.edda-orefast",
       "name": "Edda Orefast",
+      "x": 26.0,
+      "z": 20.5
+    },
+    {
+      "id": "walk.the-compact-hall",
+      "name": "The Compact Hall",
       "x": 26.0,
       "z": 20.5
     },
@@ -1317,10 +1617,22 @@
       "z": -10.5
     },
     {
+      "id": "person.the-camps-cooking-fire",
+      "name": "The camp's cooking fire",
+      "x": 29.8,
+      "z": -31.4
+    },
+    {
       "id": "walk.bone-dice-2",
       "name": "Bone Dice",
       "x": 30.5,
       "z": -24.3
+    },
+    {
+      "id": "person.st-aldrics-spear-rack",
+      "name": "St. Aldric's spear rack",
+      "x": 30.8,
+      "z": -27.2
     },
     {
       "id": "walk.spilled-assay-copper",
@@ -1329,10 +1641,22 @@
       "z": 5.1
     },
     {
+      "id": "person.st-isoldes-niche",
+      "name": "St. Isolde's niche",
+      "x": 31.0,
+      "z": 2.4
+    },
+    {
       "id": "walk.compact-tool-chest",
       "name": "Compact Tool Chest",
       "x": 31.2,
       "z": 21.6
+    },
+    {
+      "id": "walk.the-assay-house",
+      "name": "The Assay House",
+      "x": 32.0,
+      "z": 5.0
     },
     {
       "id": "walk.soldiers-pack",
@@ -1429,6 +1753,12 @@
       "name": "A Diggings Shack",
       "x": 42.0,
       "z": -3.5
+    },
+    {
+      "id": "walk.ironvein-smithy",
+      "name": "Ironvein Smithy",
+      "x": 42.0,
+      "z": -3.0
     },
     {
       "id": "person.dunstan-pole",
@@ -1551,10 +1881,58 @@
       "z": -9.8
     },
     {
+      "id": "person.a-small-brown-dog",
+      "name": "A small brown dog",
+      "x": 51.5,
+      "z": 36.0
+    },
+    {
+      "id": "person.letters-cut-in-a-beech",
+      "name": "Letters cut in a beech",
+      "x": 64.0,
+      "z": 41.4
+    },
+    {
+      "id": "person.spoil-heap-stones",
+      "name": "Spoil heap stones",
+      "x": 74.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.the-riffles",
+      "name": "The riffles",
+      "x": 77.9,
+      "z": 55.3
+    },
+    {
+      "id": "person.willows-on-the-bank",
+      "name": "Willows on the bank",
+      "x": 86.0,
+      "z": 56.0
+    },
+    {
+      "id": "person.a-slate-in-the-fallen-adit",
+      "name": "A slate in the fallen adit",
+      "x": 89.0,
+      "z": 42.6
+    },
+    {
+      "id": "person.the-deep-pool",
+      "name": "The Deep Pool",
+      "x": 92.1,
+      "z": 57.4
+    },
+    {
       "id": "walk.hesters-crock",
       "name": "Hester's Crock",
       "x": 167.7,
       "z": 31.2
+    },
+    {
+      "id": "walk.vestry-alms-box",
+      "name": "Vestry Alms Box",
+      "x": 168.2,
+      "z": 46.6
     },
     {
       "id": "walk.way-out",
@@ -1569,6 +1947,18 @@
       "z": 28.0
     },
     {
+      "id": "walk.way-out-3",
+      "name": "Way out",
+      "x": 170.0,
+      "z": 44.0
+    },
+    {
+      "id": "person.pips-copybook",
+      "name": "Pip's Copybook",
+      "x": 170.6,
+      "z": 29.0
+    },
+    {
       "id": "walk.pips-cup",
       "name": "Pip's Cup",
       "x": 171.2,
@@ -1581,28 +1971,166 @@
       "z": 12.8
     },
     {
+      "id": "person.old-hamms-lamp-roll",
+      "name": "Old Hamm's Lamp Roll",
+      "x": 183.5,
+      "z": 15.5
+    },
+    {
+      "id": "person.gerta-stones-prayer-book",
+      "name": "Gerta Stone's Prayer Book",
+      "x": 183.5,
+      "z": 31.5
+    },
+    {
       "id": "walk.mourning-candle",
       "name": "Mourning Candle",
       "x": 184.6,
       "z": 28.8
     },
     {
-      "id": "walk.way-out-3",
+      "id": "walk.way-out-4",
       "name": "Way out",
       "x": 186.0,
       "z": 12.0
     },
     {
-      "id": "walk.way-out-4",
+      "id": "walk.way-out-5",
       "name": "Way out",
       "x": 186.0,
       "z": 28.0
+    },
+    {
+      "id": "walk.way-out-6",
+      "name": "Way out",
+      "x": 186.0,
+      "z": 44.0
     },
     {
       "id": "walk.gertas-keepsake-box",
       "name": "Gerta's Keepsake Box",
       "x": 188.2,
       "z": 28.8
+    },
+    {
+      "id": "walk.thorne-manor-the-kitchen",
+      "name": "Thorne Manor: the kitchen",
+      "x": 199.4,
+      "z": 45.4
+    },
+    {
+      "id": "walk.thorne-manor-private-rooms",
+      "name": "Thorne Manor: private rooms",
+      "x": 199.4,
+      "z": 47.0
+    },
+    {
+      "id": "walk.way-out-7",
+      "name": "Way out",
+      "x": 202.0,
+      "z": 12.0
+    },
+    {
+      "id": "walk.way-out-8",
+      "name": "Way out",
+      "x": 202.0,
+      "z": 28.0
+    },
+    {
+      "id": "walk.way-out-9",
+      "name": "Way out",
+      "x": 202.0,
+      "z": 44.0
+    },
+    {
+      "id": "walk.thorne-manor-the-study",
+      "name": "Thorne Manor: the study",
+      "x": 204.6,
+      "z": 45.4
+    },
+    {
+      "id": "walk.way-out-10",
+      "name": "Way out",
+      "x": 218.0,
+      "z": 12.0
+    },
+    {
+      "id": "walk.way-out-11",
+      "name": "Way out",
+      "x": 218.0,
+      "z": 28.0
+    },
+    {
+      "id": "walk.way-out-12",
+      "name": "Way out",
+      "x": 218.0,
+      "z": 44.0
+    },
+    {
+      "id": "walk.agnas-tincture-box",
+      "name": "Agna's Tincture Box",
+      "x": 220.3,
+      "z": 28.8
+    },
+    {
+      "id": "walk.lady-thornes-writing-box",
+      "name": "Lady Thorne's Writing Box",
+      "x": 220.3,
+      "z": 44.5
+    },
+    {
+      "id": "walk.way-out-13",
+      "name": "Way out",
+      "x": 234.0,
+      "z": 12.0
+    },
+    {
+      "id": "walk.way-out-14",
+      "name": "Way out",
+      "x": 234.0,
+      "z": 28.0
+    },
+    {
+      "id": "walk.way-out-15",
+      "name": "Way out",
+      "x": 234.0,
+      "z": 44.0
+    },
+    {
+      "id": "walk.compact-strongbox",
+      "name": "Compact Strongbox",
+      "x": 247.5,
+      "z": 15.4
+    },
+    {
+      "id": "walk.way-out-16",
+      "name": "Way out",
+      "x": 250.0,
+      "z": 12.0
+    },
+    {
+      "id": "walk.way-out-17",
+      "name": "Way out",
+      "x": 250.0,
+      "z": 28.0
+    },
+    {
+      "id": "walk.way-out-18",
+      "name": "Way out",
+      "x": 250.0,
+      "z": 44.0
+    },
+    {
+      "id": "walk.way-out-19",
+      "name": "Way out",
+      "x": 266.0,
+      "z": 12.0
+    },
+    {
+      "id": "walk.way-out-20",
+      "name": "Way out",
+      "x": 266.0,
+      "z": 28.0
     }
   ],
   "exits": [
