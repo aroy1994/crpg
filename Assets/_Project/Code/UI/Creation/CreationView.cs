@@ -46,13 +46,16 @@ namespace Crpg.UI.Creation
         private readonly ContentRegistry _registry;
         private readonly HoverTip _tip;
         private readonly string _finishText;
-        private readonly VisualElement _steps;
+        private readonly ScrollView _steps;
         private readonly ScrollView _options;
         private readonly CharacterSummaryView _sheet;
         private readonly Label _problems;
         private readonly Button _back;
         private readonly Button _next;
         private string _portraitFolder = PortraitLibrary.DefaultFolder;
+
+        /// <summary>Counts step changes, so a scroll put back after a click can't land on the next step's page.</summary>
+        private int _page;
 
         public CreationView(ContentRegistry registry, VisualElement root, CharacterDraft draft, string title, string finishText, HoverTip tip)
         {
@@ -75,7 +78,10 @@ namespace Crpg.UI.Creation
             Root.Add(header);
 
             var body = UiKit.Box("creation-body");
-            _steps = UiKit.Box("steps");
+            // QA H-1: the step list scrolls in its own column on a short screen rather than running out of it.
+            _steps = new ScrollView(ScrollViewMode.Vertical);
+            _steps.AddToClassList("steps");
+            _steps.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             _options = new ScrollView(ScrollViewMode.Vertical);
             _options.AddToClassList("options");
 
@@ -130,8 +136,20 @@ namespace Crpg.UI.Creation
         {
             var max = Enum.GetValues(typeof(CreationStep)).Cast<CreationStep>().Max();
             Step = (CreationStep)Mathf.Clamp((int)step, 0, (int)max);
+            _page++;
+
+            // QA H-1: every step opens at its top, now and after the new page's first layout.
             _options.scrollOffset = Vector2.zero;
             Render();
+            _options.scrollOffset = Vector2.zero;
+            var page = _page;
+            _options.schedule.Execute(() =>
+            {
+                if (page == _page)
+                {
+                    _options.scrollOffset = Vector2.zero;
+                }
+            });
         }
 
         /// <summary>The Next button: the next step, or on Review, finish (if everything is chosen).</summary>
@@ -208,13 +226,20 @@ namespace Crpg.UI.Creation
         private void Change(Action change)
         {
             var scroll = _options.scrollOffset;
+            var page = _page;
             change();
             Render();
 
             // Z-3 (R5-18): put the list back at once (the rebuilt list is as long as the old one in nearly every case),
             // and again after the next layout in case its length changed. Waiting a frame alone made the page jump.
             _options.scrollOffset = scroll;
-            _options.schedule.Execute(() => _options.scrollOffset = scroll);
+            _options.schedule.Execute(() =>
+            {
+                if (page == _page)
+                {
+                    _options.scrollOffset = scroll;
+                }
+            });
         }
 
         private void Render()
@@ -825,13 +850,23 @@ namespace Crpg.UI.Creation
             UiKit.ActOnPress(button, () => Change(() => Draft.Portrait = id));
             button.AddToClassList("portrait");
             button.EnableInClassList("portrait--selected", Draft.Portrait == id);
-            _registry.TryGet<AncestryData>(Draft.AncestryId, out var ancestry);
-            var picture = CreationCatalog.IsAppearancePortrait(id) ? AppearancePortraits.Get(id, Draft.Appearance, ancestry) ?? PortraitLibrary.Get(null) : PortraitLibrary.Get(id);
-            var image = new Image { image = picture, scaleMode = ScaleMode.ScaleAndCrop };
+            var image = new Image { image = PortraitPicture(id), scaleMode = ScaleMode.ScaleAndCrop };
             image.AddToClassList("portrait-image");
             button.Add(image);
             button.Add(UiKit.Label(label, "portrait-label"));
             return button;
+        }
+
+        /// <summary>A portrait's picture; one from the appearance is rendered from the hero as they look now.</summary>
+        private Texture PortraitPicture(string id)
+        {
+            if (!CreationCatalog.IsAppearancePortrait(id))
+            {
+                return PortraitLibrary.Get(id);
+            }
+
+            _registry.TryGet<AncestryData>(Draft.AncestryId, out var ancestry);
+            return AppearancePortraits.Get(id, Draft.Appearance, ancestry) ?? PortraitLibrary.Get(null);
         }
 
         private void RenderName()
@@ -870,7 +905,7 @@ namespace Crpg.UI.Creation
             age.AddToClassList("wide-field");
             age.RegisterCallback<FocusOutEvent>(_ => Change(() => Draft.Age = int.TryParse(age.value.Trim(), out var years) ? years : (int?)null));
             _options.Add(age);
-            var portrait = new Image { image = PortraitLibrary.Get(Draft.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
+            var portrait = new Image { image = PortraitPicture(Draft.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
             portrait.AddToClassList("portrait-large");
             _options.Add(portrait);
         }

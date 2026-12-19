@@ -78,7 +78,9 @@ namespace Crpg.UI.Party
                     row.Add(UiKit.Label("left the party", "muted"));
                 }
 
-                _screens.Tip.Attach(row, () => $"<b>{item.Name}</b>\n{item.Description}");
+                // QA H-2 (owner): a writers' note is never shown; the name stands alone then.
+                var description = Crpg.Game.Text.ShownText.StandingDescription(item);
+                _screens.Tip.Attach(row, () => description == null ? $"<b>{item.Name}</b>" : $"<b>{item.Name}</b>\n{description}");
                 parent.Add(row);
             }
         }

@@ -82,7 +82,10 @@ Foreman Coombs: Right. Give me the—
 <<flash white 1.2>>
 <<shake 3 1.6>>
 <<party_thrown incline>>
+// QA 0.1.10 H-7: it catches Coombs too: thrown back from the incline, down, and he stays down (found there later).
+<<npc_thrown coombs-face blast>>
 The mountain shouts.
+The last thing you see of Coombs, he's thrown back against the timbering, and he doesn't get up.
 The blast comes up out of the incline, and the floor of the face tips toward it. You go with it, down the incline, toward the deep gallery.
 <<hide carvings>>
 <<show carvings-split>>
@@ -154,6 +157,8 @@ Dace: Dace Hollin. Deep crew. Is it... is anyone else coming?
     <<if check_passed()>>
         You set the leg as well as the dark allows and bind it to a timber. He goes white, but he can hobble.
         Dace: Saints. That's... that'll hold. I can climb on that, if you're behind me.
+        // QA 0.1.10 H-12: he climbs the ladder himself (the daylight line follows that).
+        <<set_flag flag.m1-miner-climbed true>>
     <<else>>
         You try to straighten the leg. Dace screams and nearly passes out. Nothing for it but to carry him.
         Dace: Sorry. Sorry. Just... get me up.
@@ -163,6 +168,7 @@ Dace: Dace Hollin. Deep crew. Is it... is anyone else coming?
     <<cast_spell spell.heal>>
     Warm light runs down the twisted leg. The bone grinds back into place, and the bleeding in his hair stops.
     Dace: That... that doesn't hurt. Saints keep you. I can climb on that, if you're behind me.
+    <<set_flag flag.m1-miner-climbed true>>
     <<jump Opening_MinerSaved>>
 -> I'll carry you. Arm round my neck. #line:op_miner_carry
     // Z-4 (R5-25): he's off the floor from the moment he's lifted, not left lying there while the line is read.
@@ -194,7 +200,10 @@ title: Opening_Daylight
 <<hint "">>
 // PT-2 (item 8): up the ladder (the Mixamo climb, when the controller has it), then the light.
 <<hero_clip climb-start>>
-<<if flag("flag.m1-miner-saved")>>
+// QA 0.1.10 H-12: healed, or his leg set well, Dace climbs up behind you; otherwise you carry him.
+<<if flag("flag.m1-miner-saved") and flag("flag.m1-miner-climbed")>>
+    You come up into cold grey air with Dace climbing close behind you, and hands reach for both of you.
+<<elseif flag("flag.m1-miner-saved")>>
     You come up into cold grey air with Dace on your back, and hands reach for both of you.
 <<else>>
     You come up into cold grey air. Someone shouts. Hands reach for you.

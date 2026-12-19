@@ -182,7 +182,7 @@ namespace Crpg.Game.Combat.Ai
                 }
             }
 
-            if (CombatActions.TakeCover.WhyNot(encounter, self, ActionTarget.None) == null)
+            if (self.TakesCover && CombatActions.TakeCover.WhyNot(encounter, self, ActionTarget.None) == null)
             {
                 return AiDecision.Use(CombatActions.TakeCover, ActionTarget.None, "odds too long; takes cover");
             }

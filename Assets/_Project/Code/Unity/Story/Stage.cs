@@ -293,6 +293,29 @@ namespace Crpg.Unity.Story
             }
         }
 
+        /// <summary>
+        /// QA 0.1.10 H-7: the blast catches a staged person too (Coombs at the face): thrown away from a marker (the
+        /// blast) and down on their back, and left lying (<see cref="StoryCasualty"/>).
+        /// </summary>
+        public static void NpcThrown(string markerId, string fromMarkerId)
+        {
+            var body = Instance.Marker(markerId);
+            var from = Instance.Marker(fromMarkerId);
+            if (body == null)
+            {
+                return;
+            }
+
+            var casualty = body.GetComponent<StoryCasualty>();
+            if (casualty == null)
+            {
+                // A scene built before H-7: the same fall, without the lying-there-on-load part.
+                casualty = body.gameObject.AddComponent<StoryCasualty>();
+            }
+
+            casualty.Throw(from != null ? from.transform.position : body.transform.position + body.transform.forward);
+        }
+
         /// <summary>How far the blast throws someone (meters) and how long it takes (seconds).</summary>
         public const float ThrowMeters = 1.8f;
 

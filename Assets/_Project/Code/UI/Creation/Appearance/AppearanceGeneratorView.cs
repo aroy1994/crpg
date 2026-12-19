@@ -101,6 +101,12 @@ namespace Crpg.UI.Creation.Appearance
                 }
             });
 
+            if (stage != null)
+            {
+                // QA H-4: the face view frames the head in the free gap between the panels, never under the sliders.
+                root.RegisterCallback<GeometryChangedEvent>(_ => FitStage(stage, options));
+            }
+
             void Edit(Action edit) => change(() =>
             {
                 state.History.Push(look);
@@ -306,6 +312,32 @@ namespace Crpg.UI.Creation.Appearance
         {
             var figure = UnityEngine.Object.FindAnyObjectByType<AppearanceView>();
             return figure != null ? LookStage.On(figure.gameObject) : null;
+        }
+
+        /// <summary>QA H-4: tells the stage where on screen the creation page leaves the figure uncovered.</summary>
+        private static void FitStage(LookStage stage, VisualElement options)
+        {
+            var area = options.parent?.Q(className: "stage");
+            var screen = options.panel?.visualTree;
+            var viewport = area != null && screen != null ? Viewport(area.worldBound, screen.worldBound) : null;
+            if (viewport.HasValue)
+            {
+                stage.ScreenArea = viewport.Value;
+            }
+        }
+
+        /// <summary>
+        /// A panel rectangle as viewport coordinates (0 to 1, from the bottom left, as cameras use), or null before the
+        /// panel has a size.
+        /// </summary>
+        public static Rect? Viewport(Rect area, Rect screen)
+        {
+            if (screen.width < 1f || screen.height < 1f || area.width < 1f || area.height < 1f || float.IsNaN(area.width))
+            {
+                return null;
+            }
+
+            return new Rect((area.xMin - screen.xMin) / screen.width, 1f - ((area.yMax - screen.yMin) / screen.height), area.width / screen.width, area.height / screen.height);
         }
 
         private static void AddSwatches(VisualElement root, string title, List<SwatchData> palette, Func<string> current, Action<string> choose)

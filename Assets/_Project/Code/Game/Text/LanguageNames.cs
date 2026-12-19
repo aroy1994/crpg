@@ -23,8 +23,17 @@ namespace Crpg.Game.Text
             return string.IsNullOrEmpty(languageId) ? string.Empty : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(languageId.Replace('-', ' '));
         }
 
-        /// <summary>The short note for a tooltip, or null.</summary>
-        public static string NoteOf(ContentRegistry registry, string languageId) => Entry(registry, languageId)?.Note;
+        /// <summary>Owner, 2026-12-19 (QA H-2): "Draft." closing a note is a writers' marker, never shown.</summary>
+        public const string DraftMarker = ShownText.DraftMarker;
+
+        /// <summary>The short note for a tooltip (without working markers), or null.</summary>
+        public static string NoteOf(ContentRegistry registry, string languageId) => ShownText.Of(Entry(registry, languageId)?.Note);
+
+        /// <summary>True when the language's note is still marked as a draft.</summary>
+        public static bool IsDraft(ContentRegistry registry, string languageId) => ShownText.IsMarked(Entry(registry, languageId)?.Note);
+
+        /// <summary>A note as the player reads it (see <see cref="ShownText.Of"/>).</summary>
+        public static string Shown(string note) => ShownText.Of(note);
 
         public static string List(ContentRegistry registry, IEnumerable<string> languageIds) => string.Join(", ", languageIds.Select(id => Of(registry, id)));
 

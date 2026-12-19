@@ -31,6 +31,30 @@ namespace Crpg.Editor
 
         private static readonly Rect OpeningYard = new Rect(-44f, -14f, 34f, 28f);
 
+        /// <summary>QA 0.1.10 H-11: where Dace lies in the ladder room (his middle, on the floor), in the game camera's view.</summary>
+        public static readonly Vector3 OpeningDaceAt = new Vector3(22.6f, 0f, 2.4f);
+
+        /// <summary>
+        /// QA 0.1.10 H-13: the wake-up pallet in the chapel, under where the hero lies. The leader stands 0.6 m to the
+        /// left of the spawn (PartyController.PlaceAtSpawn) and falls on their back, so the body runs from there back
+        /// along the spawn's facing; the pallet is laid along it.
+        /// </summary>
+        public const float ChapelWakeYaw = 325f;
+
+        public static readonly Vector3 ChapelWakeAt = new Vector3(0.3f, 0f, -5.4f);
+
+        /// <summary>The pallet's name (QaHandsSceneTests finds it by name).</summary>
+        public const string ChapelWakePalletName = "Pallet (wool blanket)";
+
+        /// <summary>The pallet's size: as wide as a body, longer than one, and thin (a folded blanket).</summary>
+        public static readonly Vector3 ChapelWakePalletSize = new Vector3(0.95f, 0.03f, 2.3f);
+
+        /// <summary>Where the leader lies down and gets up (PartyController.PlaceAtSpawn puts the leader 0.6 m to the spawn's left).</summary>
+        public static Vector3 ChapelWakeLeaderAt() => ChapelWakeAt + (Quaternion.Euler(0f, ChapelWakeYaw, 0f) * Vector3.left * 0.6f);
+
+        /// <summary>The pallet's middle: from the leader's feet back along the spawn's facing, where the body lies.</summary>
+        public static Vector3 ChapelWakePalletCentre() => ChapelWakeLeaderAt() + (Quaternion.Euler(0f, ChapelWakeYaw, 0f) * Vector3.back * 0.75f);
+
         private static void BuildOpening()
         {
             var scene = StartScene(SceneNames.Opening);
@@ -181,14 +205,16 @@ namespace Crpg.Editor
             // The ladder room: the injured miner, and grey daylight down the shaft.
             // P-4 fix 29: once he's saved, Dace leaves his spot (on the runner's back, or hobbling behind).
             var daceGate = Gate(people, "Dace (until saved)", "flag.m1-miner-saved", false);
+            // QA 0.1.10 H-11: he lay at (20.5, 3), 2.5 m in from the west wall, whose rocks stood between him and the
+            // game camera (only his "!" showed). Out by the low tunnel's mouth, nothing but open floor lies between.
             var miner = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            TestMovementSceneBuilder.Place(miner, daceGate, "Dace Hollin", new Vector3(20.5f, 0.35f, 3f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
+            TestMovementSceneBuilder.Place(miner, daceGate, "Dace Hollin", OpeningDaceAt + new Vector3(0f, 0.35f, 0f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
             miner.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
             TestMovementSceneBuilder.Interactable(miner, InteractableKind.Talk, "Dace Hollin", new string[0], "Opening_InjuredMiner");
             // X-3: Dace lies on his back under the fallen prop, a figure in place of the capsule.
-            DressLying(miner, "Dace Hollin", new Vector3(21.4f, 0f, 3f), 90f);
-            Label(daceGate, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
-            Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
+            DressLying(miner, "Dace Hollin", OpeningDaceAt + new Vector3(0.9f, 0f, 0f), 90f);
+            Label(daceGate, "Dace Hollin", OpeningDaceAt + new Vector3(0f, 1.8f, 0f), 0.7f);
+            Decor(props, "collapse_beams", "Fallen Prop", OpeningDaceAt + new Vector3(0.5f, 0f, 0.2f), 10f, 0.6f);
             Lamp(lights, "Daylight", new Vector3(19f, 2f, -3.5f), new Color(0.75f, 0.8f, 0.9f), 8f, "dim");
             Trigger(story, "Opening_InjuredMiner", new Vector3(23f, 1f, 0f), new Vector3(2f, 4f, 10f), "flag.m1-miner-found", "flag.m1-collapse");
             Trigger(story, "Opening_Daylight", new Vector3(19f, 1f, -3.5f), new Vector3(2.4f, 4f, 2.4f), "flag.m1-escaped", "flag.m1-miner-found");
@@ -270,10 +296,14 @@ namespace Crpg.Editor
 
             // Z-4 (R5-25): the hero wakes standing in the aisle, turned to Father Tobin, clear of the cots and the wall
             // (was beside the first cot, with the party pressed against the west wall).
-            var start = Spawn(spawns, ChapelCotSpawn, new Vector3(0.3f, 0f, -5.4f), 325f);
+            var start = Spawn(spawns, ChapelCotSpawn, ChapelWakeAt, ChapelWakeYaw);
             // PT-2 (item 8): arriving here is waking: the scene opens on black with the runner lying on a pallet.
             start.Arrival = Crpg.Game.Travel.PassageKind.Wake;
-            var pallet = Box(props, "Pallet (wool blanket)", new Vector3(0.3f, 0.03f, -5.4f), new Vector3(0.95f, 0.06f, 2.1f), Mat("Wool Blanket", new Color(0.42f, 0.36f, 0.3f)), 325f + 90f);
+            // QA 0.1.10 H-13: the pallet was centred on the spawn and laid across the body, so the hero lay on the bare
+            // floor beside it. Now it runs along the body, from the leader's feet back past their head, and is thin
+            // enough that the body lies on it and getting up doesn't push through it (no collider: nothing to clip on).
+            var palletAt = ChapelWakePalletCentre();
+            var pallet = Box(props, ChapelWakePalletName, new Vector3(palletAt.x, ChapelWakePalletSize.y / 2f, palletAt.z), ChapelWakePalletSize, Mat("Wool Blanket", new Color(0.42f, 0.36f, 0.3f)), ChapelWakeYaw);
             UnityEngine.Object.DestroyImmediate(pallet.GetComponent<Collider>());
             Spawn(spawns, ChapelDoorSpawn, new Vector3(0f, 0f, -7.6f), 0f);
             Trigger(story, "Chapel_Waking", new Vector3(0f, 1f, -5f), new Vector3(8f, 4f, 8f), "flag.m1-woke");
@@ -349,6 +379,8 @@ namespace Crpg.Editor
             var coombs = Person(coombsGate, "Foreman Jory Coombs", new Vector3(58f, 0f, 38.6f), "Opening_CoombsFace", new Color(0.4f, 0.32f, 0.22f));
             coombs.transform.rotation = Quaternion.Euler(0f, 260f, 0f);
             coombs.AddComponent<StageMarker>().Id = "coombs-face";
+            // QA 0.1.10 H-7: the blast throws him down too (npc_thrown), and a game loaded after it finds him lying there.
+            coombs.AddComponent<StoryCasualty>().DownFlag = "flag.m1-blast";
             Trigger(story, "Opening_Face", new Vector3(54.5f, 1f, 38f), new Vector3(3f, 4f, 12f), "flag.m1-face", "flag.m1-arrived");
 
             // The blast, coming up the incline into the face (PT-1's smoke, flame, dust and falling rock, re-staged).

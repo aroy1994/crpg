@@ -18,8 +18,12 @@ namespace Crpg.Unity.World
 
         private static readonly RaycastHit[] Hits = new RaycastHit[32];
 
-        /// <summary>The click's target along <paramref name="ray"/>, or false when nothing was hit at all.</summary>
-        public static bool Raycast(Ray ray, out RaycastHit hit, float maxDistance = 500f)
+        /// <summary>
+        /// The click's target along <paramref name="ray"/>, or false when nothing was hit at all. Out of a fight the
+        /// pointer looks past the party to something to use just behind them (<paramref name="usablePastParty"/>, H-15);
+        /// in a fight a party member is a target (a heal), so it stays the pick.
+        /// </summary>
+        public static bool Raycast(Ray ray, out RaycastHit hit, float maxDistance = 500f, bool usablePastParty = false)
         {
             var count = Physics.RaycastNonAlloc(ray, Hits, maxDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
             Array.Sort(Hits, 0, count, HitDistance.Instance);
@@ -34,11 +38,30 @@ namespace Crpg.Unity.World
                     hit = Hits[i];
                     if (collider.GetComponentInParent<Movement.PartyMember>() != null)
                     {
+                        var found = false;
                         for (var k = i + 1; k < count; k++)
                         {
                             if (IsLivingEnemy(Hits[k].collider))
                             {
                                 hit = Hits[k];
+                                found = true;
+                                break;
+                            }
+                        }
+
+                        // H-15: the party stands in front of the altar it walked up to, between it and the camera, so
+                        // the altar's click box was hidden behind the hero's own body. Something to use just behind
+                        // one of the party (before the ground there) is what the pointer means.
+                        for (var k = i + 1; usablePastParty && !found && k < count; k++)
+                        {
+                            if (IsUsableBehindParty(Hits[k].collider))
+                            {
+                                hit = Hits[k];
+                                break;
+                            }
+
+                            if (EndsTheLook(Hits[k]))
+                            {
                                 break;
                             }
                         }
@@ -116,6 +139,14 @@ namespace Crpg.Unity.World
             var view = collider.GetComponentInParent<Combat.CombatantView>();
             return view != null && view.Side == Crpg.Game.Combat.CombatSide.Enemies && (view.Combatant == null || !view.Combatant.Creature.IsDead);
         }
+
+        /// <summary>H-15: an interactable that isn't itself one of the party (a companion's own talk box).</summary>
+        private static bool IsUsableBehindParty(Collider collider) =>
+            collider.GetComponentInParent<Interactable>() != null && collider.GetComponentInParent<Movement.PartyMember>() == null;
+
+        /// <summary>H-15: solid scenery near walkable ground (the floor, a wall's foot): nothing past it can be seen.</summary>
+        private static bool EndsTheLook(RaycastHit hit) =>
+            !hit.collider.isTrigger && !IsActor(hit.collider) && !IsFadedAway(hit.collider) && NearGround(hit.point);
 
         public static bool NearGround(Vector3 point) =>
             NavMesh.SamplePosition(point, out var ground, GroundReach, NavMesh.AllAreas) && Mathf.Abs(ground.position.y - point.y) < 0.6f;

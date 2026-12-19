@@ -106,6 +106,11 @@ namespace Crpg.Editor
             box.center = holder.transform.InverseTransformPoint(bounds.center);
             box.size = Quaternion.Inverse(holder.transform.rotation) * bounds.size;
             box.size = new Vector3(Mathf.Abs(box.size.x), Mathf.Abs(box.size.y), Mathf.Abs(box.size.z));
+            if (string.IsNullOrEmpty(spot.Model) && spot.Kind != ActivityKinds.Memorial && spot.Kind != ActivityKinds.Board)
+            {
+                LandmarkClickBoxes(holder, at);
+            }
+
             TestMovementSceneBuilder.Interactable(holder, InteractableKind.Talk, spot.Name, new string[0], spot.Node);
             holder.AddComponent<ActivitySpot>().Set(spot.Id, spot.Kind);
             var moved = Vector3.Distance(new Vector3(spot.X, 0f, spot.Z), new Vector3(at.x, 0f, at.z));
@@ -140,6 +145,50 @@ namespace Crpg.Editor
             RemoveColliders(PutAt(stone, "skarn_wayside_stone_a", "Memorial Stone", at + (turn * new Vector3(0f, 0f, -0.7f)), yaw, Vector3.one * 1.1f, false));
             RemoveColliders(PutAt(stone, "candle_dish_clay", "Memorial Lamp", at + (turn * new Vector3(0.45f, 0f, -1.1f)), yaw, Vector3.one, false));
             stages.Set(new[] { cairn, board, stone });
+        }
+
+        /// <summary>A landmark bigger than this (a wall, a floor, a house) is scenery, not the thing the spot is for.</summary>
+        private const float LandmarkMaxSize = 3f;
+
+        /// <summary>How far from the spot's standing point the landmark may be (an altar is a step ahead of it).</summary>
+        private const float LandmarkReach = 1f;
+
+        /// <summary>
+        /// H-15: a spot with no marker of its own stands in front of a landmark (St. Wendel's altar, a well), and the
+        /// player points at the landmark, not at the empty floor in front of it. Each solid landmark piece within reach
+        /// gets a click box of the spot's over it, unless that box would cover something else to click (a pickup on the
+        /// altar step stays clickable).
+        /// </summary>
+        private static void LandmarkClickBoxes(GameObject holder, Vector3 at)
+        {
+            Physics.SyncTransforms();
+            var near = Physics.OverlapBox(at + new Vector3(0f, 0.8f, 0f), new Vector3(LandmarkReach, 0.8f, LandmarkReach), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+            var others = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .SelectMany(i => i.GetComponentsInChildren<Collider>(true)).Select(c => c.bounds).ToList();
+            foreach (var landmark in near)
+            {
+                var size = landmark.bounds.size;
+                if (landmark.transform.IsChildOf(holder.transform) || Mathf.Max(size.x, size.y, size.z) > LandmarkMaxSize
+                    || landmark.GetComponentInParent<Interactable>() != null || landmark.GetComponentInParent<Crpg.Unity.Combat.CombatantView>() != null)
+                {
+                    continue;
+                }
+
+                var bounds = landmark.bounds;
+                bounds.Expand(0.1f);
+                if (others.Any(o => o.Intersects(bounds)))
+                {
+                    continue;
+                }
+
+                var child = new GameObject($"Click box ({landmark.name})");
+                child.transform.SetParent(holder.transform, false);
+                child.transform.position = bounds.center;
+                child.transform.rotation = Quaternion.identity;
+                var box = child.AddComponent<BoxCollider>();
+                box.isTrigger = true; // over the landmark's own solid box, so the NavMesh is unchanged
+                box.size = bounds.size;
+            }
         }
 
         private static void RemoveColliders(GameObject go)

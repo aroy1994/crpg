@@ -121,6 +121,8 @@ namespace Crpg.Unity.Dialogue
             // PT-2: the blast throws the party toward the deep gallery; Coombs walks into the mine ahead of them.
             Command(runner, "party_thrown", (Action<string>)Story.Stage.PartyThrown);
             Command(runner, "npc_walk", (Action<string, string, bool>)Story.Stage.NpcWalk);
+            // QA 0.1.10 H-7: the blast throws Coombs down at the face too.
+            Command(runner, "npc_thrown", (Action<string, string>)Story.Stage.NpcThrown);
             Command(runner, "hero_clip", (Func<string, System.Collections.IEnumerator>)Story.Stage.HeroClip);
             Command(runner, "party_get_up", (Func<float, System.Collections.IEnumerator>)Story.Stage.PartyGetUp);
             Function(runner, "has_item", (Func<string, bool>)(id => api().HasItem(id)));

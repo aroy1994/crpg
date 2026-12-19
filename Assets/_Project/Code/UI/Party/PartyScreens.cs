@@ -956,7 +956,7 @@ namespace Crpg.UI.Party
             if (screen.HasValue && viewCamera != null)
             {
                 var ray = viewCamera.ScreenPointToRay(screen.Value);
-                if (Crpg.Unity.World.WorldPick.Raycast(ray, out var hit))
+                if (Crpg.Unity.World.WorldPick.Raycast(ray, out var hit, usablePastParty: true)) // H-15: out of a fight only
                 {
                     hovered = hit.collider.GetComponentInParent<Interactable>();
                 }
@@ -1511,7 +1511,7 @@ namespace Crpg.UI.Party
         {
             // Any new click in the world replaces "walk over and talk".
             _talkTarget = null;
-            if (viewCamera == null || !Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen), out var hit))
+            if (viewCamera == null || !Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, usablePastParty: true)) // H-15
             {
                 return;
             }

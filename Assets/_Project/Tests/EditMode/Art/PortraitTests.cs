@@ -76,5 +76,32 @@ namespace Crpg.Tests.EditMode.Art
             Assert.IsFalse(CreationCatalog.IsAppearancePortrait(CreationCatalog.Portraits[0].Id));
             Assert.AreEqual(8, CreationCatalog.Portraits.Count, "the 8 placeholders stay");
         }
+
+        /// <summary>Owner, 2026-12-19 (QA 0.1.10): a new hero starts with a portrait rendered from their own look.</summary>
+        [Test]
+        public void ANewHero_StartsWithTheirOwnLook_AndThePaintedOnesStayChoices()
+        {
+            var draft = new CharacterDraft(Registry);
+            Assert.AreEqual(CreationCatalog.DefaultPortrait, draft.Portrait);
+            Assert.IsTrue(CreationCatalog.IsAppearancePortrait(draft.Portrait), "rendered from the appearance, not the Ember silhouette");
+            Assert.AreEqual(CreationCatalog.AppearancePortraits[0].Id, draft.Portrait);
+            Assert.AreEqual("portrait.placeholder-1", CreationCatalog.Portraits[0].Id, "Ember is still offered");
+            Assert.IsEmpty(draft.Problems(CreationStep.Portrait), "the default counts as chosen");
+        }
+
+        /// <summary>A build that already names a portrait keeps it through a respec; one that names none keeps the face it showed.</summary>
+        [Test]
+        public void ABuildsPortrait_IsKept_WhenItIsLoadedIntoADraft()
+        {
+            var build = Registry.Get<BuildData>("build.quickstart-fighter").Clone();
+            foreach (var chosen in new[] { CreationCatalog.Portraits[3].Id, CreationCatalog.AppearancePortraits[2].Id, CreationCatalog.CustomPortraitPrefix + "C:/pics/me.png" })
+            {
+                build.Portrait = chosen;
+                Assert.AreEqual(chosen, CharacterDraft.FromBuild(build, Registry).Portrait, chosen);
+            }
+
+            build.Portrait = null;
+            Assert.AreEqual(CreationCatalog.UnchosenPortrait, CharacterDraft.FromBuild(build, Registry).Portrait, "an older build without a portrait keeps the silhouette it was shown with");
+        }
     }
 }

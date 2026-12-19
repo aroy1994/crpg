@@ -2293,6 +2293,24 @@
     overflow: hidden;
 }
 
+/* QA H-1: the page keeps one shape on every step. The header never gives up height (a long step's options used to
+   squeeze it, so the title shrank and the step list slid over it, more on each longer step), and the body takes what
+   the header and footer leave, whatever the step holds. */
+.creation-header {
+    flex-shrink: 0;
+    min-height: 40px;
+}
+
+.creation-body {
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.creation-footer {
+    flex-shrink: 0;
+}
+
 /* Titles and reminders wrap inside their column instead of running past it. */
 .step-title {
     white-space: normal;

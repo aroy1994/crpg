@@ -48,6 +48,12 @@ namespace Crpg.Data
         /// <summary>Bool story flags that must all be unset for the encounter to happen (e.g. "already cleared").</summary>
         public List<string> RequiresNotFlags { get; set; } = new List<string>();
 
+        /// <summary>
+        /// H-9 (owner): whether its creatures may Take Cover in the fight (the enemy brain's move when another Strike
+        /// has poor odds). The opening's tutorial rats don't: rules-correct by the rubble, but a slog for a lone hero.
+        /// </summary>
+        public bool TakesCover { get; set; } = true;
+
         /// <summary>GG-2: what its creatures do before a fight (patrols, a watch, meals, sleep). Null: they stand where placed.</summary>
         public EncounterRoutineData Routine { get; set; }
 

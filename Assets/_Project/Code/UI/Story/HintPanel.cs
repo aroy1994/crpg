@@ -24,8 +24,111 @@ namespace Crpg.UI.Story
             _panel = UiKit.Box("hint-panel");
             _panel.style.display = DisplayStyle.None;
             parent.Add(_panel);
+            _panel.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            parent.RegisterCallback<GeometryChangedEvent>(_ => Place());
             HintEvents.Raised += OnRaised;
         }
+
+        // ---- H-5: never over the area panel ----
+
+        /// <summary>Where the hint sits with nothing in its way (the stylesheet's place), in UI points.</summary>
+        public const float DefaultTop = 120f;
+
+        public const float DefaultRight = 16f;
+
+        /// <summary>The space kept between the hint and a panel it moves clear of.</summary>
+        public const float Gap = 8f;
+
+        private VisualElement _avoid;
+
+        /// <summary>The hint box (tests read where it is).</summary>
+        public VisualElement Element => _panel;
+
+        /// <summary>
+        /// H-5: a panel the hint must never cover (the area panel at the top right). The hint goes below it, or beside
+        /// it when there's no room below, and follows it as it grows, shrinks, shows or hides.
+        /// </summary>
+        public void Avoid(VisualElement other)
+        {
+            _avoid = other;
+            other?.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            Place();
+        }
+
+        /// <summary>Moves the hint clear of the panel it avoids (in the hint's parent's space).</summary>
+        public void Place()
+        {
+            var parent = _panel.parent;
+            if (parent == null || float.IsNaN(parent.layout.width) || float.IsNaN(_panel.layout.width))
+            {
+                return;
+            }
+
+            UnityEngine.Rect? avoid = null;
+            if (_avoid != null && _avoid.panel != null && IsOnScreen(_avoid) && _avoid.layout.width > 0f)
+            {
+                avoid = parent.WorldToLocal(_avoid.worldBound);
+            }
+
+            var (top, right) = Placement(new UnityEngine.Vector2(parent.layout.width, parent.layout.height), avoid, _panel.layout.size);
+            if (!UnityEngine.Mathf.Approximately(_panel.resolvedStyle.top, top))
+            {
+                _panel.style.top = top;
+            }
+
+            if (!UnityEngine.Mathf.Approximately(_panel.resolvedStyle.right, right))
+            {
+                _panel.style.right = right;
+            }
+        }
+
+        /// <summary>
+        /// H-5: where the hint goes (its top and right offsets) in a space of <paramref name="space"/>, clear of
+        /// <paramref name="avoid"/>: its usual place if that's clear, else just below the panel, else just left of it,
+        /// else below it anyway (a tiny screen: better low than covering the area panel's buttons).
+        /// </summary>
+        public static (float top, float right) Placement(UnityEngine.Vector2 space, UnityEngine.Rect? avoid, UnityEngine.Vector2 hint)
+        {
+            if (!avoid.HasValue || !Overlaps(At(space, hint, DefaultTop, DefaultRight), avoid.Value))
+            {
+                return (DefaultTop, DefaultRight);
+            }
+
+            var area = avoid.Value;
+            var below = area.yMax + Gap;
+            if (below + hint.y <= space.y - Gap)
+            {
+                return (UnityEngine.Mathf.Max(DefaultTop, below), DefaultRight);
+            }
+
+            var besideRight = space.x - area.xMin + Gap;
+            if (space.x - besideRight - hint.x >= Gap)
+            {
+                return (DefaultTop, besideRight);
+            }
+
+            return (below, DefaultRight);
+        }
+
+        private static bool IsOnScreen(VisualElement element)
+        {
+            for (var e = element; e != null; e = e.parent)
+            {
+                if (e.resolvedStyle.display == DisplayStyle.None)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>The hint's box with its top and right offsets.</summary>
+        public static UnityEngine.Rect At(UnityEngine.Vector2 space, UnityEngine.Vector2 hint, float top, float right) =>
+            new UnityEngine.Rect(space.x - right - hint.x, top, hint.x, hint.y);
+
+        private static bool Overlaps(UnityEngine.Rect a, UnityEngine.Rect b) =>
+            a.xMin < b.xMax && b.xMin < a.xMax && a.yMin < b.yMax && b.yMin < a.yMax;
 
         /// <summary>The hint on screen, or null.</summary>
         public HintData Showing { get; private set; }

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-miner-climbed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dace climbed out himself",
+  "description": "M1 (QA 0.1.10 H-12): Dace Hollin's leg was healed or set well enough that he climbed the ladder behind the player, rather than being carried up on their back.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_InjuredMiner."
+}

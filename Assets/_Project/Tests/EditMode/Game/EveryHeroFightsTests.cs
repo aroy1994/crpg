@@ -60,6 +60,151 @@ namespace Crpg.Tests.EditMode.Game
             CollectionAssert.IsEmpty(failures, $"{failures.Count} problem(s) in {heroes} heroes (base seed {baseSeed}):\n" + string.Join("\n", failures));
         }
 
+        // ---------- H-9: the tutorial fight's toll on a lone Cleric ----------
+
+        private const string ClericId = "class.cleric";
+
+        private static readonly string[] TutorialRats = { "encounter.opening-rat", "encounter.opening-rat-tunnel" };
+
+        /// <summary>
+        /// H-9 (owner): the first fight stays winnable but isn't a slog. The weak tunnel rat by the rubble no longer
+        /// Takes Cover (its encounter's data), and a lone level-1 Cleric, made at random as creation would, ends the
+        /// fight above about half its hit points on average over many seeds. With Take Cover allowed (the 0.1.10 rat)
+        /// the toll is measured too, for the record.
+        /// </summary>
+        [Test]
+        public void ALoneLevel1Cleric_EndsTheTutorialRatFight_AboveHalfItsHitPoints_OnAverage()
+        {
+            foreach (var id in TutorialRats)
+            {
+                Assert.IsFalse(Registry.Get<EncounterData>(id).TakesCover, id + " doesn't Take Cover");
+            }
+
+            const int Fights = 200;
+            Console.WriteLine($"Lone level-1 Cleric vs the weak tunnel rat by rubble, {Fights} random Clerics each:");
+            foreach (var (rats, cantrips) in new[] { (1, true), (1, false), (2, false) })
+            {
+                var asWritten = TutorialToll(Fights, false, rats, cantrips);
+                var withCover = TutorialToll(Fights, true, rats, cantrips);
+                var how = $"{(rats == 1 ? "one rat" : "both rats in a row, no rest")}, {(cantrips ? "attack cantrip first" : "Strikes only")}";
+                Console.WriteLine($"  {how}: no Take Cover (now) {asWritten}; with Take Cover (0.1.10) {withCover}");
+                if (rats == 1)
+                {
+                    Assert.GreaterOrEqual(asWritten.Wins, Fights * 0.9, $"{how}: nearly always won: {asWritten}");
+                    Assert.GreaterOrEqual(asWritten.AverageHp, 0.5, $"{how}: ends above about half HP on average: {asWritten}");
+                }
+            }
+        }
+
+        /// <summary>The average hit points (as a fraction) a random lone Cleric ends one tutorial rat fight with, and its wins.</summary>
+        private static TollResult TutorialToll(int fights, bool takesCover, int rats, bool cantrips)
+        {
+            var ancestries = new CharacterDraft(Registry).AncestryOptions.Select(a => a.Id).ToList();
+            var total = 0.0;
+            var wins = 0;
+            var rounds = 0;
+            var covers = 0;
+            var counted = 0;
+            for (var i = 0; i < fights; i++)
+            {
+                var seed = DefaultSeed + i;
+                var draft = RandomHero(ClericId, ancestries[i % ancestries.Count], new Random(seed));
+                var hero = CombatantFactory.FromBuild(CharacterFactory.Create(draft.ToBuild("build.player"), Registry), Registry, 0);
+                hero.Position = new GroundPoint(0, 0);
+                PrepareLikeAPlayer(hero);
+                var won = true;
+                var fraction = 0.0;
+                for (var rat = 0; rat < rats && won; rat++)
+                {
+                    hero.Position = new GroundPoint(0, 0);
+                    var fought = RatFight(hero, seed + (rat * 7919), takesCover, cantrips);
+                    won = fought.Won;
+                    fraction = fought.Fraction;
+                    rounds += fought.Rounds;
+                    covers += fought.Covers;
+                }
+
+                total += won ? fraction : 0.0;
+                wins += won ? 1 : 0;
+                counted++;
+            }
+
+            return new TollResult(total / counted, wins, (double)rounds / counted, covers);
+        }
+
+        private readonly struct TollResult
+        {
+            public TollResult(double averageHp, int wins, double averageRounds, int covers)
+            {
+                Covers = covers;
+                AverageHp = averageHp;
+                Wins = wins;
+                AverageRounds = averageRounds;
+            }
+
+            public double AverageHp { get; }
+
+            public int Wins { get; }
+
+            public double AverageRounds { get; }
+
+            /// <summary>How often the rat took cover, all fights together.</summary>
+            public int Covers { get; }
+
+            public override string ToString() => $"average HP left {AverageHp:P0}, won {Wins}, average {AverageRounds:0.0} rounds, the rat took cover {Covers} times";
+        }
+
+        /// <summary>
+        /// The hero against one weak rat 5 feet away with rubble beside it (a cover feature, as in the tunnel), the brain
+        /// playing both sides as in <see cref="Fight"/>. Returns the win, the hero's HP fraction at the end, and rounds.
+        /// </summary>
+        private static (bool Won, double Fraction, int Rounds, int Covers) RatFight(Combatant hero, int seed, bool takesCover, bool cantrips)
+        {
+            var ratData = CreatureAdjuster.Adjusted(Registry.Get<CreatureData>(RatId), Adjustment.Weak);
+            var rat = CombatantFactory.FromCreature(ratData, RatId + "#1", 1, CombatSide.Enemies, Registry);
+            rat.Position = new GroundPoint(0, 5);
+            rat.TakesCover = takesCover;
+            var terrain = new FakeTerrain();
+            terrain.CoverFeatures.Add(new GroundPoint(3, 7));
+            var encounter = new Encounter(new List<Combatant> { hero, rat }, terrain, new RandomDiceRoller(seed));
+            encounter.Registry = Registry;
+            encounter.Start("tutorial rat");
+            var brain = new SimpleEnemyBrain();
+            for (var turn = 0; turn < 100 && encounter.IsActive && encounter.Round <= MaxRounds; turn++)
+            {
+                var active = encounter.Active;
+                if (active == hero && cantrips)
+                {
+                    for (var cast = Cantrip(encounter, hero, rat); cast != null; cast = Cantrip(encounter, hero, rat))
+                    {
+                        if (encounter.Perform(cast, ActionTarget.For(rat), out _) == null)
+                        {
+                            break;
+                        }
+                    }
+                }
+
+                for (var step = 0; step < 8 && encounter.IsActive && encounter.Active == active; step++)
+                {
+                    var decision = brain.Decide(encounter, active);
+                    if (decision.EndsTurn || (active == hero && !cantrips && decision.Action is CastSpellAction)
+                        || encounter.Perform(decision.Action, decision.Target, out _) == null)
+                    {
+                        break;
+                    }
+                }
+
+                if (encounter.IsActive && encounter.Active == active)
+                {
+                    encounter.EndTurn();
+                }
+            }
+
+            var creature = hero.Creature;
+            var covers = encounter.Log.Entries.Count(e => e.Summary.EndsWith(" takes cover."));
+            return (encounter.State == EncounterState.Victory, (double)Math.Max(0, creature.HitPoints) / creature.MaxHitPoints, encounter.Round, covers);
+        }
+
         // ---------- one hero ----------
 
         private static void RunHero(string classId, string ancestryId, int seed, List<string> failures)

@@ -339,7 +339,12 @@ namespace Crpg.UI.Party
                     break;
             }
 
-            lines.Add(item.Description);
+            // QA H-2 (owner): writers' markers never reach the screen.
+            var description = Crpg.Game.Text.ShownText.ItemDescription(item);
+            if (description != null)
+            {
+                lines.Add(description);
+            }
             if (item.NeedsEngineSupport)
             {
                 lines.Add("<i>Some of its rules aren't automated yet.</i>");

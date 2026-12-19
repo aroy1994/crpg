@@ -80,6 +80,9 @@ namespace Crpg.UI.Common
                 _card.AddToClassList("loading-screen");
                 _title = UiKit.Label(string.Empty, "loading-title");
                 _tip = UiKit.Label(string.Empty, "loading-tip");
+                // H-6: the card is only a picture; clicks go through it to the world the moment the scene is playable.
+                _title.pickingMode = PickingMode.Ignore;
+                _tip.pickingMode = PickingMode.Ignore;
                 _card.Add(_title);
                 _card.Add(_tip);
                 root.Add(_card);

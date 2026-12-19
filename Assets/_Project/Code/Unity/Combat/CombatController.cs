@@ -1310,6 +1310,7 @@ namespace Crpg.Unity.Combat
                 view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++, view.Side, registry);
                 view.Combatant.ExperienceLevel = hasPlan ? plan.experienceLevel : (int?)null;
                 view.Combatant.AdjustmentTag = hasPlan ? plan.tag : null;
+                view.Combatant.TakesCover = TakesCover(view, registry); // H-9
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
 
@@ -1453,6 +1454,13 @@ namespace Crpg.Unity.Combat
             return result;
         }
 
+        /// <summary>H-9: whether the enemy brain may Take Cover for a figure (its encounter's data can say no).</summary>
+        private static bool TakesCover(CombatantView view, ContentRegistry registry)
+        {
+            var marker = view.GetComponentInParent<EncounterMarker>();
+            return marker == null || !registry.TryGet<EncounterData>(marker.EncounterId, out var encounter) || encounter.TakesCover;
+        }
+
         /// <summary>B-1: the fight side for an encounter creature's side.</summary>
         private static CombatSide SideOf(PlannedCreature creature)
         {
@@ -1488,7 +1496,9 @@ namespace Crpg.Unity.Combat
         }
 
         /// <summary>The danger warning of an encounter in the scene the party is below the level of, if any.</summary>
-        public string EncounterWarning => FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Select(m => m.Plan?.Warning).FirstOrDefault(w => w != null);
+        public string EncounterWarning => FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude)
+            .Where(m => EncounterPlanner.WarnsNow(m.Plan, m.Dormant, m.PlannedFigures.Any(f => f != null && f.gameObject.activeInHierarchy)))
+            .Select(m => m.Plan.Warning).FirstOrDefault();
 
         /// <summary>The Options screen changed the difficulty: refit untouched encounters (before the first fight only).</summary>
         public void OnDifficultyChanged()

@@ -231,6 +231,9 @@ namespace Crpg.Game.Combat
 
         public bool TakingCover { get; internal set; }
 
+        /// <summary>H-9: the enemy brain may use Take Cover for it (its encounter's data can say no).</summary>
+        public bool TakesCover { get; set; } = true;
+
         /// <summary>A flourish action was used this turn (only one per turn).</summary>
         public bool UsedFlourish { get; internal set; }
 

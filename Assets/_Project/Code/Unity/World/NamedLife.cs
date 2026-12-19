@@ -436,10 +436,46 @@ namespace Crpg.Unity.World
             }
         }
 
-        /// <summary>Out at night: a small warm light in hand.</summary>
+        /// <summary>
+        /// QA 0.1.10 H-14: the lantern's strength. It was 1.2, a hand's breadth from the carrier's coat (0.35 m out), so a
+        /// pale robe under it lit far past white and bloomed (Father Tobin glowing as he spoke). The project's rule is no
+        /// glow: the carrier may catch at most <see cref="LanternMaxOnCarrier"/> of light, which keeps a white robe under
+        /// the bloom threshold (about 0.95 in the area looks).
+        /// </summary>
+        public const float LanternIntensity = 0.4f;
+
+        public const float LanternRange = 4f;
+
+        /// <summary>Held out ahead and to the side, at hip height, from the body's middle (its pivot is a metre up), in meters.</summary>
+        public static readonly Vector3 LanternOffset = new Vector3(0.35f, -0.3f, 0.8f);
+
+        /// <summary>
+        /// The most light the lantern may put on its carrier: intensity over the squared distance from the light to the
+        /// near side of the body (<see cref="CarrierHalfDepth"/> in from its middle). Tests hold the lantern to it.
+        /// </summary>
+        public const float LanternMaxOnCarrier = 1f;
+
+        /// <summary>How far a body's front, back and sides are from its middle, for <see cref="LanternMaxOnCarrier"/>.</summary>
+        public const float CarrierHalfDepth = 0.2f;
+
+        /// <summary>The light the lantern puts on its carrier's nearest side (see <see cref="LanternMaxOnCarrier"/>).</summary>
+        public static float LightOnCarrier(float intensity, Vector3 offsetFromMiddle)
+        {
+            var away = Mathf.Max(0.05f, new Vector2(offsetFromMiddle.x, offsetFromMiddle.z).magnitude - CarrierHalfDepth);
+            return intensity / (away * away);
+        }
+
+        /// <summary>The lantern, or null before it's first lit (tests look at it).</summary>
+        public Light Lantern => _lantern;
+
+        /// <summary>
+        /// Out at night: a small warm light in hand. QA 0.1.10 H-14: only out of doors in their own place. Someone with
+        /// a Silverdell day put inside another scene (Father Tobin in the chapel, where the player wakes) is indoors there,
+        /// whatever the hour; he carried his evening lantern through the wake-up talk until the next check put it out.
+        /// </summary>
         private void SetLantern(bool on)
         {
-            on &= _shown;
+            on &= _shown && AtHome();
             if (_lantern == null)
             {
                 if (!on)
@@ -449,17 +485,22 @@ namespace Crpg.Unity.World
 
                 var go = new GameObject("Lantern (EE-3)");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = new Vector3(0.35f, -0.1f, 0.2f);
+                // In meters from the body, whatever the body's own scale (a person's capsule is drawn in by 0.8).
+                go.transform.position = transform.position + (transform.rotation * LanternOffset);
                 _lantern = go.AddComponent<Light>();
                 _lantern.type = LightType.Point;
-                _lantern.range = 4f;
-                _lantern.intensity = 1.2f;
+                _lantern.range = LanternRange;
+                _lantern.intensity = LanternIntensity;
                 _lantern.color = new Color(1f, 0.72f, 0.4f);
                 _lantern.shadows = LightShadows.None;
             }
 
             _lantern.enabled = on;
         }
+
+        /// <summary>True in the scene their day is set in (or when no scene is given for them).</summary>
+        private bool AtHome() =>
+            _person == null || string.IsNullOrEmpty(_person.Scene) || string.Equals(_person.Scene, gameObject.scene.name, System.StringComparison.Ordinal);
 
         /// <summary>The party close by: they turn to it and say a word for the hour (or a wary one after a seen theft).</summary>
         private void React()

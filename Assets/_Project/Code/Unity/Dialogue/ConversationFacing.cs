@@ -73,7 +73,7 @@ namespace Crpg.Unity.Dialogue
         /// turn (seated, kneeling) looks with the head and shoulders; a standing one faces them and looks straight on.
         /// </summary>
         public static Transform LookTarget(Transform body) =>
-            _instance != null && body != null && _instance._turns.TryGetValue(body, out var turn) ? turn.Target : null;
+            _instance != null && body != null && _instance._turns.TryGetValue(body, out var turn) && Upright(body) ? turn.Target : null;
 
         /// <summary>
         /// Playtest #3: someone who keeps their pose rather than turning on the spot: seated on a bench, chair, stool,
@@ -106,6 +106,7 @@ namespace Crpg.Unity.Dialogue
             self._cast.Clear();
             self._partner = Find(partnerName);
             var hero = Hero();
+            StopWalking(hero);
             if (self._partner != null && hero != null)
             {
                 self.Join(self._partner);
@@ -201,15 +202,42 @@ namespace Crpg.Unity.Dialogue
 
         // ---- Turning ----
 
-        /// <summary>Starts (or retargets) a smooth turn of <paramref name="body"/> toward <paramref name="target"/>.</summary>
+        /// <summary>
+        /// Starts (or retargets) a smooth turn of <paramref name="body"/> toward <paramref name="target"/>. Someone lying
+        /// down isn't turned, except the hero in a conversation: QA 0.1.10 H-11, waking in the chapel the hero is on the
+        /// floor when Father Tobin first speaks, so the turn waits and is made once they're up.
+        /// </summary>
         public static void TurnTo(Transform body, Transform target)
         {
-            if (body == null || target == null || body == target || !Upright(body))
+            if (body == null || target == null || body == target || (!Upright(body) && !WaitsToTurn(body)))
             {
                 return;
             }
 
             Instance._turns[body] = new Turn { Target = target, Started = Time.time };
+        }
+
+        /// <summary>The hero, down in a conversation: their turn is kept until they get up.</summary>
+        private static bool WaitsToTurn(Transform body) => _instance != null && _instance._talking && body == Hero();
+
+        /// <summary>
+        /// QA 0.1.10 H-11: a story scene that starts as the hero walks (a trigger on the way, like Dace's) stops them, so
+        /// they don't walk on through it with their back to whoever is talking. Not during an arrival's few steps in
+        /// (the camera is still easing then), which the scene transition finishes on its own.
+        /// </summary>
+        private static void StopWalking(Transform hero)
+        {
+            var member = hero != null ? hero.GetComponent<PartyMember>() : null;
+            if (member == null || Crpg.Unity.Session.SceneTransition.CameraEasing || Crpg.Unity.Session.SceneTransition.Busy)
+            {
+                return;
+            }
+
+            var agent = member.Agent;
+            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh && agent.hasPath)
+            {
+                agent.ResetPath();
+            }
         }
 
         private void FaceSpeaker(Transform speaker, Transform hero)
@@ -329,10 +357,17 @@ namespace Crpg.Unity.Dialogue
                 var body = pair.Key;
                 var turn = pair.Value;
                 var held = Holds(body, hero);
-                if (body == null || turn.Target == null || !body.gameObject.activeInHierarchy || !Upright(body)
+                if (body == null || turn.Target == null || !body.gameObject.activeInHierarchy
+                    || (!Upright(body) && !(held && body == hero))
                     || (!held && Time.time - turn.Started > GiveUpSeconds + (_talking ? 30f : 0f)))
                 {
                     _done.Add(body);
+                    continue;
+                }
+
+                if (!Upright(body))
+                {
+                    // QA 0.1.10 H-11: the hero, still on the floor in a conversation: the turn waits for them to get up.
                     continue;
                 }
 
@@ -512,6 +547,13 @@ namespace Crpg.Unity.Dialogue
         private static bool Upright(Transform body)
         {
             if (Vector3.Dot(body.up, Vector3.up) < 0.9f)
+            {
+                return false;
+            }
+
+            // QA 0.1.10 H-7: someone a story scene has thrown down (Coombs at the blast) lies where they fell.
+            var casualty = body.GetComponent<Crpg.Unity.Story.StoryCasualty>();
+            if (casualty != null && casualty.IsDown)
             {
                 return false;
             }

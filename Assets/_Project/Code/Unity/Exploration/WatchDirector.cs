@@ -382,6 +382,7 @@ namespace Crpg.Unity.Exploration
 
             var reach = (float)Settings.TownsfolkWatchFeet / _exploration.FeetPerUnit;
             var leader = party[0].transform.position;
+            var sneaking = SneakMode.On || party.Any(f => GaitOf(f, _exploration.MemberOf(f)) == Gait.Sneak);
             foreach (var person in NamedLife.Everyone)
             {
                 if (person == null || !person.isActiveAndEnabled || !person.IsShown || (person.transform.position - leader).sqrMagnitude > reach * reach)
@@ -396,6 +397,13 @@ namespace Crpg.Unity.Exploration
                 }
 
                 entry.NextLook = now + ((float)Settings.LookSeconds * 2f * Random.Range(0.85f, 1.15f));
+                if (!StealthRules.TownsfolkWatch(sneaking, person.Person?.Id, Settings))
+                {
+                    // H-16: nobody is hiding, so there's nothing to notice; anything they were wondering about fades.
+                    entry.Watcher.Look(now, Sign.None, null);
+                    continue;
+                }
+
                 _townsfolkPerception ??= StealthChecks.Flat(StandardStatistics.Perception, Settings.TownsfolkPerception);
                 Look(entry, person.transform, Vision.Normal, _townsfolkPerception, party, now);
             }

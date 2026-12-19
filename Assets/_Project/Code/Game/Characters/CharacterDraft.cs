@@ -187,7 +187,7 @@ namespace Crpg.Game.Characters
 
         private void FitBody() => HeroBodies.Fit(Appearance, _registry, AncestryId, _canShowBody);
 
-        public string Portrait { get; set; } = CreationCatalog.Portraits[0].Id;
+        public string Portrait { get; set; } = CreationCatalog.DefaultPortrait;
 
         public string Name { get; set; } = "";
 
@@ -1032,7 +1032,8 @@ namespace Crpg.Game.Characters
                 draft.Appearance.Look = build.Appearance.Look?.Clone();
             }
 
-            draft.Portrait = build.Portrait ?? draft.Portrait;
+            // A build with no portrait has been shown with the silhouette so far; a respec doesn't change its face.
+            draft.Portrait = build.Portrait ?? CreationCatalog.UnchosenPortrait;
             draft.Name = build.Name;
             return draft;
         }

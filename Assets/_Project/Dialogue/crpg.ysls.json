@@ -640,6 +640,24 @@
       ]
     },
     {
+      "yarnName": "npc_thrown",
+      "definitionName": "npc_thrown",
+      "language": "csharp",
+      "documentation": "QA 0.1.10 H-7: the blast throws a staged person away from a marker; they fall on their back and stay down (lying there on a later load too, when the person has a StoryCasualty flag).",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": "The stage marker on the person."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "documentation": "The stage marker they're thrown away from (the blast)."
+        }
+      ]
+    },
+    {
       "yarnName": "hero_clip",
       "definitionName": "hero_clip",
       "language": "csharp",

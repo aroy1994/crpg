@@ -139,6 +139,14 @@ namespace Crpg.Game.Combat
             return IsAvailable(encounter, flags) && (beaten == null || string.IsNullOrEmpty(encounter.Id) || !beaten.Contains(encounter.Id));
         }
 
+        /// <summary>
+        /// H-16: whether a planned encounter makes the "dangerous for your level" line when the party is in its scene.
+        /// Only one the party could walk into now: not one asleep until a rest wakes it (the night-before raid waiting in
+        /// Silverdell), nor one whose figures the story still keeps out of sight.
+        /// </summary>
+        public static bool WarnsNow(EncounterPlan plan, bool dormant, bool figuresShown) =>
+            plan?.Warning != null && !dormant && figuresShown;
+
         public static int Step(Difficulty difficulty) => difficulty == Difficulty.Story ? -1 : difficulty == Difficulty.Hard ? 1 : 0;
 
         public static int Cost(IEnumerable<PlannedCreature> roster, ContentRegistry registry, int partyLevel)

@@ -168,6 +168,7 @@ is being said and no fight is on. Props the script moves are **StageMarker**s (a
 | `<<hero_clip climb-start>>` | PT-2: the hero plays a passage clip (`door`, `gate`, `climb-start`, `climb-top`, `get-up`, `stand-up`); the conversation waits. Skipped while the clip isn't in the humanoid controller. |
 | `<<party_thrown blast>>` | PT-2: the blast throws the party a short way toward a stage marker, and they fall forward. |
 | `<<npc_walk coombs coombs-path true>>` | PT-2: a staged person walks the children of a path marker in order, on the NavMesh; `true` hides them at the end (gone into a doorway). The conversation doesn't wait. |
+| `<<npc_thrown coombs-face blast>>` | QA 0.1.10 H-7: a staged person is thrown a short way from a marker (the blast) and falls on their back, and stays down; a person with a `StoryCasualty` flag is found lying there on a later load. The conversation doesn't wait. |
 | `<<travel Chapel_StWendel chapel.cot>>` | Goes to another scene when the conversation ends. |
 | `<<hint "Head west.">>`, `<<hint "">>` | Shows (or clears) a hint line on the HUD. Z-4: a hint also clears itself when the party enters another area, or when a quest moves on (an objective, a stage, the end) outside the conversation that set it. |
 | `<<hint_enemy "A giant rat. Click it.">>` | Z-4: a hint about an enemy: shown only while a living enemy is in view, and cleared when a fight starts. |

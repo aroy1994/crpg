@@ -95,6 +95,15 @@ namespace Crpg.Game.Characters
             new PresetOption(AppearancePortraitPrefix + "stone", "Stone"),
         };
 
+        /// <summary>
+        /// Owner, 2026-12-19 (QA 0.1.10): a new hero's portrait is a render of their own look (the first background);
+        /// the painted ones and the player's own images stay on offer. A build that already names a portrait keeps it.
+        /// </summary>
+        public static string DefaultPortrait => AppearancePortraits[0].Id;
+
+        /// <summary>The portrait shown for a build that names none (older builds): the first painted silhouette.</summary>
+        public static string UnchosenPortrait => Portraits[0].Id;
+
         public static bool IsAppearancePortrait(string portrait) => portrait != null && portrait.StartsWith(AppearancePortraitPrefix, System.StringComparison.Ordinal);
 
         private static IReadOnlyList<PresetOption> BuildPortraits()

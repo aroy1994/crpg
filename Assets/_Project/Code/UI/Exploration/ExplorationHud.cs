@@ -39,6 +39,9 @@ namespace Crpg.UI.Exploration
         /// <summary>The panels' root (tests look inside it).</summary>
         public VisualElement Root { get; private set; }
 
+        /// <summary>H-5: the area panel at the top right (tests check the hint stays clear of it).</summary>
+        public VisualElement AreaPanel => _status;
+
         private void Awake()
         {
             if (controller == null)
@@ -107,6 +110,7 @@ namespace Crpg.UI.Exploration
             _recent = Panel("explore-recent");
             _recent.pickingMode = PickingMode.Ignore;
             host.Add(Root);
+            _screens.Hints?.Avoid(_status); // H-5: a hint never covers the area panel
             return true;
         }
 

@@ -70,9 +70,9 @@ namespace Crpg.Unity.World
         public void Install()
         {
             _settings ??= new TouchSettingsData();
-            foreach (var spot in UseSpot.All.Where(s => s != null && _settings.SeatKinds.Contains(s.Kind) && s.GetComponent<SeatTouch>() == null).ToList())
+            foreach (var spot in UseSpot.All.Where(s => s != null && _settings.SeatKinds.Contains(s.Kind) && s.GetComponent<SeatTouch>() == null && !AtAnActivity(s)).ToList())
             {
-                var seat = Clickable<SeatTouch>(spot.gameObject, SeatName(spot.Kind), new Vector3(0f, 0.5f, 0f), new Vector3(1f, 1f, 1f));
+                var seat = Clickable<SeatTouch>(spot.gameObject, SeatName(spot.Kind), SeatBoxCenter, SeatBoxSize);
                 seat.Spot = spot;
             }
 
@@ -178,7 +178,24 @@ namespace Crpg.Unity.World
         public static bool IsStreetLamp(Light lamp) =>
             lamp != null && lamp.name.EndsWith(" Light") && lamp.transform.position.y > 1f && !lamp.name.Contains("Fire");
 
-        private static string SeatName(string kind) => kind switch
+        /// <summary>
+        /// H-15: a seat whose click box would sit inside an activity spot's (the bench at the arm-wrestling table) is
+        /// that activity's: a box of its own there would hide one or the other from the pointer.
+        /// </summary>
+        public static bool AtAnActivity(UseSpot spot)
+        {
+            var center = spot.transform.TransformPoint(SeatBoxCenter);
+            return Physics.OverlapBox(center, SeatBoxSize * 0.5f, spot.transform.rotation, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)
+                .Any(c => c.GetComponentInParent<ActivitySpot>() != null);
+        }
+
+        /// <summary>H-15: the click box a seat gets (around the spot, from the ground up), for the scene checks too.</summary>
+        public static readonly Vector3 SeatBoxCenter = new Vector3(0f, 0.5f, 0f);
+
+        public static readonly Vector3 SeatBoxSize = new Vector3(1f, 1f, 1f);
+
+        /// <summary>What a seat of this kind says under the pointer.</summary>
+        public static string SeatName(string kind) => kind switch
         {
             "fire" => "Warm up at the fire",
             "rail" => "Lean on the rail",
