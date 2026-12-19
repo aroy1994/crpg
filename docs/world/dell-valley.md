@@ -1445,7 +1445,7 @@ IDs `camp.*`. Short Yarn scenes at the fire (or the Lucky Strike's hearth when r
     - *(mended)* **Wren:** "The cold went out of the air. Did you feel it?" **Vance:** "I felt a door close that I'd have liked to look through." "Some doors should stay shut." → *(Wren +, Vance −)* · "We'll find another door, Vance." → *(Vance +, Wren −)*
     - *(broke it)* **Vance:** "Do you feel it? Stronger?" **Wren:** "Look at your hand." *(the frost has climbed to the wrist)* "It was worth it." → *(Vance ++, Wren −−)* · "I'm not sure it was." → **Wren:** "Then don't take the next thing he offers." *(Wren +)* · "Gloves. I'll need better gloves." → **Tobs:** "I know a man." *(Tobs +)*
 22. **The mark grows** — `camp.mark-marked` · Mark stage reaches Marked; any two companions.
-    - **Vance:** "It's on the neck now. May I measure it?" **Wren:** "No, you may not." **Tobs:** "Can I measure it? I won't write anything down."
+    - **Vance:** "It's past the wrist now. May I measure it?" **Wren:** "No, you may not." **Tobs:** "Can I measure it? I won't write anything down."
     - Let Vance measure it. → **Vance:** "Hold still. This is exact." *(Vance ++, Wren −)*
     - "Nobody measures anything." → **Wren:** "Thank you." *(Wren +, Vance −)*
     - "It doesn't hurt. That's what frightens me." → *(silence; Wren moves to sit between you and the dark)* *(Wren +, Tobs +)*
