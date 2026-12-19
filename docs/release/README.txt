@@ -9,8 +9,9 @@ and the burnt mill (levels 1 to 3).
 How to start
 ------------
 1. Unzip the whole folder somewhere you can write to (Documents is fine).
-2. Run "Start CRPG.cmd" (or make a shortcut to it). It starts Crpg.exe with
-   its log in a file of its own, which avoids a rare freeze at start-up.
+2. Run "Chronicles of Tellune.exe" (or make a shortcut to it). Don't make
+   a shortcut straight to Crpg.exe: started from a shortcut, it can freeze
+   at start-up. "Start CRPG.cmd" works too.
 3. Windows may warn that the game is from an unknown publisher. Choose
    "More info", then "Run anyway". The build is not signed yet.
 

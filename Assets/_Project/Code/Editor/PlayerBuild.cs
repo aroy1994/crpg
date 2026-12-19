@@ -95,7 +95,10 @@ namespace Crpg.Editor
             BuildWindows(folder, false);
             var readme = File.ReadAllText(Path.Combine("docs", "release", "README.txt")).Replace("{version}", Application.version);
             File.WriteAllText(Path.Combine(folder, "README.txt"), readme);
-            // HH-15: the launcher passes -logFile; the start-up freeze has only ever happened without it.
+            // HH-15: Crpg.exe started from a Windows shortcut deadlocks in Unity's input start-up (see
+            // Tools/Launcher/CrpgLauncher.cs). The launcher starts it without the shortcut flag, so shortcuts point at
+            // the launcher; Start CRPG.cmd does the same from a script.
+            BuildLauncher(folder);
             File.Copy(Path.Combine("docs", "release", "Start CRPG.cmd"), Path.Combine(folder, "Start CRPG.cmd"), true);
             var licences = Directory.CreateDirectory(Path.Combine(folder, "Licenses")).FullName;
             File.Copy(Path.Combine("LICENSES", "ORC-NOTICE.md"), Path.Combine(licences, "ORC-NOTICE.md"), true);
@@ -132,6 +135,30 @@ namespace Crpg.Editor
 
             Debug.Log($"Release zip: {Path.GetFullPath(zip)} ({new FileInfo(zip).Length / (1024 * 1024)} MB)");
             return zip;
+        }
+
+        /// <summary>The launcher shortcuts point at, compiled from Tools/Launcher with Windows' own C# compiler.</summary>
+        public const string LauncherFileName = "Chronicles of Tellune.exe";
+
+        private static void BuildLauncher(string folder)
+        {
+            var script = Path.GetFullPath(Path.Combine("Tools", "Launcher", "build-launcher.cmd"));
+            var run = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c \"\"{script}\" \"{Path.GetFullPath(folder)}\"\"")
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+            };
+            using (var process = System.Diagnostics.Process.Start(run))
+            {
+                var output = process.StandardOutput.ReadToEnd();
+                process.WaitForExit();
+                if (process.ExitCode != 0 || !File.Exists(Path.Combine(folder, LauncherFileName)))
+                {
+                    // Without it a shortcut straight to Crpg.exe freezes at start-up, so a release can't ship.
+                    throw new InvalidOperationException("The launcher didn't build: " + output);
+                }
+            }
         }
 
         public static void BuildReleaseFromCommandLine()

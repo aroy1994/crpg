@@ -35,9 +35,9 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
-        public void ThereAreSaves_FromThe016And017Builds()
+        public void ThereAreSaves_FromThe016To019Builds()
         {
-            foreach (var version in new[] { "0.1.6", "0.1.7" })
+            foreach (var version in new[] { "0.1.6", "0.1.7", "0.1.8", "0.1.9" })
             {
                 var folder = Path.Combine(BuildsFolder, version);
                 Assert.IsTrue(Directory.Exists(folder), version);
