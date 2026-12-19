@@ -56,3 +56,9 @@
 *.[Ss][Oo]           filter=lfs diff=lfs merge=lfs -text
 *.[Aa]               filter=lfs diff=lfs merge=lfs -text
 *.[Bb][Uu][Nn][Dd][Ll][Ee] filter=lfs diff=lfs merge=lfs -text
+
+# --- Plain Git, not LFS (owner, 2026-12-19) ---
+# The QB-9 sound clips are small processed .ogg files (about 9 MB in all) and LFS is nearly full. New wired clips go
+# under Processed/cc0/ in plain Git. The .ogg files already in LFS elsewhere under Processed stay there, untouched,
+# which is why the rule names its own folder rather than every processed clip.
+Assets/_Project/Audio/Processed/cc0/**/*.[Oo][Gg][Gg]  -filter -diff -merge -text
