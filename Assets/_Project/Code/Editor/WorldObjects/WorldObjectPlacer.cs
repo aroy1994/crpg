@@ -106,7 +106,9 @@ namespace Crpg.Editor.WorldObjects
         private static Vector3 Ground(Vector3 want, out string how)
         {
             var groundY = 0f;
-            if (Physics.Raycast(new Vector3(want.x, 3f, want.z), Vector3.down, out var down, 10f, ~0, QueryTriggerInteraction.Ignore))
+            // QB-1: the shaped town rises up to a couple of metres; the ray starts that much higher too.
+            var top = 3f + Mathf.Max(0f, GreyboxBuilder.ShapeLarge(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, want.x, want.z));
+            if (Physics.Raycast(new Vector3(want.x, top, want.z), Vector3.down, out var down, 7f + top, ~0, QueryTriggerInteraction.Ignore))
             {
                 groundY = down.point.y;
             }

@@ -55,6 +55,15 @@ namespace Crpg.Editor
             report.Add("art look converted");
             // FF-1: autumn: the broadleaf trees turn (green, gold, rust) and drop leaf litter.
             report.AddRange(Art.NatureAssets.ApplyToScenes());
+            // QB-1: ruts, puddles, ash, oil, spilled grain, footprints and a contact patch under every prop, laid last
+            // so they find everything that stands on the ground.
+            Dressing.GroundDecalPlacer.PlaceAll();
+            report.Add("ground decals placed (see Logs/ground-decals.txt)");
+            foreach (var line in GreyboxBuilder.GroundShapeReports)
+            {
+                report.Add($"ground shape, {line.Key}: {line.Value.Trim().Replace("\n", "; ")}");
+            }
+
             // DD-11: new sounds go into the audio library; DD-7: every scene's props checked for floating and sinking.
             AudioLibraryBuilder.Build();
             report.Add("audio library rebuilt");
@@ -72,6 +81,7 @@ namespace Crpg.Editor
             Dressing.DressingPlacer.PlaceAll();
             Dressing.TownStatePlacer.PlaceAll();
             Dressing.GroundCoverPlacer.PlaceAll();
+            Dressing.GroundDecalPlacer.PlaceAll();
             Dressing.GroundingCheck.CheckAll();
             EditorApplication.Exit(0);
         }

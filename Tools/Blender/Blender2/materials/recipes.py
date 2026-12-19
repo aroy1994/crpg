@@ -202,6 +202,55 @@ def gravel(f):
                 curv_r=(0.002, 0.01))
 
 
+@material("leaf_litter", 4.0, "ground", "QB-1: fallen leaves over damp soil: under the town's trees, the Dellwood's floor, the orchard. Leaffall browns, rust and dull gold.")
+def leaf_litter(f):
+    U, V = f.U, f.V
+    # Dark damp soil with a little moss, mostly hidden by the leaves.
+    soil = ramp(fbm(U, V, 12, 12, 61, 3) * 0.5 + 0.5, [(0.0, "#2c241b"), (1.0, "#43372a")])
+    soil = mix(soil, col("#3b4226", soil.shape[:2]), sstep(0.2, 0.7, fbm(U, V, 5, 5, 62, 3)) * 0.45)
+    c = soil
+    h = 0.002 * fbm(U, V, 30, 30, 63, 3)
+    sm = np.full(U.shape, 0.16, np.float32)
+    # Leaffall colours: rust, dull gold, brown, near-black rotted leaves; never bright.
+    pal = [(0.0, "#7a3a1c"), (0.22, "#9a5426"), (0.42, "#a8873f"), (0.6, "#7a5832"), (0.8, "#553a24"), (1.0, "#8a7a44")]
+    # Drifts big enough to read from the game camera: gold under one tree, rust under the next.
+    drift = fbm(U, V, 3, 3, 65, 3) * 0.5 + 0.5
+    # Four drifts of leaves, back to front: each layer's leaves lie over the ones below.
+    for layer in range(4):
+        n = 24 + layer * 5
+        Uw, Vw = warp(f, U, V, 14, 0.012, 64 + layer)
+        w = worley(f, Uw, Vw, n, n, 70 + layer, jitter=0.95, edge=False)
+        r0, r1, r2, r3 = cell_rand(w, 80 + layer)
+        ang = r0 * np.pi
+        ca, sa = np.cos(ang), np.sin(ang)
+        lx = w["dx"] * ca + w["dy"] * sa
+        ly = -w["dx"] * sa + w["dy"] * ca
+        cell = f.tu / n
+        length = cell * (0.5 + 0.35 * r1)
+        width = length * (0.36 + 0.22 * r2)
+        # A leaf: an ellipse pinched toward its tip, so it reads as a leaf and not a pebble.
+        pinch = 1.0 - 0.35 * np.clip(lx / length, 0, 1)
+        d = (lx / length) ** 2 + (ly / (width * pinch)) ** 2
+        keep = r3 < (0.72 if layer < 3 else 0.5)
+        leaf = (d < 1.0) & keep
+        lc = np.clip(ramp(np.clip(r1 * 0.55 + r2 * 0.15 + drift * 0.3, 0, 1), pal) * (0.82 + 0.3 * r3)[..., None], 0, 1)
+        # A darker midrib, and edges curled a touch darker.
+        rib = sstep(0.12, 0.0, np.abs(ly) / (width + 1e-6)) * sstep(1.0, 0.6, d)
+        lc = mix(lc, tint(lc, 0.72), rib * 0.5)
+        lc = mix(lc, tint(lc, 0.8), sstep(0.6, 1.0, d) * 0.6)
+        # Lower layers are older: darker and browner.
+        age = (3 - layer) / 3.0
+        lc = mix(lc, mix(lc, col("#3a2a1c", lc.shape[:2]), 0.5), age * 0.45)
+        c = np.where(leaf[..., None], lc, c)
+        dome = np.sqrt(np.clip(1.0 - d, 0, 1))
+        h = np.where(leaf, 0.003 * (layer + 1) + 0.002 * dome, h)
+        sm = np.where(leaf, 0.12 + 0.1 * r2 * (1 - age), sm)
+    c = area_shift(c, U, V, 66, 0.4, 3)
+    c = value_drift(c, U, V, 67, 0.10)
+    return dict(h=h, col=c, smooth=sm, metal=0.0, ao_radii=(0.004, 0.02, 0.08), ao_k=0.7, kuw=3, edge=0.15,
+                cavity=0.25, curv_r=(0.003, 0.02))
+
+
 # ======================================================================================================================
 # Walls and roofs
 # ======================================================================================================================

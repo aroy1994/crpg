@@ -133,7 +133,7 @@ namespace Crpg.Tests.PlayMode
             }
 
             // Tall pieces that block can hide the party: they (or the house they're part of) must fade.
-            foreach (var collider in solid.Where(c => c.bounds.max.y >= 1.8f))
+            foreach (var collider in solid.Where(c => c.bounds.size.y >= 1.8f)) // QB-1: height of the piece itself, now the ground rises
             {
                 Assert.IsNotNull(collider.GetComponentInParent<Fadeable>(), $"{collider.name} is tall and doesn't fade");
             }

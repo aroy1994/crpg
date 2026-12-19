@@ -25,10 +25,10 @@ namespace Crpg.Tests.EditMode.Art
         // ---- The library table ----
 
         [Test]
-        public void TheLibraryHasItsTwentySixMaterialsAndTwoTrimSheets()
+        public void TheLibraryHasItsTwentySevenMaterialsAndTwoTrimSheets()
         {
             var library = Library();
-            Assert.AreEqual(28, library.Count);
+            Assert.AreEqual(29, library.Count, "QB-1 added leaf_litter");
             Assert.AreEqual(2, library.Entries.Count(e => e.IsTrim));
             foreach (var slot in new[] { "cobbles", "mud_packed", "mud_wet", "grass", "gravel", "mine_rock", "mine_rock_wet", "plaster_clean", "oak_weathered", "slate_roof", "trim_timber", "trim_stone" })
             {
@@ -276,8 +276,9 @@ namespace Crpg.Tests.EditMode.Art
                 Assert.IsTrue(library.Has(surface.Base), surface.Name + ": " + surface.Base);
                 Assert.IsTrue(surface.Patch == null || library.Has(surface.Patch), surface.Name + ": " + surface.Patch);
                 Assert.IsTrue(surface.Patch == null || (surface.PatchAmount > 0f && surface.PatchAmount < 1f), surface.Name);
-                // One world-space tile size for a surface's layers, so nothing swims against its neighbour.
-                Assert.AreEqual(0.25f, library.TilingOf(surface.Base), 0.0001f, surface.Name);
+                // One world-space tile size for a surface's layers, so nothing swims against its neighbour. QB-1: the
+                // Lucky Strike's boards are timber (2 m planks) on a floor that meets no other ground, so they keep timber's tile.
+                Assert.AreEqual(surface.Name == "Tavern Floorboards" ? 0.5f : 0.25f, library.TilingOf(surface.Base), 0.0001f, surface.Name);
             }
 
             Assert.AreEqual(Blender2Surfaces.All.Length, Blender2Surfaces.All.Select(s => s.Name).Distinct().Count());

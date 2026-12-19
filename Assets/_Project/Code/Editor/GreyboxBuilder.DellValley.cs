@@ -227,7 +227,8 @@ namespace Crpg.Editor
         /// <summary>The painted ground's height everywhere: the town's own lift inside it, blended out into the valley.</summary>
         private static float ValleyLift(float x, float z)
         {
-            var town = MineHillLift(x, z) + GroundRise(x, z, PathCoverage(x, z));
+            // QB-1: the town's small rises are part of its ground shape now (SilverdellDetail), added with the rest.
+            var town = MineHillLift(x, z);
             var out_ = Outside(SilverdellBounds, x, z);
             return out_ <= 0f ? town : Mathf.Lerp(town, ValleyHeight(x, z), Mathf.SmoothStep(0f, 1f, out_ / 6f));
         }
@@ -361,24 +362,30 @@ namespace Crpg.Editor
                 {
                     var x = area.xMin + (ix * step);
                     var z = area.yMin + (iz * step);
+                    // QB-1: inside the town the shaped walk collider takes over (its edge is at 0, where this meets it).
                     var inTown = Outside(SilverdellBounds, x, z) <= 0f;
-                    vertices[(iz * xCount) + ix] = new Vector3(x, inTown ? -0.08f : ValleyLift(x, z), z);
+                    vertices[(iz * xCount) + ix] = new Vector3(x, inTown ? 0f : ValleyLift(x, z), z);
                 }
             }
 
-            var triangles = new int[(xCount - 1) * (zCount - 1) * 6];
-            var t = 0;
+            var triangles = new List<int>((xCount - 1) * (zCount - 1) * 6);
             for (var iz = 0; iz < zCount - 1; iz++)
             {
                 for (var ix = 0; ix < xCount - 1; ix++)
                 {
+                    // QB-1: a hole where the town is, or this would poke through the town's ditches and hollows.
+                    if (SilverdellBounds.Contains(new Vector2(area.xMin + ((ix + 0.5f) * step), area.yMin + ((iz + 0.5f) * step))))
+                    {
+                        continue;
+                    }
+
                     var a = (iz * xCount) + ix;
-                    triangles[t++] = a;
-                    triangles[t++] = a + xCount;
-                    triangles[t++] = a + 1;
-                    triangles[t++] = a + 1;
-                    triangles[t++] = a + xCount;
-                    triangles[t++] = a + xCount + 1;
+                    triangles.Add(a);
+                    triangles.Add(a + xCount);
+                    triangles.Add(a + 1);
+                    triangles.Add(a + 1);
+                    triangles.Add(a + xCount);
+                    triangles.Add(a + xCount + 1);
                 }
             }
 
@@ -394,7 +401,7 @@ namespace Crpg.Editor
             mesh.Clear();
             mesh.indexFormat = IndexFormat.UInt32;
             mesh.vertices = vertices;
-            mesh.triangles = triangles;
+            mesh.SetTriangles(triangles, 0);
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             EditorUtility.SetDirty(mesh);

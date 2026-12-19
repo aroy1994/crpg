@@ -24,6 +24,8 @@ namespace Crpg.Editor.Dressing
     /// - under and around trees: ferns;
     /// - in Silverdell's fields beyond the north and south fences: wheat and kale in rows;
     /// - everywhere else: meadow grass in three kinds, with wildflowers in patches.
+    /// QB-1: how much is kept is <see cref="GroundCoverDensity"/>: clumps and drifts instead of an even carpet, thick at
+    /// the feet of walls and fences (a fence counts by its length), none on leaf litter, bare rock or indoor floors.
     /// Each clump gets a random rank, so a lower Quality level drops an even share everywhere. Rerunning replaces the
     /// object and the bakes (Art/Generated/GroundCover/Bakes). Report: Logs/ground-cover.txt.
     /// </summary>
@@ -160,6 +162,9 @@ namespace Crpg.Editor.Dressing
                 var mesh = filter.sharedMesh;
                 _v = mesh.vertices.Select(filter.transform.TransformPoint).ToArray();
                 var colors = mesh.colors;
+                // QB-1: the six-layer ground also keeps leaf litter (1 - colour alpha) and bare rock (1 - UV1.w) off the grass.
+                var layers = new List<Vector4>();
+                mesh.GetUVs(1, layers);
                 _x0 = _v[0].x;
                 _z0 = _v[0].z;
                 _step = _v[1].x - _v[0].x;
@@ -181,7 +186,9 @@ namespace Crpg.Editor.Dressing
                     }
                     else if (mix)
                     {
-                        _grass[i] = Mathf.Clamp01(1f - colors[i].r - colors[i].g - colors[i].b);
+                        var leaf = 1f - colors[i].a;
+                        var rock = layers.Count == _v.Length ? 1f - layers[i].w : 0f;
+                        _grass[i] = Mathf.Clamp01(1f - colors[i].r - colors[i].g - colors[i].b - leaf - rock);
                     }
                     else
                     {
@@ -220,7 +227,15 @@ namespace Crpg.Editor.Dressing
         {
             public Rect Rect;
             public float Top;
+
+            /// <summary>Lies flat on the ground (a wear patch, a floor, cobbles): nothing grows on it, but it is no wall.</summary>
+            public bool Flat;
         }
+
+        /// <summary>Things that lie flat on the ground and cover it: grass never grows through them.</summary>
+        private static bool IsGroundCovering(string name) =>
+            name.StartsWith("Wear ", StringComparison.Ordinal) || name.StartsWith("Indoor Floor", StringComparison.Ordinal)
+            || name.StartsWith("Cobbles", StringComparison.Ordinal);
 
         private sealed class Surroundings
         {
@@ -240,7 +255,9 @@ namespace Crpg.Editor.Dressing
             var around = new Surroundings();
             foreach (var renderer in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MeshRenderer>(false)))
             {
-                if (!renderer.enabled || renderer.gameObject == ground.gameObject || renderer.name.StartsWith("Ground", StringComparison.Ordinal))
+                // QB-1: the ground decals (merged 32 m squares) lie on the ground; they are no footprint.
+                if (!renderer.enabled || renderer.gameObject == ground.gameObject || renderer.name.StartsWith("Ground", StringComparison.Ordinal)
+                    || renderer.name.StartsWith("Decals ", StringComparison.Ordinal))
                 {
                     continue;
                 }
@@ -285,7 +302,7 @@ namespace Crpg.Editor.Dressing
                     continue;
                 }
 
-                var wear = renderer.name.StartsWith("Wear ", StringComparison.Ordinal);
+                var wear = IsGroundCovering(renderer.name);
                 if (bounds.size.y < 0.12f && !wear)
                 {
                     continue;
@@ -294,7 +311,7 @@ namespace Crpg.Editor.Dressing
                 // Shrunk a little: grass grows to the edge of a crate, not a hand away from it.
                 var shrink = wear ? 0.25f : 0.08f;
                 var rect = new Rect(bounds.min.x + shrink, bounds.min.z + shrink, Mathf.Max(0.05f, bounds.size.x - (2f * shrink)), Mathf.Max(0.05f, bounds.size.z - (2f * shrink)));
-                around.Solid.Add(new Footprint { Rect = rect, Top = bounds.max.y });
+                around.Solid.Add(new Footprint { Rect = rect, Top = bounds.max.y, Flat = wear });
             }
 
             return around;
@@ -320,6 +337,8 @@ namespace Crpg.Editor.Dressing
             var lo = grid.Min;
             var hi = grid.Max;
             var solidCells = Index(around.Solid.Select(f => f.Rect));
+            // QB-1: only things that stand up (walls, fences, buildings, big props) thicken the grass at their feet.
+            var wallCells = Index(around.Solid.Where(f => !f.Flat).Select(f => f.Rect));
             for (var z = lo.y + 0.5f; z < hi.y - 0.5f; z += Spacing)
             {
                 for (var x = lo.x + 0.5f; x < hi.x - 0.5f; x += Spacing)
@@ -330,7 +349,9 @@ namespace Crpg.Editor.Dressing
                     // Up on the hills the ground turns to rock, and past the margin nobody sees it. FF-0: the Dell valley
                     // is walkable on its hills too, so there the cover climbs with the land, up to the valley's edge.
                     var valley = fields && GreyboxBuilder.ValleyBounds.Contains(ValleyPoint(px, pz));
-                    if ((valley ? height > 13f : height > 2.5f) || Outside(px, pz, lo, hi) < EdgeGap
+                    // QB-1: measured from the shaped ground's own rise (Gate Street's climb is no hill).
+                    var hill = height - GreyboxBuilder.ShapeLarge(sceneName, px, pz);
+                    if ((valley ? height > 13f : hill > 2.5f) || Outside(px, pz, lo, hi) < EdgeGap
                         || (fields && Distance(GreyboxBuilder.ValleyBounds, ValleyPoint(px, pz)) > 6f))
                     {
                         continue;
@@ -368,16 +389,8 @@ namespace Crpg.Editor.Dressing
                         continue;
                     }
 
-                    var keep = Mathf.Clamp01((grass - 0.2f) / 0.6f) * (height > 1f ? 0.6f : 0.9f);
-                    var wall = NearWall(solidCells, spot, height, 0.9f);
-                    if (nearWater)
-                    {
-                        keep = Mathf.Max(keep, 0.75f);
-                    }
-                    else if (wall)
-                    {
-                        keep = Mathf.Max(keep, 0.7f);
-                    }
+                    var wall = NearWall(wallCells, spot, height, GroundCoverDensity.WallReach);
+                    var keep = GroundCoverDensity.Keep(px, pz, grass, hill > 1f, wall, nearWater);
 
                     if (Next() > keep)
                     {
@@ -385,7 +398,8 @@ namespace Crpg.Editor.Dressing
                     }
 
                     var roll = Next();
-                    var scale = 0.9f + (Next() * 0.6f);
+                    // Round 2: clumps grow taller as well as thicker, and so does the growth at a wall's foot.
+                    var scale = (0.9f + (Next() * 0.6f)) * (0.8f + (0.35f * GroundCoverDensity.Clump(px, pz))) * (wall ? 1.2f : 1f);
                     if (nearWater)
                     {
                         Add(roll < 0.6f ? "gc_reeds" : roll < 0.85f ? "gc_grass_tuft" : "gc_grass_dry", px, pz, height, scale);
@@ -393,6 +407,13 @@ namespace Crpg.Editor.Dressing
                     else if (wall)
                     {
                         Add(roll < 0.4f ? "gc_weeds" : roll < 0.52f ? "gc_moss" : roll < 0.85f ? "gc_grass_tuft" : "gc_grass_dry", px, pz, height, scale);
+                        // A second tuft beside it: the strip along a wall or fence is visibly thicker than the open grass.
+                        var ox = px + ((Next() - 0.5f) * Spacing * 0.6f);
+                        var oz = pz + ((Next() - 0.5f) * Spacing * 0.6f);
+                        if (!Blocked(solidCells, new Vector2(ox, oz)))
+                        {
+                            Add(Next() < 0.5f ? "gc_grass_tuft" : "gc_weeds", ox, oz, grid.At(ox, oz).height, scale * (0.8f + (Next() * 0.3f)));
+                        }
                     }
                     else if (nearTree < 4f * 4f && roll < 0.45f)
                     {
@@ -534,8 +555,9 @@ namespace Crpg.Editor.Dressing
                 return true;
             }
 
+            // QB-1: a fence or a low wall is long and thin: it counts by its length as well as its area.
             return cells.TryGetValue(new Vector2Int(Mathf.FloorToInt(spot.x / 4f), Mathf.FloorToInt(spot.y / 4f)), out var list)
-                && list.Any(r => r.width * r.height > 6f && Distance(r, spot) < reach);
+                && list.Any(r => (r.width * r.height > 6f || Mathf.Max(r.width, r.height) >= 2.5f) && Distance(r, spot) < reach);
         }
     }
 }

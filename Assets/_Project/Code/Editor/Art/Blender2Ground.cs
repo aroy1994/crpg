@@ -25,8 +25,27 @@ namespace Crpg.Editor
         /// <summary>CC-1.3 can be switched off with the old kit (<c>-oldKit</c>): the scenes then build as before Batch 11.</summary>
         private static bool Wanted => KitLibrary.UseBlender2;
 
-        /// <summary>The four-layer town ground, or null when it can't be made here.</summary>
+        /// <summary>
+        /// The town ground (four layers it can't do without, QB-1's leaf litter and bare rock on top, each borrowing a
+        /// stand-in's maps where its own aren't here), or null when it can't be made here.
+        /// </summary>
         public static Material TownGround() => Load(Blender2Surfaces.TownGround, Blender2GroundMix.Layers);
+
+        /// <summary>QB-1: the six library slots the town ground is built from (an extra layer's stand-in when its maps are missing).</summary>
+        public static string[] TownGroundSlots()
+        {
+            var slots = Blender2GroundMix.AllLayers;
+            for (var i = 0; i < Blender2GroundMix.ExtraLayers.Length; i++)
+            {
+                var at = Blender2GroundMix.Layers.Length + i;
+                if (!File.Exists(MapPath(slots[at], MapSuffix[0])))
+                {
+                    slots[at] = Blender2GroundMix.ExtraFallbacks[i];
+                }
+            }
+
+            return slots;
+        }
 
         /// <summary>The library surface standing in for a greybox material ("Mine Floor"), or null (no such surface, or no maps here).</summary>
         public static Material Surface(string name)
@@ -35,11 +54,11 @@ namespace Crpg.Editor
             return surface == null ? null : Load(name, Slots(surface));
         }
 
-        /// <summary>Each town-ground layer's average colour (sRGB) from the library table, for the tint; null without the table.</summary>
+        /// <summary>Each town-ground layer's average colour (sRGB) from the library table (all six), for the tint; null without the table.</summary>
         public static float[][] LayerMeans()
         {
             _library ??= Blender2Library.Load();
-            var entries = Blender2GroundMix.Layers.Select(_library.Get).ToArray();
+            var entries = TownGroundSlots().Select(_library.Get).ToArray();
             return entries.Any(e => e == null) ? null : entries.Select(e => new[] { e.MeanRed, e.MeanGreen, e.MeanBlue }).ToArray();
         }
 
@@ -55,10 +74,10 @@ namespace Crpg.Editor
                 return lines;
             }
 
-            lines.Add(Build(shader, Blender2Surfaces.TownGround, Blender2GroundMix.Layers, splat: true, patch: 0f, edge: false));
+            lines.Add(Build(shader, Blender2Surfaces.TownGround, TownGroundSlots(), splat: true, patch: 0f, edge: false, edgeWidth: 0.45f));
             foreach (var surface in Blender2Surfaces.All)
             {
-                lines.Add(Build(shader, surface.Name, Slots(surface), splat: false, surface.Patch != null ? surface.PatchAmount : 0f, surface.RaggedEdge));
+                lines.Add(Build(shader, surface.Name, Slots(surface), splat: false, surface.Patch != null ? surface.PatchAmount : 0f, surface.RaggedEdge, surface.EdgeWidth));
             }
 
             return lines;
@@ -82,7 +101,7 @@ namespace Crpg.Editor
             return material != null && material.shader != null && material.shader.name == Blender2Shaders.Ground ? material : null;
         }
 
-        private static string Build(Shader shader, string name, string[] slots, bool splat, float patch, bool edge)
+        private static string Build(Shader shader, string name, string[] slots, bool splat, float patch, bool edge, float edgeWidth)
         {
             var missing = slots.Where(s => !File.Exists(MapPath(s, MapSuffix[0]))).ToList();
             if (missing.Count > 0)
@@ -111,6 +130,7 @@ namespace Crpg.Editor
             Toggle(material, Blender2Shaders.SplatToggle, Blender2Shaders.GroundSplatKeyword, splat);
             Toggle(material, Blender2Shaders.PatchToggle, Blender2Shaders.GroundPatchKeyword, !splat && patch > 0f);
             Toggle(material, Blender2Shaders.EdgeToggle, Blender2Shaders.GroundEdgeKeyword, edge);
+            material.SetFloat(Blender2Shaders.EdgeWidth, edgeWidth);
             material.SetFloat(Blender2Shaders.PatchAmount, patch);
             // CC-4: at the shader's default (0.12) the grass tile still showed as a faint grid from the game camera.
             material.SetFloat(Blender2Shaders.MacroStrength, 0.2f);

@@ -49,6 +49,7 @@ namespace Crpg.Editor
         private static void BuildSilverdell()
         {
             var scene = StartScene(SceneNames.Silverdell);
+            var template = TemplateRoots(scene);
             // U-3 (owner): the town at dusk, brighter: more sky fill and a higher sun; the warmth stays in the color.
             SetLighting(new Color(1f, 0.72f, 0.5f), 1.15f, new Vector3(32f, -55f, 0f),
                 new Color(0.52f, 0.54f, 0.66f), new Color(0.4f, 0.37f, 0.38f), new Color(0.2f, 0.18f, 0.16f), new Color(0.34f, 0.32f, 0.35f), 0.0035f);
@@ -443,6 +444,8 @@ namespace Crpg.Editor
             BuildDellValley(env, dressing, labels, spawns, areas);
             SilverdellBooks();
             SilverdellNightBefore(spawns); // BB-2: the night before the council, in Lady Thorne's yard
+            // QB-1: the town's ground takes its shape last, and everything placed on it moves onto it.
+            ShapeSilverdell(scene, template, env);
             FinishScene(scene, SceneNames.Silverdell, env, ValleyBounds, start);
         }
 

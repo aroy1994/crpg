@@ -129,7 +129,9 @@ namespace Crpg.Editor.Dressing
 
                 // Sit the piece's base on the ground (or lift it onto what it's stacked on).
                 var bounds = Bounds(go);
-                var ground = Settle(spot, root, group.transform, go, piece.Lift);
+                // QB-1 round 3: settle where the piece actually lies (its bounds centre), not at its pivot. On the shaped
+                // mine floor a flat piece whose pivot sits off to one side (the saboteurs' fuse coil) was buried uphill.
+                var ground = Settle(new Vector3(bounds.center.x, spot.y, bounds.center.z), root, group.transform, go, piece.Lift);
                 go.transform.position += Vector3.up * (ground - bounds.min.y);
                 go.isStatic = go.GetComponentInChildren<Animator>() == null; // a lying dog still breathes
                 count++;
@@ -157,9 +159,12 @@ namespace Crpg.Editor.Dressing
             else
             {
                 // On the ground, each patch a hair above the last so overlaps never flicker.
-                quad.transform.position = new Vector3(at.x, Ground(at, root) + 0.012f + ((index % 8) * 0.002f), at.z);
+                var lift = 0.012f + ((index % 8) * 0.002f);
+                quad.transform.position = new Vector3(at.x, Ground(at, root) + lift, at.z);
                 quad.transform.rotation = Quaternion.Euler(90f, data.Yaw, 0f);
                 quad.transform.localScale = new Vector3(data.Size[0], data.Size[1], 1f);
+                // QB-1: the ground has a shape now; a flat quad would cut into a swale or float over a hollow.
+                ConformToGround(quad, root, lift);
                 if (data.Lift > 0f)
                 {
                     report.AppendLine($"  wear {data.Kind} at {at.x},{at.z}: no wall within 3 m, laid on the ground");
@@ -216,10 +221,54 @@ namespace Crpg.Editor.Dressing
             return Mathf.Max(best, surface <= ground + lift + 0.3f ? surface : ground);
         }
 
+        /// <summary>
+        /// QB-1: bends a ground patch (a quad lying flat) over the ground under it: a 6 x 6 grid whose every point sits
+        /// <paramref name="lift"/> above the ground. The quad's local -Z is world up (it is turned 90 degrees about X),
+        /// so each point moves along -Z by its height difference. The mesh is saved inside the scene.
+        /// </summary>
+        private static void ConformToGround(GameObject quad, Transform skip, float lift)
+        {
+            const int cells = 6;
+            var t = quad.transform;
+            var vertices = new Vector3[(cells + 1) * (cells + 1)];
+            var uv = new Vector2[vertices.Length];
+            for (var iy = 0; iy <= cells; iy++)
+            {
+                for (var ix = 0; ix <= cells; ix++)
+                {
+                    var local = new Vector3(((float)ix / cells) - 0.5f, ((float)iy / cells) - 0.5f, 0f);
+                    var world = t.TransformPoint(local);
+                    var rise = Ground(world, skip) + lift - world.y;
+                    // Never more than a few centimetres off the quad's own plane where a ray found something odd (a prop's top).
+                    local.z = -Mathf.Clamp(rise, -0.6f, 0.6f);
+                    vertices[(iy * (cells + 1)) + ix] = local;
+                    uv[(iy * (cells + 1)) + ix] = new Vector2((float)ix / cells, (float)iy / cells);
+                }
+            }
+
+            var triangles = new List<int>();
+            for (var iy = 0; iy < cells; iy++)
+            {
+                for (var ix = 0; ix < cells; ix++)
+                {
+                    var a = (iy * (cells + 1)) + ix;
+                    // The same winding as Unity's quad (it faces -Z).
+                    triangles.AddRange(new[] { a, a + cells + 1, a + 1, a + 1, a + cells + 1, a + cells + 2 });
+                }
+            }
+
+            var mesh = new Mesh { name = quad.name + " (on the ground)", vertices = vertices, uv = uv, triangles = triangles.ToArray() };
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            quad.GetComponent<MeshFilter>().sharedMesh = mesh;
+        }
+
         /// <summary>The ground height under a point, skipping clickable things and the dressing itself.</summary>
         public static float Ground(Vector3 at, Transform skip)
         {
-            var hits = Physics.RaycastAll(new Vector3(at.x, at.y + 3f, at.z), Vector3.down, 12f, ~0, QueryTriggerInteraction.Ignore)
+            // QB-1: the shaped town rises up to a couple of metres; the ray starts that much higher too.
+            var rise = Mathf.Max(0f, Crpg.Editor.GreyboxBuilder.ShapeLarge(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, at.x, at.z));
+            var hits = Physics.RaycastAll(new Vector3(at.x, at.y + 3f + rise, at.z), Vector3.down, 12f + rise, ~0, QueryTriggerInteraction.Ignore)
                 .Where(h => (skip == null || !h.collider.transform.IsChildOf(skip)) && h.collider.GetComponentInParent<Interactable>() == null)
                 .OrderBy(h => h.distance).ToList();
             return hits.Count > 0 ? hits[0].point.y : 0f;

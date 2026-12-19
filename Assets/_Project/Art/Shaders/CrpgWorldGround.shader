@@ -6,14 +6,15 @@
 // height (so the whitewash's damp band sits at the floor). _TilingN is 1 / tile size (library.json).
 //
 // Three ways to keep the tiling from showing, all optional:
-//   _GROUND_SPLAT  up to four layers mixed by the mesh's vertex colours (R, G, B = layers 1 to 3, the rest layer 0),
+//   _GROUND_SPLAT  up to six layers mixed by the mesh's vertex colours (R, G, B = layers 1 to 3; QB-1: 1 - A = layer 4,
+//                  1 - UV1.w = layer 5; the rest layer 0; an old mesh with A = 1 and no UV1.w shows no layer 4 or 5),
 //                  the edges between them broken up by noise; UV1 carries a tint per vertex (GreyboxBuilder's painted
 //                  ground: grass, trodden earth, wet mud, gravel).
 //   _GROUND_PATCH  layer 1 in soft noise patches over layer 0 (mine floors: rock with gravel or silt), no mesh data.
 //   macro variation  always on: two scales of slow brightness and warm/cool drift (_MacroStrength, 0 turns it off).
 // _GROUND_EDGE cuts a ragged edge into a strip laid over other ground (cobbles): UV0 = metres along and across the
 // strip, UV1 = its length and width.
-// Layers that a pixel doesn't show are not sampled. One sampler serves all twelve maps.
+// Layers that a pixel doesn't show are not sampled. One sampler serves all eighteen maps.
 // _Fade is WallFader's dithered fade, as in Crpg/World/Painted (a tall box with this material can still fade).
 Shader "Crpg/World/Ground"
 {
@@ -48,6 +49,19 @@ Shader "Crpg/World/Ground"
         _Layer3Mask("Layer 3 mask", 2D) = "white" {}
         _Tiling3("Layer 3 tiles per metre", Float) = 0.25
 
+        // QB-1: leaf litter and bare stone for the painted ground (splat only).
+        _Layer4Tint("Layer 4 tint", Color) = (1, 1, 1, 1)
+        _Layer4Map("Layer 4 colour", 2D) = "white" {}
+        [Normal] _Layer4Normal("Layer 4 normal", 2D) = "bump" {}
+        _Layer4Mask("Layer 4 mask", 2D) = "white" {}
+        _Tiling4("Layer 4 tiles per metre", Float) = 0.25
+
+        _Layer5Tint("Layer 5 tint", Color) = (1, 1, 1, 1)
+        _Layer5Map("Layer 5 colour", 2D) = "white" {}
+        [Normal] _Layer5Normal("Layer 5 normal", 2D) = "bump" {}
+        _Layer5Mask("Layer 5 mask", 2D) = "white" {}
+        _Tiling5("Layer 5 tiles per metre", Float) = 0.25
+
         _NormalStrength("Normal strength", Range(0, 2)) = 1
         _Smoothness("Smoothness scale", Range(0, 1.5)) = 1
         _OcclusionStrength("Occlusion strength", Range(0, 1)) = 1
@@ -67,12 +81,14 @@ Shader "Crpg/World/Ground"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseColor, _Layer1Tint, _Layer2Tint, _Layer3Tint;
+            float4 _BaseColor, _Layer1Tint, _Layer2Tint, _Layer3Tint, _Layer4Tint, _Layer5Tint;
             float4 _BaseMap_ST, _BumpMap_ST, _MetallicGlossMap_ST;
             float4 _Layer1Map_ST, _Layer1Normal_ST, _Layer1Mask_ST;
             float4 _Layer2Map_ST, _Layer2Normal_ST, _Layer2Mask_ST;
             float4 _Layer3Map_ST, _Layer3Normal_ST, _Layer3Mask_ST;
-            float _Tiling0, _Tiling1, _Tiling2, _Tiling3;
+            float4 _Layer4Map_ST, _Layer4Normal_ST, _Layer4Mask_ST;
+            float4 _Layer5Map_ST, _Layer5Normal_ST, _Layer5Mask_ST;
+            float _Tiling0, _Tiling1, _Tiling2, _Tiling3, _Tiling4, _Tiling5;
             float _Splat, _Patch, _PatchAmount, _PatchScale;
             float _NormalStrength, _Smoothness, _OcclusionStrength, _MacroStrength, _MacroScale;
             float _Edge, _EdgeWidth, _Fade;
@@ -159,6 +175,12 @@ Shader "Crpg/World/Ground"
             TEXTURE2D(_Layer3Map);
             TEXTURE2D(_Layer3Normal);
             TEXTURE2D(_Layer3Mask);
+            TEXTURE2D(_Layer4Map);
+            TEXTURE2D(_Layer4Normal);
+            TEXTURE2D(_Layer4Mask);
+            TEXTURE2D(_Layer5Map);
+            TEXTURE2D(_Layer5Normal);
+            TEXTURE2D(_Layer5Mask);
             SAMPLER(sampler_BaseMap);
 
             struct Attributes
@@ -178,6 +200,7 @@ Shader "Crpg/World/Ground"
                 float3 normalWS : TEXCOORD1;
                 float4 strip : TEXCOORD2;   // xy = UV0, zw = UV1.xy (the strip's size, for _GROUND_EDGE)
                 float4 tint : TEXCOORD3;    // rgb = UV1's tint (for _GROUND_SPLAT), a = fog
+                float2 extra : TEXCOORD4;   // QB-1: layer 4 and 5 shares (for _GROUND_SPLAT)
                 float4 color : COLOR;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -194,6 +217,7 @@ Shader "Crpg/World/Ground"
                 output.strip = float4(input.uv, input.uv1.xy);
                 output.tint = float4(input.uv1.xyz, ComputeFogFactor(positions.positionCS.z));
                 output.color = input.color;
+                output.extra = float2(1.0 - input.color.a, 1.0 - input.uv1.w);
                 return output;
             }
 
@@ -242,16 +266,24 @@ Shader "Crpg/World/Ground"
 
                 // Layer weights.
                 float4 w = float4(1.0, 0.0, 0.0, 0.0);
+                float2 w2 = float2(0.0, 0.0);
             #if defined(_GROUND_SPLAT)
                 float3 c = saturate(input.color.rgb);
-                w = float4(saturate(1.0 - c.r - c.g - c.b), c.r, c.g, c.b);
+                float2 e = saturate(input.extra);
+                w = float4(saturate(1.0 - c.r - c.g - c.b - e.x - e.y), c.r, c.g, c.b);
+                w2 = e;
                 // Break the borders up: each layer is pushed or held back by its own noise, then the strongest wins more.
                 float4 breakup = float4(
                     GroundNoise(p.xz * 1.31 + 11.0), GroundNoise(p.xz * 1.17 + 47.0),
                     GroundNoise(p.xz * 0.83 + 83.0), GroundNoise(p.xz * 1.49 + 129.0));
+                float2 breakup2 = float2(GroundNoise(p.xz * 1.73 + 171.0), GroundNoise(p.xz * 0.97 + 211.0));
                 w *= 0.55 + 0.9 * breakup;
+                w2 *= 0.55 + 0.9 * breakup2;
                 w = w * w * w;
-                w /= max(dot(w, float4(1.0, 1.0, 1.0, 1.0)), 0.0001);
+                w2 = w2 * w2 * w2;
+                float total = max(dot(w, float4(1.0, 1.0, 1.0, 1.0)) + w2.x + w2.y, 0.0001);
+                w /= total;
+                w2 /= total;
             #elif defined(_GROUND_PATCH)
                 float patchNoise = GroundNoise(p.xz * _PatchScale) * 0.6 + GroundNoise(p.xz * _PatchScale * 3.1 + 19.0) * 0.4;
                 float patchEdge = 1.0 - _PatchAmount;
@@ -287,6 +319,18 @@ Shader "Crpg/World/Ground"
                 if (w.w > 0.004)
                 {
                     AddLayer(TEXTURE2D_ARGS(_Layer3Map, sampler_BaseMap), _Layer3Normal, _Layer3Mask, uv, dx, dy, _Tiling3, _Layer3Tint.rgb, w.w, albedo, normalTS, mask);
+                }
+
+                UNITY_BRANCH
+                if (w2.x > 0.004)
+                {
+                    AddLayer(TEXTURE2D_ARGS(_Layer4Map, sampler_BaseMap), _Layer4Normal, _Layer4Mask, uv, dx, dy, _Tiling4, _Layer4Tint.rgb, w2.x, albedo, normalTS, mask);
+                }
+
+                UNITY_BRANCH
+                if (w2.y > 0.004)
+                {
+                    AddLayer(TEXTURE2D_ARGS(_Layer5Map, sampler_BaseMap), _Layer5Normal, _Layer5Mask, uv, dx, dy, _Tiling5, _Layer5Tint.rgb, w2.y, albedo, normalTS, mask);
                 }
 
                 albedo *= input.tint.rgb;

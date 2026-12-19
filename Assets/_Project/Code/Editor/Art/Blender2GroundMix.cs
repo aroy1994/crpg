@@ -17,6 +17,12 @@ namespace Crpg.Editor
         /// <summary>Layer 3: gravel and bare stony ground (drives, hillsides).</summary>
         public float Gravel;
 
+        /// <summary>QB-1, layer 4: fallen leaves (under trees, the Dellwood, the orchard).</summary>
+        public float Leaf;
+
+        /// <summary>QB-1, layer 5: bare rock (steep banks, outcrops, the mine hill's face).</summary>
+        public float Stone;
+
         /// <summary>Linear multiplier (1 = the texture's own colour): keeps the builders' painted light and dark patches.</summary>
         public float TintRed, TintGreen, TintBlue;
     }
@@ -32,6 +38,18 @@ namespace Crpg.Editor
         /// <summary>The library slots of the four layers, in the ground material's order.</summary>
         public static readonly string[] Layers = { "grass", "mud_packed", "mud_wet", "gravel" };
 
+        /// <summary>
+        /// QB-1: layers 4 and 5 (leaf litter, bare rock). Optional: where a map isn't on this computer the layer
+        /// borrows its stand-in's (<see cref="ExtraFallbacks"/>), so the ground never falls back to flat for want of one.
+        /// </summary>
+        public static readonly string[] ExtraLayers = { "leaf_litter", "mine_rock" };
+
+        /// <summary>What each extra layer borrows when its own maps are missing: wet mud for leaves, gravel for rock.</summary>
+        public static readonly string[] ExtraFallbacks = { "mud_wet", "gravel" };
+
+        /// <summary>All six layers in the material's order.</summary>
+        public static string[] AllLayers => new[] { Layers[0], Layers[1], Layers[2], Layers[3], ExtraLayers[0], ExtraLayers[1] };
+
         /// <summary>How far the painted colour pulls the texture toward itself (0 = texture only, 1 = the old flat colour's hue).</summary>
         public const float TintStrength = 0.5f;
 
@@ -42,8 +60,10 @@ namespace Crpg.Editor
         /// <paramref name="red"/>, <paramref name="green"/>, <paramref name="blue"/>: the painted colour (sRGB, 0..1).
         /// <paramref name="rock"/>: 0..1, how far up a hillside the point is (bare stone there whatever the paint says).
         /// <paramref name="means"/>: each layer's average colour (sRGB) from the library table, or null for no tint.
+        /// <paramref name="leaf"/>, <paramref name="bedrock"/>: QB-1, 0..1 shares of leaf litter and bare rock laid over the
+        /// rest (the builders work them out from trees, slope and height; the paint alone can't say).
         /// </summary>
-        public static GroundMix FromPaint(float red, float green, float blue, float rock = 0f, float[][] means = null)
+        public static GroundMix FromPaint(float red, float green, float blue, float rock = 0f, float[][] means = null, float leaf = 0f, float bedrock = 0f)
         {
             var max = Math.Max(red, Math.Max(green, blue));
             var min = Math.Min(red, Math.Min(green, blue));
@@ -72,10 +92,28 @@ namespace Crpg.Editor
             mix.WetMud /= sum;
             mix.Gravel /= sum;
 
+            // QB-1: leaves and rock take their share from all four, so the six still add up to 1.
+            leaf = Clamp01(leaf);
+            bedrock = Clamp01(bedrock);
+            if (leaf + bedrock > 1f)
+            {
+                var over = leaf + bedrock;
+                leaf /= over;
+                bedrock /= over;
+            }
+
+            var rest = 1f - leaf - bedrock;
+            mix.Grass *= rest;
+            mix.Mud *= rest;
+            mix.WetMud *= rest;
+            mix.Gravel *= rest;
+            mix.Leaf = leaf;
+            mix.Stone = bedrock;
+
             mix.TintRed = mix.TintGreen = mix.TintBlue = 1f;
             if (means != null)
             {
-                var weights = new[] { mix.Grass, mix.Mud, mix.WetMud, mix.Gravel };
+                var weights = new[] { mix.Grass, mix.Mud, mix.WetMud, mix.Gravel, mix.Leaf, mix.Stone };
                 float r = 0f, g = 0f, b = 0f;
                 for (var i = 0; i < weights.Length && i < means.Length; i++)
                 {
@@ -133,6 +171,9 @@ namespace Crpg.Editor
 
         /// <summary>Whether it is a strip laid over other ground with a ragged edge (cobbles).</summary>
         public bool RaggedEdge;
+
+        /// <summary>How deep the ragged edge bites into the strip (m).</summary>
+        public float EdgeWidth = 0.45f;
     }
 
     /// <summary>
@@ -151,7 +192,9 @@ namespace Crpg.Editor
             // The Upper Workings and the opening's gallery: dry rock under drifts of broken stone.
             new Blender2Surface { Name = "Mine Floor", Base = "mine_rock", Patch = "gravel", PatchAmount = 0.38f },
             new Blender2Surface { Name = "Mine Rock", Base = "mine_rock" },
-            new Blender2Surface { Name = "Mine Scree", Base = "gravel", Patch = "mine_rock", PatchAmount = 0.25f },
+            // QB-1 round 2: scree spreads in a broken fan with a wide ragged edge over the floor (the owner saw pale
+            // rectangles with straight edges), and more rock in it so it sits closer to the floor's tone.
+            new Blender2Surface { Name = "Mine Scree", Base = "gravel", Patch = "mine_rock", PatchAmount = 0.45f, RaggedEdge = true, EdgeWidth = 1.3f },
             // The Deep Works are wet: dripping rock, silt in the low places.
             new Blender2Surface { Name = "Deep Floor", Base = "mine_rock_wet", Patch = "mud_wet", PatchAmount = 0.3f },
             new Blender2Surface { Name = "Deep Rock", Base = "mine_rock_wet" },
@@ -165,6 +208,8 @@ namespace Crpg.Editor
             // The chapel. The library has no flagstones yet: rough limestone stands in for the floor.
             new Blender2Surface { Name = "Chapel Flagstones", Base = "limestone_rough" },
             new Blender2Surface { Name = "Chapel Whitewash", Base = "plaster_whitewash" },
+            // QB-1: the Lucky Strike's taproom had no floor (grass grew under the tables): worn boards, mud trodden in.
+            new Blender2Surface { Name = "Tavern Floorboards", Base = "oak_weathered", Patch = "mud_packed", PatchAmount = 0.12f },
         };
 
         public static Blender2Surface Find(string name)

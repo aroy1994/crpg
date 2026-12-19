@@ -6,7 +6,7 @@
       "kind": "well",
       "at": [
         -27.55,
-        0.08,
+        -0.08,
         -12.5
       ],
       "yaw": 270.0,
@@ -18,8 +18,8 @@
       "kind": "bench",
       "at": [
         -36.86,
-        0.53,
-        -7.95
+        0.34,
+        -7.96
       ],
       "yaw": 90.0,
       "user": "anyone",
@@ -30,8 +30,8 @@
       "kind": "bench",
       "at": [
         -36.86,
-        0.18,
-        -7.05
+        0.1,
+        -7.06
       ],
       "yaw": 90.0,
       "user": "anyone",
@@ -41,8 +41,8 @@
       "id": "use.silverdell.bench-3",
       "kind": "bench",
       "at": [
-        -25.45,
-        0.08,
+        -25.46,
+        -0.01,
         -15.14
       ],
       "yaw": 180.0,
@@ -53,8 +53,8 @@
       "id": "use.silverdell.bench-4",
       "kind": "bench",
       "at": [
-        -24.55,
-        0.08,
+        -24.56,
+        0.01,
         -15.14
       ],
       "yaw": 180.0,
@@ -65,7 +65,7 @@
       "id": "use.silverdell.well-2",
       "kind": "well",
       "at": [
-        -17.5,
+        -17.51,
         0.08,
         -6.2
       ],
@@ -78,7 +78,7 @@
       "kind": "bench",
       "at": [
         14.31,
-        0.13,
+        1.0,
         7.15
       ],
       "yaw": 180.0,
@@ -86,14 +86,14 @@
       "from": "Bench"
     },
     {
-      "id": "use.silverdell.bench-6",
+      "id": "use.silverdell.bench-33",
       "kind": "bench",
       "at": [
         14.5,
-        0.16,
-        9.4
+        1.0,
+        10.4
       ],
-      "yaw": 180.0,
+      "yaw": 0.0,
       "user": "anyone",
       "from": "Bench"
     },
@@ -102,7 +102,7 @@
       "kind": "bench",
       "at": [
         19.5,
-        0.16,
+        1.0,
         7.1
       ],
       "yaw": 180.0,
@@ -110,23 +110,23 @@
       "from": "Bench"
     },
     {
-      "id": "use.silverdell.bench-8",
+      "id": "use.silverdell.bench-34",
       "kind": "bench",
       "at": [
         19.5,
-        0.17,
-        8.9
+        1.0,
+        9.9
       ],
-      "yaw": 180.0,
+      "yaw": 0.0,
       "user": "anyone",
       "from": "Bench"
     },
     {
-      "id": "use.silverdell.fire-1",
+      "id": "use.silverdell.fire-2",
       "kind": "fire",
       "at": [
         28.0,
-        0.6,
+        1.67,
         -30.75
       ],
       "yaw": 0.0,
@@ -137,20 +137,20 @@
       "id": "use.silverdell.workbench-3",
       "kind": "workbench",
       "at": [
-        12.19,
-        0.08,
-        -9.26
+        12.2,
+        0.71,
+        -9.33
       ],
       "yaw": 0.0,
       "user": "anyone",
       "from": "BM work_table"
     },
     {
-      "id": "use.silverdell.anvil-1",
+      "id": "use.silverdell.anvil-2",
       "kind": "anvil",
       "at": [
         39.06,
-        0.1,
+        1.54,
         -5.12
       ],
       "yaw": 0.0,
@@ -162,7 +162,7 @@
       "kind": "bench",
       "at": [
         21.75,
-        0.08,
+        1.01,
         21.87
       ],
       "yaw": 180.0,
@@ -174,7 +174,7 @@
       "kind": "bench",
       "at": [
         22.52,
-        0.11,
+        1.03,
         21.86
       ],
       "yaw": 180.0,
@@ -186,7 +186,7 @@
       "kind": "bench",
       "at": [
         29.35,
-        0.34,
+        1.28,
         21.87
       ],
       "yaw": 180.0,
@@ -198,7 +198,7 @@
       "kind": "bench",
       "at": [
         30.25,
-        0.09,
+        1.02,
         21.87
       ],
       "yaw": 180.0,
@@ -206,47 +206,47 @@
       "from": "BM guild_bench"
     },
     {
-      "id": "use.silverdell.rail-1",
+      "id": "use.silverdell.rail-7",
+      "kind": "rail",
+      "at": [
+        49.01,
+        2.15,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-8",
+      "kind": "rail",
+      "at": [
+        51.02,
+        1.95,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-11",
+      "kind": "rail",
+      "at": [
+        52.89,
+        1.45,
+        11.17
+      ],
+      "yaw": 0.0,
+      "user": "anyone",
+      "from": "BM fence_rail_panel"
+    },
+    {
+      "id": "use.silverdell.rail-12",
       "kind": "rail",
       "at": [
         49.0,
-        0.08,
-        11.17
-      ],
-      "yaw": 0.0,
-      "user": "anyone",
-      "from": "BM fence_rail_panel"
-    },
-    {
-      "id": "use.silverdell.rail-2",
-      "kind": "rail",
-      "at": [
-        51.0,
-        0.08,
-        11.17
-      ],
-      "yaw": 0.0,
-      "user": "anyone",
-      "from": "BM fence_rail_panel"
-    },
-    {
-      "id": "use.silverdell.rail-3",
-      "kind": "rail",
-      "at": [
-        53.0,
-        0.08,
-        11.17
-      ],
-      "yaw": 0.0,
-      "user": "anyone",
-      "from": "BM fence_rail_panel"
-    },
-    {
-      "id": "use.silverdell.rail-4",
-      "kind": "rail",
-      "at": [
-        49.0,
-        0.08,
+        2.17,
         23.67
       ],
       "yaw": 0.0,
@@ -254,11 +254,11 @@
       "from": "BM fence_rail_panel"
     },
     {
-      "id": "use.silverdell.rail-5",
+      "id": "use.silverdell.rail-13",
       "kind": "rail",
       "at": [
         51.0,
-        0.08,
+        2.17,
         25.17
       ],
       "yaw": 180.0,
@@ -266,11 +266,11 @@
       "from": "BM fence_rail_panel"
     },
     {
-      "id": "use.silverdell.rail-6",
+      "id": "use.silverdell.rail-14",
       "kind": "rail",
       "at": [
-        53.0,
-        0.08,
+        52.81,
+        1.63,
         25.17
       ],
       "yaw": 180.0,
@@ -282,7 +282,7 @@
       "kind": "bedroll",
       "at": [
         31.41,
-        0.12,
+        0.58,
         -32.1
       ],
       "yaw": 90.0,
@@ -293,8 +293,8 @@
       "id": "use.silverdell.stool-1",
       "kind": "stool",
       "at": [
-        13.3,
-        0.09,
+        13.17,
+        1.0,
         8.53
       ],
       "yaw": 180.0,
@@ -305,8 +305,8 @@
       "id": "use.silverdell.stool-2",
       "kind": "stool",
       "at": [
-        20.7,
-        0.1,
+        20.83,
+        1.0,
         8.03
       ],
       "yaw": 180.0,
@@ -318,7 +318,7 @@
       "kind": "stool",
       "at": [
         16.0,
-        0.11,
+        1.0,
         11.83
       ],
       "yaw": 180.0,
@@ -330,7 +330,7 @@
       "kind": "stool",
       "at": [
         18.0,
-        0.11,
+        1.0,
         11.83
       ],
       "yaw": 180.0,
@@ -338,11 +338,11 @@
       "from": "BM stool"
     },
     {
-      "id": "use.silverdell.bedroll-3",
+      "id": "use.silverdell.bedroll-4",
       "kind": "bedroll",
       "at": [
         21.15,
-        0.08,
+        1.08,
         -14.7
       ],
       "yaw": 90.0,
@@ -438,7 +438,7 @@
       "kind": "grave",
       "at": [
         -24.05,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -450,7 +450,7 @@
       "kind": "grave",
       "at": [
         -24.44,
-        0.05,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -462,7 +462,7 @@
       "kind": "grave",
       "at": [
         -22.35,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -474,7 +474,7 @@
       "kind": "grave",
       "at": [
         -22.74,
-        0.04,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -486,7 +486,7 @@
       "kind": "grave",
       "at": [
         -20.65,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -498,7 +498,7 @@
       "kind": "grave",
       "at": [
         -21.04,
-        0.04,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -510,7 +510,7 @@
       "kind": "grave",
       "at": [
         -18.95,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -522,7 +522,7 @@
       "kind": "grave",
       "at": [
         -19.34,
-        0.04,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -534,7 +534,7 @@
       "kind": "grave",
       "at": [
         -17.25,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -546,7 +546,7 @@
       "kind": "grave",
       "at": [
         -17.64,
-        0.04,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -558,7 +558,7 @@
       "kind": "grave",
       "at": [
         -15.55,
-        0.0,
+        0.08,
         40.6
       ],
       "yaw": 270.0,
@@ -570,7 +570,7 @@
       "kind": "grave",
       "at": [
         -15.94,
-        0.04,
+        0.08,
         41.75
       ],
       "yaw": 270.0,
@@ -1062,7 +1062,7 @@
       "kind": "workbench",
       "at": [
         -60.7,
-        0.08,
+        0.05,
         -17.5
       ],
       "yaw": 270.0,
@@ -1074,7 +1074,7 @@
       "kind": "stool",
       "at": [
         -59.78,
-        0.08,
+        0.04,
         -16.97
       ],
       "yaw": 90.0,
@@ -1086,7 +1086,7 @@
       "kind": "stool",
       "at": [
         -17.26,
-        0.08,
+        0.09,
         4.4
       ],
       "yaw": 90.0,
@@ -1098,7 +1098,7 @@
       "kind": "stool",
       "at": [
         -12.8,
-        0.08,
+        0.19,
         20.72
       ],
       "yaw": 180.0,
@@ -1110,7 +1110,7 @@
       "kind": "stool",
       "at": [
         -12.33,
-        0.08,
+        0.1,
         -10.5
       ],
       "yaw": 180.0,
@@ -1122,7 +1122,7 @@
       "kind": "stool",
       "at": [
         -27.3,
-        0.08,
+        0.04,
         -38.19
       ],
       "yaw": 180.0,
@@ -1134,7 +1134,7 @@
       "kind": "well",
       "at": [
         9.44,
-        0.08,
+        0.93,
         9.9
       ],
       "yaw": 270.0,
@@ -1146,7 +1146,7 @@
       "kind": "stool",
       "at": [
         -9.0,
-        0.08,
+        0.5,
         -20.0
       ],
       "yaw": 180.0,
@@ -1154,11 +1154,11 @@
       "from": "stool"
     },
     {
-      "id": "use.silverdell.well-4",
+      "id": "use.silverdell.well-6",
       "kind": "well",
       "at": [
         49.3,
-        0.08,
+        1.84,
         3.86
       ],
       "yaw": 0.0,
@@ -1166,11 +1166,11 @@
       "from": "trough"
     },
     {
-      "id": "use.silverdell.workbench-2",
+      "id": "use.silverdell.workbench-1",
       "kind": "workbench",
       "at": [
         26.7,
-        0.17,
+        1.17,
         -29.6
       ],
       "yaw": 270.0,
@@ -1178,11 +1178,11 @@
       "from": "work_table"
     },
     {
-      "id": "use.silverdell.well-5",
+      "id": "use.silverdell.well-7",
       "kind": "well",
       "at": [
         20.38,
-        0.13,
+        1.26,
         -24.5
       ],
       "yaw": 270.0,
@@ -1194,7 +1194,7 @@
       "kind": "bedroll",
       "at": [
         9.22,
-        0.1,
+        0.57,
         -31.3
       ],
       "yaw": 90.0,
@@ -1206,7 +1206,7 @@
       "kind": "stool",
       "at": [
         8.35,
-        0.1,
+        0.61,
         -30.18
       ],
       "yaw": 90.0,
@@ -1218,7 +1218,7 @@
       "kind": "steps",
       "at": [
         -21.0,
-        0.08,
+        0.05,
         17.2
       ],
       "yaw": 180.0,
@@ -1230,7 +1230,7 @@
       "kind": "steps",
       "at": [
         -22.04,
-        0.08,
+        0.01,
         15.4
       ],
       "yaw": 60.0,

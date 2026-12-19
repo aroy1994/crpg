@@ -69,6 +69,30 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Layer4Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer4Mask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer4Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer5Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer5Mask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer5Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 2800000, guid: da7582c6fd7b8ca4bbbf576a68c84dab, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -91,10 +115,14 @@ Material:
     - _Tiling1: 0.25
     - _Tiling2: 0.25
     - _Tiling3: 0.25
+    - _Tiling4: 0.25
+    - _Tiling5: 0.25
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Layer1Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Layer2Tint: {r: 1, g: 1, b: 1, a: 1}
     - _Layer3Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Layer4Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _Layer5Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -58,6 +58,7 @@ namespace Crpg.Editor
         private static void BuildOpening()
         {
             var scene = StartScene(SceneNames.Opening);
+            var template = TemplateRoots(scene);
             // U-3 (owner): dusk keeps its mood through color (cool sky, warm sun and lamps), not darkness.
             // P-4 fix 24: a lower, redder, weaker sun: the last of the light, matching the narration and the 18:40 clock.
             SetLighting(new Color(1f, 0.6f, 0.4f), 0.85f, new Vector3(16f, -60f, 0f),
@@ -226,6 +227,10 @@ namespace Crpg.Editor
             // PT-2: the adit belongs with the mine, not the camp outside (dim, mine music).
             Area(areas, "area.deepdelve-deep-gallery", new Vector3(46f, 1f, 38f), new Vector3(40f, 10f, 16f));
             Area(areas, "area.deepdelve-approach", Vector3.zero, Vector3.zero);
+            // QB-1: the camp's ground rises toward the mine mouth; the tunnels and the adit get rough rock floors.
+            ShapeOpeningYard(scene, template, env);
+            ShapeMine(scene, template, env, rooms, "Tunnel Floor ", floor, "tunnels");
+            ShapeMine(scene, template, env, OpeningAditRooms, "Adit Floor ", floor, "adit");
             FinishScene(scene, SceneNames.Opening, env, new Rect(-46f, -16f, 126f, 62f), start);
         }
 
@@ -327,16 +332,18 @@ namespace Crpg.Editor
         /// new incline in the face's east wall and throws the runner down it toward the deep gallery, and the adit
         /// comes down behind them (staged: "blast", "incline", "cold-up", "adit-collapse", "adit-dust").
         /// </summary>
+        private static readonly Rect[] OpeningAditRooms =
+        {
+            new Rect(28f, 36f, 22f, 4f),    // the adit, running east from the mouth
+            new Rect(50f, 32f, 12f, 12f),   // the working face
+            new Rect(62f, 36.5f, 2f, 3f),   // the head of the new incline, down to the deep gallery
+        };
+
         private static void OpeningAdit(GameObject env, GameObject props, GameObject lights, GameObject people, GameObject spawns,
             GameObject staging, GameObject story, Material floor, Material rock, Material dark)
         {
-            var rooms = new List<Rect>
-            {
-                new Rect(28f, 36f, 22f, 4f),    // the adit, running east from the mouth
-                new Rect(50f, 32f, 12f, 12f),   // the working face
-                new Rect(62f, 36.5f, 2f, 3f),   // the head of the new incline, down to the deep gallery
-            };
-            for (var i = 0; i < rooms.Count; i++)
+            var rooms = OpeningAditRooms;
+            for (var i = 0; i < rooms.Length; i++)
             {
                 Floor(env, $"Adit Floor {i + 1}", rooms[i], floor);
             }

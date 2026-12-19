@@ -42,6 +42,7 @@ namespace Crpg.Editor
         private static void BuildUpperWorkings()
         {
             var scene = StartScene(SceneNames.MineUpperWorkings);
+            var template = TemplateRoots(scene);
             MineLighting();
             var env = Root("Environment");
             var floor = Surface("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
@@ -173,6 +174,8 @@ namespace Crpg.Editor
             UpperWorkingsClutter(env, props);
             Area(Root("Areas"), "area.mine-upper-workings", Vector3.zero, Vector3.zero);
             UpperWorkingsBooks();
+            // QB-1: a rough rock floor (spoil heaped at the walls, hollows that hold water) in place of the flat boxes.
+            ShapeMine(scene, template, env, rooms, "Floor ", floor, "upper workings");
             FinishScene(scene, SceneNames.MineUpperWorkings, env, new Rect(-5f, -40f, 90f, 82f), start);
         }
 

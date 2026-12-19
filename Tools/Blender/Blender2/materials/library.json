@@ -215,6 +215,33 @@
    0.35975515842437744
   ]
  },
+ "leaf_litter": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "QB-1: fallen leaves over damp soil: under the town's trees, the Dellwood's floor, the orchard. Leaffall browns, rust and dull gold.",
+  "files": {
+   "BaseColor": "maps/leaf_litter/T_leaf_litter_BaseColor.png",
+   "Normal": "maps/leaf_litter/T_leaf_litter_Normal.png",
+   "Mask": "maps/leaf_litter/T_leaf_litter_Mask.png",
+   "Height": "maps/leaf_litter/T_leaf_litter_Height.png"
+  },
+  "smooth": [
+   0.06817218661308289,
+   0.13811346888542175,
+   0.2117878496646881
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.01535910926759243,
+  "base_mean": [
+   0.38601943850517273,
+   0.28519731760025024,
+   0.1607155054807663
+  ]
+ },
  "leather": {
   "tile_m": 1.0,
   "kind": "cloth",

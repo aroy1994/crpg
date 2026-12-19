@@ -62,11 +62,12 @@ namespace Crpg.Editor
         };
 
         // The ground shader's own names (this batch owns that shader, so these can't drift).
-        public static readonly string[] LayerMap = { "_BaseMap", "_Layer1Map", "_Layer2Map", "_Layer3Map" };
-        public static readonly string[] LayerNormal = { "_BumpMap", "_Layer1Normal", "_Layer2Normal", "_Layer3Normal" };
-        public static readonly string[] LayerMask = { "_MetallicGlossMap", "_Layer1Mask", "_Layer2Mask", "_Layer3Mask" };
-        public static readonly string[] LayerTiling = { "_Tiling0", "_Tiling1", "_Tiling2", "_Tiling3" };
-        public static readonly string[] LayerTint = { "_BaseColor", "_Layer1Tint", "_Layer2Tint", "_Layer3Tint" };
+        // QB-1: six layers (layers 4 and 5, leaf litter and bare stone, are mixed in on the painted ground only).
+        public static readonly string[] LayerMap = { "_BaseMap", "_Layer1Map", "_Layer2Map", "_Layer3Map", "_Layer4Map", "_Layer5Map" };
+        public static readonly string[] LayerNormal = { "_BumpMap", "_Layer1Normal", "_Layer2Normal", "_Layer3Normal", "_Layer4Normal", "_Layer5Normal" };
+        public static readonly string[] LayerMask = { "_MetallicGlossMap", "_Layer1Mask", "_Layer2Mask", "_Layer3Mask", "_Layer4Mask", "_Layer5Mask" };
+        public static readonly string[] LayerTiling = { "_Tiling0", "_Tiling1", "_Tiling2", "_Tiling3", "_Tiling4", "_Tiling5" };
+        public static readonly string[] LayerTint = { "_BaseColor", "_Layer1Tint", "_Layer2Tint", "_Layer3Tint", "_Layer4Tint", "_Layer5Tint" };
         public const string GroundSplatKeyword = "_GROUND_SPLAT";
         public const string GroundPatchKeyword = "_GROUND_PATCH";
         public const string GroundEdgeKeyword = "_GROUND_EDGE";

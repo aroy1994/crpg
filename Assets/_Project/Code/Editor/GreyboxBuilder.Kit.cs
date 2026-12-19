@@ -148,19 +148,16 @@ namespace Crpg.Editor
         /// beyond it, colored per vertex by <paramref name="paint"/>. Pure decoration: the flat greybox floor under it
         /// still carries the collider and the NavMesh.
         /// </summary>
-        private static GameObject PaintedGround(GameObject parent, string name, Rect play, float margin, Func<float, float, Color> paint, Func<float, float, float> lift = null, float step = 1f)
+        private static GameObject PaintedGround(GameObject parent, string name, Rect play, float margin, Func<float, float, Color> paint, Func<float, float, float> lift = null, float step = 1f,
+            Func<float, float, float> leaf = null)
         {
             var xCount = Mathf.CeilToInt((play.width + (2f * margin)) / step) + 1;
             var zCount = Mathf.CeilToInt((play.height + (2f * margin)) / step) + 1;
             var vertices = new Vector3[xCount * zCount];
             var colors = new Color[vertices.Length];
             var uvs = new Vector2[vertices.Length];
-            // CC-1.3: with the Blender 2 library on this computer the ground is textured: the painted colour picks
-            // the mix of grass, packed mud, wet mud and gravel at each vertex (and tints it), so the paint functions
-            // stay the one description of the layout. Without it, the flat painted ground as before.
-            var textured = Blender2Ground.TownGround();
-            var means = textured != null ? Blender2Ground.LayerMeans() : null;
-            var tints = new Vector3[vertices.Length];
+            // QB-1: the heights first, so each point knows how steep the ground round it is (steep banks show bare rock).
+            var heights = new float[vertices.Length];
             for (var iz = 0; iz < zCount; iz++)
             {
                 for (var ix = 0; ix < xCount; ix++)
@@ -168,18 +165,44 @@ namespace Crpg.Editor
                     var x = play.xMin - margin + (ix * step);
                     var z = play.yMin - margin + (iz * step);
                     var outside = Mathf.Max(Mathf.Max(play.xMin - x, x - play.xMax), Mathf.Max(play.yMin - z, z - play.yMax), 0f);
-                    var height = outside > 0f ? Mathf.Pow(outside, 1.5f) * 0.12f * (0.6f + (0.8f * Mathf.PerlinNoise(x * 0.05f, z * 0.05f))) : 0f;
-                    height += lift?.Invoke(x, z) ?? 0f;
-                    // A hair below the floor's top inside the playable area, so nothing flickers against the floor.
+                    var h = outside > 0f ? Mathf.Pow(outside, 1.5f) * 0.12f * (0.6f + (0.8f * Mathf.PerlinNoise(x * 0.05f, z * 0.05f))) : 0f;
+                    heights[(iz * xCount) + ix] = h + (lift?.Invoke(x, z) ?? 0f);
+                }
+            }
+
+            // CC-1.3: with the Blender 2 library on this computer the ground is textured: the painted colour picks
+            // the mix of grass, packed mud, wet mud and gravel at each vertex (and tints it), so the paint functions
+            // stay the one description of the layout. Without it, the flat painted ground as before.
+            var textured = Blender2Ground.TownGround();
+            var means = textured != null ? Blender2Ground.LayerMeans() : null;
+            var tints = new Vector4[vertices.Length];
+            for (var iz = 0; iz < zCount; iz++)
+            {
+                for (var ix = 0; ix < xCount; ix++)
+                {
+                    var x = play.xMin - margin + (ix * step);
+                    var z = play.yMin - margin + (iz * step);
                     var i = (iz * xCount) + ix;
+                    var height = heights[i];
+                    // A hair below the floor's top inside the playable area, so nothing flickers against the floor.
                     vertices[i] = new Vector3(x, height - 0.005f, z);
                     var color = paint(x, z);
                     var bare = Mathf.Clamp01((height - 1.5f) / 8f);
                     if (textured != null)
                     {
-                        var mix = Blender2GroundMix.FromPaint(color.r, color.g, color.b, bare, means);
-                        colors[i] = new Color(mix.Mud, mix.WetMud, mix.Gravel, 1f);
-                        tints[i] = new Vector3(mix.TintRed, mix.TintGreen, mix.TintBlue);
+                        // QB-1: steep banks and the high hillsides show bare rock (layer 5), the rest of the climb gravel;
+                        // leaf litter (layer 4) where the scene says trees drop it.
+                        var west = heights[(iz * xCount) + Mathf.Max(ix - 1, 0)];
+                        var east = heights[(iz * xCount) + Mathf.Min(ix + 1, xCount - 1)];
+                        var south = heights[(Mathf.Max(iz - 1, 0) * xCount) + ix];
+                        var north = heights[(Mathf.Min(iz + 1, zCount - 1) * xCount) + ix];
+                        var slope = new Vector2((east - west) / (2f * step), (north - south) / (2f * step)).magnitude;
+                        var crag = Mathf.PerlinNoise((x * 0.21f) + 9f, (z * 0.21f) + 4f);
+                        var stone = Mathf.Clamp01((GroundShape.Step(0.45f, 1.1f, slope) * (0.6f + (0.6f * crag))) + (bare * 0.55f * crag));
+                        var fallen = Mathf.Clamp01(leaf?.Invoke(x, z) ?? 0f);
+                        var mix = Blender2GroundMix.FromPaint(color.r, color.g, color.b, bare * 0.6f, means, fallen, stone);
+                        colors[i] = new Color(mix.Mud, mix.WetMud, mix.Gravel, 1f - mix.Leaf);
+                        tints[i] = new Vector4(mix.TintRed, mix.TintGreen, mix.TintBlue, 1f - mix.Stone);
                         uvs[i] = new Vector2(x, z) * 0.1f;
                         continue;
                     }
