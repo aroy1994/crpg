@@ -141,7 +141,7 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 ### Q-12 Note: how 0.1.10.1 got its version number
 - The version lives in `ProjectSettings` (`bundleVersion`), which needs the owner's OK to change.
 - So the build command takes `-buildVersion 0.1.10.1`, uses it for that one build, and then puts the old value back. The project still says 0.1.10.
-- Set `bundleVersion` to 0.1.10.1 for good if the owner agrees.
+- **Done:** `bundleVersion` is now 0.1.10.1 (commit d041024d). Version bumps are routine under the owner's rule.
 
 ## 4. Skipped checks
 
