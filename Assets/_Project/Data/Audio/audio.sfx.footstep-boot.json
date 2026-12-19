@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.footstep-boot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boot layer",
+  "description": "QB-9: heavy leather boots under any ground step: dwarves always (their walker profile says so).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-boot_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-boot_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-boot_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-boot_04.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.birds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Birdsong (day)",
+  "description": "QB-9: songbirds on the green and over the strips, from the dawn chorus to dusk (fading over an hour and a half each end).",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/ambience/birds-day_01.ogg"
+  ],
+  "volume": 0.45,
+  "fade": 2
+}

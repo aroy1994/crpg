@@ -1,0 +1,14 @@
+{
+  "id": "audio.place.wind-gust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind gusts",
+  "description": "QB-9: a gust now and then on the mine hill (one-shots, not a loop).",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/place/wind-gust_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/place/wind-gust_02.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 0
+}

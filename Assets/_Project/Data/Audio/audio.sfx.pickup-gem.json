@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.pickup-gem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Picking up a gem",
+  "description": "QB-9: gems, crystals and silver ore taken into the hand.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/pickup-gem_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/pickup-gem_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/pickup-gem_03.ogg"
+  ],
+  "volume": 0.65,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

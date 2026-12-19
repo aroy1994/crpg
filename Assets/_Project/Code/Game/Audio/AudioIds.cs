@@ -93,6 +93,42 @@ namespace Crpg.Game.Audio
         public const string PlaceTavernDoor = "audio.place.tavern-door";
         public const string PlaceWardStone = "audio.place.ward-stone";
 
+        // QB-9: more ground underfoot, and the layer of what the walker wears (played with the ground step).
+        public const string FootstepGrass = "audio.sfx.footstep-grass";
+        public const string FootstepGravel = "audio.sfx.footstep-gravel";
+        public const string FootstepLeaves = "audio.sfx.footstep-leaves";
+        public const string FootstepWater = "audio.sfx.footstep-water";
+        public const string FootstepBoot = "audio.sfx.footstep-boot";
+        public const string FootstepCloth = "audio.sfx.footstep-cloth";
+        public const string FootstepLeather = "audio.sfx.footstep-leather";
+        public const string FootstepArmour = "audio.sfx.footstep-armour";
+
+        // QB-9: foley: gear on the move, sitting down, doors that close, creak or grind, weapons, gems.
+        public const string FoleyCloth = "audio.sfx.foley-cloth";
+        public const string FoleyLeather = "audio.sfx.foley-leather";
+        public const string FoleyArmour = "audio.sfx.foley-armour";
+        public const string Sit = "audio.sfx.sit";
+        public const string DoorClose = "audio.sfx.door-close";
+        public const string DoorStone = "audio.sfx.door-stone";
+        public const string DoorCreak = "audio.sfx.door-creak";
+        public const string WeaponDraw = "audio.sfx.weapon-draw";
+        public const string WeaponSheathe = "audio.sfx.weapon-sheathe";
+        public const string PickupGem = "audio.sfx.pickup-gem";
+
+        // QB-9: layers of the soundscape placed by the scene builders (GreyboxBuilder.Sounds.cs).
+        public const string PlaceStream = "audio.place.stream";
+        public const string PlaceBirds = "audio.place.birds";
+        public const string PlaceNightInsects = "audio.place.night-insects";
+        public const string PlaceWindGust = "audio.place.wind-gust";
+        public const string PlaceTreeCreak = "audio.place.tree-creak";
+        public const string PlaceCrows = "audio.place.crows";
+        public const string PlaceMineWork = "audio.place.mine-work";
+
+        // QB-9: the music between exploring and fighting, and the stingers that mark the change.
+        public const string MusicTension = "audio.music.tension";
+        public const string MusicStingCombat = "audio.music.sting-combat";
+        public const string MusicStingTension = "audio.music.sting-tension";
+
         /// <summary>A spell's impact sound by damage type: "audio.sfx.spell-fire", "audio.sfx.spell-cold"…</summary>
         /// Types without a cue of their own (physical damage, bleed) use force's.
         public static string SpellImpact(string damageType) => "audio.sfx.spell-" + (damageType != null && SpellImpactTypes.Contains(damageType) ? damageType : "force");

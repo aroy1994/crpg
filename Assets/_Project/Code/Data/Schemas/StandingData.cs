@@ -233,6 +233,17 @@ namespace Crpg.Data
                 yield return new ContentReference("soundscape.crowdCue", Soundscape.CrowdCue, typeof(AudioCueData));
             }
 
+            // QB-9: the walker profiles name ancestries, and the leaf-litter rule names areas.
+            foreach (var size in Soundscape?.Footsteps?.Sizes ?? Enumerable.Empty<WalkerSizeData>())
+            {
+                yield return new ContentReference("soundscape.footsteps.sizes", size.Ancestry, typeof(AncestryData));
+            }
+
+            foreach (var area in Soundscape?.Footsteps?.AreaGrass?.Keys ?? Enumerable.Empty<string>())
+            {
+                yield return new ContentReference("soundscape.footsteps.areaGrass", area, typeof(AreaData));
+            }
+
             foreach (var r in NightBefore?.References() ?? Enumerable.Empty<ContentReference>())
             {
                 yield return r;

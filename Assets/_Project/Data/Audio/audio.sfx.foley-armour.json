@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.foley-armour",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armour jingle",
+  "description": "QB-9: mail and buckles on the move, every few steps.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-armour_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-armour_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-armour_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-armour_04.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-armour_05.ogg"
+  ],
+  "volume": 0.45,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

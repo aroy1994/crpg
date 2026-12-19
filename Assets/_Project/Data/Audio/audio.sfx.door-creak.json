@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.door-creak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Creaking door",
+  "description": "QB-9: a long hinge creak: the chapel door, gates, barns, the mill.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-creak_01.ogg"
+  ],
+  "volume": 0.55,
+  "pitchVariation": 0.03,
+  "fade": 0
+}

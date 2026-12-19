@@ -22,6 +22,12 @@ namespace Crpg.Game.Audio
 
         public bool InCombat { get; set; }
 
+        /// <summary>QB-9: foes are looking for the party (see <see cref="MusicMood"/>).</summary>
+        public bool Tension { get; set; }
+
+        /// <summary>QB-9: the music for tension (null: tension leaves the music as it is).</summary>
+        public string TensionMusic { get; set; }
+
         /// <summary>The fight's threat: trivial, low, moderate, severe or extreme (null when unknown).</summary>
         public string Threat { get; set; }
 
@@ -36,7 +42,9 @@ namespace Crpg.Game.Audio
 
     /// <summary>
     /// U-6: picks the music cue for a situation. A scene's own override first, then a dream, then a fight (severe and
-    /// extreme fights get their own), then the area by time of day. Returns null for silence.
+    /// extreme fights get their own), then (QB-9) tension while foes look for the party, then the area by time of day.
+    /// Returns null for silence. A place that is silent on purpose (the graveyard) stays silent under tension too; only
+    /// a fight brings music there.
     /// </summary>
     public static class MusicChooser
     {
@@ -66,6 +74,11 @@ namespace Crpg.Game.Audio
                 return IsHardFight(situation.Threat) ? AudioIds.MusicSevereCombat : AudioIds.MusicCombat;
             }
 
+            if (situation.Tension && !string.IsNullOrEmpty(situation.TensionMusic) && HasMusic(situation))
+            {
+                return situation.TensionMusic;
+            }
+
             if (!string.IsNullOrEmpty(situation.EventMusic))
             {
                 return situation.EventMusic;
@@ -78,6 +91,11 @@ namespace Crpg.Game.Audio
 
             return IsDusk(situation.ClockMinutes) && !string.IsNullOrEmpty(situation.AreaMusicDusk) ? situation.AreaMusicDusk : situation.AreaMusic;
         }
+
+        /// <summary>QB-9: the area plays music at some hour (or an event brings some); false where silence is meant.</summary>
+        public static bool HasMusic(MusicSituation situation) =>
+            !string.IsNullOrEmpty(situation.AreaMusic) || !string.IsNullOrEmpty(situation.AreaMusicDusk) || !string.IsNullOrEmpty(situation.AreaMusicNight)
+            || !string.IsNullOrEmpty(situation.EventMusic);
 
         public static bool IsHardFight(string threat) =>
             string.Equals(threat, "severe", StringComparison.OrdinalIgnoreCase) || string.Equals(threat, "extreme", StringComparison.OrdinalIgnoreCase);

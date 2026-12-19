@@ -1,0 +1,19 @@
+{
+  "id": "audio.sfx.footstep-grass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep on grass",
+  "description": "QB-9: a step on turf or sand: the green, the strips, the verges. Found from the painted ground under the foot.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_04.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_05.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-grass_06.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

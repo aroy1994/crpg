@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Crpg.Data;
 
 namespace Crpg.Game.Audio
@@ -22,6 +23,94 @@ namespace Crpg.Game.Audio
         public const string Cobble = "cobble";
 
         public const string Mine = "mine";
+
+        /// <summary>QB-9: what the painted ground and the rivers add: turf, gravel and spoil, wading, and the woods' leaf litter.</summary>
+        public const string Grass = "grass";
+
+        public const string Gravel = "gravel";
+
+        public const string Water = "water";
+
+        public const string Leaves = "leaves";
+
+        /// <summary>QB-9: what a walker wears, for the step layer and the rustle of gear (see <see cref="WearOf"/>).</summary>
+        public const string Cloth = "cloth";
+
+        public const string Leather = "leather";
+
+        public const string Armour = "armour";
+
+        private static readonly string[] LeatherArmour = { "leather", "hide", "padded", "studded", "quilted", "gambeson" };
+
+        /// <summary>
+        /// QB-9: what a walker wears, from its armour: no armour is cloth; leather, hide and padded armour (and any other
+        /// light armour) creak like leather; mail and plate (any other medium or heavy armour) jingle like metal.
+        /// </summary>
+        public static string WearOf(string armourName, string proficiencyKey)
+        {
+            if (string.IsNullOrEmpty(proficiencyKey) || proficiencyKey == Crpg.Rules.Statistics.ProficiencyKeys.Unarmored)
+            {
+                return Cloth;
+            }
+
+            var name = (armourName ?? string.Empty).ToLowerInvariant();
+            if (LeatherArmour.Any(name.Contains) || proficiencyKey == Crpg.Rules.Statistics.ProficiencyKeys.LightArmor)
+            {
+                return Leather;
+            }
+
+            return Armour;
+        }
+
+        /// <summary>QB-9: the step layer for what the walker wears, played under the ground's own step.</summary>
+        public static string WearStepCue(string wear)
+        {
+            switch (wear)
+            {
+                case Leather: return AudioIds.FootstepLeather;
+                case Armour: return AudioIds.FootstepArmour;
+                default: return AudioIds.FootstepCloth;
+            }
+        }
+
+        /// <summary>QB-9: the rustle, creak or jingle of the walker's gear every few steps.</summary>
+        public static string WearFoleyCue(string wear)
+        {
+            switch (wear)
+            {
+                case Leather: return AudioIds.FoleyLeather;
+                case Armour: return AudioIds.FoleyArmour;
+                default: return AudioIds.FoleyCloth;
+            }
+        }
+
+        /// <summary>
+        /// QB-9: how a walker steps. The ancestry's own profile when the data has one; else the profile whose usual
+        /// figure size is nearest this figure's; else a human's (no change).
+        /// </summary>
+        public static WalkerSizeData SizeOf(FootstepSettingsData settings, string ancestryId, float figureScale)
+        {
+            var sizes = settings?.Sizes;
+            if (sizes == null || sizes.Count == 0)
+            {
+                return new WalkerSizeData();
+            }
+
+            var own = ancestryId == null ? null : sizes.FirstOrDefault(s => s.Ancestry == ancestryId);
+            if (own != null)
+            {
+                return own;
+            }
+
+            return sizes.OrderBy(s => Math.Abs(s.Scale - figureScale)).First();
+        }
+
+        /// <summary>QB-9: the lowest and highest pitch a walker's steps play at: its size's pitch, spread by the cue's variation.</summary>
+        public static (float low, float high) PitchRange(WalkerSizeData size, double cueVariation)
+        {
+            var pitch = (float)(size?.Pitch ?? 1);
+            return (pitch * (1f - (float)cueVariation), pitch * (1f + (float)cueVariation));
+        }
 
         /// <summary>DD-11: how loud a walker's steps are for its size and armour: small folk (halflings) tread lightly; heavy armour clanks.</summary>
         public static float GearScale(Crpg.Rules.Creatures.CreatureSize size, string armorProficiency)
@@ -79,6 +168,10 @@ namespace Crpg.Game.Audio
                 case Straw: return AudioIds.FootstepStraw;
                 case Cobble: return AudioIds.FootstepCobble;
                 case Mine: return AudioIds.FootstepMine;
+                case Grass: return AudioIds.FootstepGrass;
+                case Gravel: return AudioIds.FootstepGravel;
+                case Water: return AudioIds.FootstepWater;
+                case Leaves: return AudioIds.FootstepLeaves;
                 default: return AudioIds.FootstepDirt;
             }
         }

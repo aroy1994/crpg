@@ -66,13 +66,14 @@ namespace Crpg.Data
         /// </summary>
         public AreaTravelData Travel { get; set; }
 
-        public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt", "mud", "straw", "cobble", "mine" };
+        /// <summary>QB-9 adds grass, gravel, water and leaves (found underfoot from the painted ground and the rivers).</summary>
+        public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt", "mud", "straw", "cobble", "mine", "grass", "gravel", "water", "leaves" };
 
         public override IEnumerable<string> CheckFields()
         {
             if (!string.IsNullOrEmpty(Surface) && !Surfaces.Contains(Surface))
             {
-                yield return $"surface \"{Surface}\" must be stone, wood or dirt";
+                yield return $"surface \"{Surface}\" must be one of {string.Join(", ", Surfaces)}";
             }
 
             if (!Lights.All.Contains(Light))

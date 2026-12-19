@@ -1,0 +1,19 @@
+{
+  "id": "audio.sfx.footstep-water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep in water",
+  "description": "QB-9: wading at a river's edge (a foot at or under a river's surface).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_04.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_05.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-water_06.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

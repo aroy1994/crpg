@@ -657,7 +657,7 @@ namespace Crpg.Unity.Exploration
         {
             spot.Opened = true;
             spot.Show();
-            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.DoorOpen, spot.transform.position); // BB-3
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.Foley.DoorCue(spot.DisplayName + " " + spot.name, false, Crpg.Game.Audio.AudioIds.DoorOpen), spot.transform.position); // BB-3, QB-9
             Log($"The {spot.DisplayName} swings open.");
         }
 

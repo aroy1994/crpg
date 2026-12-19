@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.weapon-draw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapons drawn",
+  "description": "QB-9: as a fight starts. weapon-draw_01 was left staged: 6 LU under the others.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-draw_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-draw_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-draw_04.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

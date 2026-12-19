@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.footstep-leaves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep in leaves",
+  "description": "QB-9: leaf litter in the Dellwood (and wherever the ground's leaf layer lies, once QB-1 paints it).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-leaves_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-leaves_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-leaves_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-leaves_04.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

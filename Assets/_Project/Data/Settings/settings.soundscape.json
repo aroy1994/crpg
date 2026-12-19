@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Soundscape settings",
-  "description": "FF-9: night hours for night ambience and music, how much quieter music is at night, the crowd murmur that swells with the people near the party, and how far music and ambience sit under a conversation.",
+  "description": "FF-9: night hours for night ambience and music, how much quieter music is at night, the crowd murmur that swells with the people near the party, and how far music and ambience sit under a conversation. QB-9: effects and voiced lines in the mix, tension music and stingers, and footsteps: the ground under the foot and how each ancestry steps.",
   "soundscape": {
     "nightStartsHour": 21,
     "nightEndsHour": 5,
@@ -14,6 +14,90 @@
     "crowdFull": 10,
     "crowdVolume": 1,
     "crowdNightVolume": 0.5,
-    "dialogueDuck": 0.5
+    "dialogueDuck": 0.5,
+    "effectsDuck": 0.8,
+    "voiceDuck": 0.35,
+    "tensionHoldSeconds": 10,
+    "stingGapSeconds": 30,
+    "footsteps": {
+      "groundObjects": [
+        {
+          "match": "Cobbles-",
+          "surface": "cobble"
+        },
+        {
+          "match": "bridge Deck",
+          "surface": "wood"
+        },
+        {
+          "match": "Indoor Floor",
+          "surface": "wood"
+        },
+        {
+          "match": "footbridge",
+          "surface": "wood"
+        },
+        {
+          "match": "Boardwalk",
+          "surface": "wood"
+        },
+        {
+          "match": "Jetty",
+          "surface": "wood"
+        },
+        {
+          "match": "Plank Walk",
+          "surface": "wood"
+        }
+      ],
+      "paintedGround": "Ground-",
+      "paintedMixMaterial": "Town Ground",
+      "paintedLayers": {
+        "grass": "grass",
+        "mud": "dirt",
+        "wetMud": "mud",
+        "gravel": "gravel",
+        "leaf": "leaves",
+        "stone": "stone"
+      },
+      "areaGrass": {
+        "area.dellwood": "leaves"
+      },
+      "waterDepth": 0.35,
+      "sizes": [
+        {
+          "ancestry": "ancestry.human",
+          "scale": 1,
+          "pitch": 1,
+          "volume": 1,
+          "stride": 1
+        },
+        {
+          "ancestry": "ancestry.elf",
+          "scale": 1.05,
+          "pitch": 1.04,
+          "volume": 0.9,
+          "stride": 1.05
+        },
+        {
+          "ancestry": "ancestry.halfling",
+          "scale": 0.6,
+          "pitch": 1.12,
+          "volume": 1,
+          "stride": 1
+        },
+        {
+          "ancestry": "ancestry.dwarf",
+          "scale": 0.78,
+          "pitch": 0.92,
+          "volume": 1.26,
+          "stride": 0.9,
+          "boots": true
+        }
+      ],
+      "wearVolume": 0.5,
+      "foleyEvery": 3,
+      "foleyVolume": 0.45
+    }
   }
 }

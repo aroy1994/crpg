@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.weapon-sheathe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapons sheathed",
+  "description": "QB-9: as a fight ends.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-sheathe_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-sheathe_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-sheathe_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/weapon-sheathe_04.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

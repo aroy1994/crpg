@@ -1,0 +1,20 @@
+{
+  "note": "QB-9: cues the loudness check (Editor/AudioLoudnessCheck.cs, CRPG > Audio > Loudness Check) flags but that are kept as they are for now, each with a reason. The EditMode test fails on any outlier not listed here, and on a listed one that is no longer an outlier (take it off the list).",
+  "accepted": [
+    {
+      "id": "audio.sfx.coins",
+      "rule": "spread",
+      "reason": "Pre-existing (BB-3): coins_04 measures 8.7 LU under the cue's other clips. Nobody has judged it by ear yet; kept until the hands-on check says drop it or level it in the manifest."
+    },
+    {
+      "id": "audio.sfx.library-add",
+      "rule": "spread",
+      "reason": "Pre-existing (BB-3): the three clips span 9 LU (library-add_01 is the quiet one). Not yet judged by ear; kept until the hands-on check."
+    },
+    {
+      "id": "audio.sfx.lock",
+      "rule": "spread",
+      "reason": "Pre-existing (BB-3): the clips span 7 LU (lock_02 is the quiet one). Not yet judged by ear; kept until the hands-on check."
+    }
+  ]
+}

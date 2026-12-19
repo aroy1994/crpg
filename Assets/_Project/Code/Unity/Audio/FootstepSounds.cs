@@ -20,6 +20,10 @@ namespace Crpg.Unity.Audio
     /// counts the steps from the distance walked; the ground is the area's surface where the walker stands
     /// (<see cref="Footsteps.SurfaceOf"/>); the party is loudest, townsfolk quietest, and creatures without boots
     /// (rats, oozes, anything not driven as a humanoid figure) make no footsteps at all.
+    /// QB-9: the ground is read under the foot itself (<see cref="GroundSounds.Resolve"/>: a laid patch, a named piece
+    /// such as a bridge deck, river water, a roofed area's floor, the painted ground's grass, earth, mud or gravel);
+    /// each walker steps by its ancestry's profile (a halfling higher, lighter and quicker, a dwarf lower, heavier and
+    /// booted); and the party and armed fighters add a layer for what they wear, with a rustle of gear every few steps.
     /// </summary>
     public sealed class FootstepSounds : MonoBehaviour
     {
@@ -34,6 +38,11 @@ namespace Crpg.Unity.Audio
             public NavMeshAgent Agent;
             public float Volume;
             public readonly FootstepCadence Cadence = new FootstepCadence();
+
+            /// <summary>QB-9: the walker's step profile and what it wears (null: townsfolk, who make the ground step alone).</summary>
+            public WalkerSizeData Size = new WalkerSizeData();
+            public string Wear;
+            public int Steps;
         }
 
         private readonly Dictionary<NavMeshAgent, Walker> _walkers = new Dictionary<NavMeshAgent, Walker>();
@@ -41,6 +50,20 @@ namespace Crpg.Unity.Audio
         private AreaData _sceneArea;
         private Transform _ears;
         private float _nextRefresh;
+        private GroundIndex _ground;
+        private readonly GroundClues _clues = new GroundClues();
+
+        /// <summary>QB-9: the pitch of the last footstep's size, before the cue's own spread (tests).</summary>
+        public float LastSizePitch { get; private set; } = 1f;
+
+        /// <summary>QB-9: the wear layer played with the last footstep, or null (tests).</summary>
+        public string LastWearCue { get; private set; }
+
+        /// <summary>QB-9: the ground the last footstep was on (tests).</summary>
+        public string LastSurface { get; private set; }
+
+        private static FootstepSettingsData Settings =>
+            ContentSource.Registry?.OfType<SettingsData>().Select(s => s.Soundscape?.Footsteps).FirstOrDefault(f => f != null) ?? new FootstepSettingsData();
 
         /// <summary>Footsteps asked for since the game started (tests).</summary>
         public int StepsPlayed { get; private set; }
@@ -72,15 +95,15 @@ namespace Crpg.Unity.Audio
                     continue;
                 }
 
-                var steps = walker.Cadence.Advance(agent.velocity.magnitude, agent.transform.lossyScale.y, Time.deltaTime);
+                var steps = walker.Cadence.Advance(agent.velocity.magnitude, agent.transform.lossyScale.y * (float)walker.Size.Stride, Time.deltaTime);
                 if (steps > 0)
                 {
-                    Step(agent.transform.position, walker.Volume);
+                    Step(agent.transform.position, walker);
                 }
             }
         }
 
-        private void Step(Vector3 at, float volume)
+        private void Step(Vector3 at, Walker walker)
         {
             var near = 1f;
             if (_ears != null)
@@ -94,11 +117,51 @@ namespace Crpg.Unity.Audio
                 }
             }
 
-            // DD-11: a patch of mud or straw underfoot wins over the area's ground.
-            LastCue = Footsteps.CueFor(Crpg.Unity.World.SurfacePatch.At(at) ?? Footsteps.SurfaceOf(AreaAt(at)));
+            var settings = Settings;
+            LastSurface = SurfaceAt(at, settings);
+            LastCue = Footsteps.CueFor(LastSurface);
+            var size = walker.Size ?? new WalkerSizeData();
+            var volume = walker.Volume * (float)size.Volume;
             LastVolume = volume;
+            LastSizePitch = (float)size.Pitch;
             StepsPlayed++;
-            AudioDirector.Play(LastCue, at, volume * Mathf.Sqrt(near));
+            var heard = volume * Mathf.Sqrt(near);
+            AudioDirector.Play(LastCue, at, heard, LastSizePitch);
+
+            // QB-9: what the walker wears, under the ground step; a dwarf's boots whatever he wears; gear every few steps.
+            LastWearCue = null;
+            if (walker.Wear != null)
+            {
+                LastWearCue = Footsteps.WearStepCue(walker.Wear);
+                AudioDirector.Play(LastWearCue, at, heard * (float)settings.WearVolume, LastSizePitch);
+                walker.Steps++;
+                if (walker.Steps % System.Math.Max(1, settings.FoleyEvery) == 0)
+                {
+                    AudioDirector.Play(Footsteps.WearFoleyCue(walker.Wear), at, heard * (float)settings.FoleyVolume, LastSizePitch);
+                }
+            }
+
+            if (size.Boots && walker.Wear != Footsteps.Armour)
+            {
+                AudioDirector.Play(AudioIds.FootstepBoot, at, heard * (float)settings.WearVolume, LastSizePitch);
+            }
+        }
+
+        /// <summary>QB-9: the ground under a foot (see <see cref="GroundSounds.Resolve"/>).</summary>
+        public string SurfaceAt(Vector3 at, FootstepSettingsData settings)
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (_ground == null || _ground.Scene != scene)
+            {
+                _ground = GroundIndex.Read(scene, settings);
+            }
+
+            _clues.Patch = Crpg.Unity.World.SurfacePatch.At(at);
+            _clues.ObjectSurface = _ground.PieceAt(at);
+            _clues.Wading = Crpg.Unity.World.WaterSurface.Near(at, 1.2f, out var water) && at.y <= water.y + (float)settings.WaterDepth && at.y > water.y - 1.5f;
+            _clues.Area = AreaAt(at);
+            _clues.Painted = _ground.PaintedAt(at, out var layers) ? layers : (GroundLayers?)null;
+            return GroundSounds.Resolve(_clues, settings);
         }
 
         /// <summary>The area a point is in: the smallest zone there, else the first area in data that names this scene.</summary>
@@ -132,15 +195,18 @@ namespace Crpg.Unity.Audio
             foreach (var agent in FindObjectsByType<NavMeshAgent>(FindObjectsSortMode.None))
             {
                 seen.Add(agent);
-                if (_walkers.ContainsKey(agent))
+                if (_walkers.TryGetValue(agent, out var known))
                 {
+                    Describe(agent, known); // armour put on or taken off since
                     continue;
                 }
 
                 var volume = VolumeFor(agent);
                 if (volume > 0f)
                 {
-                    _walkers[agent] = new Walker { Agent = agent, Volume = volume };
+                    var walker = new Walker { Agent = agent, Volume = volume };
+                    Describe(agent, walker);
+                    _walkers[agent] = walker;
                 }
             }
 
@@ -148,6 +214,35 @@ namespace Crpg.Unity.Audio
             {
                 _walkers.Remove(gone);
             }
+        }
+
+        /// <summary>
+        /// QB-9: the walker's step profile (by its ancestry when it is in the party, else by its figure's size) and what
+        /// it wears (the party by its armour; armed fighters in boots and leather; townsfolk no layer at all).
+        /// </summary>
+        private static void Describe(NavMeshAgent agent, Walker walker)
+        {
+            var settings = Settings;
+            string ancestry = null;
+            var member = agent.GetComponentInParent<Crpg.Unity.Movement.PartyMember>();
+            var party = Crpg.Unity.Session.GameSession.Party;
+            if (member != null && party != null && member.Slot >= 0 && member.Slot < party.Members.Count)
+            {
+                ancestry = party.Members[member.Slot].Build?.AncestryId;
+            }
+
+            walker.Size = Footsteps.SizeOf(settings, ancestry, agent.transform.lossyScale.y);
+            var view = agent.GetComponentInParent<CombatantView>();
+            if (view == null)
+            {
+                walker.Wear = null;
+                return;
+            }
+
+            var character = view.Combatant?.Creature as Crpg.Rules.Creatures.Character;
+            walker.Wear = view.Side == CombatSide.Party || character != null
+                ? Footsteps.WearOf(character?.Armor?.Name, character?.Armor?.ProficiencyKey)
+                : Footsteps.Leather;
         }
 
         /// <summary>How loud this walker's steps are; 0 for a creature that makes none.</summary>

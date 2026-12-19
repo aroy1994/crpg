@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.footstep-armour",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armour step layer",
+  "description": "QB-9: mail and plate, under the ground step. Very quiet source turned up: listen for hiss.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-armour_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-armour_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-armour_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-armour_04.ogg"
+  ],
+  "volume": 0.45,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

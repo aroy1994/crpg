@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.tree-creak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trees creaking",
+  "description": "QB-9: trunks and boughs creaking in the wind in the Dellwood, now and then.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/place/tree-creak_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 0
+}

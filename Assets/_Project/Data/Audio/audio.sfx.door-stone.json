@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.door-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone door",
+  "description": "QB-9: an Elder Age stone door grinding open or shut (the Deep Works, the Breach, anything named for a ward or vault).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-stone_01.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.03,
+  "fade": 0
+}

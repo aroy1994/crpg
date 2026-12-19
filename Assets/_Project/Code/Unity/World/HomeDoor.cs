@@ -83,7 +83,9 @@ namespace Crpg.Unity.World
                 }
             }
 
-            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Door, transform.position);
+            // QB-9: the door sounds like what it is (a stone door grinds, an old gate creaks), and closes behind them.
+            var doorName = name + " " + homeId;
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.Foley.DoorCue(doorName, false, Crpg.Game.Audio.AudioIds.Door), transform.position);
             // PT-2 (item 8): the hero turns to the door and opens it (the Mixamo clip, when the controller has it).
             Crpg.Unity.Dialogue.ConversationFacing.TurnTo(leader.transform, transform);
             var animator = StoryClips.Of(leader);
@@ -97,6 +99,7 @@ namespace Crpg.Unity.World
             FindAnyObjectByType<IsometricCameraRig>()?.LookAt(through.position);
             LastUsed = this;
             yield return new WaitForSeconds(0.15f);
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.Foley.DoorCue(doorName, true, Crpg.Game.Audio.AudioIds.DoorClose), through.position, 0.8f);
             yield return Stage.Fade(0f, FadeSeconds);
             _going = null;
         }

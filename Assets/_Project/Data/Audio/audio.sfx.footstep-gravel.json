@@ -1,0 +1,19 @@
+{
+  "id": "audio.sfx.footstep-gravel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep on gravel",
+  "description": "QB-9: gravel drives, the spoil heaps, the mine hill's bare ground. Five of the six were recorded on snow-covered gravel: listen for snow.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_04.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_05.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-gravel_06.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

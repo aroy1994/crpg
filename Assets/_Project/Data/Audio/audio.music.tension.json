@@ -1,0 +1,14 @@
+{
+  "id": "audio.music.tension",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tension",
+  "description": "QB-9: between exploring and fighting, while foes are looking for the party (MusicMood). Silent places stay silent.",
+  "kind": "music",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/music/tension_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/music/tension_02.ogg"
+  ],
+  "volume": 0.45,
+  "fade": 3
+}

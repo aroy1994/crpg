@@ -72,8 +72,10 @@ namespace Crpg.Tests.PlayMode
             }
 
             Assert.Greater(steps.StepsPlayed, before, "nobody's footsteps were heard");
-            Assert.AreEqual(AudioIds.FootstepDirt, steps.LastCue, "Silverdell's lanes are mud");
-            Assert.Contains(AudioIds.FootstepDirt, director.EffectsAsked);
+            // QB-9: the ground is read under the foot now (the painted lanes, the green, the gravel drives, the cobbles).
+            CollectionAssert.Contains(new[] { AudioIds.FootstepDirt, AudioIds.FootstepGrass, AudioIds.FootstepGravel, AudioIds.FootstepMud, AudioIds.FootstepCobble },
+                steps.LastCue, "Silverdell's outdoor ground");
+            Assert.Contains(steps.LastCue, director.EffectsAsked);
 
             // The same numbers give the same pitch: the low end of the 5 % each way.
             director.Picker = new VariantPicker(() => 0.0);

@@ -313,6 +313,11 @@ namespace Crpg.Unity.World
             {
                 _settled = true;
                 transform.rotation = Quaternion.Euler(0f, _seat.transform.eulerAngles.y, 0f);
+                if (_sit)
+                {
+                    // QB-9: cloth, a creak of the seat and a soft settle.
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Sit, transform.position, 0.8f);
+                }
                 if (!PlayLife())
                 {
                     Pose(_sit ? StoryPose.Kneeling : StoryPose.Standing);

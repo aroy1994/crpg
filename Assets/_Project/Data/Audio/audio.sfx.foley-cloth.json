@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.foley-cloth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloth rustle",
+  "description": "QB-9: robes and coats on the move, every few steps, quietly.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-cloth_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-cloth_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-cloth_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/foley-cloth_04.ogg"
+  ],
+  "volume": 0.45,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

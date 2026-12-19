@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.footstep-cloth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloth step layer",
+  "description": "QB-9: soft shoes and robes, under the ground step of an unarmoured walker. Very quiet source turned up: listen for hiss.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-cloth_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-cloth_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-cloth_03.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/footstep-cloth_04.ogg"
+  ],
+  "volume": 0.45,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

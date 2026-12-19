@@ -15,6 +15,9 @@ namespace Crpg.Game.Audio
         private static readonly string[] Sacks = { "sack", "satchel", "pack", "pouch", "purse", "basket", "bag", "bedroll", "bundle" };
         private static readonly string[] Glass = { "potion", "bottle", "flask", "vial", "elixir", "oil", "holy-water", "glass" };
         private static readonly string[] Paper = { "letter", "scroll", "book", "note", "map", "ledger", "parchment", "page" };
+        private static readonly string[] Gems = { "gem", "-ore", "ore-", "crystal", "jewel", "garnet", "amethyst", "quartz", "opal", "agate" };
+        private static readonly string[] StoneDoors = { "elder", "stone door", "vault", "ward", "breach", "sealed" };
+        private static readonly string[] CreakingDoors = { "chapel", "gate", "mill", "barn", "lychgate", "crypt", "shed" };
         private static readonly string[] Metal = { "key", "sword", "axe", "mace", "dagger", "spear", "shield", "mail", "iron", "nails", "chain", "lantern", "cup", "tool", "pick" };
 
         /// <summary>The sound of opening a container made with this model.</summary>
@@ -45,6 +48,12 @@ namespace Crpg.Game.Audio
 
             foreach (var id in items)
             {
+                // QB-9: gems and silver ore click like stones in the hand.
+                if (Gems.Any(id.Contains))
+                {
+                    return AudioIds.PickupGem;
+                }
+
                 if (Glass.Any(id.Contains))
                 {
                     return AudioIds.PickupGlass;
@@ -62,6 +71,27 @@ namespace Crpg.Game.Audio
             }
 
             return AudioIds.Loot;
+        }
+
+        /// <summary>
+        /// QB-9: the sound of a door by what it is (its name or the place it opens on): Elder Age stone grinds, the
+        /// chapel's door and old gates creak on their hinges, any other door opens plainly (<paramref name="plain"/>).
+        /// Closing is the close sound for wood and the grind again for stone.
+        /// </summary>
+        public static string DoorCue(string name, bool closing, string plain)
+        {
+            var door = (name ?? string.Empty).ToLowerInvariant();
+            if (StoneDoors.Any(door.Contains))
+            {
+                return AudioIds.DoorStone;
+            }
+
+            if (closing)
+            {
+                return AudioIds.DoorClose;
+            }
+
+            return CreakingDoors.Any(door.Contains) ? AudioIds.DoorCreak : plain;
         }
     }
 }

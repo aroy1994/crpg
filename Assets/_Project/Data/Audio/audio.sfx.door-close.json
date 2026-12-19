@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.door-close",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Door closing",
+  "description": "QB-9: a wooden door shutting behind the party (homes, after the fade). door-close_03 was left staged: 8 LU louder than the others.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-close_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-close_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-close_04.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/door-close_05.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

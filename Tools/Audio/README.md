@@ -29,6 +29,10 @@ Targets: music -18 LUFS, ambience -24, place sounds -24, effects -16 (quiet kind
 3. List the new file in the cue's `clips` (`Assets/_Project/Data/Audio/audio.*.json`), let Unity import it, and run **CRPG > Audio > Build Audio Library**.
 4. Add the source to `docs/third-party-assets.md` and to the Credits (`Code/UI/Menu/Credits.cs`).
 
+**The loudness check (QB-9).** **CRPG > Audio > Loudness Check** (and the EditMode test `SoundPassTests.Loudness_AcrossTheGame_HasNoOutliersButTheListedOnes`) reads `last-run.json` and each cue's volume, and flags a cue whose clips differ by more than 6 LU, a cue far outside its kind's level, and any music, ambience or place sound that would not sit 6 LU under the quietest voiced line while dialogue ducks it. After re-processing, rerun it. Outliers that are kept on purpose go in `Assets/_Project/Audio/loudness-exceptions.json` with a reason.
+
+**Wired sounds from the staged set (QB-9)** are in `Assets/_Project/Audio/Processed/cc0/`, in plain Git (`docs/storage.md`), and their recipes are in `manifest.json` with `out` paths starting `cc0/`. Their copies in `CRPG-audio-staged\` are left there; `manifest-staged.json` no longer lists them.
+
 ## Staged sounds (QB-9, 2026-12-19)
 New sounds that no cue plays yet are **not** in `Assets/_Project/Audio/Processed/`, for two reasons: `SoundTests` fails on any processed file that no cue uses, and every `.ogg` in the repository goes to Git LFS (`.gitattributes`), which is nearly full. They are built into a laptop-only folder outside the repository, `C:\Users\antho\CRPG-audio-staged\`.
 

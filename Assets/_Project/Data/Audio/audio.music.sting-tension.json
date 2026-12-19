@@ -1,0 +1,14 @@
+{
+  "id": "audio.music.sting-tension",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tension sting",
+  "description": "QB-9: a dark swell (one with three slow heartbeats) when a foe first notices the party.",
+  "kind": "music",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/music/sting-tension_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/music/sting-tension_02.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 0
+}

@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.sit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sitting down",
+  "description": "QB-9: cloth, a creak of the seat and a soft settle, when a party member sits at a bench, stool or the steps.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/sit_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/sit_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/sit_03.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

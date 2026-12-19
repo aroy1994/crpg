@@ -1,0 +1,14 @@
+{
+  "id": "audio.music.sting-combat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combat sting",
+  "description": "QB-9: war drums (one under a horn call) as a fight starts, over the crossfade to the combat music.",
+  "kind": "music",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/music/sting-combat_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/music/sting-combat_02.ogg"
+  ],
+  "volume": 0.55,
+  "fade": 0
+}

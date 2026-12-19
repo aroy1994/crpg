@@ -169,6 +169,55 @@ The staged clips also reuse four packs already listed above: Kenney's RPG Audio 
 
 **Not CC0, so not taken:** the Sonniss GDC bundles (their own royalty-free licence, not a public-domain dedication). **Needs an account, so left for the owner:** Freesound (its CC0 filter has hens, horses, owls, pigs, goats and tavern crowds, but downloads need a sign-in). Wikimedia Commons refused unidentified scripted searches.
 
+## Sound sources wired in QB-9 (2026-12-19): CC0, in the repository
+
+QB-9 copied **115** of the staged clips above into the game, at `Assets/_Project/Audio/Processed/cc0/<sfx|place|ambience|music>/` (plain Git, not LFS: the owner's rule of 2026-12-19, see `docs/storage.md`). Every one is CC0 1.0: the sets are listed in the tables above (the five dual-licensed sets are used under their CC0 option), and Kenney's RPG Audio (`in:`) and PagDev's fireplace loop are in the BB-3 table. Each clip's recipe (source file, trims, layers, measured loudness) is its entry in `Tools/Audio/manifest.json` whose `out` starts with `cc0/`; the rest stay staged and are listed in `docs/audio/sound-gaps.md`.
+
+| Cue | Clip family | Clips | Source sets (folder under `CRPG-audio-extra\`, or `in:` for a pack in `CRPG-audio-incoming\`) |
+|---|---|---|---|
+| `audio.ambience.mine-deep` | ambience/mine-deep | 1 | `oga-jaggedstone-loopable-dungeon-ambience`, `oga-qubodup-dripping-water-loop` |
+| `audio.music.sting-combat` | music/sting-combat | 2 | `oga-william-hector-horde-war-drums-loop`, `oga-stumpystrust-their-coming-generic-horn-sound` |
+| `audio.music.sting-tension` | music/sting-tension | 2 | `oga-railkill-mystery-sting`, `oga-bart-heartbeat-sounds`, `oga-ogrebane-dark-ambiences` |
+| `audio.music.tension` | music/tension | 2 | `oga-techiew-ambient-horror`, `oga-tsorthan-grove-depth-of-despair` |
+| `audio.place.birds` | ambience/birds-day | 1 | `oga-isaiah658-ambient-bird-sounds` |
+| `audio.place.crowd` | place/crowd | 1 | `oga-starninjas-crowd-shoutingspeaking-ambience` |
+| `audio.place.crows` | place/crows | 1 | `oga-ignasd-crows-singing` |
+| `audio.place.dogs` | place/dogs | 1 | `oga-haeldb-dog-barking-mono` |
+| `audio.place.forge` | place/forge | 1 | `pagdev-fireplace`, `oga-themightyglider-hammer-on-anvil`, `oga-vishwajai-blacksmiths-hammer`, `oga-bart-68-workshop-sounds` |
+| `audio.place.mine-work` | place/mine-work | 1 | `oga-jordan4ibanez-mining-sample` |
+| `audio.place.night-insects` | ambience/night-insects | 1 | `oga-wolfgang-crickets-ambient-noise-loopable`, `oga-lokif-swamp-environment-audio`, `oga-ezduzziteh-frog-croaks`, `oga-aj-birdcricketfrog-and-mosquito-sounds` |
+| `audio.place.river` | place/river | 1 | `oga-randommind-sea-and-river-wave-sounds` |
+| `audio.place.stream` | place/stream-shallows | 1 | `oga-rubberduck-100-cc0-sfx-2` |
+| `audio.place.tree-creak` | place/tree-creak | 1 | `oga-antumdeluge-tree-creaking` |
+| `audio.place.wind-fells` | place/wind-hill | 2 | `oga-luke-rustltd-wind1` |
+| `audio.place.wind-gust` | place/wind-gust | 2 | `oga-ignasd-wind` |
+| `audio.sfx.chest` | sfx/chest | 1 | `oga-oiboo-open-chest-sfx` |
+| `audio.sfx.coins` | sfx/coins | 2 | `oga-rubberduck-80-cc0-rpg-sfx` |
+| `audio.sfx.door-close` | sfx/door-close | 4 | `oga-qubodup-door-open-door-close-set`, `oga-starninjas-4-door-closes` |
+| `audio.sfx.door-creak` | sfx/door-creak | 1 | `oga-w-forster-1-creaky-door-hinge-spooky` |
+| `audio.sfx.door-open` | sfx/door-open | 3 | `oga-qubodup-door-open-door-close-set` |
+| `audio.sfx.door-stone` | sfx/door-stone | 1 | `oga-bonebrah-stone-door` |
+| `audio.sfx.foley-armour` | sfx/foley-armour | 5 | `oga-rubberduck-80-cc0-rpg-sfx`, `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.foley-cloth` | sfx/foley-cloth | 4 | `in:kenney-rpg-audio` |
+| `audio.sfx.foley-leather` | sfx/foley-leather | 6 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.footstep-armour` | sfx/footstep-armour | 4 | `oga-haeldb-footsteps-leather-cloth-armor` |
+| `audio.sfx.footstep-boot` | sfx/footstep-boot | 4 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.footstep-cloth` | sfx/footstep-cloth | 4 | `oga-haeldb-footsteps-leather-cloth-armor` |
+| `audio.sfx.footstep-grass` | sfx/footstep-grass | 6 | `oga-qubodup-fantozzis-footsteps-grasssand-stone` |
+| `audio.sfx.footstep-gravel` | sfx/footstep-gravel | 6 | `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud`, `oga-qubodup-42-snow-and-gravel-footsteps` |
+| `audio.sfx.footstep-leather` | sfx/footstep-leather | 4 | `oga-haeldb-footsteps-leather-cloth-armor` |
+| `audio.sfx.footstep-leaves` | sfx/footstep-leaves | 4 | `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud` |
+| `audio.sfx.footstep-mud` | sfx/footstep-mud | 2 | `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud` |
+| `audio.sfx.footstep-stone` | sfx/footstep-stone | 5 | `oga-qubodup-fantozzis-footsteps-grasssand-stone`, `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud` |
+| `audio.sfx.footstep-water` | sfx/footstep-water | 6 | `oga-rubberduck-100-cc0-sfx-2`, `oga-qubodup-6-short-water-splashes`, `oga-rubberduck-40-cc0-water-splash-slime-sfx` |
+| `audio.sfx.footstep-wood` | sfx/footstep-wood | 5 | `oga-rubberduck-100-cc0-sfx-2`, `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud` |
+| `audio.sfx.lock` | sfx/lock | 2 | `oga-rubberduck-100-cc0-metal-and-wood-sfx` |
+| `audio.sfx.pickup-gem` | sfx/pickup-gem | 3 | `oga-rubberduck-80-cc0-rpg-sfx` |
+| `audio.sfx.pickup-paper` | sfx/pickup-paper | 2 | `oga-starninjas-10-book-page-flips` |
+| `audio.sfx.sit` | sfx/sit | 3 | `in:kenney-rpg-audio`, `oga-rubberduck-100-cc0-metal-and-wood-sfx`, `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.weapon-draw` | sfx/weapon-draw | 3 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.weapon-sheathe` | sfx/weapon-sheathe | 4 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+
 ## Fonts (V-3)
 Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us ship and redistribute them, as long as the licence text travels with them (it does: `OFL-*.txt` next to each font) and we don't sell the fonts on their own. All three come from the Google Fonts collection; the Alegreya and Cinzel files are Fontsource's Latin subsets.
 
