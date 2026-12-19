@@ -29,4 +29,18 @@ Targets: music -18 LUFS, ambience -24, place sounds -24, effects -16 (quiet kind
 3. List the new file in the cue's `clips` (`Assets/_Project/Data/Audio/audio.*.json`), let Unity import it, and run **CRPG > Audio > Build Audio Library**.
 4. Add the source to `docs/third-party-assets.md` and to the Credits (`Code/UI/Menu/Credits.cs`).
 
+## Staged sounds (QB-9, 2026-12-19)
+New sounds that no cue plays yet are **not** in `Assets/_Project/Audio/Processed/`, for two reasons: `SoundTests` fails on any processed file that no cue uses, and every `.ogg` in the repository goes to Git LFS (`.gitattributes`), which is nearly full. They are built into a laptop-only folder outside the repository, `C:\Users\antho\CRPG-audio-staged\`.
+
+- `manifest-staged.json`: their entries, in the same format as `manifest.json`.
+- `last-run-staged.json`: what the last staged run measured.
+- `docs/audio/sound-gaps.md`: which cue each staged file is meant for.
+
+Rebuild them all:
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --python Tools/Audio/process_audio.py -- --manifest Tools/Audio/manifest-staged.json --out C:\Users\antho\CRPG-audio-staged --report Tools/Audio/last-run-staged.json
+```
+
+**To put a staged sound in the game:** move its entry from `manifest-staged.json` to `manifest.json`, copy the `.ogg` from `CRPG-audio-staged\<kind>\` to `Assets/_Project/Audio/Processed/<kind>/` (or rebuild it there with `--only <out path>`), then carry on from step 3 of "Adding or changing a sound". The LFS question for those files is in `docs/audio/sound-gaps.md`.
+
 `SoundTests` (EditMode) fails if a cue has no clips and isn't listed with a reason in `Assets/_Project/Audio/silent-cues.json`, if a cue names a processed file that isn't there, or if a processed file is used by no cue.

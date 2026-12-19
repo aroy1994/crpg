@@ -45,6 +45,13 @@ namespace Crpg.UI.Menu
                 "River by pro-sensory (OpenGameArt). CC0.",
                 "Fireplace Sound loop by PagDev (OpenGameArt). CC0.",
                 "Ghost breath by qubodup (OpenGameArt). CC0.",
+                "More CC0 sound sets from OpenGameArt (footsteps, foley, animals, weather, spells, combat), posted by:",
+                "Aj_, AntumDeluge, bart, bonebrah, CaveboyTup, cinameng, EZduzziteh, faxcorp, fvcalderan, IgnasD,",
+                "isaiah658, JaggedStone, jordan4ibanez, Joth, KarateStudios, Kerzoven, LokiF, Luke.RUSTLTD,",
+                "mieki256, NenadSimic, Ogrebane, Oiboo, pauliuw, pyranostudios, railkill, RandomMind, Robin Lamb,",
+                "Someoneman, StarNinjas, StumpyStrust, techiew, themightyglider, Tsorthan Grove, VishwaJai,",
+                "Vehicle, w.forster.1, William Hector, Wolfgang_, Ylmir, zeroisnotnull.",
+                "Further sets by artisticdude, qubodup, rubberduck and TinyWorlds. All CC0.",
                 "All of these were cut, layered and levelled for this game; wind and hums were made by script.",
             }),
             ("Voice test", new[]

@@ -56,6 +56,111 @@ Looked at and **rejected because they are not CC0** (OpenGameArt): "Bow & Arrow 
 
 **Still wanted from the Asset Store (the owner must import them; the EULA rules above apply):** "FREE Fantasy Medieval Combat" and "Medieval Archery Combat", for weapon, shield and bow sounds.
 
+## Sound sources (QB-9 candidates, 2026-12-19): CC0, kept outside the repository
+Found for Batch 16's sound pass. All are **CC0 1.0**; CC0 was the **only** licence listed on each page on 2026-12-19, the day they were downloaded. "Submitter" is the OpenGameArt account that posted the set, which is not always the person who recorded it (the page and the `SOURCE.txt` say more). The originals are in `C:\Users\antho\CRPG-audio-extra\<folder>\`, each with a `SOURCE.txt`; the zips are in `C:\Users\antho\CRPG-audio-extra\_zips\`.
+
+Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\Users\antho\CRPG-audio-staged\` (225 Ogg Vorbis files, 8.5 MB), rebuilt at any time from `Tools/Audio/manifest-staged.json` (see `Tools/Audio/README.md`, "Staged sounds"). `docs/audio/sound-gaps.md` says which cue each one is for.
+
+| Set | Submitter | Page | Folder | Used for (staged clip families) |
+|---|---|---|---|---|
+| Bird,cricket,frog and mosquito sounds | Aj_ | https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds | `oga-aj-birdcricketfrog-and-mosquito-sounds\` | night-insects |
+| Bat Screeches | AntumDeluge | https://opengameart.org/content/bat-screeches | `oga-antumdeluge-bat-screeches\` | animal-bat |
+| Bear Growls | AntumDeluge | https://opengameart.org/content/bear-growls | `oga-antumdeluge-bear-growls\` | creature-bear |
+| Kitten Mew | AntumDeluge | https://opengameart.org/content/kitten-mew | `oga-antumdeluge-kitten-mew\` | animal-cat |
+| Sheep Baa | AntumDeluge | https://opengameart.org/content/sheep-baa | `oga-antumdeluge-sheep-baa\` | animal-sheep |
+| Tree Creaking | AntumDeluge | https://opengameart.org/content/tree-creaking | `oga-antumdeluge-tree-creaking\` | tree-creak |
+| Freeze Spell | artisticdude | https://opengameart.org/content/freeze-spell-0 | `oga-artisticdude-freeze-spell-0\` | spell-cold |
+| Swishes Sound Pack | artisticdude | https://opengameart.org/content/swishes-sound-pack | `oga-artisticdude-swishes-sound-pack\` | weapon-miss |
+| 68 Workshop Sounds | bart | https://opengameart.org/content/68-workshop-sounds | `oga-bart-68-workshop-sounds\` | forge |
+| Heartbeat sounds | bart | https://opengameart.org/content/heartbeat-sounds | `oga-bart-heartbeat-sounds\` | sting-tension |
+| Ice spells | bart | https://opengameart.org/content/ice-spells | `oga-bart-ice-spells\` | spell-cold |
+| Dog Growl | bonebrah | https://opengameart.org/content/dog-growl | `oga-bonebrah-dog-growl\` | animal-dog-growl |
+| Stone Door | bonebrah | https://opengameart.org/content/stone-door | `oga-bonebrah-stone-door\` | door-stone |
+| Wolf Monster Sound | CaveboyTup | https://opengameart.org/content/wolf-monster-sound | `oga-caveboytup-wolf-monster-sound\` | creature-wolf |
+| rumble fx | cinameng | https://opengameart.org/content/rumble-fx | `oga-cinameng-rumble-fx\` | blast, rumble |
+| Frog Croaks | EZduzziteh | https://opengameart.org/content/frog-croaks | `oga-ezduzziteh-frog-croaks\` | animal-frog, night-insects |
+| Horse Trotting | EZduzziteh | https://opengameart.org/content/horse-trotting | `oga-ezduzziteh-horse-trotting\` | horse-trot |
+| Electricity Game Sound Pack | faxcorp | https://opengameart.org/content/electricity-game-sound-pack | `oga-faxcorp-electricity-game-sound-pack\` | spell-electricity |
+| Boar | fvcalderan | https://opengameart.org/content/boar-0 | `oga-fvcalderan-boar-0\` | animal-boar |
+| Crow | fvcalderan | https://opengameart.org/content/crow | `oga-fvcalderan-crow\` | animal-crow |
+| Insect Sounds | fvcalderan | https://opengameart.org/content/insect-sounds | `oga-fvcalderan-insect-sounds\` | creature-crawler |
+| Crows singing | IgnasD | https://opengameart.org/content/crows-singing | `oga-ignasd-crows-singing\` | crows |
+| Ice breaking/shattering | IgnasD | https://opengameart.org/content/ice-breakingshattering | `oga-ignasd-ice-breakingshattering\` | mark-swell |
+| Meow | IgnasD | https://opengameart.org/content/meow | `oga-ignasd-meow\` | animal-cat |
+| Wind | IgnasD | https://opengameart.org/content/wind | `oga-ignasd-wind\` | cast-primal, wind-gust |
+| Ambient Bird Sounds | isaiah658 | https://opengameart.org/content/ambient-bird-sounds | `oga-isaiah658-ambient-bird-sounds\` | birds-day |
+| Loopable Dungeon Ambience | JaggedStone | https://opengameart.org/content/loopable-dungeon-ambience | `oga-jaggedstone-loopable-dungeon-ambience\` | mine-deep |
+| Magic Spell SFX | JaggedStone | https://opengameart.org/content/magic-spell-sfx | `oga-jaggedstone-magic-spell-sfx\` | cast-arcane, spell-force, spell-mental |
+| Mining sample | jordan4ibanez | https://opengameart.org/content/mining-sample | `oga-jordan4ibanez-mining-sample\` | mine-work |
+| 7 Assorted Sound Effects (Menu, Level Up) | Joth | https://opengameart.org/content/7-assorted-sound-effects-menu-level-up | `oga-joth-7-assorted-sound-effects-menu-level-up\` | sting-transition |
+| Chunky Explosion | Joth | https://opengameart.org/content/chunky-explosion | `oga-joth-chunky-explosion\` | blast |
+| Accept/ Decline UI Menu | KarateStudios | https://opengameart.org/content/accept-decline-ui-menu | `oga-karatestudios-accept-decline-ui-menu\` | ui-cancel, ui-confirm |
+| Cat Purr & Meow | Kerzoven | https://opengameart.org/content/cat-purr-meow | `oga-kerzoven-cat-purr-meow\` | animal-cat, cat-purr |
+| Swamp Environment Audio | LokiF | https://opengameart.org/content/swamp-environment-audio | `oga-lokif-swamp-environment-audio\` | night-insects, pond-bubbles |
+| wind1 | Luke.RUSTLTD | https://opengameart.org/content/wind1 | `oga-luke-rustltd-wind1\` | wind-hill |
+| Earthquake and Open sesame | mieki256 | https://opengameart.org/content/earthquake-and-open-sesame | `oga-mieki256-earthquake-and-open-sesame\` | blast |
+| Muffled Distant Explosion | NenadSimic | https://opengameart.org/content/muffled-distant-explosion | `oga-nenadsimic-muffled-distant-explosion\` | blast |
+| Dark Ambiences | Ogrebane | https://opengameart.org/content/dark-ambiences | `oga-ogrebane-dark-ambiences\` | sting-tension |
+| Rain in the Gutter Loop | Ogrebane | https://opengameart.org/content/rain-gutter-loop | `oga-ogrebane-rain-gutter-loop\` | rain-gutter |
+| Teleport Spell | Ogrebane | https://opengameart.org/content/teleport-spell | `oga-ogrebane-teleport-spell\` | cast-arcane |
+| open chest SFX | Oiboo | https://opengameart.org/content/open-chest-sfx | `oga-oiboo-open-chest-sfx\` | chest |
+| Animal or beast sounds | pauliuw | https://opengameart.org/content/animal-or-beast-sounds | `oga-pauliuw-animal-or-beast-sounds\` | creature-bear, creature-wolf |
+| Dog sounds | pauliuw | https://opengameart.org/content/dog-sounds | `oga-pauliuw-dog-sounds\` | animal-dog-bark, animal-dog-whine |
+| Explosion somewhere far | pauliuw | https://opengameart.org/content/explosion-somewhere-far | `oga-pauliuw-explosion-somewhere-far\` | blast-distant |
+| Forest bird sounds | pauliuw | https://opengameart.org/content/forest-bird-sounds | `oga-pauliuw-forest-bird-sounds\` | woods |
+| Air whoosh | pyranostudios | https://opengameart.org/content/air-whoosh | `oga-pyranostudios-air-whoosh\` | sting-whoosh |
+| 20 Rustles of dry leaves | qubodup | https://opengameart.org/content/20-rustles-dry-leaves | `oga-qubodup-20-rustles-dry-leaves\` | cast-primal |
+| 3 dark magic spells | qubodup | https://opengameart.org/content/3-dark-magic-spells | `oga-qubodup-3-dark-magic-spells\` | cast-occult |
+| 37 hits/punches | qubodup | https://opengameart.org/content/37-hitspunches | `oga-qubodup-37-hitspunches\` | unarmed-hit, weapon-critical, weapon-hit |
+| 4 Atmospheric ghostly loops | qubodup | https://opengameart.org/content/4-atmospheric-ghostly-loops | `oga-qubodup-4-atmospheric-ghostly-loops\` | mark-swell |
+| 42 Snow and Gravel Footsteps | qubodup | https://opengameart.org/content/42-snow-and-gravel-footsteps | `oga-qubodup-42-snow-and-gravel-footsteps\` | footstep-gravel |
+| 6 Short water splashes | qubodup | https://opengameart.org/content/6-short-water-splashes | `oga-qubodup-6-short-water-splashes\` | footstep-water |
+| Dog Snarl Grunt Grumble | qubodup | https://opengameart.org/content/dog-snarl-grunt-grumble | `oga-qubodup-dog-snarl-grunt-grumble\` | animal-dog-growl, creature-wolf |
+| Door Open, Door Close Set | qubodup | https://opengameart.org/content/door-open-door-close-set | `oga-qubodup-door-open-door-close-set\` | door-close, door-open |
+| Dripping water loop | qubodup | https://opengameart.org/content/dripping-water-loop | `oga-qubodup-dripping-water-loop\` | mine-deep |
+| Earth Element Magic Spell | qubodup | https://opengameart.org/content/earth-element-magic-spell | `oga-qubodup-earth-element-magic-spell\` | cast-primal |
+| Energy Drain | qubodup | https://opengameart.org/content/energy-drain | `oga-qubodup-energy-drain\` | spell-void |
+| Fantozzi's Footsteps (Grass/Sand & Stone) | qubodup | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | `oga-qubodup-fantozzis-footsteps-grasssand-stone\` | footstep-grass, footstep-stone |
+| Liquid Bottle Drink Set | qubodup | https://opengameart.org/content/liquid-bottle-drink-set | `oga-qubodup-liquid-bottle-drink-set\` | potion |
+| Squeaky Rat | qubodup | https://opengameart.org/content/squeaky-rat | `oga-qubodup-squeaky-rat\` | creature-rat |
+| Mystery Sting | railkill | https://opengameart.org/content/mystery-sting | `oga-railkill-mystery-sting\` | sting-tension |
+| Sea and river wave sounds | RandomMind | https://opengameart.org/content/sea-and-river-wave-sounds | `oga-randommind-sea-and-river-wave-sounds\` | river |
+| UI Sound Effects (Button Clicks, User Feedback, Notifications) | Robin Lamb | https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications | `oga-robin-lamb-ui-sound-effects-button-clicks-user-feedback-notifications\` | ui-click, ui-confirm, ui-tab |
+| 100 CC0 metal and wood SFX | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | `oga-rubberduck-100-cc0-metal-and-wood-sfx\` | lock, sit |
+| 100 CC0 SFX #2 | rubberduck | https://opengameart.org/content/100-cc0-sfx-2 | `oga-rubberduck-100-cc0-sfx-2\` | footstep-water, footstep-wood, stream-shallows, thunder |
+| 40 CC0 water / splash / slime SFX | rubberduck | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | `oga-rubberduck-40-cc0-water-splash-slime-sfx\` | footstep-water |
+| 75 CC0 breaking / falling / hit sfx | rubberduck | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | `oga-rubberduck-75-cc0-breaking-falling-hit-sfx\` | blast, rock-break, rockfall |
+| 80 CC0 RPG SFX | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx | `oga-rubberduck-80-cc0-rpg-sfx\` | coins, foley-armour, pickup-gem, spell-fire |
+| Cure Magic | Someoneman | https://opengameart.org/content/cure-magic | `oga-someoneman-cure-magic\` | cast-divine, spell-vitality |
+| 10 Book Page Flips | StarNinjas | https://opengameart.org/content/10-book-page-flips | `oga-starninjas-10-book-page-flips\` | pickup-paper, ui-page |
+| 10 Impact/Shield Blocks | StarNinjas | https://opengameart.org/content/10-impactshield-blocks | `oga-starninjas-10-impactshield-blocks\` | shield-block |
+| 20 Sword Sound Effects (Attacks and Clashes) | StarNinjas | https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes | `oga-starninjas-20-sword-sound-effects-attacks-and-clashes\` | weapon-critical, weapon-parry |
+| 4 Door Closes | StarNinjas | https://opengameart.org/content/4-door-closes | `oga-starninjas-4-door-closes\` | door-close |
+| Cave In | StarNinjas | https://opengameart.org/content/cave-in | `oga-starninjas-cave-in\` | blast, rockfall |
+| Crowd Shouting/Speaking Ambience | StarNinjas | https://opengameart.org/content/crowd-shoutingspeaking-ambience | `oga-starninjas-crowd-shoutingspeaking-ambience\` | crowd, crowd-tavern |
+| Their Coming (generic horn sound) | StumpyStrust | https://opengameart.org/content/their-coming-generic-horn-sound | `oga-stumpystrust-their-coming-generic-horn-sound\` | sting-combat |
+| Ambient horror | techiew | https://opengameart.org/content/ambient-horror | `oga-techiew-ambient-horror\` | tension |
+| Breaking Rock | themightyglider | https://opengameart.org/content/breaking-rock | `oga-themightyglider-breaking-rock\` | rock-break |
+| Hammer on Anvil | themightyglider | https://opengameart.org/content/hammer-on-anvil | `oga-themightyglider-hammer-on-anvil\` | forge |
+| Moving Boulder | themightyglider | https://opengameart.org/content/moving-boulder | `oga-themightyglider-moving-boulder\` | rockfall |
+| Different steps on wood, stone, leaves, gravel and mud | TinyWorlds | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud\` | footstep-gravel, footstep-leaves, footstep-mud, footstep-stone, footstep-wood |
+| Depth of Despair | Tsorthan Grove | https://opengameart.org/content/depth-of-despair | `oga-tsorthan-grove-depth-of-despair\` | tension |
+| Fantasy Weapons and Apparel SFX Library | Vehicle | https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library\` | arrow-nock, foley-armour, foley-leather, footstep-boot, sit, weapon-draw, weapon-parry, weapon-sheathe |
+| Blacksmith's Hammer | VishwaJai | https://opengameart.org/content/blacksmiths-hammer | `oga-vishwajai-blacksmiths-hammer\` | forge |
+| Creaky Door Hinge Spooky | w.forster.1 | https://opengameart.org/content/creaky-door-hinge-spooky | `oga-w-forster-1-creaky-door-hinge-spooky\` | door-creak |
+| Horde War Drums loop | William Hector | https://opengameart.org/content/horde-war-drums-loop | `oga-william-hector-horde-war-drums-loop\` | combat-drums, sting-combat |
+| Crickets Ambient Noise - loopable | Wolfgang_ | https://opengameart.org/content/crickets-ambient-noise-loopable | `oga-wolfgang-crickets-ambient-noise-loopable\` | night-insects |
+| Rain (loopable) | Ylmir | https://opengameart.org/content/rain-loopable | `oga-ylmir-rain-loopable\` | rain |
+| Crow caw | zeroisnotnull | https://opengameart.org/content/crow-caw | `oga-zeroisnotnull-crow-caw\` | animal-crow |
+
+The staged clips also reuse four packs already listed above: Kenney's RPG Audio (cloth), rubberduck's 80 CC0 creature SFX (a howl), PagDev's fireplace and qubodup's ghost breath.
+
+**Downloaded but not used yet** (CC0, same folder, each with a `SOURCE.txt`): 85 short music jingles (Kenney), 80 CC0 creature SFX #2 (rubberduck), 35 wooden cracks (qubodup), Swamp Environment Audio's other loops (LokiF), Metal interactions (qubodup), Equipment clicks II (LFA), UI sounds (StumpyStrust), 3 melee sounds (remaxim), Fantasy magic spell (Almitory), Catching fire and Fire crackling, Wind whoosh loop (SketchMan3), Reversing time (isaiah658), Water splash and sand footsteps (Peludo), Stone, rock or wood moved (pauliuw), Who killed one of our own (Nocturnal_Vanguard; not checked for speech), Rain and long thunder (WuxiaScrub).
+
+**Skipped because the page lists other licences beside CC0** (OpenGameArt; usable under the CC0 option if the owner wants them): "Footsteps Leather, Cloth, Armor" (HaelDB; OGA-BY 3.0 + CC0), "Dog barking mono" (HaelDB; OGA-BY 3.0 + CC0), "Spell Sounds" (HaelDB; OGA-BY 3.0 + CC0), "Rain on window loop" (alxl; CC-BY 4.0, CC-BY 3.0, OGA-BY 3.0 + CC0), "Battle Sound Effects" (Ogrebane; CC-BY, CC-BY-SA, GPL + CC0).
+
+**Not CC0, so not taken:** the Sonniss GDC bundles (their own royalty-free licence, not a public-domain dedication). **Needs an account, so left for the owner:** Freesound (its CC0 filter has hens, horses, owls, pigs, goats and tavern crowds, but downloads need a sign-in). Wikimedia Commons refused unidentified scripted searches.
+
 ## Fonts (V-3)
 Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us ship and redistribute them, as long as the licence text travels with them (it does: `OFL-*.txt` next to each font) and we don't sell the fonts on their own. All three come from the Google Fonts collection; the Alegreya and Cinzel files are Fontsource's Latin subsets.
 
