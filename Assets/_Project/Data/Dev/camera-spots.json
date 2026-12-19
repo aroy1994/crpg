@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "note": "QB-0 fixed camera spots (developer data, in no content pack). Focus is the ground point the game camera rig looks at (the rig keeps y at 0); zoom is the rig's distance in metres (4 to 70; play starts at 20). Ids are permanent: screenshots are named after them. Shoot with -executeMethod Crpg.Editor.QualityBar.CaptureFromCommandLine; in play, F7 / Shift+F7 steps through a scene's spots (developer switch only).",
+  "times": [ "noon", "dusk" ],
+  "scenes": [
+    { "scene": "Opening_Deepdelve", "spawn": "opening.track" },
+    { "scene": "Silverdell", "spawn": "silverdell.road" },
+    { "scene": "Chapel_StWendel", "spawn": "chapel.door" },
+    { "scene": "Mine_UpperWorkings", "spawn": "upper.from-town" }
+  ],
+  "spots": [
+    {
+      "id": "qb.opening.campfire",
+      "scene": "Opening_Deepdelve",
+      "label": "Opening: the camp fire",
+      "focus": { "x": -22.5, "y": 0, "z": 2.5 },
+      "zoom": 12,
+      "why": "The first thing the player sees: the miners' fire (lit, with its light pool), the camp tent and mess tent behind, the miner by the fire, the party arriving on the track."
+    },
+    {
+      "id": "qb.opening.headframe",
+      "scene": "Opening_Deepdelve",
+      "label": "Opening: the headframe and the mine gate",
+      "focus": { "x": -14.5, "y": 0, "z": 4.0 },
+      "zoom": 17,
+      "why": "The mine mouth: the headframe, the hill rock round the gate, the gate lantern, the powder kegs and the tool rack, with Coombs and the gate miner."
+    },
+    {
+      "id": "qb.opening.adit",
+      "scene": "Opening_Deepdelve",
+      "label": "Opening: the adit",
+      "focus": { "x": 37.0, "y": 0, "z": 38.0 },
+      "zoom": 14,
+      "why": "The walk in: the adit mouth's last daylight on the left, timbered gallery and the two hanging lamps' warm pools, the place the roof comes down after the blast."
+    },
+    {
+      "id": "qb.opening.face",
+      "scene": "Opening_Deepdelve",
+      "label": "Opening: the working face",
+      "focus": { "x": 56.5, "y": 0, "z": 38.0 },
+      "zoom": 12,
+      "why": "Where the blast happens: the face lamps, the tool rack, the pick and spoil, the barrel, and Coombs at the face."
+    },
+    {
+      "id": "qb.opening.gallery",
+      "scene": "Opening_Deepdelve",
+      "label": "Opening: the deep gallery (after the fall)",
+      "focus": { "x": 67.0, "y": 0, "z": 1.5 },
+      "zoom": 14,
+      "why": "Where the player wakes after the fall: the guttering lamp, the Elder carvings on the wall, the fallen timbers and the sealed way back."
+    },
+    {
+      "id": "qb.silverdell.green",
+      "scene": "Silverdell",
+      "label": "Silverdell: Old Dell green and well",
+      "focus": { "x": -31.0, "y": 0, "z": -9.0 },
+      "zoom": 20,
+      "party": { "x": -27.5, "y": 0, "z": -5.5 },
+      "why": "Old Dell's heart: the sloping green, the stone well with St. Mara's niche, the tree and benches, the tithe barn's corner, townsfolk at midday."
+    },
+    {
+      "id": "qb.silverdell.chapel-yard",
+      "scene": "Silverdell",
+      "label": "Silverdell: the chapel of St. Wendel and its yard",
+      "focus": { "x": -22.0, "y": 0, "z": 18.5 },
+      "zoom": 20,
+      "party": { "x": -23.5, "y": 0, "z": 13.0 },
+      "why": "The chapel's south gable and door on its cobbled forecourt, Father Tobin, the List of the Dead, candles, the stores' sign and Old Hamm's corner."
+    },
+    {
+      "id": "qb.silverdell.gate-street",
+      "scene": "Silverdell",
+      "label": "Silverdell: Gate Street through the Diggings",
+      "focus": { "x": 30.0, "y": 0, "z": 1.0 },
+      "zoom": 22,
+      "party": { "x": 25.5, "y": 0, "z": 0.5 },
+      "why": "The muddy main street: the Assay House and Master Brack, the shacks and lean-tos behind, the smithy's sign, barrels, carts and the crowd of the boomtown."
+    },
+    {
+      "id": "qb.silverdell.mine-gate",
+      "scene": "Silverdell",
+      "label": "Silverdell: the top of Gate Street, the mine gate",
+      "focus": { "x": 46.0, "y": 0, "z": 15.0 },
+      "zoom": 22,
+      "party": { "x": 43.0, "y": 0, "z": 11.0 },
+      "why": "Where Gate Street ends: the gate cut into the hill under its timber frame, the headframe, the rails and ore cart, powder kegs and crates, the gate yard's mud."
+    },
+    {
+      "id": "qb.silverdell.market-rows",
+      "scene": "Silverdell",
+      "label": "Silverdell: the Market Rows",
+      "focus": { "x": 0.0, "y": 0, "z": -12.0 },
+      "zoom": 18,
+      "party": { "x": -0.5, "y": 0, "z": -16.0 },
+      "why": "Two facing rows of stalls with the Ravensmoor road as the lane: keepers behind their counters, goods, sacks and the handcart, shoppers at midday."
+    },
+    {
+      "id": "qb.silverdell.lucky-strike-outside",
+      "scene": "Silverdell",
+      "label": "Silverdell: the Lucky Strike from the street",
+      "focus": { "x": 16.0, "y": 0, "z": 5.5 },
+      "zoom": 17,
+      "party": { "x": 12.5, "y": 0, "z": 3.0 },
+      "why": "The tavern's open front: the lamp by the door, the hitching rail, the notice board, its trodden yard, people going in and out."
+    },
+    {
+      "id": "qb.silverdell.lucky-strike-inside",
+      "scene": "Silverdell",
+      "label": "Silverdell: inside the Lucky Strike",
+      "focus": { "x": 17.5, "y": 0, "z": 10.0 },
+      "zoom": 9,
+      "party": { "x": 16.5, "y": 0, "z": 8.0 },
+      "why": "The common room: the two tables under hanging lamps, benches, the bar and the hearth's glow, the keeper and drinkers."
+    },
+    {
+      "id": "qb.silverdell.mill",
+      "scene": "Silverdell",
+      "label": "Silverdell: the Dell mill on its race",
+      "focus": { "x": -68.5, "y": 0, "z": -19.0 },
+      "zoom": 16,
+      "party": { "x": -64.5, "y": 0, "z": -24.0 },
+      "why": "The stone mill on the race (PT-3 #4), the undershot wheel on the west side at (-71.6, -17), the race's stone wall and water, the flour sacks in the yard."
+    },
+    {
+      "id": "qb.silverdell.footbridge",
+      "scene": "Silverdell",
+      "label": "Silverdell: the Dell footbridge",
+      "focus": { "x": -80.5, "y": 0, "z": -2.5 },
+      "zoom": 18,
+      "party": { "x": -76.0, "y": 0, "z": 0.0 },
+      "why": "The old timber footbridge over the Silverrun at the street's west end, the banks' reeds, stones and willows, and the race turning off just below it."
+    },
+    {
+      "id": "qb.silverdell.river-north",
+      "scene": "Silverdell",
+      "label": "Silverdell: the Silverrun at the north footbridge",
+      "focus": { "x": -28.0, "y": 0, "z": 54.0 },
+      "zoom": 22,
+      "why": "The river along the north of town below the graveyard: the north footbridge, the water, the banks, the path down from the lychgate."
+    },
+    {
+      "id": "qb.silverdell.tailings",
+      "scene": "Silverdell",
+      "label": "Silverdell: the tailings ponds below the mine",
+      "focus": { "x": 70.0, "y": 0, "z": 49.0 },
+      "zoom": 22,
+      "why": "Where the river runs grey: the flat settling ponds, grey mud and dead reeds, the KEEP OUT board, the miners' path and the Silverrun beyond."
+    },
+    {
+      "id": "qb.silverdell.map-edge",
+      "scene": "Silverdell",
+      "label": "Silverdell: the west edge of the map (the Dellwood)",
+      "focus": { "x": -104.0, "y": 0, "z": 12.0 },
+      "zoom": 32,
+      "why": "How the playable valley ends: the holloway into the Dellwood, the Hoar Stone, the wood thickening to the map's edge."
+    },
+    {
+      "id": "qb.chapel.nave",
+      "scene": "Chapel_StWendel",
+      "label": "Chapel interior: the nave from the door",
+      "focus": { "x": 0.0, "y": 0, "z": -1.0 },
+      "zoom": 16,
+      "party": { "x": 0.0, "y": 0, "z": -6.5 },
+      "why": "The whole interior: benches, the nave candles' light, the firewood by the door, the altar at the far end, the party just inside."
+    },
+    {
+      "id": "qb.chapel.altar",
+      "scene": "Chapel_StWendel",
+      "label": "Chapel interior: the altar and St. Wendel's pick",
+      "focus": { "x": 0.0, "y": 0, "z": 6.0 },
+      "zoom": 9,
+      "why": "The focal point: the altar with its candles and glow, St. Wendel's pick above it, the front bench."
+    },
+    {
+      "id": "qb.upper.entrance",
+      "scene": "Mine_UpperWorkings",
+      "label": "Upper Workings: the entrance gallery",
+      "focus": { "x": 8.0, "y": 0, "z": 0.0 },
+      "zoom": 14,
+      "why": "Coming down from town: the entrance lamp's pool, the foreman's satchel and the Rules of the Deep, the pay strongbox and the gate crew's crates."
+    },
+    {
+      "id": "qb.upper.collapsed",
+      "scene": "Mine_UpperWorkings",
+      "label": "Upper Workings: the collapsed tunnels",
+      "focus": { "x": 40.0, "y": 0, "z": 0.0 },
+      "zoom": 18,
+      "why": "The broken middle of the workings: fallen rock and props, scattered gear, the vermin's ground."
+    },
+    {
+      "id": "qb.upper.trapped-miners",
+      "scene": "Mine_UpperWorkings",
+      "label": "Upper Workings: the trapped miners",
+      "focus": { "x": 46.0, "y": 0, "z": 30.0 },
+      "zoom": 14,
+      "why": "The miners' pocket behind the fall: their one candle, the snap basket, the letter home, the people waiting."
+    },
+    {
+      "id": "qb.upper.tobs",
+      "scene": "Mine_UpperWorkings",
+      "label": "Upper Workings: Tobs's hiding place",
+      "focus": { "x": 43.5, "y": 0, "z": -29.0 },
+      "zoom": 14,
+      "why": "The south gallery where Tobs hides: the mucker's store crate, the night-shift strongbox and lamp oil."
+    },
+    {
+      "id": "qb.upper.saboteurs",
+      "scene": "Mine_UpperWorkings",
+      "label": "Upper Workings: the saboteurs' working",
+      "focus": { "x": 72.5, "y": 0, "z": 0.0 },
+      "zoom": 15,
+      "why": "The far end: the saboteurs' lantern, their pack and stores, the cracked shaft down to the Deep Works."
+    }
+  ]
+}

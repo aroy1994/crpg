@@ -59,7 +59,18 @@ namespace Crpg.Unity.Movement
 
         private Transform _followTarget;
 
-        public bool IsFollowing => following;
+        /// <summary>Following the selected character. QB-0: the scripted walk turns it back on (a camera spot turns it off).</summary>
+        public bool IsFollowing
+        {
+            get => following;
+            set => following = value;
+        }
+
+        /// <summary>
+        /// QB-0: while true (the quality-bar captures and the scripted walk) the keys, the mouse and the screen edges don't
+        /// move or zoom the view, so a pointer resting at a window edge in a batch run can't pan it away.
+        /// </summary>
+        public static bool InputLocked { get; set; }
 
         /// <summary>The fixed compass direction the camera looks along (degrees; 0 is north, +Z).</summary>
         public float Yaw => yaw;
@@ -108,6 +119,17 @@ namespace Crpg.Unity.Movement
         {
             transform.position = ClampToBounds(new Vector3(point.x, 0f, point.z));
             ApplyView();
+        }
+
+        /// <summary>
+        /// QB-0: puts the view on a fixed camera spot: follow off, the zoom (distance) set, the rig on the point. The angle
+        /// never changes, as in play.
+        /// </summary>
+        public void JumpTo(Vector3 point, float zoom)
+        {
+            following = false;
+            distance = Mathf.Clamp(zoom, minDistance, maxDistance);
+            LookAt(point);
         }
 
         private void Reset()
@@ -173,12 +195,12 @@ namespace Crpg.Unity.Movement
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
 
-            if (keyboard != null && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.CameraFollow))
+            if (!InputLocked && keyboard != null && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.CameraFollow))
             {
                 following = !following;
             }
 
-            var held = Held(mouse != null ? mouse.position.ReadValue() : Vector2.zero);
+            var held = InputLocked || Held(mouse != null ? mouse.position.ReadValue() : Vector2.zero);
 
             // Playtest #10: a middle-button drag belongs to whatever was under the pointer when it went down, so one
             // that starts on a panel or in a conversation doesn't pan the view once it slides out over the world.

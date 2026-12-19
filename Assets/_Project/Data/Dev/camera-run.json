@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "note": "QB-0 scripted walk (developer data, in no content pack): the party walks these waypoints scene by scene while the game camera follows the leader; about 3 minutes at the party's walking pace (about 110 s walking, 70 s of holds). Record with -executeMethod Crpg.Editor.QualityBar.RecordRunFromCommandLine. Hold is seconds to stand at a waypoint; zoom (optional) is eased to on the way there.",
+  "frameRate": 30,
+  "legTimeoutSeconds": 30,
+  "legs": [
+    {
+      "scene": "Opening_Deepdelve",
+      "spawn": "opening.track",
+      "time": "dusk",
+      "zoom": 13,
+      "waypoints": [
+        { "x": -24.0, "z": -0.5, "hold": 5, "label": "the camp fire" },
+        { "x": -20.0, "z": -1.5, "hold": 4, "label": "past the fire" },
+        { "x": -16.0, "z": -2.5, "hold": 0, "zoom": 16 },
+        { "x": -13.0, "z": -1.5, "hold": 6, "label": "the mine gate and the headframe" }
+      ]
+    },
+    {
+      "scene": "Silverdell",
+      "spawn": "silverdell.road",
+      "time": "noon",
+      "zoom": 18,
+      "waypoints": [
+        { "x": 0.0, "z": -22.0, "hold": 0, "label": "the road in" },
+        { "x": 0.0, "z": -12.0, "hold": 6, "zoom": 15, "label": "the Market Rows" },
+        { "x": -1.0, "z": -1.0, "hold": 0, "label": "the crossroads" },
+        { "x": -14.0, "z": 0.0, "hold": 0, "zoom": 18 },
+        { "x": -28.0, "z": -6.0, "hold": 6, "label": "the green and the well" },
+        { "x": -23.0, "z": 13.0, "hold": 5, "label": "the chapel yard" },
+        { "x": -24.0, "z": 4.0, "hold": 0 },
+        { "x": -45.0, "z": 0.0, "hold": 0 },
+        { "x": -62.0, "z": -1.0, "hold": 0 },
+        { "x": -64.0, "z": -22.0, "hold": 6, "zoom": 16, "label": "the mill on its race" },
+        { "x": -74.0, "z": -2.0, "hold": 0 },
+        { "x": -78.0, "z": 0.0, "hold": 6, "label": "the Dell footbridge" },
+        { "x": -60.0, "z": 0.0, "hold": 0, "zoom": 18 },
+        { "x": -30.0, "z": 0.0, "hold": 0 },
+        { "x": -5.0, "z": 1.0, "hold": 0 },
+        { "x": 14.0, "z": 4.0, "hold": 6, "zoom": 14, "label": "the Lucky Strike" },
+        { "x": 30.0, "z": 1.0, "hold": 0, "zoom": 18, "label": "Gate Street" },
+        { "x": 42.0, "z": 9.0, "hold": 0 },
+        { "x": 46.0, "z": 16.0, "hold": 6, "zoom": 20, "label": "the mine gate" }
+      ]
+    },
+    {
+      "scene": "Mine_UpperWorkings",
+      "spawn": "upper.from-town",
+      "time": "noon",
+      "zoom": 14,
+      "waypoints": [
+        { "x": 6.0, "z": 0.0, "hold": 5, "label": "the entrance gallery" },
+        { "x": 14.0, "z": 0.0, "hold": 0 },
+        { "x": 24.0, "z": 0.0, "hold": 0 },
+        { "x": 32.0, "z": 0.0, "hold": 7, "zoom": 16, "label": "toward the collapsed tunnels" }
+      ]
+    }
+  ]
+}
