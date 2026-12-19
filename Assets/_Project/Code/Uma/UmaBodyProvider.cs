@@ -148,7 +148,10 @@ namespace Crpg.Uma
             avatarObject.SetActive(false);
             avatarObject.transform.SetParent(holder.transform, false);
             var avatar = avatarObject.AddComponent<DynamicCharacterAvatar>();
+#if UNITY_EDITOR
+            // An editor-only field in UMA: it does not exist in the built game.
             avatar.editorTimeGeneration = false;
+#endif
             avatar.activeRace.name = recipe.Race;
             avatar.BuildCharacterEnabled = false;
             avatarObject.SetActive(true);
