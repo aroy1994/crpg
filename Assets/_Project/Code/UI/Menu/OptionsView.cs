@@ -34,7 +34,7 @@ namespace Crpg.UI.Menu
         {
             _back = back;
             _party = party;
-            _panel = UiKit.Box("options-screen");
+            _panel = UiFrame.Apply(UiKit.Box("options-screen"), UiFrame.Wood); // QB-8
             parent.Add(_panel);
             Draw();
         }
@@ -56,7 +56,7 @@ namespace Crpg.UI.Menu
         private void Draw()
         {
             _panel.Clear();
-            _panel.Add(UiKit.Label("Options", "screen-title"));
+            _panel.Add(UiFrame.AsTitle(UiKit.Label("Options", "screen-title")));
             var tabs = UiKit.Box("journal-tabs");
             foreach (Tab tab in Enum.GetValues(typeof(Tab)))
             {
@@ -243,7 +243,9 @@ namespace Crpg.UI.Menu
             // PT-3 (playtest #8): the mouse and the fixed keys too, so this is the whole list of controls in one place.
             foreach (var group in GameInput.ControlsList().Where(l => l.Group != Crpg.Game.Settings.ControlsGuide.KeysGroup).GroupBy(l => l.Group))
             {
-                list.Add(UiKit.Label(group.Key, "controls-group"));
+                // QB-8 (PT-3's controls screen): each group headed in the title serif over a brass rule.
+                list.Add(UiFrame.AsTitle(UiKit.Label(group.Key, "controls-group")));
+                list.Add(UiFrame.NewRule());
                 foreach (var line in group)
                 {
                     list.Add(UiKit.Row(UiKit.Label(line.Input, "options-label", "controls-input"), UiKit.Label(line.Does, "controls-does")));

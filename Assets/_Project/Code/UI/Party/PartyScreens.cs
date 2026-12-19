@@ -711,8 +711,8 @@ namespace Crpg.UI.Party
             }
 
             _modal.Clear();
-            var root = UiKit.Box("creation");
-            var header = UiKit.Box("creation-header");
+            var root = UiFrame.Apply(UiKit.Box("creation"), UiFrame.Wood); // QB-8
+            var header = UiFrame.AsHeader(UiKit.Box("creation-header"));
             header.Add(UiKit.Label($"{member.Name}: {SpellbookView.Title(member.Spells)}", "screen-title"));
             header.Add(UiKit.Button("Close", CloseModal, "crpg-button--quiet"));
             root.Add(header);
@@ -805,7 +805,7 @@ namespace Crpg.UI.Party
 
             var loot = GameSession.Loot;
             Places = Places.Loot == loot ? Places : new ItemPlaces(Party.Stash, loot, Party.Purse, Places.Merchant);
-            _lootButton.style.display = loot.IsEmpty || InCombat ? DisplayStyle.None : DisplayStyle.Flex;
+            (_lootButton.parent ?? _lootButton).style.display = loot.IsEmpty || InCombat ? DisplayStyle.None : DisplayStyle.Flex;
             _lootButton.text = $"Loot ({loot.Items.Count} items{(loot.Copper > 0 ? ", " + Purse.Format(loot.Copper) : string.Empty)})";
             var levelUps = Party.Members.Count(m => m.CanLevelUp);
             _sheetButton.text = levelUps > 0 && !InCombat ? $"Character (C) · Level up! ({levelUps})" : "Character (C)";
@@ -823,19 +823,21 @@ namespace Crpg.UI.Party
             _inventoryButton = UiKit.Button("Inventory (I)", ToggleInventory);
             _lootButton = UiKit.Button("Loot", OpenLoot, "crpg-button--primary");
             bar.Add(_goldLabel);
-            bar.Add(_lootButton);
-            bar.Add(_sheetButton);
-            bar.Add(_inventoryButton);
+            // QB-8: framed icons on the toolbar buttons.
+            bar.Add(UiIcons.Beside(_lootButton, "loot"));
+            bar.Add(UiIcons.Beside(_sheetButton, "character"));
+            bar.Add(UiIcons.Beside(_inventoryButton, "inventory"));
             _root.Add(bar);
             Toolbar = bar;
         }
 
         private VisualElement Window(string title, out VisualElement body, string placement)
         {
-            var window = UiKit.Box("window");
+            // QB-8: every party window (sheet, inventory, journal, stash, camp) in the one painted frame, header and title.
+            var window = UiFrame.Apply(UiKit.Box("window"), UiFrame.Wood);
             window.AddToClassList(placement);
-            var header = UiKit.Box("window-header");
-            header.Add(UiKit.Label(title, "window-title"));
+            var header = UiFrame.AsHeader(UiKit.Box("window-header"));
+            header.Add(UiFrame.AsTitle(UiKit.Label(title, "window-title")));
             header.Add(UiKit.Box("member-tabs"));
             var close = UiKit.Button("×", () => Show(window, false), "crpg-button--quiet");
             header.Add(close);

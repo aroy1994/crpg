@@ -35,8 +35,8 @@ namespace Crpg.UI.Party
             _member = member;
             Plan = member.PlanLevelUp();
 
-            var root = UiKit.Box("creation");
-            var header = UiKit.Box("creation-header");
+            var root = UiFrame.Apply(UiKit.Box("creation"), UiFrame.Wood); // QB-8
+            var header = UiFrame.AsHeader(UiKit.Box("creation-header"));
             header.Add(UiKit.Label($"{member.Name}: level {Plan.NewLevel}", "screen-title"));
             header.Add(UiKit.Button("Cancel", screens.CloseModal, "crpg-button--quiet"));
             root.Add(header);

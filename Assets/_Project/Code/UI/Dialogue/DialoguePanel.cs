@@ -131,7 +131,7 @@ namespace Crpg.UI.Dialogue
         /// <summary>Builds the panel inside the party screens' root.</summary>
         public void Attach(VisualElement root)
         {
-            _panel = UiKit.Box("dialogue-panel");
+            _panel = UiFrame.Apply(UiKit.Box("dialogue-panel"), UiFrame.Wood); // QB-8
             _panel.style.display = DisplayStyle.None;
             _portrait = UiKit.Box("dialogue-portrait");
             _portraitLetter = UiKit.Label("", "dialogue-portrait-letter");

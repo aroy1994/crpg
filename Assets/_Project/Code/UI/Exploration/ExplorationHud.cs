@@ -116,7 +116,7 @@ namespace Crpg.UI.Exploration
 
         private VisualElement Panel(string className)
         {
-            var panel = UiKit.Box("explore-panel");
+            var panel = UiFrame.Apply(UiKit.Box("explore-panel"), UiFrame.Dark); // QB-8
             panel.AddToClassList(className);
             Root.Add(panel);
             return panel;

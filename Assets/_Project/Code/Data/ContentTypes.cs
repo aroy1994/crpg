@@ -80,6 +80,9 @@ namespace Crpg.Data
             new ContentType("Merchants", "merchant", typeof(MerchantData)),
             new ContentType("Hints", "hint", typeof(HintData)),
             new ContentType("Tips", "tip", typeof(TipData)),
+
+            // QB-8: the loading screen's lore lines.
+            new ContentType("LoreLines", "loreline", typeof(LoreLineData)),
             new ContentType("Actions", "action", typeof(ActionData)),
             new ContentType("Readables", "readable", typeof(ReadableData)),
             new ContentType("Books", "book", typeof(BookData)),

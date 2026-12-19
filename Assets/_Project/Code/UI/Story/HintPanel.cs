@@ -21,7 +21,7 @@ namespace Crpg.UI.Story
 
         public HintPanel(VisualElement parent)
         {
-            _panel = UiKit.Box("hint-panel");
+            _panel = UiFrame.Apply(UiKit.Box("hint-panel"), UiFrame.Dark); // QB-8 (PT-3's first-time tips)
             _panel.style.display = DisplayStyle.None;
             parent.Add(_panel);
             _panel.RegisterCallback<GeometryChangedEvent>(_ => Place());
@@ -202,7 +202,8 @@ namespace Crpg.UI.Story
             Showing = hint;
             _shownAt = UnityEngine.Time.unscaledTime;
             _panel.Clear();
-            _panel.Add(UiKit.Label("Hint: " + hint.Name, "hint-title"));
+            _panel.Add(UiFrame.AsTitle(UiKit.Label("Hint: " + hint.Name, "hint-title")));
+            _panel.Add(UiFrame.NewRule());
             _panel.Add(UiKit.Label(hint.Text, "hint-text"));
             _panel.Add(UiKit.Row(
                 UiKit.Button("Got it", Dismiss),

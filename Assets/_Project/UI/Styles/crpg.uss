@@ -3019,3 +3019,341 @@
     flex-shrink: 1;
     white-space: normal;
 }
+
+/* ==== QB-8: the UI art pass ====
+   One look on every screen (Art Direction section 8: keep the wood, parchment and brass skin; painted frames).
+   Screens mark their panels with UiFrame's classes (Code/UI/Common/UiFrame.cs): crpg-frame plus one kind (wood,
+   parchment, dark, tip), crpg-title on titles, crpg-header on header strips and crpg-rule for brass rules. The painted
+   pieces are made by Tools/UI/build-ui-art.mjs into Skin/Painted; the slice numbers below match its SLICES. These
+   rules come last on purpose: they replace the V-3 panel pictures without moving anything, except where a padding
+   says so (each frame's border needs its room). */
+
+/* Type, sized for 1080p: Alegreya for reading, one step up from 16px; Cinzel for every title. */
+.crpg-root {
+    font-size: 17px;
+}
+
+.crpg-title,
+.map-title,
+.map-legend-title,
+.travel-title,
+.explore-title,
+.credits-heading,
+.controls-group,
+.loading-title,
+.tip-header {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+}
+
+.crpg-title {
+    color: rgb(232, 200, 140);
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* On parchment, titles are ink, not gilt. */
+.crpg-frame--parchment .crpg-title,
+.crpg-frame--parchment .map-legend-title {
+    color: rgb(60, 40, 22);
+    text-shadow: none;
+}
+
+/* ---- The frames ---- */
+
+.crpg-frame {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+}
+
+.crpg-frame--wood {
+    background-image: url("../Skin/Painted/frame_wood.png");
+    -unity-slice-left: 36;
+    -unity-slice-right: 36;
+    -unity-slice-top: 36;
+    -unity-slice-bottom: 36;
+    -unity-slice-scale: 0.6px;
+}
+
+.crpg-frame--parchment {
+    background-image: url("../Skin/Painted/frame_parchment.png");
+    -unity-slice-left: 36;
+    -unity-slice-right: 36;
+    -unity-slice-top: 36;
+    -unity-slice-bottom: 36;
+    -unity-slice-scale: 0.6px;
+}
+
+.crpg-frame--dark {
+    background-image: url("../Skin/Painted/frame_dark.png");
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 0.6px;
+}
+
+.crpg-frame--tip {
+    background-image: url("../Skin/Painted/frame_tip.png");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 0.7px;
+}
+
+/* A header strip: dark wood fading in, a brass rule along its foot. */
+.crpg-header {
+    background-image: url("../Skin/Painted/header_band.png");
+    -unity-slice-left: 24;
+    -unity-slice-right: 24;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    padding-bottom: 6px;
+}
+
+.crpg-rule {
+    height: 6px;
+    flex-shrink: 0;
+    margin: 4px 0 6px 0;
+    background-image: url("../Skin/Painted/divider.png");
+    -unity-slice-left: 64;
+    -unity-slice-right: 64;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.5px;
+}
+
+/* Room inside each frame's border, where a panel had little or none. */
+.menu-buttons.crpg-frame,
+.game-menu-buttons.crpg-frame {
+    padding: 18px 22px;
+}
+
+.quick-start.crpg-frame {
+    padding: 14px 20px;
+}
+
+.difficulty-choice.crpg-frame {
+    padding: 16px 22px;
+}
+
+.map-panel.crpg-frame {
+    padding: 14px 20px 16px 20px;
+}
+
+.creation .steps.crpg-frame {
+    padding: 10px;
+}
+
+.options.crpg-frame,
+.live-sheet.crpg-frame {
+    padding: 10px 14px;
+}
+
+.creation-footer.crpg-frame {
+    padding: 6px 14px;
+}
+
+.combat-turn-order.crpg-frame {
+    padding: 8px;
+}
+
+.combat-banner.crpg-frame {
+    padding: 18px 22px;
+}
+
+/* ---- Selected tabs read as chosen in the skin, not only by a border the skin hides ---- */
+
+.journal-tab--selected,
+.tab--selected {
+    background-image: url("../Skin/button_primary.png");
+    -unity-background-image-tint-color: rgb(255, 236, 200);
+    color: rgb(250, 236, 206);
+}
+
+.journal-tab {
+    font-size: 15px;
+}
+
+/* ---- Tooltips in the Encyclopedia's style: the name in the title serif, a brass rule, the rules text ---- */
+
+.hover-tip {
+    padding: 10px 14px 12px 14px;
+}
+
+.tip-header {
+    font-size: 16px;
+    color: rgb(232, 200, 140);
+    white-space: normal;
+    margin-bottom: 1px;
+}
+
+.tip-rule {
+    margin: 3px 0 5px 0;
+}
+
+.tip-body {
+    font-size: 15px;
+    color: rgb(232, 222, 200);
+    white-space: normal;
+}
+
+/* ---- Icons: every icon in the same small brass frame (UiIcons.Icon), the picture inside ---- */
+
+.icon-frame {
+    background-image: url("../Skin/Painted/icon_frame.png");
+    -unity-slice-left: 12;
+    -unity-slice-right: 12;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+    -unity-slice-scale: 0.4px;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+.icon-glyph {
+    flex-grow: 1;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.combat-action-wrap > .action-icon {
+    left: 5px;
+    top: 13px;
+    width: 26px;
+    height: 26px;
+}
+
+.combat-action-wrap > .combat-action {
+    padding-left: 35px;
+}
+
+.item .item-icon {
+    width: 18px;
+    height: 18px;
+    padding: 2px;
+    opacity: 1;
+}
+
+.item-row .item-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.condition-icon {
+    width: 18px;
+    height: 18px;
+    padding: 2px;
+}
+
+.ui-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* A button with its icon over the left edge (journal tabs, the toolbar). */
+.icon-button {
+    flex-shrink: 0;
+}
+
+.icon-button > .icon-button__button {
+    padding-left: 34px;
+}
+
+.icon-button > .icon-button__icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    margin-top: -12px;
+}
+
+.ui-icon--character { background-image: url("../Skin/Painted/Icons/ui-character.png"); }
+.ui-icon--inventory { background-image: url("../Skin/Painted/Icons/ui-inventory.png"); }
+.ui-icon--loot { background-image: url("../Skin/Painted/Icons/ui-loot.png"); }
+.ui-icon--journal { background-image: url("../Skin/Painted/Icons/ui-journal.png"); }
+.ui-icon--quests { background-image: url("../Skin/Painted/Icons/ui-quests.png"); }
+.ui-icon--completed { background-image: url("../Skin/Painted/Icons/ui-completed.png"); }
+.ui-icon--failed { background-image: url("../Skin/Painted/Icons/ui-failed.png"); }
+.ui-icon--errands { background-image: url("../Skin/Painted/Icons/ui-errands.png"); }
+.ui-icon--library { background-image: url("../Skin/Painted/Icons/ui-library.png"); }
+.ui-icon--people { background-image: url("../Skin/Painted/Icons/ui-people.png"); }
+.ui-icon--encyclopedia { background-image: url("../Skin/Painted/Icons/ui-encyclopedia.png"); }
+.ui-icon--hints { background-image: url("../Skin/Painted/Icons/ui-hints.png"); }
+.ui-icon--controls { background-image: url("../Skin/Painted/Icons/ui-controls.png"); }
+.ui-icon--map { background-image: url("../Skin/Painted/Icons/ui-map.png"); }
+.ui-icon--options { background-image: url("../Skin/Painted/Icons/ui-options.png"); }
+.ui-icon--save { background-image: url("../Skin/Painted/Icons/ui-save.png"); }
+.ui-icon--spells { background-image: url("../Skin/Painted/Icons/ui-spells.png"); }
+.ui-icon--camp { background-image: url("../Skin/Painted/Icons/ui-camp.png"); }
+
+/* ---- Reading text, one step larger at 1080p ---- */
+
+.dialogue-text {
+    font-size: 18px;
+}
+
+.dialogue-option {
+    font-size: 17px;
+}
+
+.journal-entry,
+.readable-text,
+.library-text {
+    font-size: 17px;
+}
+
+/* ---- PT-3's first-time tips and controls screen, in the house look ---- */
+
+.hint-title {
+    font-size: 17px;
+    color: rgb(232, 200, 140);
+    margin-bottom: 0;
+    white-space: normal;
+}
+
+.hint-text {
+    font-size: 16px;
+}
+
+.controls-group {
+    font-size: 17px;
+    color: rgb(232, 200, 140);
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+/* ---- The loading screen: the place name, a line of lore and the tip in one framed caption ---- */
+
+.loading-caption {
+    align-items: center;
+    min-width: 640px;
+    max-width: 1000px;
+    padding: 18px 40px 20px 40px;
+}
+
+.loading-caption .loading-title {
+    font-size: 38px;
+    margin-bottom: 4px;
+}
+
+.loading-caption .crpg-rule {
+    align-self: stretch;
+    margin: 2px 40px 10px 40px;
+}
+
+.loading-lore {
+    max-width: 900px;
+    font-size: 20px;
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: rgb(234, 220, 190);
+    margin-bottom: 10px;
+}
+
+.loading-caption .loading-tip {
+    font-size: 16px;
+    -unity-font-style: normal;
+    color: rgb(176, 162, 136);
+}

@@ -209,7 +209,7 @@ namespace Crpg.UI.Exploration
         private void Show(System.Action<VisualElement> fill)
         {
             _panel?.RemoveFromHierarchy();
-            _panel = UiKit.Box("travel-panel");
+            _panel = UiFrame.Apply(UiKit.Box("travel-panel"), UiFrame.Dark); // QB-8
             _panel.style.position = Position.Absolute;
             _panel.style.right = 16;
             _panel.style.top = 16;

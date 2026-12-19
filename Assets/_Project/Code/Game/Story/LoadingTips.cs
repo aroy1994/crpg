@@ -21,6 +21,19 @@ namespace Crpg.Game.Story
             return tips.Count == 0 ? null : tips[pick(tips.Count)];
         }
 
+        /// <summary>QB-8: lore lines the player may see now (the same flag rule as tips).</summary>
+        public static IReadOnlyList<LoreLineData> AllowedLore(ContentRegistry registry, StoryFlags flags) =>
+            registry.OfType<LoreLineData>()
+                .Where(l => string.IsNullOrEmpty(l.AfterFlag) || (flags != null && flags.IsDeclared(l.AfterFlag) && flags.GetBool(l.AfterFlag)))
+                .ToList();
+
+        /// <summary>QB-8: one allowed lore line for the loading screen, or null when there are none.</summary>
+        public static LoreLineData PickLore(ContentRegistry registry, StoryFlags flags, Func<int, int> pick)
+        {
+            var lines = AllowedLore(registry, flags);
+            return lines.Count == 0 ? null : lines[pick(lines.Count)];
+        }
+
         /// <summary>
         /// The destination's name: the area's, when the scene holds one; the town's (the scene name) when it holds several,
         /// or the first area's when the scene name isn't a place name (Opening_Deepdelve).

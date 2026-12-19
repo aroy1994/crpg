@@ -163,10 +163,10 @@ namespace Crpg.UI.Exploration
             var scene = SceneManager.GetActiveScene().name;
             Map = Atlas.ForScene(scene);
 
-            var panel = UiKit.Box("map-panel");
+            var panel = UiFrame.Apply(UiKit.Box("map-panel"), UiFrame.Parchment); // QB-8
             _screen.Add(panel);
             var header = UiKit.Box("map-header");
-            header.Add(UiKit.Label(_worldTab ? "The World" : Map != null ? Map.Name : LoadingPlaceName(scene), "map-title"));
+            header.Add(UiFrame.AsTitle(UiKit.Label(_worldTab ? "The World" : Map != null ? Map.Name : LoadingPlaceName(scene), "map-title")));
             var here = UiKit.Button("This place", () => ShowTab(false), "crpg-button--quiet", "map-tab");
             here.EnableInClassList("map-tab--on", !_worldTab);
             header.Add(here);

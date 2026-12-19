@@ -23,7 +23,7 @@ namespace Crpg.UI.Creation.Appearance
 
         public MirrorPanel(VisualElement parent)
         {
-            _panel = UiKit.Box("window");
+            _panel = UiFrame.Apply(UiKit.Box("window"), UiFrame.Wood);
             _panel.AddToClassList("mirror-panel");
             _panel.style.display = DisplayStyle.None;
             parent.Add(_panel);

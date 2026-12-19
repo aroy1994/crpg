@@ -71,8 +71,9 @@ namespace Crpg.UI.Creation
             Draft = draft;
 
             Root = UiKit.Box("creation");
-            var header = UiKit.Box("creation-header");
-            header.Add(UiKit.Label(title, "screen-title"));
+            // QB-8: the shared header strip and title, and each column in the dark frame.
+            var header = UiFrame.AsHeader(UiKit.Box("creation-header"));
+            header.Add(UiFrame.AsTitle(UiKit.Label(title, "screen-title")));
             Cancel = UiKit.Button("Cancel", () => Cancelled?.Invoke(), "crpg-button--quiet");
             header.Add(Cancel);
             Root.Add(header);
@@ -81,9 +82,11 @@ namespace Crpg.UI.Creation
             // QA H-1: the step list scrolls in its own column on a short screen rather than running out of it.
             _steps = new ScrollView(ScrollViewMode.Vertical);
             _steps.AddToClassList("steps");
+            UiFrame.Apply(_steps, UiFrame.Dark);
             _steps.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             _options = new ScrollView(ScrollViewMode.Vertical);
             _options.AddToClassList("options");
+            UiFrame.Apply(_options, UiFrame.Dark);
 
             // Z-3 (R5-18): the scroll bar is always there, so a long step (Spells) doesn't narrow the column when the
             // bar appears, which re-wrapped the lines under the step title and nudged the page sideways.
@@ -96,6 +99,7 @@ namespace Crpg.UI.Creation
             // P-3 fix 19: the live sheet scrolls on its own, so a long one never pushes the page.
             var sheetScroll = new ScrollView(ScrollViewMode.Vertical);
             sheetScroll.AddToClassList("live-sheet");
+            UiFrame.Apply(sheetScroll, UiFrame.Dark);
             sheetScroll.Add(_sheet.Root);
             body.Add(_steps);
             body.Add(_options);
@@ -103,7 +107,7 @@ namespace Crpg.UI.Creation
             body.Add(sheetScroll);
             Root.Add(body);
 
-            var footer = UiKit.Box("creation-footer");
+            var footer = UiFrame.Apply(UiKit.Box("creation-footer"), UiFrame.Dark);
             _problems = UiKit.Label(string.Empty, "problems");
             _back = UiKit.Button("Back", () => Go(Step - 1));
             _next = UiKit.Button("Next", Next, "crpg-button--primary");

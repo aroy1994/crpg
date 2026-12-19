@@ -16,7 +16,7 @@ namespace Crpg.UI.Story
 
         public ReadablePanel(VisualElement parent)
         {
-            _panel = UiKit.Box("readable-panel");
+            _panel = UiFrame.Apply(UiKit.Box("readable-panel"), UiFrame.Parchment); // QB-8
             _panel.style.display = DisplayStyle.None;
             parent.Add(_panel);
             Readables.Opened += Show;
@@ -32,7 +32,7 @@ namespace Crpg.UI.Story
         public void Show(ReadableData readable)
         {
             _panel.Clear();
-            _panel.Add(UiKit.Label(readable.Name, "readable-title"));
+            _panel.Add(UiFrame.AsTitle(UiKit.Label(readable.Name, "readable-title")));
             if (!string.IsNullOrEmpty(readable.Description))
             {
                 _panel.Add(UiKit.Label(readable.Description, "readable-look"));

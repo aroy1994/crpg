@@ -103,7 +103,7 @@ namespace Crpg.UI.Combat
 
             _floatLayer = Layer("combat-floats");
             _container.Add(_floatLayer);
-            _turnOrder = Box("combat-turn-order");
+            _turnOrder = UiFrame.Apply(Box("combat-turn-order"), UiFrame.Dark); // QB-8: every HUD strip in the dark frame
             _container.Add(Centered("combat-top", _turnOrder));
             _warning = UiKit.Label(string.Empty, "combat-warning");
             _warning.pickingMode = PickingMode.Ignore;
@@ -113,7 +113,7 @@ namespace Crpg.UI.Combat
             _container.Add(Centered("combat-start-row", _startBanner));
             Show(_startBanner.parent, false);
 
-            _logPanel = Box("combat-log");
+            _logPanel = UiFrame.Apply(Box("combat-log"), UiFrame.Dark);
             _logToggle = UiKit.Button("Combat log ▾", ToggleLog, "combat-log-toggle");
             var logHeader = UiKit.Row(_logToggle, UiKit.Label("Click an entry for the full roll.", "combat-small"));
             _logPanel.Add(logHeader);
@@ -124,17 +124,17 @@ namespace Crpg.UI.Combat
 
             var bottom = Layer("combat-bottom");
             bottom.pickingMode = PickingMode.Ignore;
-            _spells = Box("combat-spells");
-            _more = Box("combat-more");
+            _spells = UiFrame.Apply(Box("combat-spells"), UiFrame.Dark);
+            _more = UiFrame.Apply(Box("combat-more"), UiFrame.Dark);
             _prompt = Box("combat-prompt");
-            _bar = Box("combat-bar");
+            _bar = UiFrame.Apply(Box("combat-bar"), UiFrame.Dark);
             bottom.Add(_spells);
             bottom.Add(_more);
             bottom.Add(_prompt);
             bottom.Add(_bar);
             _container.Add(bottom);
 
-            _banner = Box("combat-banner");
+            _banner = UiFrame.Apply(Box("combat-banner"), UiFrame.Wood);
             _container.Add(Centered("combat-banner-row", _banner));
             _hint = UiKit.Label(string.Empty, "combat-hint");
             _hint.pickingMode = PickingMode.Ignore;

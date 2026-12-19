@@ -18,7 +18,7 @@ namespace Crpg.UI.Story
         /// <summary>The party whose pages are open. Set by the party screens.</summary>
         public static Func<PartyState> Party { get; set; }
 
-        private static Label _tip;
+        private static VisualElement _tip;
 
         /// <summary>
         /// Text with its terms linked. UI Toolkit's link-tag events aren't public in this Unity version, so a linked
@@ -148,8 +148,7 @@ namespace Crpg.UI.Story
             if (_tip == null || _tip.panel != near.panel)
             {
                 _tip?.RemoveFromHierarchy();
-                _tip = new Label { enableRichText = true, pickingMode = PickingMode.Ignore };
-                _tip.AddToClassList("hover-tip");
+                _tip = Crpg.UI.Common.TipBox.Create();
                 _tip.style.position = Position.Absolute;
                 _tip.style.maxWidth = 380;
             }
@@ -159,7 +158,7 @@ namespace Crpg.UI.Story
                 root.Add(_tip);
             }
 
-            _tip.text = text;
+            Crpg.UI.Common.TipBox.Fill(_tip, text);
             _tip.style.display = DisplayStyle.Flex;
             var local = root.WorldToLocal(position);
             _tip.style.left = UnityEngine.Mathf.Min(local.x + 16f, UnityEngine.Mathf.Max(0f, root.layout.width - 400f));
@@ -168,7 +167,7 @@ namespace Crpg.UI.Story
         }
 
         /// <summary>The tip's current text (tests), or null when hidden.</summary>
-        public static string TipText => _tip != null && _tip.style.display == DisplayStyle.Flex ? _tip.text : null;
+        public static string TipText => _tip != null && _tip.style.display == DisplayStyle.Flex ? Crpg.UI.Common.TipBox.TextOf(_tip) : null;
 
         /// <summary>Shows a term's hover definition as if the pointer were on it (screenshots and tests).</summary>
         public static void ShowTipFor(Label term)

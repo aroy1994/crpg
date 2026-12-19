@@ -47,8 +47,8 @@ namespace Crpg.UI.Menu
             Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiOpen); // BB-3
             _overlay.Clear();
             Screen = null;
-            _buttons = UiKit.Box("game-menu-buttons");
-            _buttons.Add(UiKit.Label("Paused", "screen-title"));
+            _buttons = UiFrame.Apply(UiKit.Box("game-menu-buttons"), UiFrame.Wood); // QB-8
+            _buttons.Add(UiFrame.AsTitle(UiKit.Label("Paused", "screen-title")));
             _buttons.Add(UiKit.Button("Resume", Close, "menu-button"));
             var save = UiKit.Button("Save", () => OpenScreen(SaveLoadMode.Save), "menu-button");
             _buttons.Add(save);

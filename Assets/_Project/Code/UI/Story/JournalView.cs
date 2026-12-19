@@ -155,39 +155,39 @@ namespace Crpg.UI.Story
                 var count = party.Quests.WithStatus(tab).Count(q => !IsErrand(party, q.QuestId));
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
                 button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab && !_peopleTab && !_errandsTab && !_encyclopediaTab);
-                tabs.Add(button);
+                tabs.Add(UiIcons.Beside(button, tab == QuestStatus.Active ? "quests" : tab == QuestStatus.Completed ? "completed" : "failed"));
             }
 
             var errandCount = party.Quests.WithStatus(QuestStatus.Active).Count(q => IsErrand(party, q.QuestId));
             var errands = UiKit.Button($"Errands ({errandCount})", () => { ShowErrands(); Refresh(party); }, "journal-tab");
             errands.EnableInClassList("journal-tab--selected", _errandsTab);
-            tabs.Add(errands);
+            tabs.Add(UiIcons.Beside(errands, "errands"));
 
             // Z-5: the Library, after the quest tabs.
             var library = UiKit.Button($"Library ({party.Library.Count})", () => { ShowLibrary(); Refresh(party); }, "journal-tab");
             library.EnableInClassList("journal-tab--selected", _libraryTab);
-            tabs.Add(library);
+            tabs.Add(UiIcons.Beside(library, "library"));
 
             // EE-3: People, after the Library.
             var people = Crpg.Game.Exploration.DailyLife.Known(party.Registry.OfType<ScheduleData>(), party).ToList();
             var peopleButton = UiKit.Button($"People ({System.Math.Max(people.Count, PeopleMet(party).Count())})", () => { ShowPeople(); Refresh(party); }, "journal-tab");
             peopleButton.EnableInClassList("journal-tab--selected", _peopleTab);
-            tabs.Add(peopleButton);
+            tabs.Add(UiIcons.Beside(peopleButton, "people"));
 
             // GG-E: the Encyclopedia, after People.
             Crpg.Game.Lore.Encyclopedia.Notice(party);
             var newPages = party.Lore.UnreadCount;
             var encyclopedia = UiKit.Button(newPages > 0 ? $"Encyclopedia ({newPages} new)" : "Encyclopedia", () => { ShowEncyclopedia(); Refresh(party); }, "journal-tab");
             encyclopedia.EnableInClassList("journal-tab--selected", _encyclopediaTab);
-            tabs.Add(encyclopedia);
+            tabs.Add(UiIcons.Beside(encyclopedia, "encyclopedia"));
 
             var seen = Crpg.Unity.Settings.OptionsService.Hints.Seen();
             var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
             hints.EnableInClassList("journal-tab--selected", _hintsTab);
-            tabs.Add(hints);
+            tabs.Add(UiIcons.Beside(hints, "hints"));
             var howTo = UiKit.Button("How to Play", () => { ShowHowTo(); Refresh(party); }, "journal-tab");
             howTo.EnableInClassList("journal-tab--selected", _howToTab);
-            tabs.Add(howTo);
+            tabs.Add(UiIcons.Beside(howTo, "controls"));
             _body.Add(tabs);
             if (_encyclopediaTab)
             {

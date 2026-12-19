@@ -26,7 +26,7 @@ namespace Crpg.UI.Story
 
         public EndPanel(VisualElement parent)
         {
-            _panel = UiKit.Box("end-panel");
+            _panel = UiFrame.Apply(UiKit.Box("end-panel"), UiFrame.Wood); // QB-8
             _panel.style.display = DisplayStyle.None;
             parent.Add(_panel);
             StoryEnding.Shown += Show;

@@ -35,9 +35,9 @@ namespace Crpg.UI.Menu
         {
             _mode = mode;
             _close = close;
-            _root = UiKit.Box("save-screen");
-            var header = UiKit.Box("creation-header");
-            header.Add(UiKit.Label(mode == SaveLoadMode.Save ? "Save Game" : "Load Game", "screen-title"));
+            _root = UiFrame.Apply(UiKit.Box("save-screen"), UiFrame.Wood); // QB-8
+            var header = UiFrame.AsHeader(UiKit.Box("creation-header"));
+            header.Add(UiFrame.AsTitle(UiKit.Label(mode == SaveLoadMode.Save ? "Save Game" : "Load Game", "screen-title")));
             header.Add(UiKit.Button("Back", Close, "crpg-button--quiet"));
             _root.Add(header);
 

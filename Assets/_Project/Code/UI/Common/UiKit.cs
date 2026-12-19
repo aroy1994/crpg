@@ -123,7 +123,8 @@ namespace Crpg.UI.Common
                 button.Add(Label(facts, "option-facts"));
             }
 
-            tip?.Attach(button, () => description);
+            // QB-8: the card's name heads its hover box, as in the Encyclopedia.
+            tip?.Attach(button, () => string.IsNullOrWhiteSpace(description) ? description : $"<b>{title}</b>\n{description}");
             return button;
         }
 
@@ -210,16 +211,26 @@ namespace Crpg.UI.Common
     public sealed class HoverTip
     {
         private readonly VisualElement _root;
-        private readonly Label _label;
+
+        // QB-8: a framed box with a header and the rules text (TipBox), not a single label.
+        private readonly VisualElement _label;
 
         public HoverTip(VisualElement root)
         {
             _root = root;
-            _label = new Label { enableRichText = true, pickingMode = PickingMode.Ignore };
-            _label.AddToClassList("hover-tip");
+            _label = TipBox.Create();
             _label.style.display = DisplayStyle.None;
             root.Add(_label);
         }
+
+        /// <summary>The box itself (tests read its header and body).</summary>
+        public VisualElement Box => _label;
+
+        /// <summary>The text on show, or null when hidden.</summary>
+        public string Text => _label.style.display == DisplayStyle.Flex ? TipBox.TextOf(_label) : null;
+
+        /// <summary>Shows <paramref name="text"/> at a point in the root's space (screenshots and tests).</summary>
+        public void ShowAt(string text, Vector2 worldPosition) => Show(text, worldPosition);
 
         /// <summary>
         /// P-3 fix 19: the tip sits beside the hovered card (right of it, or left when there's no room) and stays put,
@@ -294,7 +305,7 @@ namespace Crpg.UI.Common
                 return;
             }
 
-            _label.text = text;
+            TipBox.Fill(_label, text);
             _label.style.display = DisplayStyle.Flex;
             _label.BringToFront();
             Move(position);

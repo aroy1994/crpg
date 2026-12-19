@@ -9,13 +9,40 @@ namespace Crpg.UI.Common
     /// </summary>
     public static class UiIcons
     {
-        /// <summary>An icon element: <paramref name="kind"/> is "action-icon", "item-icon" or "condition-icon".</summary>
+        public const string FrameClass = "icon-frame";
+        public const string GlyphClass = "icon-glyph";
+
+        /// <summary>
+        /// An icon element: <paramref name="kind"/> is "action-icon", "item-icon", "condition-icon" or "ui-icon". QB-8:
+        /// every icon sits in the same small brass frame: the returned element is the frame (it carries the kind, so it
+        /// takes the kind's size and place), and the picture is its child (it carries the "--key" class).
+        /// </summary>
         public static VisualElement Icon(string kind, string key)
         {
-            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList(kind);
-            icon.AddToClassList($"{kind}--{key}");
-            return icon;
+            var frame = new VisualElement { pickingMode = PickingMode.Ignore };
+            frame.AddToClassList(kind);
+            frame.AddToClassList(FrameClass);
+            var glyph = new VisualElement { pickingMode = PickingMode.Ignore };
+            glyph.AddToClassList(GlyphClass);
+            glyph.AddToClassList($"{kind}--{key}");
+            frame.Add(glyph);
+            return frame;
+        }
+
+        /// <summary>
+        /// QB-8: a button with a framed UI icon over its left edge (journal tabs, the toolbar). As with the combat bar, the
+        /// icon can't be a child of the button: a text element with children stops sizing itself to its text.
+        /// </summary>
+        public static VisualElement Beside(Button button, string key)
+        {
+            var wrap = new VisualElement();
+            wrap.AddToClassList("icon-button");
+            button.AddToClassList("icon-button__button");
+            wrap.Add(button);
+            var icon = Icon("ui-icon", key);
+            icon.AddToClassList("icon-button__icon");
+            wrap.Add(icon);
+            return wrap;
         }
 
         /// <summary>An action's icon key from its ID ("action.strike:item.longsword" is a strike).</summary>

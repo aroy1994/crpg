@@ -25,12 +25,16 @@ namespace Crpg.UI.Common
         private UIDocument _document;
         private VisualElement _card;
         private Label _title;
+        private Label _lore;
         private Label _tip;
         private float _shownAt;
         private bool _loaded;
 
         /// <summary>The tip on screen (tests read it), or null when hidden.</summary>
         public static string ShowingTip { get; private set; }
+
+        /// <summary>QB-8: the lore line on screen (tests read it), or null when hidden.</summary>
+        public static string ShowingLore { get; private set; }
 
         /// <summary>Every tip shown since the game started, in order (tests read it).</summary>
         public static List<string> History { get; } = new List<string>();
@@ -78,13 +82,22 @@ namespace Crpg.UI.Common
                 root.pickingMode = PickingMode.Ignore;
                 _card = new VisualElement { pickingMode = PickingMode.Ignore };
                 _card.AddToClassList("loading-screen");
-                _title = UiKit.Label(string.Empty, "loading-title");
+                // QB-8: the place name, a line of lore and the tip sit in one framed caption over the painted backdrop.
+                var caption = UiFrame.Apply(UiKit.Box("loading-caption"), UiFrame.Dark);
+                caption.pickingMode = PickingMode.Ignore;
+                _title = UiFrame.AsTitle(UiKit.Label(string.Empty, "loading-title"));
+                _lore = UiKit.Label(string.Empty, "loading-lore");
                 _tip = UiKit.Label(string.Empty, "loading-tip");
                 // H-6: the card is only a picture; clicks go through it to the world the moment the scene is playable.
                 _title.pickingMode = PickingMode.Ignore;
+                _lore.pickingMode = PickingMode.Ignore;
                 _tip.pickingMode = PickingMode.Ignore;
-                _card.Add(_title);
-                _card.Add(_tip);
+                var rule = UiFrame.NewRule();
+                caption.Add(_title);
+                caption.Add(rule);
+                caption.Add(_lore);
+                caption.Add(_tip);
+                _card.Add(caption);
                 root.Add(_card);
                 root.style.position = Position.Absolute;
                 root.style.left = 0;
@@ -97,6 +110,10 @@ namespace Crpg.UI.Common
             _title.text = Crpg.Game.Story.LoadingTips.PlaceName(registry, scene);
             var tip = Crpg.Game.Story.LoadingTips.Pick(registry, GameSession.Party?.Flags, n => Random.Range(0, n));
             _tip.text = tip?.Text ?? string.Empty;
+            var lore = Crpg.Game.Story.LoadingTips.PickLore(registry, GameSession.Party?.Flags, n => Random.Range(0, n));
+            _lore.text = lore?.Text ?? string.Empty;
+            _lore.style.display = lore == null ? DisplayStyle.None : DisplayStyle.Flex;
+            ShowingLore = lore?.Text;
             ShowingTip = tip?.Text;
             if (tip != null)
             {
@@ -166,6 +183,7 @@ namespace Crpg.UI.Common
             {
                 _card.style.display = DisplayStyle.None;
                 ShowingTip = null;
+                ShowingLore = null;
                 Crpg.Unity.Interface.HudLayout.LoadingCardShown = false;
             }
         }
