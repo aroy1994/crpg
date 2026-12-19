@@ -56,7 +56,9 @@ Also not pickable: the summoner (no eidolon) and the gunslinger (firearms off).
 - A check that can't run is skipped and listed, never waited on (owner, 18 Dec).
 - Batch 13 and 14 questions, "approve all recommendations" (owner, 18 Dec): quick-start heroes get generated looks; full moon day 5, frost from day 18; day 1 (3 Leaffall) is a Marasday; Kit Varley, Dunstan Pole, Wenna Hollis, Ezra Coyle; extras recast; the FF-16 weather rulings stay; the F1 encyclopedia key; the Lucky Strike merchant; the chapel offering box now (bathhouse and licence later); loans stay 5, 10 and 20 crowns; the market lamp was fine; the Diggings draw calls before 1.0 (left for Batch 16: the tents fade, so they can't simply be batched); MQ-12 by the art pass; crouch and lie clips from the Mixamo download; the eidolon and gun rules after 1.0; the Meshy animal oddities wait for the owner's look at the contact sheet.
 
-## Questions for the owner
+- **Owner's answers to the Batch 15 questions (18 Dec):** UMA's own clothing per armour category is fine for now; beards only on body type 1, yes; 5 sp per change at Hesketh's mirror, yes; cutting UMA's sample content from the build is to be decided (listed for Batch 16); tattoos, face paint and non-human features are to be made (Model queue MQ-15 to MQ-17, and a Batch 16 item); the gunslinger names are approved.
+
+## Questions for the owner (answered 18 Dec; see the Decisions above)
 - **Outfits:** generated bodies wear UMA's own clothing per armour category; our Meshy armour can't go on them. Acceptable for now?
 - **Beards:** UMA's beards fit body type 1 only. Acceptable?
 - **Mirror fee:** 5 sp a change at Hesketh's. Right?
@@ -68,4 +70,7 @@ Also not pickable: the summoner (no eidolon) and the gunslinger (firearms off).
 - The synthetic fire, blast and Mark sounds are placeholders.
 
 ## Left for Batch 16
+- Cutting UMA's sample content out of the build (owner: to be decided).
+- The art for tattoos, face paint and non-human features (MQ-15 to MQ-17), then showing them in the generator.
+
 G4 battle forms, familiars, focus cantrips and lessons, the eidolon, the firearm rules, the Diggings draw-call pass, door-opening clips (the Mixamo ones walk 2 m), arm-wrestling, dance and children's clips, death clips for rigged animals, and the HH-15 freeze.
