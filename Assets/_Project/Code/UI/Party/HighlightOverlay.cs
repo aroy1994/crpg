@@ -164,7 +164,8 @@ namespace Crpg.UI.Party
                     continue;
                 }
 
-                Consider(interactable.gameObject, interactable, interactable.DisplayName);
+                // PT-3: doors read "Enter: the place" here too, as under the pointer.
+                Consider(interactable.gameObject, interactable, interactable.IsDoorway ? interactable.HoverText.Split('\n')[0] : interactable.DisplayName);
             }
 
             foreach (var target in Object.FindObjectsByType<ExplorationTarget>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))

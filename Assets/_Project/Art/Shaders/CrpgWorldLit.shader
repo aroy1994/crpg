@@ -102,16 +102,19 @@ Shader "Crpg/World/Lit"
         // flutter at the leaves' far edges (B). World space, so every pass moves the vertex the same way.
         // FF-1: the scene's one wind (set by NatureDirector): x, z the way it blows, z its strength (0.35 a breeze),
         // w how fast things flutter. Unset (indoors, old scenes): the material's own sway, as before.
+        // Playtest 2026-12-19 #1: with the wind on, the sway runs on _CrpgWindClock (WindState: it only moves on, at
+        // about 1 a second in a breeze), never _Time times a changing speed, which jumped whenever a gust rose or fell.
         float4 _CrpgWind;
+        float _CrpgWindClock;
 
         float3 CrpgSway(float3 positionWS, float4 sway)
         {
         #if defined(_VERTEXCOLORUSE_SWAY)
             float windOn = step(0.001, _CrpgWind.z);
             float strength = lerp(1.0, _CrpgWind.z / 0.35, windOn);
-            float speed = lerp(1.0, _CrpgWind.w / 1.15, windOn);
             float2 way = lerp(float2(0.8, 0.6), _CrpgWind.xy, windOn);
-            float t = _Time.y * _SwaySpeed * speed + sway.g * 6.2831853;
+            float clock = lerp(_Time.y, _CrpgWindClock, windOn);
+            float t = clock * _SwaySpeed + sway.g * 6.2831853;
             float bend = (sin(t) * 0.6 + sin(t * 2.3 + 1.7) * 0.25 + 0.15) * sway.r * _SwayStrength * strength;
             positionWS.xz += way * bend;
             positionWS.y += sin(t * 5.0 + (positionWS.x + positionWS.z) * 3.0) * sway.b * _SwayStrength * 0.15;

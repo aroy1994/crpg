@@ -14,6 +14,9 @@ which fail on its own tools) stay out of our EditMode and PlayMode runs. An inst
 without importing again:
 
   powershell -NoProfile -ExecutionPolicy Bypass -File Tools\Setup\install-uma.ps1 -RemoveTestsOnly
+
+Playtest 2026-12-19 #11: the import also turns off UMA's "Welcome to UMA" window at startup (and so does
+-RemoveTestsOnly, for an install made before this).
 #>
 param(
     [string]$Unity = "C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe",
@@ -37,8 +40,23 @@ function Remove-UmaTests {
         if (Test-Path "$path.meta") { Remove-Item -Force "$path.meta" }
     }
 }
+# Playtest 2026-12-19 #11: UMA ships with its "Welcome to UMA" window set to open whenever the editor starts.
+# Turn that toggle off in its settings asset (what UMA's own "Don't Show at Startup" button does); the editor hook
+# Crpg.Editor.Uma.UmaWelcomeOff keeps it off from then on. The file is UTF-8 YAML with no BOM, kept as it is.
+$umaSettings = "Assets\UMA\InternalDataStore\InGame\Resources\UMASettings.asset"
+function Set-UmaWelcomeOff {
+    $path = Join-Path $project $umaSettings
+    if (-not (Test-Path $path)) { Write-Host "No $umaSettings to update."; return }
+    $text = [System.IO.File]::ReadAllText($path)
+    $quiet = $text -replace "(?m)^(\s*showWelcomeToUMA:\s*)1", '${1}0'
+    if ($quiet -ne $text) {
+        [System.IO.File]::WriteAllText($path, $quiet, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host "Turned off UMA's welcome window at startup."
+    }
+}
 if ($RemoveTestsOnly) {
     Remove-UmaTests
+    Set-UmaWelcomeOff
     exit 0
 }
 
@@ -64,4 +82,5 @@ $p = Start-Process -FilePath $Unity -Wait -PassThru -ArgumentList @(
     "-batchmode", "-quit", "-projectPath", "`"$project`"", "-logFile", "`"$log`"", "-importPackage", "`"$package`"")
 if ($p.ExitCode -ne 0) { throw "Unity exited with $($p.ExitCode); see $log." }
 Remove-UmaTests
+Set-UmaWelcomeOff
 Write-Host "UMA $version imported. Next: Crpg > Characters > Rebuild UMA library (or the batch method in docs/building.md)."

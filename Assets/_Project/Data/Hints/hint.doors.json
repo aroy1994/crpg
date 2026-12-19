@@ -1,0 +1,10 @@
+{
+  "id": "hint.doors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Going inside",
+  "description": "Tutorial hint.",
+  "trigger": "near-door",
+  "text": "Some buildings can be entered. Point at the door. It brightens, the pointer turns into a door and the label says Enter with the place's name. Click it to go in. Hold Alt to see every door and everything else you can use nearby.",
+  "order": 16
+}

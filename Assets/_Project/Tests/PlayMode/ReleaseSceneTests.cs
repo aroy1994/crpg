@@ -42,7 +42,7 @@ namespace Crpg.Tests.PlayMode
             var version = root.Q<Label>(className: "menu-version");
             Assert.AreEqual("Version " + Application.version, version.text);
             // AA-4: the number changes with every batch's build, so check its shape and that the log line carries it.
-            StringAssert.IsMatch(@"^\d+\.\d+\.\d+$", Application.version, "the version is three numbers, like 0.1.3");
+            StringAssert.IsMatch(@"^\d+\.\d+\.\d+(\.\d+)?$", Application.version, "the version is three numbers, like 0.1.3, or four for a fix build, like 0.1.10.1");
             StringAssert.Contains(Application.version, GameLog.VersionLine);
 
             Assert.IsTrue(root.Query<Button>().ToList().Any(b => b.text == "Credits"), "a Credits button");

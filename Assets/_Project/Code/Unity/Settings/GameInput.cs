@@ -127,6 +127,18 @@ namespace Crpg.Unity.Settings
             return operation.Start();
         }
 
+        /// <summary>PT-3: every action's name and its keys as shown, in the Controls order (read from the live bindings).</summary>
+        public static IEnumerable<KeyValuePair<string, string>> Bindings()
+        {
+            foreach (var action in Map.actions)
+            {
+                yield return new KeyValuePair<string, string>(action.name, Keys(action));
+            }
+        }
+
+        /// <summary>PT-3: the full controls list (mouse, every bound key, the fixed keys) for Options, the Journal and the Encyclopedia.</summary>
+        public static IReadOnlyList<Crpg.Game.Settings.ControlLine> ControlsList() => Crpg.Game.Settings.ControlsGuide.Build(Bindings());
+
         /// <summary>The keys bound to an action, for the Controls list ("W / Up Arrow").</summary>
         public static string Keys(InputAction action)
         {

@@ -35,10 +35,16 @@ namespace Crpg.Data
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<double> WindByWeather { get; set; } = new List<double> { 0.35, 0.5, 0.75, 0.1 };
 
-        /// <summary>Gusts add up to this much, rising and falling over about GustSeconds.</summary>
-        public double Gust { get; set; } = 0.3;
+        /// <summary>
+        /// Gusts add up to this share of the wind (0.25: a quarter stronger at the top of one), easing in and out over
+        /// about GustSeconds. Playtest 2026-12-19 #1 (QB-1, keep it calm): slower and softer than the first 0.3 every 9 s.
+        /// </summary>
+        public double Gust { get; set; } = 0.25;
 
-        public double GustSeconds { get; set; } = 9;
+        public double GustSeconds { get; set; } = 24;
+
+        /// <summary>How long (seconds, roughly) the wind takes to settle to a new weather's strength instead of jumping.</summary>
+        public double WindEaseSeconds { get; set; } = 20;
 
         /// <summary>The wind blows towards this compass bearing (degrees, 0 north), swinging slowly by WindVeer either way.</summary>
         public double WindBearing { get; set; } = 60;
@@ -96,7 +102,7 @@ namespace Crpg.Data
 
         public IEnumerable<string> Check()
         {
-            if (MoonCycleDays <= 1 || SunsetHour <= SunriseHour || GustSeconds <= 0 || CloudShadowSize <= 0)
+            if (MoonCycleDays <= 1 || SunsetHour <= SunriseHour || GustSeconds <= 0 || WindEaseSeconds <= 0 || Gust < 0 || CloudShadowSize <= 0)
             {
                 yield return "nature: the moon's cycle, the sun's hours, the gusts and the cloud shadows need sensible values";
             }

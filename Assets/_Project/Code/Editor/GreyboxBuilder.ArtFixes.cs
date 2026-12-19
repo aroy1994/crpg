@@ -39,12 +39,46 @@ namespace Crpg.Editor
         /// <summary>A road's end: no wall across the road, only a fingerpost at its side. The box stays as the click target.</summary>
         private static void RoadEndArt(GameObject exit, Vector3 post, float yaw)
         {
+            WayMarker(exit, post, yaw); // PT-3
             if (!KitLibrary.Has("signpost_fingerpost"))
             {
                 return;
             }
 
             ArtFor(exit, "signpost_fingerpost", post, yaw, Vector3.one);
+        }
+
+        /// <summary>PT-3: the waymarker stone at a road's end (the tall milestone, or the short one where that's missing).</summary>
+        internal static readonly string[] WayMarkerModels = { "road-milestone-tall", "road-milestone" };
+
+        /// <summary>
+        /// PT-3 (playtest #8): an exit marker where a road leaves the area: a painted milestone across the road from the
+        /// fingerpost, so the road's end reads as a way on from the game camera. Always there rather than shown only
+        /// near or under the pointer: a stone in the world never pops in or out, and it fits the look (no glowing
+        /// arrows). It hangs under the exit, so a road that opens later (a story gate) shows its marker with it, and the
+        /// Alt overlay brightens it with the way out. No collider: the exit's own box stays the click target.
+        /// </summary>
+        private static void WayMarker(GameObject exit, Vector3 post, float yaw)
+        {
+            var model = System.Array.Find(WayMarkerModels, Available);
+            if (model == null || exit == null)
+            {
+                return;
+            }
+
+            var box = exit.transform;
+            var road = new Vector3(box.position.x, post.y, box.position.z);
+            var across = post - road;
+            across.y = 0f;
+            // Across the road from the fingerpost, sunk a little so a gentle slope never leaves it standing on air.
+            var at = road - across + new Vector3(0f, -0.08f, 0f);
+            var holder = ArtHolder(exit);
+            holder.name = "Way Marker";
+            var stone = PutAt(holder, model, "Way Marker (" + exit.name + ")", at, yaw + 180f, Vector3.one, false);
+            if (stone != null)
+            {
+                RemoveColliders(stone);
+            }
         }
 
         /// <summary>

@@ -70,12 +70,55 @@ namespace Crpg.Game.World
         }
 
         /// <summary>Wind strength now (0 still, about 1 a gale), for the weather and the time in seconds.</summary>
-        public static double Wind(WeatherKind weather, double seconds, NatureSettingsData s)
+        public static double Wind(WeatherKind weather, double seconds, NatureSettingsData s) =>
+            WindWithGust(BaseWind(weather, s), seconds, s);
+
+        /// <summary>The weather's steady wind, before gusts (0 still, about 1 a gale).</summary>
+        public static double BaseWind(WeatherKind weather, NatureSettingsData s) => ByWeather(s.WindByWeather, weather);
+
+        /// <summary>A steady wind with the gusts on top: never below it, never above <see cref="MaxWind"/>.</summary>
+        public static double WindWithGust(double baseWind, double seconds, NatureSettingsData s) =>
+            Math.Max(0, Math.Min(MaxWind, baseWind * (1 + (Math.Max(0, s.Gust) * Gust(seconds, s)))));
+
+        /// <summary>The strongest the wind ever gets (a gale), whatever the data says.</summary>
+        public const double MaxWind = 1;
+
+        /// <summary>
+        /// Playtest 2026-12-19 #1: how far into a gust the wind is (0 none, 1 the top of one). Two slow waves added and
+        /// scaled into 0-1, so a gust eases in and out with no corner (the old shape cut off at 0, which kinked), and
+        /// the second wave keeps the rhythm from repeating exactly.
+        /// </summary>
+        public static double Gust(double seconds, NatureSettingsData s)
         {
-            var baseWind = ByWeather(s.WindByWeather, weather);
-            var t = seconds / s.GustSeconds;
-            var gust = Math.Max(0, (Math.Sin(t * 2 * Math.PI) * 0.6) + (Math.Sin((t * 2.7 * Math.PI) + 1.3) * 0.4));
-            return baseWind * (1 + (2 * s.Gust * gust));
+            var t = seconds / Math.Max(1, s.GustSeconds);
+            var wave = (Math.Sin(t * 2 * Math.PI) * 0.6) + (Math.Sin((t * 0.37 * 2 * Math.PI) + 1.3) * 0.4);
+            return (wave + 1) / 2;
+        }
+
+        /// <summary>
+        /// Playtest 2026-12-19 #1: how fast things sway, as a rate for the wind clock (<see cref="WindState.Clock"/>):
+        /// 1 at an ordinary breeze, a little slower in a calm, a little quicker in a gale. Bounded, so nothing ever
+        /// shakes.
+        /// </summary>
+        public static double SwayRate(double strength) => Math.Max(0.7, Math.Min(1.4, 1 + ((strength - 0.35) * 0.6)));
+
+        /// <summary>
+        /// Playtest 2026-12-19 #1 (QB-1, "a gentle wind sway, keep it calm"): how far a blade's tip bends (metres) at
+        /// this wind, the strength the ground cover shader is given: a few centimetres in a breeze, about a hand's
+        /// width in a gale.
+        /// </summary>
+        public static double GroundCoverBend(double strength) => 0.03 + (0.12 * Math.Max(0, Math.Min(MaxWind, strength)));
+
+        /// <summary>
+        /// The ground cover shader's sway (Crpg/World/GroundCover, Sway()): how far a blade's tip moves along the wind
+        /// at this wind clock, for a clump whose phase is <paramref name="phase"/>. Kept in step with the shader so the
+        /// tests can check the motion itself.
+        /// </summary>
+        public static double GroundCoverSway(double clock, double strength, double phase)
+        {
+            var swell = (Math.Sin(clock + phase) * 0.6) + 0.4;
+            var flutter = Math.Sin((clock * 2.7) + (phase * 1.9)) * 0.25;
+            return GroundCoverBend(strength) * (swell + flutter);
         }
 
         /// <summary>Where the wind blows towards (compass degrees), swinging slowly over minutes.</summary>

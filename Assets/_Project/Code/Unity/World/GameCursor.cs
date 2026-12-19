@@ -12,15 +12,22 @@ namespace Crpg.Unity.World
         private const int Size = 32;
         private static Texture2D _use;
         private static Texture2D _steal;
-        private static int _shown; // 0 normal, 1 use, 2 steal
+        private static Texture2D _door;
+        private static int _shown; // 0 normal, 1 use, 2 steal, 3 door
 
         /// <summary>True while the "use" (or steal) cursor is showing (tests read it).</summary>
         public static bool OverUsable => _shown != 0;
 
-        /// <summary>Shows the "use" cursor (or the red-ringed one for something owned) while pointing at a usable thing.</summary>
-        public static void Show(bool overUsable, bool owned = false)
+        /// <summary>PT-3: true while the door cursor is showing (tests read it).</summary>
+        public static bool OverDoor => _shown == 3;
+
+        /// <summary>
+        /// Shows the "use" cursor (or the red-ringed one for something owned) while pointing at a usable thing. PT-3: a
+        /// door to go through shows the door cursor instead (placeholder art, drawn here like the others).
+        /// </summary>
+        public static void Show(bool overUsable, bool owned = false, bool door = false)
         {
-            var want = !overUsable ? 0 : owned ? 2 : 1;
+            var want = !overUsable ? 0 : owned ? 2 : door ? 3 : 1;
             if (want == _shown)
             {
                 return;
@@ -33,11 +40,54 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            var texture = want == 2 ? (_steal ??= Draw(new Color(0.85f, 0.25f, 0.2f))) : (_use ??= Draw(new Color(0.95f, 0.78f, 0.45f)));
+            var texture = want == 3 ? (_door ??= DrawDoor())
+                : want == 2 ? (_steal ??= Draw(new Color(0.85f, 0.25f, 0.2f))) : (_use ??= Draw(new Color(0.95f, 0.78f, 0.45f)));
             Cursor.SetCursor(texture, Vector2.zero, CursorMode.Auto);
         }
 
-        private static Texture2D Draw(Color ring)
+        /// <summary>
+        /// PT-3: the door cursor: the same pale arrow, with a small arched plank door (warm wood, a dark edge, a ring
+        /// handle) at its lower right in place of the ring. Placeholder art until the UI art pass (QB-8).
+        /// </summary>
+        private static Texture2D DrawDoor()
+        {
+            var texture = Draw(new Color(0f, 0f, 0f, 0f), false);
+            texture.name = "Cursor (door)";
+            var edge = new Color(0.08f, 0.07f, 0.06f);
+            var wood = new Color(0.62f, 0.42f, 0.24f);
+            var plank = new Color(0.5f, 0.33f, 0.19f);
+            var iron = new Color(0.95f, 0.78f, 0.45f);
+
+            // The door: 11 px wide, 15 px tall, its top a half-round arch; y counts down from the cursor's top.
+            const int left = 17, right = 27, top = 14, bottom = 30;
+            const int archY = top + 5;
+            const float cx = (left + right) / 2f, radius = (right - left) / 2f;
+            for (var y = top; y <= bottom; y++)
+            {
+                for (var x = left; x <= right; x++)
+                {
+                    var inArch = y >= archY || ((x - cx) * (x - cx)) + ((y - archY) * (y - archY)) <= radius * radius;
+                    if (!inArch)
+                    {
+                        continue;
+                    }
+
+                    var rim = x == left || x == right || y == bottom || (y < archY && ((x - cx) * (x - cx)) + ((y - archY) * (y - archY)) > (radius - 1.2f) * (radius - 1.2f));
+                    var color = rim ? edge : (x - left) % 4 == 0 ? plank : wood;
+                    texture.SetPixel(x, Size - 1 - y, color);
+                }
+            }
+
+            // The ring handle, right of the middle.
+            texture.SetPixel(right - 3, Size - 1 - (archY + 5), iron);
+            texture.SetPixel(right - 3, Size - 1 - (archY + 6), iron);
+            texture.Apply();
+            return texture;
+        }
+
+        private static Texture2D Draw(Color ring) => Draw(ring, true);
+
+        private static Texture2D Draw(Color ring, bool withRing)
         {
             var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, name = "Cursor (use)" };
             var clear = new Color(0f, 0f, 0f, 0f);
@@ -69,6 +119,11 @@ namespace Crpg.Unity.World
                 {
                     texture.SetPixel(x + (row - 12) / 2, Size - 1 - row, x == 4 || x == 6 ? edge : body);
                 }
+            }
+
+            if (!withRing)
+            {
+                return texture;
             }
 
             // The ring: a small warm circle at the lower right of the arrow.

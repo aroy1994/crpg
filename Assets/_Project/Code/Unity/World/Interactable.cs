@@ -106,7 +106,15 @@ namespace Crpg.Unity.World
             : Crpg.Game.Sneaking.SneakMode.On && kind == InteractableKind.Talk && GetComponentInParent<NamedLife>() != null ? displayName + "\nPick pocket" // GG-3
             : Crpg.Game.Sneaking.SneakMode.On && kind == InteractableKind.Door && GetComponent<HomeDoor>() != null ? displayName + "\nPick the lock (if barred)" // GG-3
             : kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText
-            : kind == InteractableKind.Exit ? displayName + "\n" + ExitTravelHint : displayName;
+            : kind == InteractableKind.Door ? Crpg.Game.Travel.WayLabels.Door(displayName, GetComponent<HomeDoor>() is HomeDoor home && home.LeadsOut) // PT-3
+            : kind == InteractableKind.Exit ? Crpg.Game.Travel.WayLabels.Exit(displayName, name, PlaceBeyond) : displayName; // PT-3
+
+        /// <summary>PT-3: a door to walk through (a home or hall, or a doorway to another scene): door cursor and "Enter" label.</summary>
+        public bool IsDoorway => kind == InteractableKind.Door || (kind == InteractableKind.Exit && Crpg.Game.Travel.WayLabels.IsDoorway(displayName, name));
+
+        /// <summary>PT-3: the place name of the scene a way out leads to (empty when unknown).</summary>
+        private string PlaceBeyond => string.IsNullOrEmpty(targetScene) || Crpg.Unity.Content.ContentSource.Registry == null ? string.Empty
+            : Crpg.Game.Story.LoadingTips.PlaceName(Crpg.Unity.Content.ContentSource.Registry, targetScene);
 
         /// <summary>EE-1: the second line under a way out.</summary>
         public const string ExitTravelHint = "Shift-click: Travel";

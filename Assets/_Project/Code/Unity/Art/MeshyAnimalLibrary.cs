@@ -24,6 +24,12 @@ namespace Crpg.Unity.Art
         {
             public string name;
             public GameObject prefab;
+
+            /// <summary>
+            /// Playtest 2026-12-19 #2: the degrees about Y the import turned the prefab's "Model" child by, so the
+            /// animal's head points along the prefab root's +Z (the way the game moves it). Kept here as a record.
+            /// </summary>
+            public float turn;
         }
 
         [SerializeField] private List<Entry> entries = new List<Entry>();

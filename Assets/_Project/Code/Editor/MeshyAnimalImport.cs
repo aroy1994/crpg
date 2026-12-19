@@ -65,12 +65,27 @@ namespace Crpg.Editor
             /// <summary>The takes in a rigged FBX, by the last part of their name (dog_Rig|dog|idle is "idle").</summary>
             public string[] Clips = new string[0];
 
+            /// <summary>
+            /// Playtest 2026-12-19 #2: degrees about Y that turn the model so its head points along the prefab's +Z
+            /// (the way the game walks it). The r3 Meshy export comes out facing Unity -Z (head bone at -Z, tail at +Z,
+            /// checked on every rigged animal; the statics share the same export), so the dog walked tail first. The
+            /// ape keeps 0: it is Humanoid, and its clips (Root Transform Rotation based on body orientation) already
+            /// face the body along the Animator's +Z.
+            /// </summary>
+            public float Turn = ForwardTurn;
+
             public bool Rigged => Rig == Rig.Quadruped || Rig == Rig.Biped;
 
             public string Folder => Rig == Rig.Wildlife ? WildlifeFolder : $"{Root}/{Name}";
 
             public string ModelPath => $"{Folder}/{Name}.fbx";
         }
+
+        /// <summary>The turn every Meshy animal export needs: it faces -Z as it comes in.</summary>
+        public const float ForwardTurn = 180f;
+
+        /// <summary>The name of the prefab's child that holds the model (and the Animator), turned by <see cref="Piece.Turn"/>.</summary>
+        public const string ModelChild = "Model";
 
         private static readonly string[] Fighting = { "idle", "walk", "attack", "hit" };
 
@@ -87,7 +102,7 @@ namespace Crpg.Editor
             new Piece { Name = "lynx", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
             new Piece { Name = "boar", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
             new Piece { Name = "badger", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
-            new Piece { Name = "ape", Queue = "MQ-13", Rig = Rig.Biped, Clips = Fighting },
+            new Piece { Name = "ape", Queue = "MQ-13", Rig = Rig.Biped, Clips = Fighting, Turn = 0f },
             new Piece { Name = "crocodile", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
             new Piece { Name = "horse", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
             new Piece { Name = "drake", Queue = "MQ-13", Rig = Rig.Quadruped, Clips = Fighting },
@@ -182,11 +197,11 @@ namespace Crpg.Editor
                     var material = BuildMaterial(piece.Name, $"{piece.Folder}/T_{piece.Name}_BaseColor.png", $"{piece.Folder}/M_{piece.Name}.mat", report, ref problems);
                     var controller = piece.Rigged ? BuildController(piece, $"{piece.Folder}/{piece.Name}.controller", report, ref problems) : null;
                     var prefab = BuildPrefab(piece, piece.Name, controller, avatar, material, report);
-                    library.Add(new MeshyAnimalLibrary.Entry { name = piece.Name, prefab = prefab });
+                    library.Add(new MeshyAnimalLibrary.Entry { name = piece.Name, prefab = prefab, turn = piece.Turn });
                     if (piece.Name == "dog")
                     {
                         var lying = BuildLyingController(piece, $"{piece.Folder}/{DogLying}.controller", report, ref problems);
-                        library.Add(new MeshyAnimalLibrary.Entry { name = DogLying, prefab = BuildPrefab(piece, DogLying, lying, avatar, material, report) });
+                        library.Add(new MeshyAnimalLibrary.Entry { name = DogLying, prefab = BuildPrefab(piece, DogLying, lying, avatar, material, report), turn = piece.Turn });
                     }
                 }
                 catch (Exception e)
@@ -467,12 +482,18 @@ namespace Crpg.Editor
         private static GameObject BuildPrefab(Piece piece, string name, RuntimeAnimatorController controller, Avatar avatar, Material material, StringBuilder report)
         {
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(piece.ModelPath);
+            var root = new GameObject(name);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
             try
             {
                 PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-                instance.name = name;
-                instance.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                // Playtest 2026-12-19 #2: the model (and its Animator) sits on a child turned to face the root's +Z,
+                // the way the game walks and turns the root. The turn can't go on the root (the game sets that) or on
+                // the rig node (the clips key it), and the Animator's own transform is never animated.
+                instance.name = ModelChild;
+                instance.transform.SetParent(root.transform, false);
+                instance.transform.localPosition = Vector3.zero;
+                instance.transform.localRotation = Quaternion.Euler(0f, piece.Turn, 0f);
                 foreach (var collider in instance.GetComponentsInChildren<Collider>(true))
                 {
                     UnityEngine.Object.DestroyImmediate(collider);
@@ -501,16 +522,21 @@ namespace Crpg.Editor
                     animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
                 }
 
-                var lods = Lods(instance);
-                var bounds = Bounds(instance);
-                var triangles = instance.GetComponentsInChildren<Renderer>(true).Sum(Triangles);
-                var saved = PrefabUtility.SaveAsPrefabAsset(instance, PrefabPath(name));
-                Line(report, $"  {name}: {PrefabPath(name)}, {bounds.size.x:0.00} x {bounds.size.y:0.00} x {bounds.size.z:0.00} m, {lods} LOD level(s), {triangles} triangles in all{(controller != null ? ", " + controller.name + ".controller" : string.Empty)}");
+                var lods = Lods(root);
+                var bounds = Bounds(root);
+                var triangles = root.GetComponentsInChildren<Renderer>(true).Sum(Triangles);
+                var saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(name));
+                Line(report, $"  {name}: {PrefabPath(name)}, {bounds.size.x:0.00} x {bounds.size.y:0.00} x {bounds.size.z:0.00} m, turned {piece.Turn:0} degrees, {lods} LOD level(s), {triangles} triangles in all{(controller != null ? ", " + controller.name + ".controller" : string.Empty)}");
                 return saved;
             }
             finally
             {
-                UnityEngine.Object.DestroyImmediate(instance);
+                if (instance != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(instance);
+                }
+
+                UnityEngine.Object.DestroyImmediate(root);
             }
         }
 

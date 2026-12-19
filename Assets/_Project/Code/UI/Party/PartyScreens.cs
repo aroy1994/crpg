@@ -21,7 +21,7 @@ namespace Crpg.UI.Party
     /// views and routes drags between them through <see cref="ItemMover"/>.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class PartyScreens : MonoBehaviour
+    public sealed partial class PartyScreens : MonoBehaviour
     {
         [SerializeField] private CombatController combat;
         [SerializeField] private Crpg.Unity.Movement.PartyController partyController;
@@ -470,6 +470,7 @@ namespace Crpg.UI.Party
                 }
 
                 Hover(null);
+                HideTravelButton(); // PT-3
                 // FF-8: passing lines clear while a conversation is up.
                 _barks?.Tick(viewCamera);
                 return;
@@ -548,6 +549,7 @@ namespace Crpg.UI.Party
             }
 
             Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
+            TickWays(); // PT-3: the Travel button at a way out, and the first-time door and travel tips
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
             {
                 ClickWorld(mouse.position.ReadValue());
@@ -975,7 +977,8 @@ namespace Crpg.UI.Party
 
             // PT-1: pointing at a usable thing changes the cursor and shows its name; the thing itself doesn't light up
             // (only the Highlight key does that).
-            Crpg.Unity.World.GameCursor.Show(hovered != null, hovered != null && hovered.Owned);
+            Crpg.Unity.World.GameCursor.Show(hovered != null, hovered != null && hovered.Owned, hovered != null && hovered.IsDoorway);
+            HoverWay(hovered); // PT-3: a door brightens; a way out keeps its Travel button up a moment
             _hovered = hovered;
         }
 
@@ -1249,7 +1252,7 @@ namespace Crpg.UI.Party
             if (witness != null)
             {
                 var line = settings.SeenLines.Count == 0 ? "Thief!" : settings.SeenLines[UnityEngine.Random.Range(0, settings.SeenLines.Count)];
-                FindAnyObjectByType<AmbientBarks>()?.Say(witness, line);
+                FindAnyObjectByType<AmbientBarks>()?.SayToParty(witness, line);
                 Say($"{witness.name} saw that.");
                 // FF-2: the one who saw remembers it.
                 var seenBy = Crpg.Unity.World.PeopleBook.Find(witness.name);
@@ -1306,7 +1309,7 @@ namespace Crpg.UI.Party
             if (result.Caught)
             {
                 var line = stealth.CaughtPickpocketLines.Count == 0 ? "Thief!" : stealth.CaughtPickpocketLines[UnityEngine.Random.Range(0, stealth.CaughtPickpocketLines.Count)];
-                FindAnyObjectByType<Crpg.Unity.World.AmbientBarks>()?.Say(mark.transform, line);
+                FindAnyObjectByType<Crpg.Unity.World.AmbientBarks>()?.SayToParty(mark.transform, line);
                 Party.People.Remember(mark.Person.Id, "stole");
                 director?.WatcherOf(mark).Force(Crpg.Game.Sneaking.AlertState.Searching, Time.time, director.FeetAt(leader.transform.position));
                 Caught(mark.Person.IndividualId ?? mark.Person.FactionId);

@@ -22,6 +22,7 @@ namespace Crpg.Unity.World
             public Renderer Skin;
             public Transform Head, Neck, Spine, Chest, Hips, LeftArm, RightArm, LeftFore, RightFore;
             public Transform LookAt;
+            public Transform TalkTo, TalkToHead;
             public float NextLook;
             public float Look, Rain, Fire, Phase;
             public Vector3 LastPrint;
@@ -76,7 +77,15 @@ namespace Crpg.Unity.World
             var soft = WeatherDirector.Wetness >= settings.PrintWetness || TownStateDirector.Frost;
             foreach (var life in _lives.Values)
             {
-                if (life.Animator == null || !life.Animator.isActiveAndEnabled)
+                if (life.Animator == null)
+                {
+                    continue;
+                }
+
+                // The rain on a figure follows the weather wherever it stands, so one walking into view (or one a test
+                // reads) is already hunched rather than starting dry; only the bone work below is limited to the view.
+                life.Rain = Mathf.MoveTowards(life.Rain, rain, Time.deltaTime * settings.Blend * 0.5f);
+                if (!life.Animator.isActiveAndEnabled)
                 {
                     continue;
                 }
@@ -146,10 +155,18 @@ namespace Crpg.Unity.World
             return agent != null && agent.enabled && agent.velocity.sqrMagnitude > 0.09f;
         }
 
+        /// <summary>Playtest #3: how far the shoulders share a look at someone being talked with (degrees).</summary>
+        public const float ShoulderYaw = 35f;
+
+        /// <summary>For tests: who this figure is looking at for a conversation or a bark, or null.</summary>
+        public Transform TalkLook(Animator animator) =>
+            animator != null && _lives.TryGetValue(animator, out var life) ? life.TalkTo : null;
+
         private void Apply(Life life, IdleLifeData s, float rain, bool talking, bool moving, bool pose)
         {
             var body = life.Animator.transform;
             var dt = Time.deltaTime * s.Blend;
+            var talkTo = TalkTarget(life, body);
 
             if (Time.time >= life.NextLook)
             {
@@ -158,8 +175,9 @@ namespace Crpg.Unity.World
             }
 
             var fire = moving ? null : _fires.FirstOrDefault(f => f != null && Flat(f.position - body.position).sqrMagnitude < s.FireRange * s.FireRange);
-            life.Look = Mathf.MoveTowards(life.Look, life.LookAt != null && !moving && !talking ? 1f : 0f, dt);
-            life.Rain = Mathf.MoveTowards(life.Rain, rain, dt * 0.5f);
+            // Playtest #3: in a conversation or under a bark the head goes to who they're talking with (it used to rest
+            // while anyone talked, so a seated person who can't turn never looked at the hero).
+            life.Look = Mathf.MoveTowards(life.Look, talkTo != null || (life.LookAt != null && !moving && !talking) ? 1f : 0f, dt);
             life.Fire = Mathf.MoveTowards(life.Fire, fire != null ? 1f : 0f, dt);
             if (!pose)
             {
@@ -185,7 +203,8 @@ namespace Crpg.Unity.World
                 if (fire != null)
                 {
                     var toward = Flat(fire.position - body.position);
-                    if (toward.sqrMagnitude > 0.01f && !moving)
+                    // Playtest #3: not while a conversation is on: it would turn them back from whoever they face.
+                    if (toward.sqrMagnitude > 0.01f && !moving && !talking)
                     {
                         // Turn the whole figure to the fire a little at a time (only figures standing still).
                         var agent = life.Animator.GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
@@ -218,13 +237,71 @@ namespace Crpg.Unity.World
                     head.rotation = Quaternion.AngleAxis(down, body.right) * head.rotation;
                 }
 
-                if (life.Look > 0.01f && life.LookAt != null)
+                if (life.Look > 0.01f && talkTo != null)
+                {
+                    LookRound(life, body, head, talkTo, s);
+                }
+                else if (life.Look > 0.01f && life.LookAt != null)
                 {
                     var to = Flat(life.LookAt.position - body.position);
                     var yaw = Mathf.Clamp(Vector3.SignedAngle(Flat(body.forward), to, Vector3.up), -s.LookMaxYaw, s.LookMaxYaw);
                     head.rotation = Quaternion.AngleAxis(yaw * life.Look, Vector3.up) * head.rotation;
                 }
             }
+        }
+
+        /// <summary>
+        /// Playtest #3: who the figure's owner is turned to by <see cref="Crpg.Unity.Dialogue.ConversationFacing"/> (a
+        /// conversation or a bark): their head if they have one, else them. Null when nobody, or when lying in bed.
+        /// </summary>
+        private static Transform TalkTarget(Life life, Transform body)
+        {
+            Transform target = null;
+            if (Crpg.Unity.Dialogue.ConversationFacing.Any)
+            {
+                var owner = Crpg.Unity.Dialogue.ConversationFacing.BodyOf(body);
+                if (!Crpg.Unity.Dialogue.ConversationFacing.Lying(owner))
+                {
+                    target = Crpg.Unity.Dialogue.ConversationFacing.LookTarget(owner);
+                }
+            }
+
+            if (target != life.TalkTo)
+            {
+                life.TalkTo = target;
+                var animator = target != null ? target.GetComponentInChildren<Animator>() : null;
+                life.TalkToHead = animator != null && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+            }
+
+            return life.TalkTo == null ? null : life.TalkToHead != null ? life.TalkToHead : life.TalkTo;
+        }
+
+        /// <summary>
+        /// Playtest #3: the head and shoulders turn to someone being talked with. A standing figure has already been
+        /// turned to face them, so this is small; a seated or kneeling one (who isn't spun on the spot) twists to look.
+        /// </summary>
+        private static void LookRound(Life life, Transform body, Transform head, Transform target, IdleLifeData s)
+        {
+            var to = Flat(target.position - head.position);
+            if (to.sqrMagnitude < 0.01f)
+            {
+                return;
+            }
+
+            var total = Mathf.Clamp(Vector3.SignedAngle(Flat(body.forward), to, Vector3.up), -(s.LookMaxYaw + ShoulderYaw), s.LookMaxYaw + ShoulderYaw);
+            var shoulders = Mathf.Clamp(total * 0.4f, -ShoulderYaw, ShoulderYaw);
+            var back = life.Chest != null ? life.Chest : life.Spine;
+            if (back != null && back != head)
+            {
+                back.rotation = Quaternion.AngleAxis(shoulders * life.Look, Vector3.up) * back.rotation;
+            }
+            else
+            {
+                shoulders = 0f;
+            }
+
+            var neck = Mathf.Clamp(total - shoulders, -s.LookMaxYaw, s.LookMaxYaw);
+            head.rotation = Quaternion.AngleAxis(neck * life.Look, Vector3.up) * head.rotation;
         }
 
         /// <summary>Someone (or failing that, something to use) near this figure, other than itself.</summary>

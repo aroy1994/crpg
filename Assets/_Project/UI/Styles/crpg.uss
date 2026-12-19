@@ -2971,3 +2971,33 @@
     margin: 0;
     padding: 0;
 }
+
+/* PT-3 (playtest #8): the Travel button over a way out, and the map screen's Travel button. */
+.way-travel {
+    position: absolute;
+    min-width: 80px;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+.map-travel {
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+/* PT-3: the controls list (Options, Controls tab; the Journal's How to Play). */
+.controls-group {
+    margin-top: 10px;
+    -unity-font-style: bold;
+}
+
+.controls-input {
+    min-width: 260px;
+    max-width: 260px;
+    white-space: normal;
+}
+
+.controls-does {
+    flex-shrink: 1;
+    white-space: normal;
+}

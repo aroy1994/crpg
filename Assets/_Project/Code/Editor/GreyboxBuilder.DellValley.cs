@@ -39,11 +39,31 @@ namespace Crpg.Editor
             new Vector2(-118f, 30f), new Vector2(-108f, 33f), new Vector2(-98f, 36f), new Vector2(-90f, 37f), new Vector2(-81.5f, 38f),
         };
 
-        /// <summary>The mill race, from the mill wheel out to the river.</summary>
-        private static readonly Vector2[] MillRace = { new Vector2(-58f, 5f), new Vector2(-70f, 5.5f), new Vector2(-81.5f, 6f) };
+        /// <summary>
+        /// PT-3 #4: the mill race, in the way the water runs. It turns off the Silverrun 11 m below the Dell footbridge,
+        /// runs straight past the wheel on the mill's west side (x -71.6, see GreyboxBuilder.DellMill.cs) and goes back
+        /// into the river further down. (FF-0 had it running from the town's mill out to the river right beside the
+        /// footbridge, with a flat strip of water on the town's floor for the rest.)
+        /// </summary>
+        private static readonly Vector2[] MillRace =
+        {
+            new Vector2(-81.1f, -11f), new Vector2(-77.4f, -11.6f), new Vector2(-73.6f, -12.4f), new Vector2(-71.6f, -13.6f),
+            new Vector2(-71.6f, -20.6f), new Vector2(-72.6f, -23f), new Vector2(-77f, -25f), new Vector2(-83.2f, -26f),
+        };
 
         private const float RiverHalfWidth = 2.6f;
         private const float RiverDepth = 1.4f;
+
+        /// <summary>The race's bed is 2 m across with steep banks; it is cut a little deeper than the river so the wheel clears it.</summary>
+        private const float MillRaceHalfWidth = 1f;
+        private const float MillRaceBank = 1.2f;
+        private const float MillRaceDepth = 1.55f;
+
+        /// <summary>
+        /// The race's water stands at the river's own level (both ends meet the river), a centimetre under it so the two
+        /// surfaces don't fight where they overlap.
+        /// </summary>
+        private const float MillRaceDrop = -RiverDepth + 0.35f - 0.01f;
 
         /// <summary>Where paths and tracks cross the river: (centre, direction across).</summary>
         private static readonly (Vector2 at, float yaw, string name)[] Bridges =
@@ -189,18 +209,18 @@ namespace Crpg.Editor
         }
 
         /// <summary>How much of the river's (or a brook's) channel a point is in: 1 in the water, 0 on the bank top.</summary>
-        private static float Channel(Vector2[] line, float halfWidth, float x, float z)
+        private static float Channel(Vector2[] line, float halfWidth, float x, float z, float bank = 2.2f)
         {
-            return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(halfWidth, halfWidth + 2.2f, DistanceTo(line, x, z)));
+            return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(halfWidth, halfWidth + bank, DistanceTo(line, x, z)));
         }
 
         /// <summary>The valley's ground height outside the town (the town itself is flat, at 0).</summary>
         private static float ValleyHeight(float x, float z)
         {
             var height = LandHeight(x, z);
-            height -= RiverDepth * Channel(Silverrun, RiverHalfWidth, x, z);
+            // Where the race meets the river the deeper cut wins (the two don't add up into a hole).
+            height -= Mathf.Max(RiverDepth * Channel(Silverrun, RiverHalfWidth, x, z), MillRaceDepth * Channel(MillRace, MillRaceHalfWidth, x, z, MillRaceBank));
             height -= 0.45f * Channel(Clearspring, 0.7f, x, z);
-            height -= 0.6f * Channel(MillRace, 0.9f, x, z);
             return height;
         }
 
@@ -252,6 +272,8 @@ namespace Crpg.Editor
             var grey = x < 62f || z < 50f;
             color = Color.Lerp(color, grey ? new Color(0.36f, 0.35f, 0.32f) : new Color(0.3f, 0.27f, 0.21f), bank);
             color = Color.Lerp(color, new Color(0.3f, 0.27f, 0.21f), Channel(Clearspring, 1.4f, x, z) * 0.8f);
+            // The race is below the mine too: grey silt on its banks ("the race runs grey").
+            color = Color.Lerp(color, new Color(0.36f, 0.35f, 0.32f), Channel(MillRace, MillRaceHalfWidth + 0.5f, x, z, MillRaceBank));
 
             // The charcoal hearth's burnt clearing.
             var burnt = 1f - Mathf.Clamp01((Vector2.Distance(new Vector2(x, z), CharcoalHearth) - 3f) / 3f);
@@ -280,8 +302,9 @@ namespace Crpg.Editor
             // The water is one long ribbon each, always drawn (a single draw call apiece).
             RiverWater(valley, "Silverrun Water", Silverrun, RiverHalfWidth, water, -RiverDepth + 0.35f);
             RiverWater(valley, "Clearspring Water", Clearspring, 0.7f, water, -0.3f);
-            RiverWater(valley, "Mill Race Water", MillRace, 0.9f, water, -0.42f);
+            RiverWater(valley, "Mill Race Water", MillRace, MillRaceHalfWidth, water, MillRaceDrop);
             RiverBlocks(env);
+            MillRaceBlocks(env, areas); // PT-3 #4 (GreyboxBuilder.DellMill.cs)
             RiverBanks(river, Section(valley, "Silverrun West Banks", new Rect(-95f, -100f, 26f, 145f)));
             foreach (var (at, yaw, name) in Bridges)
             {
@@ -559,7 +582,8 @@ namespace Crpg.Editor
                     foreach (var sign in new[] { -1f, 1f })
                     {
                         var at = a + (dir * s) + (side * sign * (RiverHalfWidth + 1.2f + ((float)random.NextDouble() * 1.2f)));
-                        if (ValleyPathCoverage(at.x, at.y) > 0.1f || NearBridge(at, 5f) || Outside(SilverdellBounds, at.x, at.y) <= 0f)
+                        if (ValleyPathCoverage(at.x, at.y) > 0.1f || NearBridge(at, 5f) || Outside(SilverdellBounds, at.x, at.y) <= 0f
+                            || DistanceTo(MillRace, at.x, at.y) < MillRaceHalfWidth + MillRaceBank)
                         {
                             continue;
                         }
@@ -764,7 +788,7 @@ namespace Crpg.Editor
 
         private static bool InWater(float x, float z)
         {
-            if (DistanceTo(Silverrun, x, z) < RiverHalfWidth + 1.6f || DistanceTo(MillRace, x, z) < 1.6f || DistanceTo(Clearspring, x, z) < 1.2f)
+            if (DistanceTo(Silverrun, x, z) < RiverHalfWidth + 1.6f || DistanceTo(MillRace, x, z) < MillRaceHalfWidth + 0.8f || DistanceTo(Clearspring, x, z) < 1.2f)
             {
                 return true;
             }

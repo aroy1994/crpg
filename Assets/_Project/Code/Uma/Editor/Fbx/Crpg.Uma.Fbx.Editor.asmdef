@@ -1,0 +1,21 @@
+{
+    "name": "Crpg.Uma.Fbx.Editor",
+    "rootNamespace": "Crpg.Editor.Uma",
+    "references": [
+        "Crpg.Uma",
+        "UMA_Core",
+        "UMA_Core_Editor",
+        "Unity.Formats.Fbx.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

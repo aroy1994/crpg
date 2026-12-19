@@ -21,6 +21,7 @@ namespace Crpg.Unity.World
     public sealed class NatureDirector : MonoBehaviour
     {
         private static readonly int WindId = Shader.PropertyToID("_CrpgWind");
+        private static readonly int WindClockId = Shader.PropertyToID("_CrpgWindClock");
         private static readonly int FrostId = Shader.PropertyToID("_CrpgFrost");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -30,6 +31,12 @@ namespace Crpg.Unity.World
         public static float WindStrength { get; private set; } = 0.35f;
 
         public static Vector2 WindDirection { get; private set; } = new Vector2(0.8f, 0.6f);
+
+        /// <summary>
+        /// Playtest 2026-12-19 #1: the sway clock (radians) the shaders sway by instead of the time; it only moves on,
+        /// faster or slower with the wind, so a gust never makes the grass jump (<see cref="WindState"/>).
+        /// </summary>
+        public static float WindClock { get; private set; }
 
         /// <summary>A multiplier for things that sway in the wind (1 at an ordinary breeze).</summary>
         public static float SwayScale => Instance == null ? 1f : Mathf.Clamp(WindStrength / 0.35f, 0.25f, 2.5f);
@@ -53,6 +60,7 @@ namespace Crpg.Unity.World
         private Material _mistMaterial;
         private readonly List<Vector3> _trees = new List<Vector3>();
         private float _nextSlow;
+        private readonly WindState _wind = new WindState();
 
         /// <summary>Puts the director into an outdoor scene (the exploration controller calls this when a scene opens).</summary>
         public static NatureDirector Ensure(GameObject host)
@@ -163,12 +171,16 @@ namespace Crpg.Unity.World
 
         private void Wind(WeatherKind weather)
         {
-            var seconds = Time.time;
-            WindStrength = (float)Nature.Wind(weather, seconds, _settings);
-            var bearing = (float)Nature.WindBearing(seconds, _settings) * Mathf.Deg2Rad;
+            // Playtest 2026-12-19 #1: eased, bounded, and swaying on its own clock (see WindState).
+            _wind.Step(weather, Time.time, Time.deltaTime, _settings);
+            WindStrength = (float)_wind.Strength;
+            WindClock = (float)_wind.Clock;
+            var bearing = (float)_wind.Bearing * Mathf.Deg2Rad;
             WindDirection = new Vector2(Mathf.Sin(bearing), Mathf.Cos(bearing));
-            // x, z: the way it blows; z: strength (0.35 an ordinary breeze); w: how fast things flutter.
-            Shader.SetGlobalVector(WindId, new Vector4(WindDirection.x, WindDirection.y, WindStrength, 0.8f + WindStrength));
+            // x, z: the way it blows; z: strength (0.35 an ordinary breeze); w: how fast things flutter (now only a
+            // record: the shaders sway by _CrpgWindClock, which already runs at that rate).
+            Shader.SetGlobalVector(WindId, new Vector4(WindDirection.x, WindDirection.y, WindStrength, (float)Nature.SwayRate(_wind.Strength)));
+            Shader.SetGlobalFloat(WindClockId, WindClock);
             if (_windZone != null)
             {
                 _windZone.transform.rotation = Quaternion.LookRotation(new Vector3(WindDirection.x, 0f, WindDirection.y));

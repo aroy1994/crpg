@@ -76,7 +76,7 @@ namespace Crpg.Tests.PlayMode
                 ("house-east", new Vector3(-7f, 0f, 13f), 18f),
                 ("house-north", new Vector3(-31f, 0f, 25f), 20f),
                 ("house-west", new Vector3(-44.5f, 0f, -10f), 18f),
-                ("mill-race-bridge", new Vector3(-46f, 0f, 5f), 14f),
+                ("mill-race", new Vector3(-69f, 0f, -18.5f), 16f), // PT-3 #4: the mill and its race moved; the plank bridge went with the old race
                 ("chapel-shrine", new Vector3(-18f, 0f, 18f), 16f),
                 ("south-yard", new Vector3(-16f, 0f, -11f), 20f),
                 ("gate-close", new Vector3(49f, 0f, 20f), 16f),

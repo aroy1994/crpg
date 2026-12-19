@@ -6,8 +6,8 @@
 // thin blades shade like the ground under them instead of flickering.
 //
 // Wind: each vertex sways by its bend weight (vertex colour R, "sway": 0 at the root, 1 at the tip), in a slow swell with a quicker
-// flutter on top, from globals the GroundCover component sets: _GroundCoverWind = (direction x, direction z, strength,
-// speed). _Wind scales it per material (0 for moss).
+// flutter on top, from globals the GroundCover component sets: _GroundCoverWind = (direction x, direction z, bend at the
+// tip in metres, sway rate) and _GroundCoverWindClock (radians, only ever moving on). _Wind scales it per material (0 for moss).
 //
 // Distance: beyond the drawn radius around the camera's focus (_GroundCoverFocus = (x, y, z, radius)) clumps dither
 // out over _GroundCoverFadeBand metres, so the edge of the drawn area never shows as a line.
@@ -40,6 +40,7 @@ Shader "Crpg/World/GroundCover"
         SAMPLER(sampler_BaseMap);
 
         float4 _GroundCoverWind;
+        float _GroundCoverWindClock;
         // FF-1: frost on cold dawns (0 none, 1 white), set by NatureDirector.
         float _CrpgFrost;
         float4 _GroundCoverFocus;
@@ -65,7 +66,10 @@ Shader "Crpg/World/GroundCover"
             float height = max(positionOS.y, 0.0);
             float3 root = Root();
             float phase = CoverHash(root.xz) * 6.2832 + dot(root.xz, float2(0.13, 0.17));
-            float t = _Time.y * max(_GroundCoverWind.w, 0.01);
+            // Playtest 2026-12-19 #1: the wind clock (GroundCover sets it from WindState), never _Time times a speed
+            // that follows the gusts: that jumped the phase every time a gust rose or fell. Nature.GroundCoverSway
+            // mirrors this for the tests.
+            float t = _GroundCoverWindClock;
             float swell = sin(t + phase) * 0.6 + 0.4;
             float flutter = sin(t * 2.7 + phase * 1.9) * 0.25;
             float bend = _GroundCoverWind.z * _Wind * (swell + flutter) * weight;

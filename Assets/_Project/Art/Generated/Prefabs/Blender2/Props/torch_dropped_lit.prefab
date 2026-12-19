@@ -202,6 +202,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.World.LightFlicker
   amount: 0.18
   speed: 7
+  fire: 0
+  sway: 0
 --- !u!1 &6742612919070525848
 GameObject:
   m_ObjectHideFlags: 0

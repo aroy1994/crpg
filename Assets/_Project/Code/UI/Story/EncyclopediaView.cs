@@ -157,6 +157,15 @@ namespace Crpg.UI.Story
                 {
                     detail.Add(EncyclopediaLinks.Label(paragraph, "journal-entry", shown.Id));
                 }
+
+                // PT-3 (playtest #8): the How to play page ends with every control, read from the live key bindings.
+                if (shown.Id == HowToPlay.EncyclopediaPageId)
+                {
+                    foreach (var paragraph in HowToPlay.ControlsText().Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        detail.Add(UiKit.Label(paragraph, "journal-entry"));
+                    }
+                }
             }
 
             columns.Add(side);

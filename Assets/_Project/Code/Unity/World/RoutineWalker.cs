@@ -187,7 +187,8 @@ namespace Crpg.Unity.World
             }
 
             // EE-3: a shopper at a stall faces the nearest seller and haggles now and then.
-            if (task == "buy" && Time.time >= _nextHaggle)
+            // Playtest #3: not while the hero is talking (it would snap a shopper spoken to back to the stall).
+            if (task == "buy" && Time.time >= _nextHaggle && !Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
             {
                 _nextHaggle = Time.time + Random.Range(10f, 20f);
                 var seller = Out.Where(o => o != this && o._shown && o.DoingTask == "call")

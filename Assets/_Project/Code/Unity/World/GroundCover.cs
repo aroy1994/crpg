@@ -38,8 +38,10 @@ namespace Crpg.Unity.World
         private static readonly HashSet<string> StillKinds = new HashSet<string> { "gc_moss" };
 
         private static readonly int WindId = Shader.PropertyToID("_GroundCoverWind");
+        private static readonly int WindClockId = Shader.PropertyToID("_GroundCoverWindClock");
         private static readonly int MaterialWindId = Shader.PropertyToID("_Wind");
         private MaterialPropertyBlock _still;
+        private double _ownClock;
         private static readonly int FocusId = Shader.PropertyToID("_GroundCoverFocus");
         private static readonly int FadeBandId = Shader.PropertyToID("_GroundCoverFadeBand");
 
@@ -160,18 +162,24 @@ namespace Crpg.Unity.World
             var focus = Focus(cam);
             Shader.SetGlobalVector(FocusId, new Vector4(focus.x, focus.y, focus.z, radius));
             Shader.SetGlobalFloat(FadeBandId, Mathf.Min(8f, radius * 0.2f));
-            // Wind picks up with the weather (WeatherDirector's greyness: overcast, rain, fog).
-            var grey = WeatherDirector.Greyness;
+            // Playtest 2026-12-19 #1 (QB-1, keep it calm): a few centimetres of bend, swaying on a clock that only
+            // moves on (Nature.GroundCoverBend, WindState), so a gust or a change of weather never makes it jump.
             if (NatureDirector.Instance != null)
             {
                 // FF-1: the one wind that moves everything outdoors.
                 var way = NatureDirector.WindDirection;
                 var strength = NatureDirector.WindStrength;
-                Shader.SetGlobalVector(WindId, new Vector4(way.x, way.y, 0.05f + (0.3f * strength), 0.8f + (1.4f * strength)));
+                Shader.SetGlobalVector(WindId, new Vector4(way.x, way.y, (float)Nature.GroundCoverBend(strength), (float)Nature.SwayRate(strength)));
+                Shader.SetGlobalFloat(WindClockId, NatureDirector.WindClock);
             }
             else
             {
-                Shader.SetGlobalVector(WindId, new Vector4(0.8f, 0.6f, 0.1f + (0.18f * grey), 1.1f + (0.9f * grey)));
+                // No nature in this scene: a breeze that picks up a little with the weather's greyness (overcast, rain,
+                // fog), on this component's own clock.
+                var strength = 0.35 + (0.4 * WeatherDirector.Greyness);
+                _ownClock += Nature.SwayRate(strength) * Time.deltaTime;
+                Shader.SetGlobalVector(WindId, new Vector4(0.8f, 0.6f, (float)Nature.GroundCoverBend(strength), (float)Nature.SwayRate(strength)));
+                Shader.SetGlobalFloat(WindClockId, (float)_ownClock);
             }
 
             GeometryUtility.CalculateFrustumPlanes(cam, _planes);

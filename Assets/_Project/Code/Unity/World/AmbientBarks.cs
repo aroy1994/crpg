@@ -168,6 +168,9 @@ namespace Crpg.Unity.World
 
         private System.Collections.IEnumerator Play(BarkPairData pair, Transform a, Transform b)
         {
+            // Playtest #3: two townsfolk talking turn to each other (once they stand still).
+            Crpg.Unity.Dialogue.ConversationFacing.TurnTo(Crpg.Unity.Dialogue.ConversationFacing.BodyOf(a), Crpg.Unity.Dialogue.ConversationFacing.BodyOf(b));
+            Crpg.Unity.Dialogue.ConversationFacing.TurnTo(Crpg.Unity.Dialogue.ConversationFacing.BodyOf(b), Crpg.Unity.Dialogue.ConversationFacing.BodyOf(a));
             foreach (var line in pair.Lines)
             {
                 var speaker = line.Speaker == "B" ? b : a;

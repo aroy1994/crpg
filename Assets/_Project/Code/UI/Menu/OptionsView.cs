@@ -237,10 +237,19 @@ namespace Crpg.UI.Menu
                 var waiting = _rebinding == action.name;
                 var key = UiKit.Button(waiting ? "Press a key…" : GameInput.Keys(action), () => StartRebind(action), "options-key");
                 key.SetEnabled(_rebinding == null || waiting);
-                list.Add(UiKit.Row(UiKit.Label(action.name, "options-label"), key));
+                list.Add(UiKit.Row(UiKit.Label(action.name, "options-label"), key, UiKit.Label(Crpg.Game.Settings.ControlsGuide.Describe(action.name), "muted", "controls-does")));
             }
 
-            body.Add(UiKit.Label("Out of combat, 1-6 select party members; in conversations 1-9 pick answers. Those uses are fixed.", "muted"));
+            // PT-3 (playtest #8): the mouse and the fixed keys too, so this is the whole list of controls in one place.
+            foreach (var group in GameInput.ControlsList().Where(l => l.Group != Crpg.Game.Settings.ControlsGuide.KeysGroup).GroupBy(l => l.Group))
+            {
+                list.Add(UiKit.Label(group.Key, "controls-group"));
+                foreach (var line in group)
+                {
+                    list.Add(UiKit.Row(UiKit.Label(line.Input, "options-label", "controls-input"), UiKit.Label(line.Does, "controls-does")));
+                }
+            }
+
             body.Add(UiKit.Button("Reset to defaults", () =>
             {
                 GameInput.ResetToDefaults();

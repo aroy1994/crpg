@@ -173,6 +173,11 @@ namespace Crpg.UI.Exploration
             var world = UiKit.Button("World", () => ShowTab(true), "crpg-button--quiet", "map-tab");
             world.EnableInClassList("map-tab--on", _worldTab);
             header.Add(world);
+
+            // PT-3 (playtest #8): travel was only reachable through the World tab's last level; this goes straight there.
+            var travelButton = UiKit.Button(Crpg.Game.Travel.WayLabels.TravelButton, OpenTravel, "map-travel");
+            travelButton.name = "map-travel";
+            header.Add(travelButton);
             var keys = UiKit.Label($"{GameInput.Keys(GameInput.AreaMap)} or {GameInput.Keys(GameInput.Menu)} closes the map", "map-hint");
             header.Add(keys);
             header.Add(UiKit.Button("×", Close, "crpg-button--quiet", "map-close"));

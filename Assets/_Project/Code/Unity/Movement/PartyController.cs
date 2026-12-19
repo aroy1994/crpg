@@ -39,12 +39,13 @@ namespace Crpg.Unity.Movement
         [SerializeField, Tooltip("Mouse movement in pixels before a left-button press becomes a selection box.")]
         private float dragThreshold = 8f;
 
+        /// <summary>Playtest #10: the left-button press the world owns (press-time UI check, dropped while a panel holds the world).</summary>
+        public WorldPress Press => _press ??= new WorldPress(dragThreshold);
+
         private PartySelection _selection;
         private FeetConversion _feet;
         private readonly List<PartyMember> _lastOrdered = new List<PartyMember>();
-        private Vector2 _dragStart;
-        private bool _leftHeld;
-        private bool _boxSelecting;
+        private WorldPress _press;
         private float _nextFollowUpdate;
         private GUIStyle _readoutStyle;
 
@@ -163,6 +164,9 @@ namespace Crpg.Unity.Movement
             if (Interface.UiPointer.IsMenuOpen() || Session.SceneTransition.Busy)
             {
                 // PT-2: no new orders while the hero goes through a door to another scene.
+                // Playtest #10: and a press already under way is dropped, so it can't turn into a selection box when
+                // the conversation or menu that opened during it closes.
+                Press.Cancel();
                 return;
             }
 
@@ -255,39 +259,22 @@ namespace Crpg.Unity.Movement
             }
 
             var position = mouse.position.ReadValue();
-            if (!_leftHeld && Crpg.Unity.Interface.UiPointer.IsOver(position))
+
+            // Clicks on UI panels (sheet, inventory, a dialogue option) aren't orders. Playtest #10: the check is made
+            // when the button goes down, so a press that starts on a panel never becomes a click or a selection box,
+            // wherever it is let go.
+            var overUi = Crpg.Unity.Interface.UiPointer.IsOver(position);
+            var result = Press.Tick(false, overUi, mouse.leftButton.wasPressedThisFrame, mouse.leftButton.wasReleasedThisFrame, position.x, position.y);
+            if (result == WorldPressResult.BoxSelect)
             {
-                // Clicks on UI panels (sheet, inventory) aren't orders.
-                return;
+                SelectInBox(ScreenRect(new Vector2(Press.StartX, Press.StartY), position));
+            }
+            else if (result == WorldPressResult.Click)
+            {
+                Click(position, moveIfGround: true);
             }
 
-            if (mouse.leftButton.wasPressedThisFrame)
-            {
-                _leftHeld = true;
-                _boxSelecting = false;
-                _dragStart = position;
-            }
-
-            if (_leftHeld && !_boxSelecting && Vector2.Distance(position, _dragStart) > dragThreshold)
-            {
-                _boxSelecting = true;
-            }
-
-            if (_leftHeld && mouse.leftButton.wasReleasedThisFrame)
-            {
-                _leftHeld = false;
-                if (_boxSelecting)
-                {
-                    _boxSelecting = false;
-                    SelectInBox(ScreenRect(_dragStart, position));
-                }
-                else
-                {
-                    Click(position, moveIfGround: true);
-                }
-            }
-
-            if (mouse.rightButton.wasPressedThisFrame)
+            if (mouse.rightButton.wasPressedThisFrame && !overUi)
             {
                 Click(position, moveIfGround: true, selectIfMember: false);
             }
@@ -455,10 +442,10 @@ namespace Crpg.Unity.Movement
                 return;
             }
 
-            if (_boxSelecting && Mouse.current != null)
+            if (Press.BoxSelecting && Mouse.current != null)
             {
                 Interface.HudLayout.BeginGui();
-                GUI.Box(Interface.HudLayout.ToGui(ScreenRect(_dragStart, Mouse.current.position.ReadValue())), GUIContent.none);
+                GUI.Box(Interface.HudLayout.ToGui(ScreenRect(new Vector2(Press.StartX, Press.StartY), Mouse.current.position.ReadValue())), GUIContent.none);
             }
 
             // P-4 fix 21: the readout box and the system-font control line are developer tools.

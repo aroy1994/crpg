@@ -142,6 +142,7 @@ namespace Crpg.Unity.Movement
         public static Transform ConversationFocus { get; set; }
 
         private float _frameBlend;
+        private bool _middleDragOnUi;
         private Vector3 _framePoint;
 
         /// <summary>FF-8: how far into conversation framing the view is (0 to 1).</summary>
@@ -178,6 +179,17 @@ namespace Crpg.Unity.Movement
             }
 
             var held = Held(mouse != null ? mouse.position.ReadValue() : Vector2.zero);
+
+            // Playtest #10: a middle-button drag belongs to whatever was under the pointer when it went down, so one
+            // that starts on a panel or in a conversation doesn't pan the view once it slides out over the world.
+            if (mouse == null || !mouse.middleButton.isPressed)
+            {
+                _middleDragOnUi = false;
+            }
+            else if (mouse.middleButton.wasPressedThisFrame)
+            {
+                _middleDragOnUi = held;
+            }
             if (!held)
             {
                 Zoom(mouse);
@@ -250,9 +262,11 @@ namespace Crpg.Unity.Movement
                 var position = mouse.position.ReadValue();
                 if (mouse.middleButton.isPressed)
                 {
-                    dragging = true;
-                    var delta = mouse.delta.ReadValue();
-                    Move(-delta * dragUnitsPerPixel * ZoomScale);
+                    if (!_middleDragOnUi)
+                    {
+                        dragging = true;
+                        Move(-mouse.delta.ReadValue() * dragUnitsPerPixel * ZoomScale);
+                    }
                 }
                 else if (edgePanEnabled && Application.isFocused && IsInsideScreen(position))
                 {

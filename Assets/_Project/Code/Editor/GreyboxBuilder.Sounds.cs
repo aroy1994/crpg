@@ -52,17 +52,17 @@ namespace Crpg.Editor
             if (scene == SceneNames.Silverdell)
             {
                 // The smithy's hearth and anvil (TownForge), the market lane, the Lucky Strike's open front, the
-                // Grey Company's campfire, and the mill race under the manor drive (the Silverrun's water).
+                // Grey Company's campfire, and the mill race at the wheel (PT-3 #4: the mill moved to its own race).
                 yield return new FixedSound("Forge", AudioIds.PlaceForge, new Vector3(39.4f, 1f, -5.4f), 4f, 22f, WorkFrom, WorkTo);
                 yield return new FixedSound("Market", AudioIds.PlaceMarket, MarketLane + new Vector3(0f, 1f, 0f), 6f, 22f, WorkFrom, WorkTo);
                 yield return new FixedSound("Lucky Strike Door", AudioIds.PlaceTavernDoor, new Vector3(17f, 1.5f, 5.5f), 2.5f, 13f);
                 yield return new FixedSound("Campfire", AudioIds.PlaceFire, new Vector3(28f, 0.4f, -30f), 3f, 16f);
-                yield return new FixedSound("Mill Race", AudioIds.PlaceRiver, new Vector3(-52f, 0.2f, 5f), 5f, 20f);
+                yield return new FixedSound("Mill Race", AudioIds.PlaceRiver, new Vector3(MillWheelAt.x, MillRaceSurface + 0.3f, MillWheelAt.y), 5f, 20f);
                 // DD-11: dogs about the Diggings and Old Dell, the mill oven (the baker), wind from the fells at the edges.
                 yield return new FixedSound("Dogs Diggings", AudioIds.PlaceDogs, new Vector3(24f, 1f, -20f), 6f, 26f);
                 yield return new FixedSound("Dogs Old Dell", AudioIds.PlaceDogs, new Vector3(-26f, 1f, -2f), 5f, 22f, WorkFrom, 22);
                 yield return new FixedSound("Chickens", AudioIds.PlaceChickens, new Vector3(-20f, 0.5f, -9f), 4f, 15f, 5, 20);
-                yield return new FixedSound("Bakery Oven", AudioIds.PlaceBakery, new Vector3(-44f, 1f, -1f), 3f, 14f, 4, 15);
+                yield return new FixedSound("Bakery Oven", AudioIds.PlaceBakery, MillOvenSound, 3f, 14f, 4, 15);
                 yield return new FixedSound("Wind North", AudioIds.PlaceWind, new Vector3(0f, 2f, 36f), 10f, 34f);
                 yield return new FixedSound("Wind West", AudioIds.PlaceWind, new Vector3(-58f, 2f, 0f), 10f, 34f);
             }

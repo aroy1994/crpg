@@ -119,7 +119,7 @@ namespace Crpg.Tests.EditMode.Art
                 Assert.That(prefab, Is.Not.Null, MeshyAnimalImport.PrefabPath(name));
                 Assert.That(prefab.GetComponentsInChildren<Collider>(true), Is.Empty, name + ": the combatant's capsule takes the clicks");
                 var piece = MeshyAnimalImport.Find(name == MeshyAnimalImport.DogLying ? "dog" : name);
-                var animator = prefab.GetComponent<Animator>();
+                var animator = prefab.GetComponentInChildren<Animator>(true); // on the turned "Model" child (playtest 2026-12-19 #2)
                 if (piece.Rigged)
                 {
                     Assert.That(animator != null && animator.runtimeAnimatorController != null, Is.True, name + " has its controller");
@@ -137,6 +137,89 @@ namespace Crpg.Tests.EditMode.Art
                     Assert.That(prefab.GetComponent<LODGroup>(), Is.Not.Null, name + " has LOD0 and LOD1");
                     Assert.That(prefab.GetComponent<LODGroup>().lodCount, Is.EqualTo(2), name);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Playtest 2026-12-19 #2 (the dog walked backwards): the r3 Meshy export faces Unity -Z, so every animal but
+        /// the Humanoid ape is turned half round on its "Model" child; the ape's clips face its body along the
+        /// Animator's +Z already (Root Transform Rotation baked, based on body orientation).
+        /// </summary>
+        [Test]
+        public void EveryMeshyAnimalIsTurnedToFaceItsRootsForward_TheHumanoidApeAlone_KeepsItsOwn()
+        {
+            foreach (var piece in MeshyAnimalImport.Pieces.Where(p => p.Rig != MeshyAnimalImport.Rig.Wildlife))
+            {
+                var expected = piece.Rig == MeshyAnimalImport.Rig.Biped ? 0f : MeshyAnimalImport.ForwardTurn;
+                Assert.That(piece.Turn, Is.EqualTo(expected), piece.Name);
+            }
+
+            Assert.That(MeshyAnimalImport.Find("dog").Turn, Is.EqualTo(180f), "the town dog walks head first");
+        }
+
+        /// <summary>
+        /// Playtest 2026-12-19 #2: in each imported prefab the head is where the game walks it, along the root's +Z:
+        /// the head bone ahead of the hips and of the tail for every quadruped (dog, lying dog, wolf, bear, lynx,
+        /// boar, badger, crocodile, horse, drake), the turn recorded in the library, and the ape's clips set to face
+        /// its body forward.
+        /// </summary>
+        [Test]
+        public void OnceImported_EveryAnimalsHeadPointsAlongTheRootsForward()
+        {
+            if (!Imported)
+            {
+                Assert.Inconclusive("Run CRPG > Art > Meshy > Import Animals (Crpg.Editor.MeshyAnimalImport.ImportFromCommandLine) first.");
+            }
+
+            // Read through its serialized form: this test assembly doesn't reference Crpg.Unity.
+            var entries = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>(MeshyAnimalImport.LibraryPath)).FindProperty("entries");
+            float? RecordedTurn(string name)
+            {
+                for (var i = 0; i < entries.arraySize; i++)
+                {
+                    var entry = entries.GetArrayElementAtIndex(i);
+                    if (entry.FindPropertyRelative("name").stringValue == name)
+                    {
+                        return entry.FindPropertyRelative("turn").floatValue;
+                    }
+                }
+
+                return null;
+            }
+
+            foreach (var name in MeshyAnimalImport.PrefabNames)
+            {
+                var piece = MeshyAnimalImport.Find(name == MeshyAnimalImport.DogLying ? "dog" : name);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MeshyAnimalImport.PrefabPath(name));
+                Assert.That(prefab, Is.Not.Null, name);
+                var model = prefab.transform.Find(MeshyAnimalImport.ModelChild);
+                Assert.That(model, Is.Not.Null, $"{name}: the model sits on a \"{MeshyAnimalImport.ModelChild}\" child (re-run the import)");
+                Assert.That(Quaternion.Angle(model.localRotation, Quaternion.Euler(0f, piece.Turn, 0f)), Is.LessThan(0.5f), $"{name}: turned {piece.Turn} degrees");
+                Assert.That(RecordedTurn(name), Is.EqualTo(piece.Turn), $"{name}: the library records the turn");
+
+                if (piece.Rig != MeshyAnimalImport.Rig.Quadruped)
+                {
+                    continue;
+                }
+
+                var bones = prefab.GetComponentsInChildren<Transform>(true);
+                var head = bones.FirstOrDefault(t => t.name.ToLowerInvariant() == "head");
+                var hips = bones.FirstOrDefault(t => t.name.ToLowerInvariant() == "hips");
+                Assert.That(head != null && hips != null, Is.True, $"{name}: has head and hips bones");
+                float Forward(Transform t) => prefab.transform.InverseTransformPoint(t.position).z;
+                Assert.That(Forward(head), Is.GreaterThan(Forward(hips) + 0.1f), $"{name}: the head is ahead of the hips along the root's +Z");
+                Assert.That(Forward(head), Is.GreaterThan(0f), $"{name}: the head is in front of the root");
+                foreach (var tail in bones.Where(t => t.name.StartsWith("tail", System.StringComparison.OrdinalIgnoreCase)))
+                {
+                    Assert.That(Forward(tail), Is.LessThan(Forward(head)), $"{name}: {tail.name} trails the head");
+                }
+            }
+
+            // The Humanoid ape: its clips put the body's facing on the Animator's forward, so it needs no turn.
+            var ape = (ModelImporter)AssetImporter.GetAtPath(MeshyAnimalImport.Find("ape").ModelPath);
+            foreach (var clip in ape.clipAnimations)
+            {
+                Assert.That(clip.lockRootRotation && !clip.keepOriginalOrientation, Is.True, $"ape {clip.name}: root rotation baked, based on body orientation");
             }
         }
 

@@ -12,6 +12,12 @@ namespace Crpg.UI.Story
         /// <summary>The first of an action's keys ("W / Up" is W), so the four pan keys read as one word.</summary>
         private static string First(string keys) => keys.Split(new[] { " / " }, System.StringSplitOptions.None)[0];
 
+        /// <summary>PT-3: the Encyclopedia's How to play page (data); its full controls list is added from the bindings.</summary>
+        public const string EncyclopediaPageId = "ency.how-to-play";
+
+        /// <summary>PT-3 (playtest #8): every control, from the live bindings, as text (the mouse, the keys, the fixed keys).</summary>
+        public static string ControlsText() => Crpg.Game.Settings.ControlsGuide.AsText(GameInput.ControlsList());
+
         public static IReadOnlyList<(string title, string text)> Sections()
         {
             return new List<(string, string)>
@@ -24,6 +30,10 @@ namespace Crpg.UI.Story
                 ("Screens",
                     $"Character sheet {GameInput.Keys(GameInput.CharacterSheet)}, inventory {GameInput.Keys(GameInput.Inventory)}, journal {GameInput.Keys(GameInput.Journal)}, map {GameInput.Keys(GameInput.AreaMap)}, menu {GameInput.Keys(GameInput.Menu)}. " +
                     $"Quicksave with {GameInput.Keys(GameInput.QuickSave)} and quickload with {GameInput.Keys(GameInput.QuickLoad)}. The game also saves by itself when you arrive somewhere new, after fights and after resting."),
+                ("Going in and travelling",
+                    "To go into a building, click its door. Doors brighten under the pointer, and the label says Enter with the place's name. " +
+                    "To leave an area, click a road's end, a gate or a way down. To travel further, press the Travel button beside a way out, " +
+                    $"Shift-click the way out, or open the map ({GameInput.Keys(GameInput.AreaMap)}) and press Travel."),
                 ("A turn in a fight",
                     "Everyone acts in turn order, shown at the top. On your turn you have three actions and one reaction. " +
                     "Each button on the action bar shows its cost in diamonds: a Stride or a Strike is one, many spells are two. " +
@@ -40,6 +50,7 @@ namespace Crpg.UI.Story
                     "Something marked you in the deep. It speaks in violet, and only you hear it. " +
                     "It will offer help, and each gift makes it stronger. As it grows it may begin to show, and people who see it start to wonder about you. " +
                     "The Inquisition watches for exactly this. Gloves and high collars can keep it hidden for a while. What you take from it, and who learns of it, is up to you."),
+                ("Controls", ControlsText()), // PT-3: every control, from the bindings
             };
         }
     }

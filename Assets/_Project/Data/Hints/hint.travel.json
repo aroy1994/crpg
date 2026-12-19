@@ -1,0 +1,10 @@
+{
+  "id": "hint.travel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Travelling",
+  "description": "Tutorial hint.",
+  "trigger": "near-exit",
+  "text": "A road's end, a gate or a way down leads to the next place, and a waymarker stands where a road leaves. Click it to go there, or press its Travel button (or Shift-click it) to open the travel map. The map (M) has a Travel button too.",
+  "order": 15
+}

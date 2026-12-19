@@ -32,10 +32,14 @@ namespace Crpg.Data
         public const string Darkness = "darkness";
         public const string MineAlone = "mine-alone";
 
+        // PT-3 (playtest #8): the first way out and the first door the party comes near (or points at).
+        public const string NearExit = "near-exit";
+        public const string NearDoor = "near-door";
+
         public static readonly IReadOnlyCollection<string> Triggers = new[]
         {
             CombatStarted, LowHp, LockedDoor, TrapFound, DialogueCheck, QuestStarted, LevelUp, MarkShows,
-            Exploring, PlayerTurn, FightWon, CompanionJoined, MarkWhisper, Darkness, MineAlone,
+            Exploring, PlayerTurn, FightWon, CompanionJoined, MarkWhisper, Darkness, MineAlone, NearExit, NearDoor,
         };
 
         /// <summary>What sets it off (one of <see cref="Triggers"/>).</summary>

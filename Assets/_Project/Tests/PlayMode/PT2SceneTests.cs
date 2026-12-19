@@ -90,12 +90,87 @@ namespace Crpg.Tests.PlayMode
                 var body = ConversationFacing.BodyOf(person.transform);
                 // Turned away from the hero (who stands to their south-east).
                 body.rotation = Quaternion.LookRotation(new Vector3(-1f, 0f, 1f));
+                var seated = ConversationFacing.KeepsPose(body);
+                var yawBefore = Yaw(body);
                 ConversationFacing.Began(person.DisplayName);
                 ConversationFacing.Line(person.DisplayName);
                 yield return new WaitForSeconds(1.5f);
+                var looksAt = ConversationFacing.LookTarget(body);
                 ConversationFacing.Ended();
-                Assert.IsTrue(Faces(body, Leader.transform), person.DisplayName + " faces the hero");
+                if (seated)
+                {
+                    // Playtest #3: someone seated or kneeling keeps their pose and looks round instead.
+                    Assert.AreEqual(Leader.transform, looksAt, person.DisplayName + " (seated) looks at the hero");
+                    Assert.Less(Mathf.Abs(Facing.Delta(yawBefore, Yaw(body))), 1f, person.DisplayName + " isn't spun on the seat");
+                }
+                else
+                {
+                    Assert.IsTrue(Faces(body, Leader.transform), person.DisplayName + " faces the hero");
+                }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator Playtest3_ThePersonTalkedTo_IsHeldFacingTheHero_UntilTheConversationEnds()
+        {
+            MainQuestTownSceneTests.AfterTheOpening();
+            yield return MainQuestTownSceneTests.Go(SceneNames.Chapel, "chapel.door");
+            yield return OpeningSceneTests.WaitFor(() => !Crpg.Unity.Interface.HudLayout.Loading, "the loading card");
+            var tobin = ConversationFacing.BodyOf(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Single(i => i.DisplayName == "Father Tobin").transform);
+            OpeningSceneTests.Warp(tobin.position + new Vector3(0f, 0f, -2f));
+            yield return new WaitForSeconds(0.6f);
+            var hero = Leader.transform;
+
+            ConversationFacing.Began("Father Tobin");
+            ConversationFacing.Line("Father Tobin");
+            yield return new WaitForSeconds(1.5f);
+            Assert.IsTrue(Faces(tobin, hero), "Tobin faces the hero");
+
+            // Something else turns him away mid-conversation (a use spot settling, a fire, a schedule): he turns back.
+            tobin.rotation = Quaternion.LookRotation(Vector3.forward);
+            yield return new WaitForSeconds(1.5f);
+            Assert.IsTrue(Faces(tobin, hero), "held facing the hero while the conversation lasts");
+            Assert.AreEqual(hero, ConversationFacing.LookTarget(tobin), "and looking at him");
+
+            ConversationFacing.Ended();
+            // A turn under way when it ends may finish (up to ConversationFacing.GiveUpSeconds); after that, nothing holds him.
+            yield return new WaitForSeconds(ConversationFacing.GiveUpSeconds);
+            tobin.rotation = Quaternion.LookRotation(Vector3.forward);
+            yield return new WaitForSeconds(1f);
+            Assert.IsFalse(Faces(tobin, hero), "let go once it's over");
+        }
+
+        [UnityTest]
+        public IEnumerator Playtest3_AKneelingPerson_LooksAtTheHero_WithoutSpinningOnTheSpot()
+        {
+            MainQuestTownSceneTests.AfterTheOpening();
+            yield return MainQuestTownSceneTests.Go(SceneNames.Chapel, "chapel.door");
+            yield return OpeningSceneTests.WaitFor(() => !Crpg.Unity.Interface.HudLayout.Loading, "the loading card");
+            var tobin = ConversationFacing.BodyOf(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Single(i => i.DisplayName == "Father Tobin").transform);
+            var figure = tobin.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>();
+            Assume.That(figure != null, "Tobin has a figure to kneel");
+            OpeningSceneTests.Warp(tobin.position + new Vector3(0f, 0f, -2f));
+            yield return new WaitForSeconds(0.6f);
+            var hero = Leader.transform;
+            tobin.rotation = Quaternion.LookRotation(Vector3.forward);
+            figure.SetPose(Crpg.Game.Animation.StoryPose.Kneeling);
+            Assert.IsTrue(ConversationFacing.KeepsPose(tobin));
+            var before = Yaw(tobin);
+
+            ConversationFacing.Began("Father Tobin");
+            ConversationFacing.Line("Father Tobin");
+            yield return new WaitForSeconds(2.5f);
+            Assert.Less(Mathf.Abs(Facing.Delta(before, Yaw(tobin))), 1f, "a kneeling man isn't spun round on his knees");
+            Assert.AreEqual(hero, ConversationFacing.LookTarget(tobin), "he looks at the hero instead");
+            var animator = tobin.GetComponentInChildren<Animator>();
+            if (IdleLifeDirector.Instance != null && IdleLifeDirector.Instance.Figures.Contains(animator))
+            {
+                Assert.IsNotNull(IdleLifeDirector.Instance.TalkLook(animator), "the head and shoulders turn to the hero");
+            }
+
+            ConversationFacing.Ended();
+            figure.SetPose(Crpg.Game.Animation.StoryPose.Standing);
+            yield return null;
         }
 
         [UnityTest]

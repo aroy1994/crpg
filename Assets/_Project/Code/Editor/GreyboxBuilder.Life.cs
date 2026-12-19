@@ -38,7 +38,7 @@ namespace Crpg.Editor
             ("silverdell.well", new Vector3(-28f, 0f, -11f), 1.5f),
             ("silverdell.chapel-steps", new Vector3(-21f, 0f, 16f), 1.5f),
             ("silverdell.fields", new Vector3(-46f, 0f, -17f), 4f),
-            ("silverdell.mill", new Vector3(-46f, 0f, -2f), 1.5f),
+            ("silverdell.mill", MillYardSpot, 1.5f), // PT-3 #4: the mill moved to its race (GreyboxBuilder.DellMill.cs)
             ("silverdell.laundry-old-dell", new Vector3(-12f, 0f, 12.5f), 1.5f),
             ("silverdell.laundry-diggings", new Vector3(36f, 0f, -15f), 1.5f),
             ("silverdell.road-south", new Vector3(0f, 0f, -22f), 2f),

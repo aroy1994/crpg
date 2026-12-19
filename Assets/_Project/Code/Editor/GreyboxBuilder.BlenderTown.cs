@@ -96,15 +96,8 @@ namespace Crpg.Editor
             TownFence(env, "Garden west", new Vector3(-9.5f, 0f, 14.4f), new Vector3(-9.5f, 0f, 18.4f), "fence_wattle_panel", "fence_post_round");
             TownFence(env, "Garden north", new Vector3(-9.5f, 0f, 18.4f), new Vector3(-3.5f, 0f, 18.4f), "fence_wattle_panel", "fence_post_round", firstPost: false);
 
-            // The mill race under the manor drive: a plank footbridge two decks wide (the drive is 3 m), a rail each side.
-            // The decks lie a hand above the ground; nobody's path changes (no collider).
-            foreach (var x in new[] { -46.65f, -45.35f })
-            {
-                TownPiece(dressing, TownBridges, "bridge_foot_deck", new Vector3(x, 0.06f, 5f), 90f);
-            }
-
-            TownPiece(dressing, TownBridges, "bridge_foot_rail", new Vector3(-45.35f, 0.06f, 5f), 90f);
-            TownPiece(dressing, TownBridges, "bridge_foot_rail", new Vector3(-46.65f, 0.06f, 5f), 270f);
+            // PT-3 #4: the plank footbridge that crossed the mill race under the manor drive is gone with the race (the
+            // mill and its race moved out into the valley, GreyboxBuilder.DellMill.cs).
 
             // The chapel's surroundings: a Sun shrine at the east side of the forecourt (facing it), a Sun plaque where
             // the chapel path leaves the street, and the Sun on the gable over the door.

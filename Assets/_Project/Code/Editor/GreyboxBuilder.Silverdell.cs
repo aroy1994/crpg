@@ -61,7 +61,6 @@ namespace Crpg.Editor
             var timber = Mat("Timber", new Color(0.4f, 0.29f, 0.2f));
             var rock = Mat("Hill Rock", new Color(0.36f, 0.35f, 0.34f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
-            var water = Mat("Water", new Color(0.12f, 0.2f, 0.25f), 0.9f);
 
             // The flat floor still carries the collider and NavMesh; the painted ground over it is what you see.
             HideRenderer(Floor(env, "Ground", SilverdellBounds, grass));
@@ -116,11 +115,8 @@ namespace Crpg.Editor
             DoorArt(Exit(env, "Chapel door", new Vector3(-22f, 1.4f, 20.1f), new Vector3(1.8f, 2.8f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber), 180f); // DD-1
             ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList", "notice_sheet", 3f);
 
-            Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
-            Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
-            Strip(env, "Mill Race", new Rect(-60f, 4f, 16f, 2f), water, 0.04f);
-            Kit(env, "sack_pile", "Flour Sacks", new Vector3(-47.2f, 0f, -4.2f), 30f);
-            PlaceLabel(labels, "Mill", new Vector3(-52f, 10f, 0f), lockedDoor: true);
+            // PT-3 #4: the mill stands on its own race in the valley, south-west of the green (GreyboxBuilder.DellMill.cs).
+            DellMill(env, labels);
             Label(labels, "OLD DELL", new Vector3(-36f, 16f, 6f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // Cottages around Old Dell, with a little yard each.
@@ -413,7 +409,7 @@ namespace Crpg.Editor
             duel.transform.SetParent(Gate(people, "Harrow's duel", "flag.c1-duel-called", true).transform, true);
             Trigger(story, "C1_DuelAfter", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.c1-duel-after", "flag.c1-harrow-beaten");
             Person(people, "Hester Coombs", new Vector3(-12f, 0f, -5f), "C2_Hester", new Color(0.42f, 0.36f, 0.32f));
-            Person(people, "Gerta Stone", new Vector3(-44.5f, 0f, -1.5f), "C2_Gerta", new Color(0.35f, 0.3f, 0.3f));
+            Person(people, "Gerta Stone", new Vector3(-62.2f, 0f, -24.2f), "C2_Gerta", new Color(0.35f, 0.3f, 0.3f)); // by the mill (PT-3 #4: it moved)
             Person(people, "Old Hamm", new Vector3(-28.6f, 0f, 18f), "C2_Hamm", new Color(0.45f, 0.42f, 0.38f));
             LatePerson(Gate(people, "Fletch (until C2 ends)", "flag.c2-done", false), "Nab Fletch", new Vector3(14.5f, 0f, 8f), "C2_Fletch", new Color(0.3f, 0.26f, 0.2f), "flag.c2-doors-done");
 

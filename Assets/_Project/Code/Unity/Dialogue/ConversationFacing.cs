@@ -14,6 +14,14 @@ namespace Crpg.Unity.Dialogue
     /// the party does the same, and a companion's bark turns the rest of the party to them. Turns are smooth
     /// (<see cref="Facing.Step"/>), never a snap, and a body that's walking is left alone until it stops.
     /// </summary>
+    /// <remarks>
+    /// Playtest 2026-12-19 #3: it runs after the other late updates (a fire turning someone toward it, a use spot
+    /// settling them), and while a conversation lasts everyone in it is held facing their target, so a schedule, a
+    /// haggle or a settle that turns them away is turned back. The one talked to stops walking (and their agent stops
+    /// steering their facing) until it ends. Someone seated, lying down or kneeling isn't spun on the spot: they keep
+    /// their pose and look round with the head and shoulders instead (<see cref="LookTarget"/>, drawn by the idle life).
+    /// </remarks>
+    [DefaultExecutionOrder(200)]
     public sealed class ConversationFacing : MonoBehaviour
     {
         /// <summary>Party members farther than this from the hero don't join in (meters).</summary>
@@ -27,6 +35,8 @@ namespace Crpg.Unity.Dialogue
         private readonly Dictionary<Transform, Turn> _turns = new Dictionary<Transform, Turn>();
         private readonly List<Transform> _cast = new List<Transform>();
         private readonly List<Transform> _done = new List<Transform>();
+        private readonly List<Transform> _held = new List<Transform>();
+        private readonly List<(NavMeshAgent agent, bool stopped, bool rotates)> _paused = new List<(NavMeshAgent, bool, bool)>();
         private Transform _partner;
         private bool _talking;
 
@@ -52,8 +62,39 @@ namespace Crpg.Unity.Dialogue
         /// <summary>The one the hero is talking with now (tests look at it), or null.</summary>
         public static Transform Partner => _instance != null ? _instance._partner : null;
 
-        /// <summary>True while this body still has a turn to finish.</summary>
+        /// <summary>True while this body still has a turn to finish (or is held facing someone in a conversation).</summary>
         public static bool IsTurning(Transform body) => _instance != null && body != null && _instance._turns.ContainsKey(body);
+
+        /// <summary>True while any body has somewhere to face or look (so per-figure lookups can be skipped).</summary>
+        public static bool Any => _instance != null && _instance._turns.Count > 0;
+
+        /// <summary>
+        /// Playtest #3: who this body should be looking at now (a conversation or a bark), or null. Someone who can't
+        /// turn (seated, kneeling) looks with the head and shoulders; a standing one faces them and looks straight on.
+        /// </summary>
+        public static Transform LookTarget(Transform body) =>
+            _instance != null && body != null && _instance._turns.TryGetValue(body, out var turn) ? turn.Target : null;
+
+        /// <summary>
+        /// Playtest #3: someone who keeps their pose rather than turning on the spot: seated on a bench, chair, stool,
+        /// pew or steps, in a bed, or kneeling or praying. They look round with the head and shoulders instead.
+        /// </summary>
+        public static bool KeepsPose(Transform body)
+        {
+            if (body == null)
+            {
+                return false;
+            }
+
+            var life = body.GetComponent<NamedLife>();
+            if (life != null && life.Using != null && !life.IsWalking && (System.Linq.Enumerable.Contains(Crpg.Data.UseKinds.Seats, life.Using.Kind) || Lying(body)))
+            {
+                return true;
+            }
+
+            var figure = body.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>();
+            return figure != null && figure.Pose != Crpg.Game.Animation.StoryPose.Standing;
+        }
 
         // ---- Conversations ----
 
@@ -68,6 +109,7 @@ namespace Crpg.Unity.Dialogue
             if (self._partner != null && hero != null)
             {
                 self.Join(self._partner);
+                self.Pause(self._partner);
                 TurnTo(self._partner, hero);
                 TurnTo(hero, self._partner);
             }
@@ -96,6 +138,7 @@ namespace Crpg.Unity.Dialogue
             }
 
             self.Join(speaker);
+            self.Pause(speaker);
             self.FaceSpeaker(speaker, hero);
         }
 
@@ -110,6 +153,7 @@ namespace Crpg.Unity.Dialogue
             _instance._talking = false;
             _instance._partner = null;
             _instance._cast.Clear();
+            _instance.Resume();
         }
 
         // ---- Barks ----
@@ -203,6 +247,60 @@ namespace Crpg.Unity.Dialogue
             }
         }
 
+        /// <summary>
+        /// Playtest #3: someone spoken to while walking stops where they are, and their agent stops steering their
+        /// facing, until the conversation ends (then they carry on where they were going). Party members are left alone.
+        /// </summary>
+        private void Pause(Transform body)
+        {
+            var agent = body != null ? body.GetComponent<NavMeshAgent>() : null;
+            if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh || body.GetComponentInParent<PartyMember>() != null
+                || _paused.Exists(p => p.agent == agent))
+            {
+                return;
+            }
+
+            _paused.Add((agent, agent.isStopped, agent.updateRotation));
+            agent.isStopped = true;
+            agent.updateRotation = false;
+        }
+
+        private void Resume()
+        {
+            foreach (var (agent, stopped, rotates) in _paused)
+            {
+                if (agent != null)
+                {
+                    agent.updateRotation = rotates;
+                    if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+                    {
+                        agent.isStopped = stopped;
+                    }
+                }
+            }
+
+            _paused.Clear();
+        }
+
+        /// <summary>Playtest #3: in a conversation, its people stay facing (or looking at) their target until it ends.</summary>
+        private bool Holds(Transform body, Transform hero)
+        {
+            if (!_talking || body == null)
+            {
+                return false;
+            }
+
+            return body == hero || _cast.Contains(body) || _held.Contains(body);
+        }
+
+        /// <summary>In a bed or on a bedroll: they neither turn nor look round (a head turned about the upright would roll).</summary>
+        public static bool Lying(Transform body)
+        {
+            var life = body != null ? body.GetComponent<NamedLife>() : null;
+            return life != null && life.Using != null && !life.IsWalking
+                && (life.Using.Kind == Crpg.Data.UseKinds.Bed || life.Using.Kind == Crpg.Data.UseKinds.Bedroll);
+        }
+
         private void Join(Transform body)
         {
             if (body != null && !_cast.Contains(body) && body.GetComponentInParent<PartyMember>() == null)
@@ -219,13 +317,29 @@ namespace Crpg.Unity.Dialogue
             }
 
             _done.Clear();
+            _held.Clear();
+            var hero = _talking ? Hero() : null;
+            if (hero != null)
+            {
+                _held.AddRange(Party(hero));
+            }
+
             foreach (var pair in _turns)
             {
                 var body = pair.Key;
                 var turn = pair.Value;
-                if (body == null || turn.Target == null || !body.gameObject.activeInHierarchy || Time.time - turn.Started > GiveUpSeconds + (_talking ? 30f : 0f))
+                var held = Holds(body, hero);
+                if (body == null || turn.Target == null || !body.gameObject.activeInHierarchy || !Upright(body)
+                    || (!held && Time.time - turn.Started > GiveUpSeconds + (_talking ? 30f : 0f)))
                 {
                     _done.Add(body);
+                    continue;
+                }
+
+                if (KeepsPose(body))
+                {
+                    // Seated, abed or kneeling: no spin on the spot; the idle life turns the head and shoulders to the
+                    // target while this entry lasts (the conversation, or a bark's few seconds).
                     continue;
                 }
 
@@ -244,7 +358,7 @@ namespace Crpg.Unity.Dialogue
 
                 var yaw = Facing.Step(body.eulerAngles.y, toward.Value, Time.deltaTime);
                 body.rotation = Quaternion.Euler(0f, yaw, 0f);
-                if (Mathf.Abs(Facing.Delta(yaw, toward.Value)) <= Facing.Settled)
+                if (!held && Mathf.Abs(Facing.Delta(yaw, toward.Value)) <= Facing.Settled)
                 {
                     _done.Add(body);
                 }
@@ -258,6 +372,7 @@ namespace Crpg.Unity.Dialogue
 
         private void OnDestroy()
         {
+            Resume();
             if (_instance == this)
             {
                 _instance = null;

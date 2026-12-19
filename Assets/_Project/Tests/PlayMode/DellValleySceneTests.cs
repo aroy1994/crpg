@@ -145,6 +145,76 @@ namespace Crpg.Tests.PlayMode
             yield return null;
         }
 
+        /// <summary>
+        /// PT-3 #4 (owner playtest, 19 Dec): the mill and the Dell footbridge had ended up in one spot. Now the mill stands
+        /// on its own race, its wheel dipping in the race's water, well away from the footbridge, which still spans the
+        /// river and carries the party across; the mill yard, the green and the Diggings are all still in reach.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheMill_IsOnItsOwnRace_AndTheFootbridge_StillCarriesTheParty()
+        {
+            yield return Open();
+            var all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Transform Named(string name, string parent = null) =>
+                all.First(t => t.name == name && (parent == null || (t.parent != null && t.parent.name == parent)));
+            Vector2 Flat(Vector3 v) => new Vector2(v.x, v.z);
+            float Lowest(Vector3 at) => Physics.RaycastAll(at + (Vector3.up * 60f), Vector3.down, 120f, ~0, QueryTriggerInteraction.Ignore).Min(h => h.point.y);
+            float WaterAt(string ribbon, Vector3 at)
+            {
+                var water = Named(ribbon).GetComponent<MeshFilter>().sharedMesh.vertices.Select(v => Named(ribbon).TransformPoint(v));
+                return water.OrderBy(v => Vector2.Distance(Flat(v), Flat(at))).First().y;
+            }
+
+            var mill = Named("Mill", "Environment");
+            var wheel = Named("Mill Wheel");
+            var deck = Named("Dell footbridge Deck");
+            Assert.That(Vector2.Distance(Flat(mill.position), Flat(deck.position)), Is.GreaterThanOrEqualTo(15f), "the mill and the footbridge are apart");
+            Assert.That(Vector2.Distance(Flat(wheel.position), Flat(deck.position)), Is.GreaterThanOrEqualTo(15f), "the wheel and the footbridge are apart");
+
+            // The footbridge spans the river: water under its middle, the banks under its ends.
+            var half = deck.forward * (deck.localScale.z / 2f);
+            Assert.That(Lowest(deck.position), Is.LessThan(deck.position.y - 1f), "the river's bed is under the bridge's middle");
+            foreach (var end in new[] { deck.position + half, deck.position - half })
+            {
+                Assert.That(Lowest(end), Is.GreaterThan(deck.position.y - 0.6f), $"the bridge's end at {end} rests on the bank");
+            }
+
+            // The party crosses on it: bank to bank by the bridge, not round by the wood bridge 44 m downstream.
+            var east = OnTheGround(deck.position + (half * 1.6f), "the footbridge's east bank");
+            var west = OnTheGround(deck.position - (half * 1.6f), "the footbridge's west bank");
+            if (east.x < west.x)
+            {
+                (east, west) = (west, east);
+            }
+
+            var crossing = new NavMeshPath();
+            Assert.IsTrue(NavMesh.CalculatePath(east, west, NavMesh.AllAreas, crossing), "no way across the footbridge");
+            Assert.AreEqual(NavMeshPathStatus.PathComplete, crossing.status, "the footbridge doesn't carry the party");
+            Assert.That(Length(crossing), Is.LessThan(Vector3.Distance(east, west) * 1.4f), "the way across goes over the footbridge");
+
+            // The wheel dips into the race's water, which stands at the river's level, down in its cut below the yard.
+            var race = WaterAt("Mill Race Water", wheel.position);
+            var wheelBounds = wheel.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
+            Assert.That(race - wheelBounds.min.y, Is.InRange(0.05f, 0.8f), "the wheel's paddles dip into the race");
+            Assert.That(Mathf.Abs(race - WaterAt("Silverrun Water", deck.position)), Is.LessThan(0.15f), "the race is level with the river");
+            Assert.That(Lowest(wheel.position + new Vector3(0f, 0f, 3.5f)), Is.LessThan(race), "the race's bed is under its water");
+            Assert.That(Lowest(mill.position + new Vector3(1f, 0f, -5f)) - race, Is.GreaterThan(0.6f), "the race's water lies below the yard");
+            Assert.IsFalse(NavMesh.SamplePosition(new Vector3(wheel.position.x, race, wheel.position.z - 3.5f), out _, 0.6f, NavMesh.AllAreas), "the race can't be waded");
+
+            // Nothing cut off: the mill yard, the green, the Diggings and the Dellwood beyond the bridge, from the chapel.
+            var chapel = OnTheGround(new Vector3(-22f, 0f, 16.5f), "the chapel door");
+            foreach (var (place, at) in new[]
+            {
+                ("the mill door", new Vector3(-66.5f, 0f, -23.6f)), ("the village green", new Vector3(-25.5f, 0f, -8.5f)), // the open east end: the tithe barn (-34, -12) covers the green's middle
+                ("the Diggings", new Vector3(24f, 0f, -9f)), ("the far side of the footbridge", west),
+            })
+            {
+                var path = new NavMeshPath();
+                Assert.IsTrue(NavMesh.CalculatePath(chapel, OnTheGround(at, place), NavMesh.AllAreas, path), $"no path to {place}");
+                Assert.AreEqual(NavMeshPathStatus.PathComplete, path.status, $"the path to {place} is cut off");
+            }
+        }
+
         private static float Length(NavMeshPath path)
         {
             var length = 0f;

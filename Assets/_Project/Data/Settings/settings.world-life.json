@@ -77,8 +77,9 @@
         0.75,
         0.1
       ],
-      "gust": 0.3,
-      "gustSeconds": 9,
+      "gust": 0.25,
+      "gustSeconds": 24,
+      "windEaseSeconds": 20,
       "windBearing": 60,
       "windVeer": 25,
       "cloudShadowSize": 90,
