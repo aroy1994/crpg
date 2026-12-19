@@ -21,7 +21,7 @@ or rough), **polish** (looks or wording).
   - both smoke tests.
 
   fps holds above 90 on High everywhere, also with four generated heroes.
-- **Not done:** hands-on play. The access request for the game window went unanswered.
+- **Not done:** hands-on play and its screenshots: computer-use access not approved. If the owner says yes in the QA session, it runs then as a follow-up.
 - **Open questions for the owner:**
   - Q-8: does a sleeping enemy end the fight?
   - Q-9: Unity Analytics on?
@@ -145,7 +145,7 @@ These are the tests that only run with the editor window, so Batch 15 never ran 
 
 ## 4. Skipped checks
 
-- **Hands-on play with the real game window (step 4).** The computer-use access card for the game timed out with no answer, and the tool says not to ask again until the owner replies. So none of this was played by hand:
+- **Hands-on play and its screenshots (step 4): not done: computer-use access not approved.** The access card for the game window timed out unanswered twice (18 and 19 December). None of this was played by hand:
   - the opening walk, blast and collapse; the chapel wake-up;
   - Silverdell: transitions, NPC facing, glow, shops (Barnaby, the offering box), sneaking, resting, save and load;
   - creation with every option and the UMA generator;
