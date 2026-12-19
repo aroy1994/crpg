@@ -163,13 +163,25 @@ namespace Crpg.Editor
 
         public static void BuildReleaseFromCommandLine()
         {
+            // QA 0.1.10.1: "-buildVersion 0.1.10.1" builds a point release under that version for this run only. The
+            // project's own version (ProjectSettings) is put back afterwards, so the settings file isn't changed.
+            var args = Environment.GetCommandLineArgs();
+            var at = Array.IndexOf(args, "-buildVersion");
+            var kept = PlayerSettings.bundleVersion;
             try
             {
+                if (at >= 0 && at + 1 < args.Length)
+                {
+                    PlayerSettings.bundleVersion = args[at + 1];
+                }
+
                 BuildRelease();
+                PlayerSettings.bundleVersion = kept;
                 EditorApplication.Exit(0);
             }
             catch (Exception e)
             {
+                PlayerSettings.bundleVersion = kept;
                 Debug.LogException(e);
                 EditorApplication.Exit(1);
             }
