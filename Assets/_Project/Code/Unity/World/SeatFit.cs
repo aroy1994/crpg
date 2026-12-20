@@ -22,6 +22,8 @@ namespace Crpg.Unity.World
         private int _idle;
         private int _exit;
         private bool _snap;
+        private Transform _person;
+        private Vector3 _lastPersonAt;
 
         /// <summary>For tests: the shift applied now (world meters, flat).</summary>
         public Vector3 Offset => _offset;
@@ -44,7 +46,9 @@ namespace Crpg.Unity.World
             }
 
             var fit = animator.GetComponent<SeatFit>();
-            return fit != null ? fit : animator.gameObject.AddComponent<SeatFit>();
+            fit = fit != null ? fit : animator.gameObject.AddComponent<SeatFit>();
+            fit._person = person;
+            return fit;
         }
 
         private void Awake()
@@ -92,7 +96,12 @@ namespace Crpg.Unity.World
             }
 
             _offset = _snap && _seated ? target : Vector3.MoveTowards(_offset, target, SeatPlacement.ShiftRate * Time.deltaTime);
-            Settled = _seated && SitWeight >= 0.999f && (_offset - target).sqrMagnitude < 0.0001f;
+            // Run C: the person may still be sliding the last step onto the stand point (up to 0.6 s) after the hips
+            // have caught up with the seat; settled means both have stopped.
+            var personAt = _person != null ? _person.position : Vector3.zero;
+            var still = (personAt - _lastPersonAt).sqrMagnitude < 1e-6f;
+            _lastPersonAt = personAt;
+            Settled = _seated && still && SitWeight >= 0.999f && (_offset - target).sqrMagnitude < 0.0001f;
             if (_snap && target != Vector3.zero)
             {
                 _snap = false;

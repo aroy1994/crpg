@@ -84,6 +84,9 @@ namespace Crpg.Tests.PlayMode
             System.Action onRest = () => rested = true;
             GameSession.Party.Rested += onRest;
             var hud = Object.FindAnyObjectByType<Crpg.UI.Exploration.ExplorationHud>();
+            // The upper workings can interrupt a rest (a 15% roll): this is about the camp scene, so no wandering foe.
+            var dice = exploration.Roller;
+            exploration.Roller = new ExplorationSceneTests.FixedDice(100);
             hud.BeginRest();
             Assert.IsNotNull(CampScene.Current, kind + ": Rest opens the camp scene");
             Assert.AreEqual(kind, CampScene.Current.Kind);
@@ -122,6 +125,7 @@ namespace Crpg.Tests.PlayMode
             }
 
             GameSession.Party.Rested -= onRest;
+            exploration.Roller = dice;
             Assert.IsTrue(rested, kind + ": and the party sleeps");
             for (var waited = 0f; waited < 10f && CampScene.Current != null; waited += Time.unscaledDeltaTime)
             {

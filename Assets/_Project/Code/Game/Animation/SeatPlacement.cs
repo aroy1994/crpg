@@ -24,6 +24,31 @@ namespace Crpg.Game.Animation
         /// <summary>How fast the hips are drawn onto the seat (meters a second), so the correction never shows as a jump.</summary>
         public const float ShiftRate = 1.2f;
 
+        /// <summary>
+        /// Where on a wide seat the hips go: this far (meters) in from its front edge, so a broad stump or a deep log is
+        /// sat on at its edge, as a person would, and not in its middle.
+        /// </summary>
+        public const float SeatInset = 0.2f;
+
+        /// <summary>
+        /// A seat's stand point is this far (meters) in front of the seat place. Well inside <see cref="MaxHipShift"/>,
+        /// so the hips always reach the seat (Run C: stand points a metre off, from the NavMesh's nearest point, left
+        /// the hips short of the bench).
+        /// </summary>
+        public const float StandOff = 0.35f;
+
+        /// <summary>The walk to a seat ends on the NavMesh at most this far (meters) from its stand point; the last step is a slide.</summary>
+        public const float MaxWalkGap = 0.7f;
+
+        /// <summary>How far from the seat's middle line, toward the side sat from, the seat place is, for a seat this deep (meters).</summary>
+        public static float SeatDepthOffset(float depth) => Math.Max(0f, (depth * 0.5f) - SeatInset);
+
+        /// <summary>The stand point in front of a seat place, out along the unit direction (x, z) toward the side sat from.</summary>
+        public static (float x, float z) StandPoint(float seatX, float seatZ, float outX, float outZ) => (seatX + (outX * StandOff), seatZ + (outZ * StandOff));
+
+        /// <summary>Whether a walk ending at this NavMesh point is near enough the stand point to slide onto it.</summary>
+        public static bool WalkEndsNear(float standX, float standZ, float walkX, float walkZ) => Distance(standX, standZ, walkX, walkZ) <= MaxWalkGap;
+
         /// <summary>Whether a body whose walk ended here may sit on a seat whose stand point is there.</summary>
         public static bool CanSit(float standX, float standZ, float arrivedX, float arrivedZ, float? seatX = null, float? seatZ = null)
         {

@@ -235,16 +235,34 @@ namespace Crpg.Editor.World
                             continue;
                         }
 
-                        // QB-10: the NavMesh may only be found a way off (round a table's end): a stand point too far
-                        // from the seat would sit the body on the floor beside it, so that side isn't used.
                         var seatAt = new Vector3(middle.x, t.position.y, middle.z);
-                        if (sitsOn && !Crpg.Game.Animation.SeatPlacement.SeatInReach(ground.x, ground.z, seatAt.x, seatAt.z))
+                        Vector3? stand = null;
+                        if (sitsOn && kind != UseKinds.Steps)
                         {
+                            // Run C: the seat place is on the side sat from (a wide stump or log is sat on at its edge),
+                            // and the stand point is a fixed short step in front of it. The NavMesh point found is only
+                            // where the walk ends (it can be well off, beside a table or a wall); the last step there
+                            // is a slide, so the hips always reach the seat.
+                            var end = side == along || side == -along;
+                            var edge = (end ? centre : middle) + (side * Crpg.Game.Animation.SeatPlacement.SeatDepthOffset(end ? length : depth));
+                            seatAt = new Vector3(edge.x, t.position.y, edge.z);
+                            var (sx, sz) = Crpg.Game.Animation.SeatPlacement.StandPoint(seatAt.x, seatAt.z, side.x, side.z);
+                            if (!Crpg.Game.Animation.SeatPlacement.WalkEndsNear(sx, sz, ground.x, ground.z))
+                            {
+                                continue;
+                            }
+
+                            stand = new Vector3(sx, ground.y, sz);
+                        }
+                        else if (sitsOn && !Crpg.Game.Animation.SeatPlacement.SeatInReach(ground.x, ground.z, seatAt.x, seatAt.z))
+                        {
+                            // QB-10: the NavMesh may only be found a way off (round a table's end): a stand point too far
+                            // from the seat would sit the body on the floor beside it, so that side isn't used.
                             continue;
                         }
 
                         var user = kind == UseKinds.Anvil && slug == "silverdell" && smithId != null ? smithId : UseSpotData.Anyone;
-                        Add(kind, ground, Yaw(seat ? side : -side, false), t.name, user, sitsOn ? seatAt : (Vector3?)null);
+                        Add(kind, ground, Yaw(seat ? side : -side, false), t.name, user, sitsOn ? seatAt : (Vector3?)null, stand);
                         placed = true;
                         break;
                     }
@@ -256,7 +274,7 @@ namespace Crpg.Editor.World
                 }
             }
 
-            void Add(string kind, Vector3 at, float yaw, string what, string user, Vector3? seatAt = null)
+            void Add(string kind, Vector3 at, float yaw, string what, string user, Vector3? seatAt = null, Vector3? stand = null)
             {
                 if (!Reachable(at, from, out var ground))
                 {
@@ -264,20 +282,26 @@ namespace Crpg.Editor.World
                     return;
                 }
 
+                // A furniture seat's spot is its stand point in front of the seat; everything else stands where the walk ends.
+                var place = stand ?? ground;
+
                 // Two spots on one patch of ground would put two bodies in one place.
-                if (found.Any(s => (new Vector3(s.At[0], s.At[1], s.At[2]) - ground).sqrMagnitude < 0.6f * 0.6f))
+                if (found.Any(s => (new Vector3(s.At[0], s.At[1], s.At[2]) - place).sqrMagnitude < 0.6f * 0.6f))
                 {
                     return;
                 }
 
-                var same = before.FirstOrDefault(b => b.Kind == kind && b.At.Count == 3 && (new Vector3(b.At[0], b.At[1], b.At[2]) - ground).sqrMagnitude < 1f
-                    && found.All(f => f.Id != b.Id));
+                // Keep a spot's ID (saves and schedules name it): the same kind near the old spot, or on the same seat.
+                var same = before.FirstOrDefault(b => b.Kind == kind && b.At.Count == 3 && found.All(f => f.Id != b.Id)
+                    && ((new Vector3(b.At[0], b.At[1], b.At[2]) - place).sqrMagnitude < 1f
+                        || (new Vector3(b.At[0], b.At[1], b.At[2]) - ground).sqrMagnitude < 1f
+                        || (seatAt is Vector3 s && b.Seat != null && b.Seat.Count == 3 && (new Vector3(b.Seat[0], b.Seat[1], b.Seat[2]) - s).sqrMagnitude < 0.5f * 0.5f)));
                 var id = same?.Id ?? NextId(kind);
                 found.Add(new UseSpotData
                 {
                     Id = id,
                     Kind = kind,
-                    At = new List<float> { Round(ground.x), Round(ground.y), Round(ground.z) },
+                    At = new List<float> { Round(place.x), Round(place.y), Round(place.z) },
                     Yaw = Mathf.Round(yaw),
                     User = user ?? UseSpotData.Anyone,
                     From = what,

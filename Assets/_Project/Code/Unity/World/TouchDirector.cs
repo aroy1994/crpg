@@ -308,7 +308,8 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            var near = Vector3.Distance(Flat(transform.position), Flat(_seat.transform.position)) < 0.8f;
+            // Run C: a furniture seat's stand point is a short slide past where the NavMesh lets the walk end.
+            var near = Vector3.Distance(Flat(transform.position), Flat(_seat.transform.position)) < Crpg.Game.Animation.SeatPlacement.MaxArrivalGap;
             if (!_settled && near && !_member.IsMoving)
             {
                 _settled = true;

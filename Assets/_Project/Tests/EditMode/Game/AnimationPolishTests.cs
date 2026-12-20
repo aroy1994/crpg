@@ -146,6 +146,33 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void StandPoint_IsAShortStepInFrontOfTheSeatPlace_SoTheHipsAlwaysReachIt()
+        {
+            // Run C: Hettie on bench-5 stood 0.97 m from its seat and the hips stopped 0.37 m short.
+            Assert.Less(SeatPlacement.StandOff + 0.1f, SeatPlacement.MaxHipShift, "the shift from the stand point is never capped");
+            var (x, z) = SeatPlacement.StandPoint(14.5f, 8.1f, 0f, -1f);
+            Assert.AreEqual(14.5f, x, 0.001f);
+            Assert.AreEqual(8.1f - SeatPlacement.StandOff, z, 0.001f, "straight out from the seat, on the side sat from");
+            Assert.IsTrue(SeatPlacement.SeatInReach(x, z, 14.5f, 8.1f));
+        }
+
+        [Test]
+        public void SeatPlace_IsNearTheFrontEdge_OfAWideSeat()
+        {
+            Assert.AreEqual(0f, SeatPlacement.SeatDepthOffset(0.35f), 0.001f, "a narrow bench: its middle");
+            Assert.AreEqual(0.3f, SeatPlacement.SeatDepthOffset(1f), 0.001f, "a broad stump: in from its edge");
+            Assert.AreEqual(1.8f, SeatPlacement.SeatDepthOffset(4f), 0.001f, "the end of a long log");
+        }
+
+        [Test]
+        public void WalkToASeat_EndsNearEnoughToSlideOntoIt()
+        {
+            Assert.Less(SeatPlacement.MaxWalkGap, SeatPlacement.MaxArrivalGap, "a walk that ends where the placer allowed always sits");
+            Assert.IsTrue(SeatPlacement.WalkEndsNear(0f, 0f, 0.47f, 0.2f));
+            Assert.IsFalse(SeatPlacement.WalkEndsNear(0f, 0f, 0.9f, 0f), "too far off: try another side of the seat");
+        }
+
+        [Test]
         public void HipShift_DrawsTheHipsOverTheSeat_ByHowSeatedTheBodyIs()
         {
             var (x, z) = SeatPlacement.HipShift(0f, 0f, 0f, -0.4f, 1f);

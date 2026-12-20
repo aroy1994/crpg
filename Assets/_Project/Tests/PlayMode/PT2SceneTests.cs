@@ -147,8 +147,14 @@ namespace Crpg.Tests.PlayMode
             yield return MainQuestTownSceneTests.Go(SceneNames.Chapel, "chapel.door");
             yield return OpeningSceneTests.WaitFor(() => !Crpg.Unity.Interface.HudLayout.Loading, "the loading card");
             var tobin = ConversationFacing.BodyOf(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Single(i => i.DisplayName == "Father Tobin").transform);
-            var figure = tobin.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>();
-            Assume.That(figure != null, "Tobin has a figure to kneel");
+            // Townsfolk are built without a FigureAnimator (NamedLife and the life clips drive them); in the game only
+            // party members kneel through one. Kneel Tobin the way a story scene would, by giving his body the driver,
+            // so this runs instead of always coming back Inconclusive.
+            var body = tobin.GetComponentInChildren<Animator>();
+            Assert.IsNotNull(body, "Tobin has a body to kneel");
+            var figure = tobin.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>()
+                ?? body.gameObject.AddComponent<Crpg.Unity.Art.FigureAnimator>();
+            yield return null; // its Start reads the controller
             OpeningSceneTests.Warp(tobin.position + new Vector3(0f, 0f, -2f));
             yield return new WaitForSeconds(0.6f);
             var hero = Leader.transform;
