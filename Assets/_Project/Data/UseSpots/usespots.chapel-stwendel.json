@@ -23,7 +23,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "SM_chapel_pew_LOD0"
+      "from": "SM_chapel_pew_LOD0",
+      "seat": [
+        -3.25,
+        0.0,
+        8.65
+      ]
     },
     {
       "id": "use.chapel-stwendel.pew-2",
@@ -35,7 +40,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "SM_chapel_pew_LOD0"
+      "from": "SM_chapel_pew_LOD0",
+      "seat": [
+        -2.35,
+        0.0,
+        8.65
+      ]
     },
     {
       "id": "use.chapel-stwendel.pew-3",
@@ -47,7 +57,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "SM_chapel_pew_LOD0"
+      "from": "SM_chapel_pew_LOD0",
+      "seat": [
+        0.74,
+        0.0,
+        3.85
+      ]
     },
     {
       "id": "use.chapel-stwendel.pew-4",
@@ -59,7 +74,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "SM_chapel_pew_LOD0"
+      "from": "SM_chapel_pew_LOD0",
+      "seat": [
+        0.74,
+        0.0,
+        4.75
+      ]
     },
     {
       "id": "use.chapel-stwendel.stool-1",
@@ -71,7 +91,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool (Father Tobin's)"
+      "from": "stool (Father Tobin's)",
+      "seat": [
+        3.08,
+        0.0,
+        5.79
+      ]
     },
     {
       "id": "use.chapel-stwendel.stool-2",
@@ -83,7 +108,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool (west 1)"
+      "from": "stool (west 1)",
+      "seat": [
+        -2.4,
+        0.0,
+        -4.4
+      ]
     },
     {
       "id": "use.chapel-stwendel.bedroll-1",
@@ -119,7 +149,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool (west 3)"
+      "from": "stool (west 3)",
+      "seat": [
+        -2.6,
+        0.0,
+        2.2
+      ]
     },
     {
       "id": "use.chapel-stwendel.bedroll-3",
@@ -143,7 +178,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "stool (east 2)"
+      "from": "stool (east 2)",
+      "seat": [
+        3.3,
+        0.0,
+        -1.6
+      ]
     },
     {
       "id": "use.chapel-stwendel.bedroll-4",

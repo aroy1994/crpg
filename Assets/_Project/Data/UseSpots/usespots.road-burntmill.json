@@ -119,7 +119,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool"
+      "from": "stool",
+      "seat": [
+        3.5,
+        0.0,
+        11.2
+      ]
     },
     {
       "id": "use.road-burntmill.stool-2",
@@ -131,7 +136,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "stump"
+      "from": "stump",
+      "seat": [
+        -11.56,
+        0.03,
+        5.01
+      ]
     }
   ],
   "id": "usespots.road-burntmill",

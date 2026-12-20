@@ -47,7 +47,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "Mine Clutter: stool"
+      "from": "Mine Clutter: stool",
+      "seat": [
+        67.8,
+        0.0,
+        -5.4
+      ]
     },
     {
       "id": "use.mine-deepworks.stool-2",
@@ -59,7 +64,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "Mine Clutter: stool"
+      "from": "Mine Clutter: stool",
+      "seat": [
+        69.6,
+        0.0,
+        -5.6
+      ]
     },
     {
       "id": "use.mine-deepworks.bedroll-4",
@@ -95,7 +105,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "bench"
+      "from": "bench",
+      "seat": [
+        3.0,
+        0.0,
+        4.5
+      ]
     },
     {
       "id": "use.mine-deepworks.stool-3",
@@ -107,7 +122,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool"
+      "from": "stool",
+      "seat": [
+        43.0,
+        0.0,
+        10.3
+      ]
     }
   ],
   "id": "usespots.mine-deepworks",

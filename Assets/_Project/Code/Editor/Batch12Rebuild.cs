@@ -30,6 +30,9 @@ namespace Crpg.Editor
             report.Add("== Area looks ==");
             AreaLookBuilder.Build();
             report.Add("built (see Logs/area-look-build.txt)");
+            // QB-10: the shared Humanoid controller is rebuilt in place (same GUID) so new blends and the stagger reach it.
+            HumanoidControllerBuilder.Build();
+            report.Add("humanoid controller rebuilt");
             report.Add("== Scenes ==");
             GreyboxBuilder.BuildAll();
             report.Add("all story scenes rebuilt");
@@ -59,6 +62,12 @@ namespace Crpg.Editor
             // so they find everything that stands on the ground.
             Dressing.GroundDecalPlacer.PlaceAll();
             report.Add("ground decals placed (see Logs/ground-decals.txt)");
+            // QB-5: lamp pools, light cones, window spills, wet rock and reflection probes (after everything stands).
+            GreyboxBuilder.LightSlice();
+            report.Add("slice lit (see Logs/qb5-lighting.txt)");
+            // QB-6: smoke, sparks, motes in the beams just placed, drips, mist from the water, leaves and flicker.
+            GreyboxBuilder.PlaceEffectsAll();
+            report.Add("effects placed (see Logs/effects-placed.txt)");
             foreach (var line in GreyboxBuilder.GroundShapeReports)
             {
                 report.Add($"ground shape, {line.Key}: {line.Value.Trim().Replace("\n", "; ")}");

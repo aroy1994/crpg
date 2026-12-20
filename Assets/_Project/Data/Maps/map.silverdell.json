@@ -199,6 +199,12 @@
       "z": -84.0
     },
     {
+      "id": "place.tithe-barn",
+      "name": "Tithe barn",
+      "x": -64.0,
+      "z": -6.6
+    },
+    {
       "id": "place.the-orchard",
       "name": "The orchard",
       "x": -48.0,
@@ -227,12 +233,6 @@
       "name": "Ashworth cottage",
       "x": -40.0,
       "z": -66.0
-    },
-    {
-      "id": "place.tithe-barn",
-      "name": "Tithe barn",
-      "x": -34.0,
-      "z": -12.0
     },
     {
       "id": "place.village-green",
@@ -417,6 +417,12 @@
       "z": -52.0
     },
     {
+      "id": "person.cut-stumps",
+      "name": "Cut stumps",
+      "x": -94.6,
+      "z": -26.4
+    },
+    {
       "id": "person.a-sandy-bank",
       "name": "A sandy bank",
       "x": -93.0,
@@ -427,12 +433,6 @@
       "name": "A hollow under a fallen beech",
       "x": -92.0,
       "z": -26.0
-    },
-    {
-      "id": "person.cut-stumps",
-      "name": "Cut stumps",
-      "x": -92.0,
-      "z": -24.0
     },
     {
       "id": "person.beech-edge",
@@ -449,14 +449,32 @@
     {
       "id": "person.elders-at-the-woods-edge",
       "name": "Elders at the wood's edge",
-      "x": -85.4,
-      "z": -11.9
+      "x": -87.6,
+      "z": -11.6
     },
     {
       "id": "person.the-grey-water",
       "name": "The grey water",
-      "x": -77.5,
-      "z": 4.0
+      "x": -75.4,
+      "z": 4.1
+    },
+    {
+      "id": "person.brother-osgood",
+      "name": "Brother Osgood",
+      "x": -73.2,
+      "z": -8.4
+    },
+    {
+      "id": "walk.brother-osgoods-satchel",
+      "name": "Brother Osgood's Satchel",
+      "x": -72.0,
+      "z": -8.9
+    },
+    {
+      "id": "person.tithe-claim",
+      "name": "Tithe Claim",
+      "x": -71.0,
+      "z": -4.5
     },
     {
       "id": "walk.the-mill-bakehouse",
@@ -597,12 +615,6 @@
       "z": -44.0
     },
     {
-      "id": "walk.brother-osgoods-satchel",
-      "name": "Brother Osgood's Satchel",
-      "x": -38.8,
-      "z": -4.8
-    },
-    {
       "id": "walk.guards-dice",
       "name": "Guard's Dice",
       "x": -38.4,
@@ -613,12 +625,6 @@
       "name": "Watchman's Lantern",
       "x": -37.8,
       "z": 8.2
-    },
-    {
-      "id": "person.brother-osgood",
-      "name": "Brother Osgood",
-      "x": -37.5,
-      "z": -6.0
     },
     {
       "id": "person.field-edge",
@@ -643,12 +649,6 @@
       "name": "Pip Coombs",
       "x": -32.0,
       "z": -9.5
-    },
-    {
-      "id": "person.tithe-claim",
-      "name": "Tithe Claim",
-      "x": -32.0,
-      "z": -4.5
     },
     {
       "id": "walk.st-wendels-stores",
@@ -719,8 +719,8 @@
     {
       "id": "person.the-town-well",
       "name": "The town well",
-      "x": -29.5,
-      "z": -10.5
+      "x": -29.4,
+      "z": -10.7
     },
     {
       "id": "walk.old-hamms-pipe",
@@ -1047,16 +1047,16 @@
       "z": -17.4
     },
     {
+      "id": "person.sybils-pie-stall",
+      "name": "Sybil's pie stall",
+      "x": -2.6,
+      "z": -10.2
+    },
+    {
       "id": "person.dorcass-cloth-stall",
       "name": "Dorcas's cloth stall",
       "x": -2.5,
       "z": -13.4
-    },
-    {
-      "id": "person.sybils-pie-stall",
-      "name": "Sybil's pie stall",
-      "x": -2.5,
-      "z": -10.2
     },
     {
       "id": "person.st-gerards-shrine",
@@ -1069,6 +1069,12 @@
       "name": "Bruised Apples",
       "x": -2.4,
       "z": -15.4
+    },
+    {
+      "id": "person.the-blast-memorial",
+      "name": "The blast memorial",
+      "x": -2.4,
+      "z": 24.5
     },
     {
       "id": "walk.lost-waterskin",
@@ -1137,28 +1143,22 @@
       "z": -14.6
     },
     {
-      "id": "person.the-blast-memorial",
-      "name": "The blast memorial",
-      "x": 3.0,
-      "z": 25.0
-    },
-    {
       "id": "person.the-seven-rules-of-the-house",
       "name": "The Seven Rules of the House",
       "x": 3.2,
       "z": 20.4
     },
     {
-      "id": "person.road-verge",
-      "name": "Road verge",
-      "x": 3.5,
-      "z": -57.0
-    },
-    {
       "id": "sign.signpost-2",
       "name": "Signpost",
       "x": 4.0,
       "z": -34.0
+    },
+    {
+      "id": "person.road-verge",
+      "name": "Road verge",
+      "x": 4.3,
+      "z": -47.8
     },
     {
       "id": "walk.dropped-copper-2",
@@ -1173,12 +1173,6 @@
       "z": -33.0
     },
     {
-      "id": "walk.stoppered-remedy",
-      "name": "Stoppered Remedy",
-      "x": 5.7,
-      "z": -12.8
-    },
-    {
       "id": "person.fenwick-tully",
       "name": "Fenwick Tully",
       "x": 5.8,
@@ -1189,6 +1183,12 @@
       "name": "The Hobb twins",
       "x": 5.8,
       "z": -16.6
+    },
+    {
+      "id": "walk.stoppered-remedy",
+      "name": "Stoppered Remedy",
+      "x": 5.8,
+      "z": -12.8
     },
     {
       "id": "person.goodwife-agna-pike",
@@ -1901,14 +1901,14 @@
     {
       "id": "person.the-riffles",
       "name": "The riffles",
-      "x": 77.9,
-      "z": 55.3
+      "x": 78.3,
+      "z": 53.0
     },
     {
       "id": "person.willows-on-the-bank",
       "name": "Willows on the bank",
-      "x": 86.0,
-      "z": 56.0
+      "x": 86.4,
+      "z": 54.0
     },
     {
       "id": "person.a-slate-in-the-fallen-adit",
@@ -1919,8 +1919,8 @@
     {
       "id": "person.the-deep-pool",
       "name": "The Deep Pool",
-      "x": 92.1,
-      "z": 57.4
+      "x": 92.5,
+      "z": 55.2
     },
     {
       "id": "walk.hesters-crock",

@@ -23,7 +23,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool"
+      "from": "stool",
+      "seat": [
+        -26.93,
+        -0.15,
+        4.55
+      ]
     },
     {
       "id": "use.opening-deepdelve.stool-2",
@@ -35,7 +40,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool"
+      "from": "stool",
+      "seat": [
+        -25.59,
+        -0.11,
+        5.25
+      ]
     },
     {
       "id": "use.opening-deepdelve.workbench-1",
@@ -59,7 +69,12 @@
       ],
       "yaw": 180.0,
       "user": "anyone",
-      "from": "stool"
+      "from": "stool",
+      "seat": [
+        -19.9,
+        0.14,
+        11.8
+      ]
     },
     {
       "id": "use.opening-deepdelve.stool-4",
@@ -71,7 +86,12 @@
       ],
       "yaw": 90.0,
       "user": "anyone",
-      "from": "stump"
+      "from": "stump",
+      "seat": [
+        -37.76,
+        -0.1,
+        7.86
+      ]
     }
   ],
   "id": "usespots.opening-deepdelve",
