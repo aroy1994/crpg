@@ -59,8 +59,8 @@ namespace Crpg.Tests.EditMode.World
             // Only the missing one keeps its old model.
             Assert.AreEqual("tree-oak-02", R3Trees.Prefer("tree-oak-02", n => n != R3Trees.DellOak2));
             Assert.AreEqual(R3Trees.DellOak1, R3Trees.Prefer("tree-oak-01", n => n != R3Trees.DellOak2));
-            CollectionAssert.AreEquivalent(R3Trees.Names, R3Trees.Names.Distinct(), "nine different trees");
-            Assert.AreEqual(9, R3Trees.Names.Length);
+            CollectionAssert.AreEquivalent(R3Trees.Names, R3Trees.Names.Distinct(), "twelve different trees");
+            Assert.AreEqual(12, R3Trees.Names.Length);
         }
 
         [Test]
@@ -102,7 +102,7 @@ namespace Crpg.Tests.EditMode.World
         [Test]
         public void Prefer_LeavesOtherPiecesAlone()
         {
-            foreach (var name in new[] { "tree-birch-01", "tree-pine-02", "tree-oak-04", "bush_a", "rock_a", R3Trees.DellA, R3Trees.DellWillow1 })
+            foreach (var name in new[] { "tree-dead-01", "tree-pine-02", "tree-oak-04", "bush_a", "rock_a", R3Trees.DellA, R3Trees.DellWillow1 })
             {
                 Assert.AreEqual(name, R3Trees.Prefer(name, All), name);
             }
@@ -185,6 +185,15 @@ namespace Crpg.Tests.EditMode.World
                 Assert.IsTrue(NatureAssets.IsLeafyName(R3Trees.LeavesFor(name).Material), name);
                 Assert.IsFalse(NatureAssets.IsLeafyName($"{name}_bark"), name);
             }
+        }
+
+        [Test]
+        public void TheDellwoodBirches_PreferTheNewBirches_WhenPresent()
+        {
+            CollectionAssert.AreEqual(new[] { R3Trees.DellBirch1, R3Trees.DellBirch2, R3Trees.DellBirch3 }, Crpg.Editor.GreyboxBuilder.DellwoodBirches(_ => true));
+            CollectionAssert.AreEqual(new[] { "tree-birch-01", "tree-birch-02", "tree-birch-03" }, Crpg.Editor.GreyboxBuilder.DellwoodBirches(_ => false), "the old birches where the new ones are missing");
+            Assert.AreEqual(("tree_dell_birch_2_foliage", "T_tree_dell_birch_leaves.png"), R3Trees.LeavesFor(R3Trees.DellBirch2));
+            Assert.IsTrue(KitLibrary.BlocksAtTrunkOnly(R3Trees.DellBirch3));
         }
     }
 }

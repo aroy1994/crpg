@@ -54,7 +54,7 @@ namespace Crpg.Editor
         private static readonly HashSet<string> TrunkOnly = new HashSet<string>
         {
             "tree_a", "tree_b", "tree_c", R3Trees.DellA, R3Trees.DellB, R3Trees.DellPine,
-            R3Trees.DellOak1, R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellWillow1, R3Trees.DellWillow2, R3Trees.DellWillow3,
+            R3Trees.DellOak1, R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellWillow1, R3Trees.DellWillow2, R3Trees.DellWillow3, R3Trees.DellBirch1, R3Trees.DellBirch2, R3Trees.DellBirch3,
             "banner_pole", "lantern_post",
         };
 

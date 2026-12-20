@@ -390,6 +390,34 @@ namespace Crpg.Tests.EditMode.World
         }
 
         [Test]
+        public void TheBackdropGrid_IsFineWhereTheWoodFirstRises()
+        {
+            // QB-13: on a 2.5 m grid the wood's first rise was one flat face (the beige slab at the west edge).
+            var play = GreyboxBuilder.SilverdellEdgeLand().Play;
+            foreach (var (min, max) in new[] { (play.xMin, play.xMax), (play.yMin, play.yMax) })
+            {
+                var lines = GreyboxBuilder.BackdropLines(min, max);
+                for (var i = 1; i < lines.Count; i++)
+                {
+                    Assert.That(lines[i], Is.GreaterThan(lines[i - 1]), "lines in order, none repeated");
+                    var mid = (lines[i] + lines[i - 1]) / 2f;
+                    var past = Mathf.Max(min - mid, mid - max);
+                    if (past > -1f && past < GreyboxBuilder.BackdropFineBand)
+                    {
+                        Assert.That(lines[i] - lines[i - 1], Is.LessThanOrEqualTo(1.01f), $"1 m apart {past:0.0} m past the edge");
+                    }
+                    else
+                    {
+                        Assert.That(lines[i] - lines[i - 1], Is.LessThanOrEqualTo(8.01f));
+                    }
+                }
+
+                Assert.That(lines[0], Is.LessThanOrEqualTo(min - GreyboxBuilder.BackdropReach + 0.01f), "still reaches out to the far edge");
+                Assert.That(lines[lines.Count - 1], Is.GreaterThanOrEqualTo(max + GreyboxBuilder.BackdropReach - 8f));
+            }
+        }
+
+        [Test]
         public void TheWoodPastTheWestEdge_RisesOnARaggedLine_NotAWall()
         {
             var land = GreyboxBuilder.SilverdellEdgeLand();

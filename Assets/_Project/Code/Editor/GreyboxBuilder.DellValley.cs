@@ -813,7 +813,7 @@ namespace Crpg.Editor
                     }
                     else if (roll < 0.78f)
                     {
-                        Put(parent, Pick(random, "tree-birch-01", "tree-birch-02", "tree-birch-03"), "Tree (birch)", at, yaw, 0.9f + ((float)random.NextDouble() * 0.3f), true);
+                        Put(parent, Pick(random, DellwoodBirches(KitLibrary.Has)), "Tree (birch)", at, yaw, 0.9f + ((float)random.NextDouble() * 0.3f), true);
                     }
                     else
                     {
@@ -1220,6 +1220,9 @@ namespace Crpg.Editor
 
         /// <summary>QB-13 round 2: the orchard's apple trees (small oaks, scaled down), the Dellwood oak and broadleaf where here.</summary>
         public static string[] OrchardTrees(Func<string, bool> has) => R3Trees.PreferAll(has, "tree-oak-02", "tree-oak-03", "tree_b");
+
+        /// <summary>QB-13 round 3: the Dellwood's birches, the r3 birches where this computer has them (same count, so the layout stays).</summary>
+        public static string[] DellwoodBirches(Func<string, bool> has) => R3Trees.PreferAll(has, "tree-birch-01", "tree-birch-02", "tree-birch-03");
 
         /// <summary>
         /// QB-13: the kit trees that stand in for a missing tree model, the Dellwood broadleaves first where they're here.

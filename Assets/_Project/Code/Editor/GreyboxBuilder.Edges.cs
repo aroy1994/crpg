@@ -257,6 +257,9 @@ namespace Crpg.Editor
             var heath = Color.Lerp(new Color(0.29f, 0.3f, 0.19f), new Color(0.36f, 0.3f, 0.21f), n1);
             var rock = Color.Lerp(new Color(0.38f, 0.37f, 0.35f), new Color(0.48f, 0.48f, 0.49f), n2);
             var ground = Color.Lerp(heath, rock, Mathf.SmoothStep(0f, 1f, (hills - 18f) / 25f));
+            // QB-13: under the painted rim (the first 30 m) the bare land matches the painted grass's darker tone, so at the
+            // wood's foot it never shows as a pale band.
+            ground = Color.Lerp(new Color(0.2f, 0.22f, 0.12f), ground, Mathf.SmoothStep(0f, 1f, (o - 20f) / 15f));
 
             // Fields in the vale: stubble, pasture and ploughland in a patchwork.
             if (vale > 0.01f)
@@ -285,8 +288,16 @@ namespace Crpg.Editor
         /// <summary>How much of the backdrop at a point is canopy (0..1) for its forest share: crowns' height, colour and shading.</summary>
         public static float CanopyShare(float forest) => Mathf.SmoothStep(0f, 1f, (forest - 0.15f) / 0.6f);
 
-        /// <summary>The grid's lines along one axis: 2.5 m apart within 80 m of the edge, 8 m apart beyond.</summary>
-        private static List<float> BackdropLines(float min, float max)
+        /// <summary>How far past the edge the backdrop's grid is fine (1 m), where the wood first rises.</summary>
+        public const float BackdropFineBand = 20f;
+
+        /// <summary>
+        /// The grid's lines along one axis: 1 m apart from just inside each edge to <see cref="BackdropFineBand"/> past it,
+        /// 2.5 m apart out to 80 m, 8 m apart beyond. QB-13: on the 2.5 m grid the wood's first rise (from under the
+        /// painted ground to 8 m of crowns) was one flat face between two lines, and its lower part took the bare
+        /// land's pale colour: the camera at the west edge saw a flat beige slab with a straight edge.
+        /// </summary>
+        public static List<float> BackdropLines(float min, float max)
         {
             var lines = new List<float>();
             for (var v = min - BackdropReach; v < min - 80f; v += 8f)
@@ -294,7 +305,27 @@ namespace Crpg.Editor
                 lines.Add(v);
             }
 
-            for (var v = min - 80f; v < max + 80f; v += 2.5f)
+            for (var v = min - 80f; v < min - BackdropFineBand - 0.01f; v += 2.5f)
+            {
+                lines.Add(v);
+            }
+
+            for (var v = min - BackdropFineBand; v < min + 2f; v += 1f)
+            {
+                lines.Add(v);
+            }
+
+            for (var v = min + 2f; v < max - 2f; v += 2.5f)
+            {
+                lines.Add(v);
+            }
+
+            for (var v = max - 2f; v < max + BackdropFineBand; v += 1f)
+            {
+                lines.Add(v);
+            }
+
+            for (var v = max + BackdropFineBand; v < max + 80f; v += 2.5f)
             {
                 lines.Add(v);
             }

@@ -32,8 +32,11 @@ namespace Crpg.Editor
         public const string DellWillow1 = "tree_dell_willow_1";
         public const string DellWillow2 = "tree_dell_willow_2";
         public const string DellWillow3 = "tree_dell_willow_3";
+        public const string DellBirch1 = "tree_dell_birch_1";
+        public const string DellBirch2 = "tree_dell_birch_2";
+        public const string DellBirch3 = "tree_dell_birch_3";
 
-        public static readonly string[] Names = { DellA, DellB, DellPine, DellOak1, DellOak2, DellOak3, DellWillow1, DellWillow2, DellWillow3 };
+        public static readonly string[] Names = { DellA, DellB, DellPine, DellOak1, DellOak2, DellOak3, DellWillow1, DellWillow2, DellWillow3, DellBirch1, DellBirch2, DellBirch3 };
 
         /// <summary>Where the art pass writes them, from the project folder (so no user name is written down here).</summary>
         public static readonly string DefaultSource = Path.Combine("..", "CRPG-blender-out", "r3", "trees");
@@ -60,6 +63,9 @@ namespace Crpg.Editor
             ["tree-willow-01"] = DellWillow1,
             ["tree-willow-02"] = DellWillow2,
             ["tree-willow-03"] = DellWillow3,
+            ["tree-birch-01"] = DellBirch1,
+            ["tree-birch-02"] = DellBirch2,
+            ["tree-birch-03"] = DellBirch3,
         };
 
         public static bool IsDellTree(string name) => Array.IndexOf(Names, name) >= 0;
@@ -103,6 +109,7 @@ namespace Crpg.Editor
 
             var map = name.StartsWith("tree_dell_oak_", StringComparison.Ordinal) ? "T_tree_dell_oak_leaves.png"
                 : name.StartsWith("tree_dell_willow_", StringComparison.Ordinal) ? "T_tree_dell_willow_leaves.png"
+                : name.StartsWith("tree_dell_birch_", StringComparison.Ordinal) ? "T_tree_dell_birch_leaves.png"
                 : "T_tree_dell_leaves.png";
             return ($"{name}_foliage", map);
         }
