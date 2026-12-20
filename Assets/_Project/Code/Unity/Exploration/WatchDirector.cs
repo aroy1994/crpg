@@ -33,6 +33,9 @@ namespace Crpg.Unity.Exploration
         private StealthSettingsData _settings;
         private StatisticValue _townsfolkPerception;
 
+        // QB-13: the party gathered each frame, kept so exploring makes no garbage here.
+        private readonly List<CombatantView> _party = new List<CombatantView>();
+
         public static WatchDirector Instance { get; private set; }
 
         /// <summary>Tests: what the party is doing as it moves (null: from its speed and activities).</summary>
@@ -355,7 +358,16 @@ namespace Crpg.Unity.Exploration
                 return;
             }
 
-            var party = _exploration.PartyViews.Where(v => v != null && v.Combatant != null && v.gameObject.activeInHierarchy && !v.Combatant.Creature.IsDead).ToList();
+            var party = _party;
+            party.Clear();
+            foreach (var v in _exploration.PartyViews)
+            {
+                if (v != null && v.Combatant != null && v.gameObject.activeInHierarchy && !v.Combatant.Creature.IsDead)
+                {
+                    party.Add(v);
+                }
+            }
+
             if (party.Count == 0)
             {
                 return;
@@ -382,7 +394,7 @@ namespace Crpg.Unity.Exploration
 
             var reach = (float)Settings.TownsfolkWatchFeet / _exploration.FeetPerUnit;
             var leader = party[0].transform.position;
-            var sneaking = SneakMode.On || party.Any(f => GaitOf(f, _exploration.MemberOf(f)) == Gait.Sneak);
+            var sneaking = SneakMode.On || AnySneaking(party);
             foreach (var person in NamedLife.Everyone)
             {
                 if (person == null || !person.isActiveAndEnabled || !person.IsShown || (person.transform.position - leader).sqrMagnitude > reach * reach)
@@ -407,6 +419,19 @@ namespace Crpg.Unity.Exploration
                 _townsfolkPerception ??= StealthChecks.Flat(StandardStatistics.Perception, Settings.TownsfolkPerception);
                 Look(entry, person.transform, Vision.Normal, _townsfolkPerception, party, now);
             }
+        }
+
+        private bool AnySneaking(List<CombatantView> party)
+        {
+            foreach (var f in party)
+            {
+                if (GaitOf(f, _exploration.MemberOf(f)) == Gait.Sneak)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void Look(Entry entry, Transform eyes, Vision vision, StatisticValue perception, List<CombatantView> party, double now)

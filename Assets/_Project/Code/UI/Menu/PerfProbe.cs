@@ -39,6 +39,9 @@ namespace Crpg.UI.Menu
         /// <summary>QB-11: <c>-perfquality medium</c> or <c>medium,high</c>: the levels the perftest measures, or the soak's level.</summary>
         public const string QualityFlag = "-perfquality";
 
+        /// <summary>QB-13: <c>-perfscenes Opening,Chapel,BurntMill</c>: only those story scenes (by their scene names or a part of one).</summary>
+        public const string ScenesFlag = "-perfscenes";
+
         public static float SettleSeconds = 4f;
         public static float SampleSeconds = 10f;
 
@@ -60,6 +63,10 @@ namespace Crpg.UI.Menu
         private readonly List<string> _rows = new List<string>();
         private readonly List<string> _loads = new List<string>();
         private readonly List<string> _errors = new List<string>();
+
+        // QB-13: the hitch log: the slowest frames of every sample window, and a summary line per window.
+        private readonly List<string> _hitches = new List<string>();
+        private readonly List<string> _hitchSummary = new List<string>();
         private readonly HashSet<string> _errorSet = new HashSet<string>();
         private readonly List<MemorySample> _samples = new List<MemorySample>();
         private int _errorCount;
@@ -191,6 +198,13 @@ namespace Crpg.UI.Menu
             }
 
             var areas = Environment.GetCommandLineArgs().Contains("-perfareas");
+            var tourScenes = PerfScenes.Pick(Environment.GetCommandLineArgs(), ScenesFlag, Scenes);
+            if (tourScenes.Count < Scenes.Length)
+            {
+                header.AppendLine("Scenes: " + string.Join(", ", tourScenes) + " (" + ScenesFlag + ")");
+                header.AppendLine();
+            }
+
             if (Environment.GetCommandLineArgs().Contains("-perfquick"))
             {
                 SettleSeconds = 3f;
@@ -199,11 +213,21 @@ namespace Crpg.UI.Menu
 
             header.AppendLine("| Scene | Place | Hour | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |");
             header.AppendLine("|---|---|---|---|---|---|---|---|");
+            // QB-13 round 2: time every step of the frame while the tour runs. Round 3: not while the profiler records
+            // (-profiler-enable): its capture names every step itself, and the extra steps would only clutter it.
+            if (UnityEngine.Profiling.Profiler.enabled)
+            {
+                Debug.Log("PERFTEST the profiler is recording: the frame clock stays out");
+            }
+            else
+            {
+                PerfFrameClock.Install();
+            }
 
             foreach (var hour in hours)
             {
                 party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
-                foreach (var scene in Scenes)
+                foreach (var scene in tourScenes)
                 {
                     yield return TravelTimed(scene);
 
@@ -235,8 +259,10 @@ namespace Crpg.UI.Menu
                 }
             }
 
+            PerfFrameClock.Uninstall();
             GraphicsQuality.Apply(GraphicsQuality.High);
             var text = header + string.Join(Environment.NewLine, _rows) + Environment.NewLine + Environment.NewLine
+                + HitchText() + Environment.NewLine
                 + LoadTable() + Environment.NewLine
                 + ErrorsText();
             WriteTable(text);
@@ -287,6 +313,26 @@ namespace Crpg.UI.Menu
             text.AppendLine(string.Join(Environment.NewLine, _loads));
             text.AppendLine();
             text.AppendLine($"Slow loads: {_loads.Count(l => l.Contains("SLOW"))} of {_loads.Count}");
+            return text.ToString();
+        }
+
+        /// <summary>QB-13: the hitch log: each window's summary, then its slowest frames with what came with them.</summary>
+        private string HitchText()
+        {
+            var text = new StringBuilder();
+            text.AppendLine("## Slowest frames");
+            text.AppendLine();
+            text.AppendLine($"Each sample window's {FrameHitches.Count} slowest frames, with what the probe saw in that frame: garbage collections, managed bytes allocated, the change in the managed heap, and the profiler counters this build has ({string.Join(", ", PerfRecorders.Found())}; n/a where it has none). A frame over {FrameHitches.SlowFrameMs:0} ms is under 50 fps.");
+            text.AppendLine();
+            text.AppendLine("Where the time went: \"loop\" is the frame's costliest steps timed by stopwatch (Unity's player loop, over 1 ms; the time between frames counts to the step before it), \"markers\" the profiler markers this build has (over 1 ms: " + (PerfRecorders.PhasesFound().Count > 0 ? string.Join(", ", PerfRecorders.PhasesFound()) : "none") + ").");
+            text.AppendLine();
+            text.AppendLine(FrameHitches.SummaryHeader);
+            text.AppendLine(FrameHitches.SummaryRule);
+            text.AppendLine(string.Join(Environment.NewLine, _hitchSummary));
+            text.AppendLine();
+            text.AppendLine(FrameHitches.TableHeader);
+            text.AppendLine(FrameHitches.TableRule);
+            text.AppendLine(string.Join(Environment.NewLine, _hitches));
             return text.ToString();
         }
 
@@ -432,32 +478,90 @@ namespace Crpg.UI.Menu
             return true;
         }
 
+        /// <summary>QB-13 round 2: where the last frame's time went, for the hitch table.</summary>
+        private static string Note(PerfRecorders recorders)
+        {
+            var parts = new List<string>(2);
+            var loop = PerfFrameClock.LastTop(3, 1.0);
+            if (loop.Length > 0)
+            {
+                parts.Add("loop: " + loop);
+            }
+
+            var markers = recorders.PhaseNote(4, 1.0);
+            if (markers.Length > 0)
+            {
+                parts.Add("markers: " + markers);
+            }
+
+            return parts.Count > 0 ? string.Join("; ", parts) : null;
+        }
+
         private IEnumerator Measure(string scene, string level, string place, int hour)
         {
             var rig = FindAnyObjectByType<IsometricCameraRig>();
             var leader = FindAnyObjectByType<PartyController>()?.Leader;
             var centre = leader != null ? leader.transform.position : Vector3.zero;
-            var times = new List<float>();
-            var drawCalls = new List<long>();
+            // QB-13: room for every frame up front, so the probe's own lists don't allocate inside the window it measures.
+            var frames = new List<FrameSample>(8192);
+            var drawCalls = new List<long>(8192);
             using (var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count"))
+            using (var recorders = new PerfRecorders())
             {
                 var start = Time.realtimeSinceStartup;
+                var collections = GC.CollectionCount(0);
+                var allocated = GC.GetAllocatedBytesForCurrentThread();
+                var heap = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+                var slowSoFar = new SlowestSoFar(FrameHitches.Count + 1);
+                // Round 3: the window's frame numbers, for reading a profiler capture of the run (Crpg.Editor.ProfileDump).
+                var firstFrame = Time.frameCount + 1;
                 while (Time.realtimeSinceStartup - start < SampleSeconds)
                 {
                     // A slow circle round the party, about 12 m out, so the wall fader and the crowd are all in play.
                     var angle = (Time.realtimeSinceStartup - start) / SampleSeconds * Mathf.PI * 2f;
                     rig?.LookAt(centre + (new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * 12f));
                     yield return null;
-                    times.Add(Time.unscaledDeltaTime);
+                    var nowCollections = GC.CollectionCount(0);
+                    var nowAllocated = GC.GetAllocatedBytesForCurrentThread();
+                    var nowHeap = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+                    // The profiler's own count of the frame's allocations when the build has it (it covers every thread).
+                    // Round 2: this player's Mono answers 0 for the thread's count, so without the counter it is "n/a" (the heap's growth stands in).
+                    var allocatedInFrame = recorders.Has(PerfRecorders.GcAllocated) ? recorders.Value(PerfRecorders.GcAllocated)
+                        : nowAllocated == 0 ? FrameHitches.Missing : nowAllocated - allocated;
+                    // Round 2: the note (which allocates) only for a frame that may end up among the slowest.
+                    var note = slowSoFar.Enters(Time.unscaledDeltaTime) ? Note(recorders) : null;
+                    frames.Add(new FrameSample(
+                        Time.unscaledDeltaTime,
+                        Time.realtimeSinceStartup - start,
+                        nowCollections - collections,
+                        allocatedInFrame,
+                        nowHeap - heap,
+                        recorders.Ms(PerfRecorders.ShaderCompile),
+                        recorders.Ms(PerfRecorders.ShaderParse),
+                        recorders.Ms(PerfRecorders.GcCollect),
+                        recorders.Ms(PerfRecorders.PresentWait),
+                        recorders.Ms(PerfRecorders.MainThread),
+                        draws.Valid ? draws.LastValue : FrameHitches.Missing,
+                        note));
+                    collections = nowCollections;
+                    allocated = nowAllocated;
+                    heap = nowHeap;
                     if (draws.Valid)
                     {
                         drawCalls.Add(draws.LastValue);
                     }
                 }
+
+                Debug.Log(ProfileWindows.Line(scene, level, firstFrame, Time.frameCount));
             }
 
             // The first frame after the settle can include leftovers of the load; skip it.
-            times = times.Skip(1).ToList();
+            if (frames.Count > 1)
+            {
+                frames.RemoveAt(0);
+            }
+
+            var times = frames.Select(f => (float)f.Seconds).ToList();
             var average = times.Count / times.Sum();
             var slowest = times.OrderByDescending(t => t).ToList();
             var onePercent = slowest.Take(Math.Max(1, slowest.Count / 100)).Average();
@@ -465,6 +569,16 @@ namespace Crpg.UI.Menu
             var name = LoadingTips.PlaceName(ContentSource.Registry, scene);
             _rows.Add($"| {(string.IsNullOrEmpty(name) ? scene : name)} | {place} | {hour:00}:00 | {GraphicsQuality.Label(level)} | {average:0} | {1f / onePercent:0} | {1f / slowest[0]:0} | {draw} |");
             Debug.Log("PERFTEST " + _rows[_rows.Count - 1]);
+            // QB-13: the hitch log (and into the player log as it goes, so a crashed run still shows it).
+            var label = string.IsNullOrEmpty(name) ? scene : name;
+            var placeHour = $"{place} {hour:00}:00";
+            _hitchSummary.Add(FrameHitches.SummaryRow(label, placeHour, GraphicsQuality.Label(level), frames));
+            Debug.Log("PERFTEST HITCHES " + _hitchSummary[_hitchSummary.Count - 1]);
+            foreach (var row in FrameHitches.Rows(label, placeHour, GraphicsQuality.Label(level), FrameHitches.Slowest(frames)))
+            {
+                _hitches.Add(row);
+                Debug.Log("PERFTEST HITCH " + row);
+            }
         }
     }
 }

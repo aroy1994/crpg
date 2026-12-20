@@ -25,7 +25,18 @@ namespace Crpg.Unity.World
         /// <summary>Seconds between one companion line and the next.</summary>
         public const float PauseSeconds = 12f;
 
+        /// <summary>
+        /// QB-13 (hitch): a place that isn't in this scene is looked for again at most this often. Every line of every place is
+        /// checked twice a second, and each miss used to scan every Transform in the scene (20 ms and 4 MB of garbage at the
+        /// Deepdelve Gate, where none of Silverdell's places exist).
+        /// </summary>
+        public const float MissRetrySeconds = 30f;
+
         private readonly Dictionary<string, Transform> _near = new Dictionary<string, Transform>();
+        private readonly Dictionary<string, float> _missedUntil = new Dictionary<string, float>();
+        private Transform[] _transforms;
+        private ActivitySpot[] _spots;
+        private float _scannedUntil;
         private float _next;
         private float _quietUntil;
 
@@ -113,8 +124,8 @@ namespace Crpg.Unity.World
         public bool IsNear(BarkData line, Vector3 at)
         {
             var target = !string.IsNullOrEmpty(line.Spot)
-                ? Find(line.Spot, () => FindObjectsByType<ActivitySpot>(FindObjectsSortMode.None).FirstOrDefault(s => s.Id == line.Spot)?.transform)
-                : Find(line.Near, () => FindObjectsByType<Transform>(FindObjectsSortMode.None).FirstOrDefault(t => t.name == line.Near && t.gameObject.scene == gameObject.scene));
+                ? Find(line.Spot, () => AllSpots().FirstOrDefault(s => s != null && s.Id == line.Spot)?.transform)
+                : Find(line.Near, () => AllTransforms().FirstOrDefault(t => t != null && t.name == line.Near && t.gameObject.scene == gameObject.scene));
             if (target == null || !target.gameObject.activeInHierarchy)
             {
                 return false;
@@ -140,6 +151,25 @@ namespace Crpg.Unity.World
             return flat.sqrMagnitude <= radius * radius;
         }
 
+        // One scene scan serves every missing place for a while, instead of one scan per place.
+        private Transform[] AllTransforms()
+        {
+            if (_transforms == null || Time.unscaledTime >= _scannedUntil)
+            {
+                _transforms = FindObjectsByType<Transform>(FindObjectsSortMode.None);
+                _spots = FindObjectsByType<ActivitySpot>(FindObjectsSortMode.None);
+                _scannedUntil = Time.unscaledTime + MissRetrySeconds;
+            }
+
+            return _transforms;
+        }
+
+        private ActivitySpot[] AllSpots()
+        {
+            AllTransforms();
+            return _spots;
+        }
+
         private Transform Find(string key, System.Func<Transform> find)
         {
             if (string.IsNullOrEmpty(key))
@@ -147,13 +177,25 @@ namespace Crpg.Unity.World
                 return null;
             }
 
-            if (!_near.TryGetValue(key, out var found) || found == null)
+            if (_near.TryGetValue(key, out var found) && found != null)
             {
-                found = find();
-                if (found != null)
-                {
-                    _near[key] = found;
-                }
+                return found;
+            }
+
+            if (_missedUntil.TryGetValue(key, out var until) && Time.unscaledTime < until)
+            {
+                return null;
+            }
+
+            found = find();
+            if (found != null)
+            {
+                _near[key] = found;
+                _missedUntil.Remove(key);
+            }
+            else
+            {
+                _missedUntil[key] = Time.unscaledTime + MissRetrySeconds;
             }
 
             return found;

@@ -29,6 +29,8 @@ namespace Crpg.UI.Common
         private Label _tip;
         private float _shownAt;
         private bool _loaded;
+        private string _lateWarmScene;
+        private int _framesSinceLoad;
 
         /// <summary>The tip on screen (tests read it), or null when hidden.</summary>
         public static string ShowingTip { get; private set; }
@@ -141,11 +143,20 @@ namespace Crpg.UI.Common
             SceneManager.sceneLoaded -= OnLoaded;
             _loaded = true;
             WarmShaders(scene.name);
+            _lateWarmScene = scene.name;
+            _framesSinceLoad = 0;
             // The load itself took real time: count the minimum from here, at least a short beat after it.
             _shownAt = Mathf.Max(_shownAt, Time.unscaledTime - MinimumSeconds + 0.4f);
         }
 
         private static readonly HashSet<string> Warmed = new HashSet<string>();
+        private static readonly HashSet<string> WarmedLate = new HashSet<string>();
+
+        /// <summary>QB-13: frames after the load before the second warm-up: every Awake and Start in the scene has run by then.</summary>
+        public const int LateWarmFrames = 3;
+
+        /// <summary>QB-13: materials the life effects load from Resources the first time they're used, often mid-scene.</summary>
+        private static readonly string[] LateMaterials = { "Prints/Footprint", "Wildlife/Wildlife", "Wildlife/Moth", "Wildlife/Leaf", "Wildlife/Mist" };
 
         /// <summary>
         /// DD-1 (item 6): the single slow frames on arrival (4–17 fps in the perftest) were shaders compiled the first
@@ -164,11 +175,43 @@ namespace Crpg.UI.Common
 #pragma warning restore CS0618
         }
 
+        /// <summary>
+        /// QB-13 (Q-11): the first warm-up runs as the scene finishes loading, before its objects' Start: what they load
+        /// then (the animals, the camp and combat pieces, the effect pools) and the effect libraries a scene reaches for
+        /// on first use were compiled the first time they were drawn, mid-scene. A few frames later, with the card still
+        /// up, those are loaded and the warm-up runs again; it only compiles what is new, so it costs a few hundredths of
+        /// a second. Once per scene per session; the built game only.
+        /// </summary>
+        private static void WarmShadersLate(string scene)
+        {
+            if (Application.isEditor || !WarmedLate.Add(scene))
+            {
+                return;
+            }
+
+            Crpg.Unity.Fx.FxLibrary.Load();
+            Crpg.Unity.Combat.CombatFxLibrary.Load();
+            foreach (var path in LateMaterials)
+            {
+                Resources.Load<Material>(path);
+            }
+
+#pragma warning disable CS0618 // as above
+            Shader.WarmupAllShaders();
+#pragma warning restore CS0618
+        }
+
         private void Update()
         {
             if (_card == null || _card.style.display == DisplayStyle.None || !_loaded)
             {
                 return;
+            }
+
+            if (_lateWarmScene != null && ++_framesSinceLoad >= LateWarmFrames)
+            {
+                WarmShadersLate(_lateWarmScene);
+                _lateWarmScene = null;
             }
 
             var t = Time.unscaledTime - _shownAt - MinimumSeconds;

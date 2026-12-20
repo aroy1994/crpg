@@ -9,7 +9,7 @@ namespace Crpg.Editor
 {
     /// <summary>
     /// B-2: builds the Windows (64-bit) player with its Addressables content built first. See docs/building.md.
-    /// Batch mode: -executeMethod Crpg.Editor.PlayerBuild.BuildWindowsFromCommandLine [-withTestDlc] [-buildOutput folder]
+    /// Batch mode: -executeMethod Crpg.Editor.PlayerBuild.BuildWindowsFromCommandLine [-withTestDlc] [-development] [-buildOutput folder]
     /// </summary>
     public static class PlayerBuild
     {
@@ -26,7 +26,10 @@ namespace Crpg.Editor
         /// Builds the content (with or without the test DLC), then the player into <paramref name="output"/>. The
         /// "Include Test DLC in Builds" setting is put back as it was afterwards.
         /// </summary>
-        public static BuildReport BuildWindows(string output, bool withTestDlc)
+        /// <param name="development">QB-13: a development player (the profiler can record it: <c>-profiler-enable
+        /// -profiler-log-file x.raw</c>). Its developer switch is on, so its debug panels show; use it to find a hitch,
+        /// never to measure the frame rate the player gets.</param>
+        public static BuildReport BuildWindows(string output, bool withTestDlc, bool development = false)
         {
             // DD-0: a build that would start on Direct3D 12 can hang at startup on the owner's laptop.
             if (!GraphicsApiSetup.IsApplied())
@@ -46,11 +49,11 @@ namespace Crpg.Editor
                     locationPathName = Path.Combine(output, ExeName),
                     target = BuildTarget.StandaloneWindows64,
                     targetGroup = BuildTargetGroup.Standalone,
-                    options = BuildOptions.None,
+                    options = development ? BuildOptions.Development : BuildOptions.None,
                 };
                 var report = BuildPipeline.BuildPlayer(options);
                 var summary = report.summary;
-                Debug.Log($"Player build {summary.result}: {summary.outputPath}, {summary.totalSize / (1024 * 1024)} MB, {summary.totalErrors} errors, {summary.totalTime.TotalSeconds:0}s, {scenes.Length} scenes, test DLC {(withTestDlc ? "in" : "out")}");
+                Debug.Log($"Player build {summary.result}: {summary.outputPath}, {summary.totalSize / (1024 * 1024)} MB, {summary.totalErrors} errors, {summary.totalTime.TotalSeconds:0}s, {scenes.Length} scenes, test DLC {(withTestDlc ? "in" : "out")}{(development ? ", development" : "")}");
                 if (summary.result != BuildResult.Succeeded)
                 {
                     throw new InvalidOperationException($"Player build {summary.result} with {summary.totalErrors} errors.");
@@ -194,8 +197,10 @@ namespace Crpg.Editor
                 var args = Environment.GetCommandLineArgs();
                 var index = Array.IndexOf(args, "-buildOutput");
                 var withDlc = args.Contains("-withTestDlc");
-                var output = index >= 0 && index + 1 < args.Length ? args[index + 1] : DefaultOutput + (withDlc ? "-TestDlc" : string.Empty);
-                BuildWindows(output, withDlc);
+                // QB-13: "-development" builds a development player (for a profiler capture); without it, the release build as before.
+                var development = args.Contains("-development");
+                var output = index >= 0 && index + 1 < args.Length ? args[index + 1] : DefaultOutput + (withDlc ? "-TestDlc" : string.Empty) + (development ? "-Dev" : string.Empty);
+                BuildWindows(output, withDlc, development);
                 EditorApplication.Exit(0);
             }
             catch (Exception e)

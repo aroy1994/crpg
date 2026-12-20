@@ -114,6 +114,12 @@ namespace Crpg.Unity.Combat
         {
             var combat = FindAnyObjectByType<CombatController>();
             var encounter = combat != null && combat.InCombat ? combat.Encounter : null;
+            if (encounter == null && _shown.Count == 0)
+            {
+                // QB-13: nothing burning and no fight: the lists below were new garbage every frame of exploring.
+                return;
+            }
+
             var live = encounter == null ? new List<Crpg.Game.Combat.Spells.SpellZone>()
                 : encounter.Zones.Where(z => !z.IsOver && (z.Data.TerrainTags.Contains("fire") || z.Data.TerrainTags.Contains("water"))).ToList();
             foreach (var gone in _shown.Keys.Where(k => !live.Contains(k)).ToList())

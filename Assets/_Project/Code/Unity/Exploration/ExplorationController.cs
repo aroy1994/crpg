@@ -100,7 +100,16 @@ namespace Crpg.Unity.Exploration
 
         public AreaData AreaAt(Vector3 point)
         {
-            var zone = FindObjectsByType<AreaZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
+            // QB-13: the smallest zone around the point (the first of equals), without LINQ's garbage on every call.
+            AreaZone zone = null;
+            foreach (var z in FindObjectsByType<AreaZone>(FindObjectsInactive.Exclude))
+            {
+                if (z.Contains(point) && (zone == null || z.Volume < zone.Volume))
+                {
+                    zone = z;
+                }
+            }
+
             return zone != null && Registry.TryGet<AreaData>(zone.AreaId, out var area) ? area : null;
         }
 
@@ -110,7 +119,15 @@ namespace Crpg.Unity.Exploration
         /// <summary>The light at a point, with or without the light the party carries.</summary>
         public LightLevel LightAt(Vector3 point, bool withHeldLights)
         {
-            var zone = FindObjectsByType<LightZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
+            LightZone zone = null;
+            foreach (var z in FindObjectsByType<LightZone>(FindObjectsInactive.Exclude))
+            {
+                if (z.Contains(point) && (zone == null || z.Volume < zone.Volume))
+                {
+                    zone = z;
+                }
+            }
+
             // Z-4 (D5): outdoors, a bright area is dim by night; a lamp's or fire's light zone still says its own.
             var ambient = zone != null ? Lighting.Parse(zone.Light) : Lighting.Ambient(AreaAt(point), ClockMinutes, Settings.NightIsDim);
             var sources = new List<LightSource>();
