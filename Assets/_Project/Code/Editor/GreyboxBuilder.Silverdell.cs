@@ -179,13 +179,8 @@ namespace Crpg.Editor
             // Z-4 (D21): two facing rows of four stalls with the Ravensmoor road as the lane between them, so the way
             // into town from the south runs through the market. A stall's counter faces the lane; its keeper stands
             // behind it. (At yaw 180 a stall faces +z, so 270 faces east and 90 faces west.)
-            var westRow = new[] { "stall_cloth", "stall_produce", "stall_pottery", "stall_cloth" };
-            var eastRow = new[] { "stall_tools", "stall_produce", "stall_pottery", "stall_tools" };
-            for (var i = 0; i < MarketRowLength; i++)
-            {
-                Kit(env, westRow[i], $"Market Stall {i + 1}", new Vector3(-MarketRowX, 0f, MarketRowZ(i)), 270f);
-                Kit(env, eastRow[i], $"Market Stall {i + 1 + MarketRowLength}", new Vector3(MarketRowX, 0f, MarketRowZ(i)), 90f);
-            }
+            // QB-4: no two neighbours alike, each a little off true (GreyboxBuilder.Story.cs, MarketStalls).
+            MarketRows(env);
 
             Decor(env, "market_goods", "Market Goods", new Vector3(-8f, 0f, -9.2f), 90f);
             Kit(env, "sack_pile", "Market Sacks", new Vector3(9.6f, 0f, -9.6f));
@@ -423,10 +418,13 @@ namespace Crpg.Editor
             Kit(env, "lean_to", "Pawnshop", new Vector3(24f, 0f, -12.5f), 200f);
             Person(Gate(people, "Tarrow (until S1 ends)", "flag.s1-done", false), "Jem Tarrow", new Vector3(24.5f, 0f, -9f), "S1_Tarrow", new Color(0.5f, 0.42f, 0.32f));
             ReadSpot(env, "Penn's Back Room", new Vector3(10.5f, 1.4f, 21f), "S2_Desk");
-            Kit(env, "house_long", "Tithe Barn", new Vector3(-34f, 0f, -12f));
-            PlaceLabel(labels, "Tithe barn", new Vector3(-34f, 8f, -12f), lockedDoor: true);
-            ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim", "notice_sheet", 3f);
-            Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
+            // QB-4: the barn stands below the green where the millrace turns off (dell-valley.md), beside the old mill
+            // site and up the race from the new mill, its cart doors facing west onto the race head. It used to sit on
+            // the green itself, where the camera faded it to a ghost box (QB-0).
+            TitheBarn(env, labels);
+            ReadSpot(env, "Tithe Claim", TitheClaimAt, "S6_Claim", "notice_sheet", 3f);
+            FaceWest(env, "Readable Tithe Claim");
+            Person(people, "Brother Osgood", OsgoodAt, "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
             Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
             // FF-0: Reed's Hollow is at the Dellwood's south-western edge now (its hut, spring and screen: BuildDellValley).
             var elsa = Gate(Gate(people, "Elsa (until S5 ends)", "flag.s5-done", false), "Elsa (until hidden)", "flag.s5-elsa-hidden", false);
@@ -444,6 +442,7 @@ namespace Crpg.Editor
             BuildDellValley(env, dressing, labels, spawns, areas);
             SilverdellBooks();
             SilverdellNightBefore(spawns); // BB-2: the night before the council, in Lady Thorne's yard
+            SilverdellStory(env, dressing); // QB-4: the old mill site, Gate Street's bunting and walks, the new graves
             // QB-1: the town's ground takes its shape last, and everything placed on it moves onto it.
             ShapeSilverdell(scene, template, env);
             FinishScene(scene, SceneNames.Silverdell, env, ValleyBounds, start);

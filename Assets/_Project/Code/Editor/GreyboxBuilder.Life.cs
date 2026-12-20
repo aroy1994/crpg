@@ -76,7 +76,7 @@ namespace Crpg.Editor
             ("silverdell.stables", new Vector3(47f, 0f, -5f), 1.5f),
             ("silverdell.shack-lane", new Vector3(39f, 0f, -12f), 2f),
             ("silverdell.tent-field", new Vector3(14f, 0f, -16f), 2.5f),
-            ("silverdell.tithe-barn", new Vector3(-34f, 0f, -6.5f), 1f),
+            ("silverdell.tithe-barn", new Vector3(-74f, 0f, -6.2f), 1f), // QB-4: on the barn's apron by its cart doors (GreyboxBuilder.Story.cs, TitheBarnSpot)
             ("silverdell.dellwood-edge", new Vector3(-72f, 0f, -30f), 3f),
         };
 

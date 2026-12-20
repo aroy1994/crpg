@@ -34,7 +34,16 @@ namespace Crpg.Editor.Dressing
             ["puddle"] = new Color(0.16f, 0.18f, 0.2f, 0.55f),
             // FF-7: hoarfrost on the grass late in Leaffall (plain white frost: violet frost is the Elder Age's alone).
             ["frost"] = new Color(0.86f, 0.89f, 0.92f, 0.42f),
+            // QB-4: on the walls (BuildingWear): street mud thrown up, soot from doors and stacks, mended patches (newer,
+            // lighter work), and on the ground the swept floor round Durgan's anvil (packed and pale, nothing on it).
+            ["splash"] = new Color(0.27f, 0.21f, 0.15f, 0.8f),
+            ["streak"] = new Color(0.06f, 0.055f, 0.05f, 0.62f),
+            ["patch"] = new Color(0.6f, 0.52f, 0.4f, 0.7f),
+            ["swept"] = new Color(0.52f, 0.45f, 0.36f, 0.55f),
         };
+
+        /// <summary>Every wear kind's colour (a test checks each kind in DressingSetData.WearKinds has one).</summary>
+        public static IReadOnlyDictionary<string, Color> WearColorsByKind => WearColors;
 
         [MenuItem("Crpg/World/Place Set Dressing")]
         public static void PlaceAll()
@@ -71,6 +80,10 @@ namespace Crpg.Editor.Dressing
                 {
                     Wear(wear.transform, set.Wear[i], i, report);
                 }
+
+                // QB-4: the buildings' weather and lives (Silverdell, the opening yard), and no two mine rocks alike.
+                BuildingWear.Place(root.transform, set.Scene, report);
+                RockVariety.Apply(scene, report);
 
                 report.AppendLine($"{set.Scene}: {set.Vignettes.Count} vignettes, {placed} pieces, {set.Wear.Count} wear patches");
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -303,6 +316,29 @@ namespace Crpg.Editor.Dressing
             return bounds;
         }
 
+        /// <summary>QB-4: the same three tints for scene builders (the market stalls), so repeats never match.</summary>
+        public static void TintVariant(GameObject go, int variant) => Tint(go, variant % 3);
+
+        /// <summary>
+        /// QB-4: a wear mark flat on a wall at a point, facing out along the wall's normal, upright (its texture's up
+        /// is world up). No collider, no shadow.
+        /// </summary>
+        public static GameObject WallQuad(Transform root, string kind, Vector3 point, Vector3 normal, Vector2 size)
+        {
+            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            Object.DestroyImmediate(quad.GetComponent<Collider>());
+            quad.transform.SetParent(root, false);
+            var renderer = quad.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = WearMaterial(kind);
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var flat = new Vector3(normal.x, 0f, normal.z);
+            quad.transform.position = point;
+            quad.transform.rotation = Quaternion.LookRotation(flat.sqrMagnitude > 0.01f ? -flat.normalized : -normal, Vector3.up);
+            quad.transform.localScale = new Vector3(size.x, size.y, 1f);
+            quad.isStatic = true;
+            return quad;
+        }
+
         /// <summary>Variant 0 is the piece as made; 1 and 2 are kept tinted copies of its materials (saved once).</summary>
         private static void Tint(GameObject go, int variant)
         {
@@ -353,7 +389,7 @@ namespace Crpg.Editor.Dressing
                 material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Wear " + kind };
             }
 
-            material.SetTexture("_BaseMap", Blob());
+            material.SetTexture("_BaseMap", WearShapes.Shaped.Contains(kind) ? ShapeTexture(kind) : Blob());
             material.SetColor("_BaseColor", WearColors[kind]);
             material.SetFloat("_Smoothness", kind == "puddle" ? 0.92f : kind == "mud" ? 0.45f : 0.08f);
             material.SetFloat("_Surface", 1f);
@@ -407,6 +443,39 @@ namespace Crpg.Editor.Dressing
                     var grain = 0.75f + (0.25f * Mathf.PerlinNoise((x * 0.21f) + 40f, (y * 0.21f) + 40f));
                     var alpha = Mathf.Clamp01((1f - d) * 2.2f) * grain;
                     texture.SetPixel(x, y, new Color(grain, grain, grain, alpha));
+                }
+            }
+
+            File.WriteAllBytes(path, texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(path);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        /// <summary>QB-4: a wall mark's own shape (WearShapes), made once per kind.</summary>
+        private static Texture2D ShapeTexture(string kind)
+        {
+            var path = $"{Folder}/wear_{kind}.png";
+            var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (existing != null)
+            {
+                return existing;
+            }
+
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            for (var y = 0; y < size; y++)
+            {
+                for (var x = 0; x < size; x++)
+                {
+                    var u = (x + 0.5f) / size;
+                    var v = (y + 0.5f) / size;
+                    var shade = Mathf.Clamp01(WearShapes.Shade(kind, u, v));
+                    texture.SetPixel(x, y, new Color(shade, shade, shade, WearShapes.Alpha(kind, u, v)));
                 }
             }
 

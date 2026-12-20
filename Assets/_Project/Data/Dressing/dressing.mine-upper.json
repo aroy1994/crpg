@@ -336,6 +336,214 @@
           "lift": 0
         }
       ]
+    },
+    {
+      "id": "vignette.mine-upper.roof-fall",
+      "name": "The edge of the fall",
+      "why": "QB-4: the west collapse cut the workings in two; at its edge, the props that held the hanging wall lie snapped across the stone that slid out from under the heap.",
+      "at": [39.6, 5.6],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/collapse_beams",
+          "offset": [0, 0],
+          "yaw": 35,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_medium",
+          "offset": [-0.9, 0.6],
+          "yaw": 60,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [1, -0.7],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.crushed-cart",
+      "name": "Dropped and ran",
+      "why": "QB-4: at the foot of the east fall, a mucker's lamp knocked from its hook, his pick flung clear and the bucket kicked over: the men ran.",
+      "at": [45.9, -6.1],
+      "yaw": 25,
+      "pieces": [
+        {
+          "model": "b2-props/mine_lantern_dropped",
+          "offset": [0, 0],
+          "yaw": 40,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.9, 0.5],
+          "yaw": 70,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.7, -0.3],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.trapped-snap",
+      "name": "Rationed snap by the candle",
+      "why": "QB-4: the trapped miners' food, shared out: half a loaf in the basket, the water skin nearly flat, and on the slate the days scratched off.",
+      "at": [49.6, 34.9],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/basket_open",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [0.05, 0.05],
+          "yaw": 30,
+          "scale": 0.7,
+          "lift": 0.15
+        },
+        {
+          "model": "clutter/waterskin",
+          "offset": [0.7, -0.3],
+          "yaw": 60,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mug_pewter",
+          "offset": [-0.6, 0.3],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/slate_tablet",
+          "offset": [0.4, 0.7],
+          "yaw": 15,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.trapped-digging",
+      "name": "Where they tried to dig out",
+      "why": "QB-4: the miners dug at the fall with what they had until the roof started to move again: a pick and shovel dropped by the heap they shifted, a snapped prop.",
+      "at": [36.9, 27],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0, -0.4],
+          "yaw": 100,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [0.3, 0.4],
+          "yaw": 20,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/mine_beam",
+          "offset": [-0.4, 1.1],
+          "yaw": 70,
+          "scale": 0.6,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [0.9, 1],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.tobs-nest",
+      "name": "Tobs's nest",
+      "why": "QB-4: where Tobs hid before the prop came down on him: the carved horse he took from home, apples from the market, a water skin, a candle stub in a dish.",
+      "at": [41.6, -27.4],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-props/toy_horse",
+          "offset": [0, 0],
+          "yaw": 40,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [0.6, 0.3],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/waterskin",
+          "offset": [-0.5, 0.4],
+          "yaw": 80,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/candle_dish_clay",
+          "offset": [0.3, -0.5],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.saboteurs-brazier",
+      "name": "The brazier, kicked over",
+      "why": "QB-4: they were warming themselves when they heard the party: the brazier went over as they jumped up, coals across the floor, a stool on its side.",
+      "at": [71, 2.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-props/brazier_iron_toppled",
+          "offset": [0, 0],
+          "yaw": 200,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [1, 0.6],
+          "yaw": 95,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mug_pewter",
+          "offset": [-0.8, 0.5],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
     }
   ],
   "wear": [
@@ -429,6 +637,34 @@
       "size": [0.8, 1],
       "yaw": 180,
       "lift": 1.6
+    },
+    {
+      "kind": "mud",
+      "at": [39.6, 5],
+      "size": [3.5, 2],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [45.9, -5.6],
+      "size": [2.6, 2],
+      "yaw": 10,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [46, 31],
+      "size": [4, 2.2],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [41.6, -27.6],
+      "size": [2.4, 1.8],
+      "yaw": 0,
+      "lift": 0
     }
   ]
 }

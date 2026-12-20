@@ -11,7 +11,7 @@ namespace Crpg.Data
     /// </summary>
     public sealed class DressingSetData : ContentItem
     {
-        public static readonly IReadOnlyCollection<string> WearKinds = new[] { "path", "mud", "straw", "soot", "moss", "ruts", "puddle", "frost" };
+        public static readonly IReadOnlyCollection<string> WearKinds = new[] { "path", "mud", "straw", "soot", "moss", "ruts", "puddle", "frost", "splash", "streak", "patch", "swept" };
 
         /// <summary>The scene's name, such as "Silverdell".</summary>
         public string Scene { get; set; }

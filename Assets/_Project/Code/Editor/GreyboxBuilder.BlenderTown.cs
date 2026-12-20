@@ -113,8 +113,8 @@ namespace Crpg.Editor
                 ("barrel", -32.7f, 0f, 5.05f, 10f), ("bucket", -32.2f, 0f, 4.85f, 40f), ("basket_lidded", -27.5f, 0f, 5.1f, 0f), ("sack_tied", -27.05f, 0f, 5.2f, 25f),
                 ("crate_small", -16.3f, 0f, 5.55f, 12f), ("jug_clay", -16.3f, 0.36f, 5.55f, 0f), ("basket_open", -11.7f, 0f, 5.6f, 0f), ("cabbage", -11.7f, 0.08f, 5.6f, 0f),
                 ("bucket", -18.6f, 0f, -6.4f, 0f), ("hoe", -13.3f, 0f, -6.55f, 95f), ("sack_slumped", -13.7f, 0f, -6.5f, 30f),
-                // The tithe barn's front, the chapel stores.
-                ("hay_bale", -35.55f, 0.37f, -7.95f, 3f), ("pitchfork", -34.4f, 0f, -7.8f, 80f),
+                // The chapel stores. (QB-4: the tithe barn's hay and fork went with the barn to the race head: its cart
+                // vignette in Data/Dressing/dressing.silverdell.json.)
                 ("basket_lidded", -28.9f, 0f, 15.8f, 0f), ("sack_seeds", -28.55f, 0f, 15.55f, 20f), ("jar_clay_tall", -29.25f, 0f, 16.3f, 0f),
                 // The new houses' doorsteps and the garden.
                 ("barrel", -8.3f, 0f, 9.6f, 0f), ("crate_small", -4.9f, 0f, 9.6f, 20f),
@@ -122,8 +122,6 @@ namespace Crpg.Editor
                 ("cabbage", -5.6f, 0f, 16.4f, 80f), ("hoe", -8.6f, 0f, 16.2f, 10f), ("bucket", -8.8f, 0f, 14.9f, 0f), ("carrots_bunch", -7f, 0f, 17.2f, 0f),
                 ("sack_tied", -32.3f, 0f, 22.6f, 0f), ("crate_large", -28.9f, 0f, 22.6f, 10f), ("bucket", -29.6f, 0f, 22.55f, 0f),
                 ("barrel", -43.1f, 0f, -8.1f, 0f), ("basket_open", -43.65f, 0f, -8f, 0f), ("pitchfork", -46.9f, 0f, -8.3f, 90f));
-            TownBlock(env, TownClutter, "hay_bale", new Vector3(-36f, 0f, -7.95f), 0f);
-            TownBlock(env, TownClutter, "hay_bale", new Vector3(-35.1f, 0f, -7.9f), 6f);
         }
 
         // ---- The market: Z-4's two rows stay; goods go on the counters, between the stalls and at the rows' ends ----
