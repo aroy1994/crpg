@@ -24,6 +24,15 @@ namespace Crpg.Unity.Art
         [SerializeField, Tooltip("Seconds a change of area takes to fade.")]
         private float blendSeconds = 2.5f;
 
+        [SerializeField, Tooltip("QB-5: the grades of the air laid over the looks, in Atmosphere.Layers order: morning mist, overcast, rain. Empty: no grade for that layer (its fog still shows).")]
+        private UnityEngine.Rendering.VolumeProfile[] layerProfiles = new UnityEngine.Rendering.VolumeProfile[0];
+
+        public UnityEngine.Rendering.VolumeProfile[] LayerProfiles
+        {
+            get => layerProfiles;
+            set => layerProfiles = value ?? new UnityEngine.Rendering.VolumeProfile[0];
+        }
+
         public Entry[] Entries
         {
             get => entries;

@@ -45,38 +45,81 @@ namespace Crpg.Editor
         /// The grades. Bloom thresholds sit at or above 1, so only things brighter than a sunlit white wall bloom:
         /// flames, lamp glass, ward-light, spells. Saturation stays near zero or a little above (the look test's
         /// colours came out muddy), contrast is modest, and nothing has film grain or chromatic aberration.
+        /// QB-5: under the noon sun a painted white wall reaches about 1.2, so the day grades' thresholds are 1.3 (bloom
+        /// on light sources only); the vignette stays light (at most <see cref="MaxVignette"/>) and bloom gentle (at most
+        /// <see cref="MaxBloom"/>) in every place the party walks.
         /// </summary>
         public static readonly Grade[] Grades =
         {
             //  name             filter                          temp  tint  contr  sat   bloom thr/int/scatter  vignette
-            G("OldDell_Day",    new Color(1f, 0.985f, 0.95f),      6f,   0f,   8f,   6f,  1.15f, 0.25f, 0.6f,   0.18f),
-            G("OldDell_Dusk",   new Color(1f, 0.95f, 0.88f),      12f,   0f,  10f,   4f,  1.1f,  0.45f, 0.65f,  0.22f),
-            G("Diggings_Day",   new Color(1f, 0.98f, 0.94f),       2f,   0f,  14f,  -2f,  1.15f, 0.2f,  0.6f,   0.2f),
-            G("Diggings_Dusk",  new Color(1f, 0.94f, 0.86f),      10f,   0f,  14f,   0f,  1.1f,  0.5f,  0.65f,  0.24f),
+            G("OldDell_Day",    new Color(1f, 0.985f, 0.95f),      6f,   0f,   8f,   6f,  1.3f,  0.2f,  0.6f,   0.16f),
+            G("OldDell_Dusk",   new Color(1f, 0.95f, 0.88f),      12f,   0f,  10f,   4f,  1.15f, 0.4f,  0.65f,  0.2f),
+            G("Diggings_Day",   new Color(1f, 0.98f, 0.94f),       2f,   0f,  14f,  -2f,  1.3f,  0.18f, 0.6f,   0.18f),
+            G("Diggings_Dusk",  new Color(1f, 0.94f, 0.86f),      10f,   0f,  14f,   0f,  1.15f, 0.45f, 0.65f,  0.22f),
             new Grade
             {
                 // Night in town: deep blue-grey with warm windows. The darks are lifted a little and tinted blue, so
                 // the night never falls to black; a touch more saturation keeps the orange of windows against the blue.
                 Name = "Town_Night", Filter = new Color(0.9f, 0.95f, 1f), Temperature = -12f, Contrast = 6f, Saturation = 4f,
-                Lift = new Vector4(0.97f, 1f, 1.07f, 0.02f), BloomThreshold = 1f, BloomIntensity = 0.6f, BloomScatter = 0.7f, Vignette = 0.26f,
+                Lift = new Vector4(0.97f, 1f, 1.07f, 0.02f), BloomThreshold = 1f, BloomIntensity = 0.5f, BloomScatter = 0.7f, Vignette = 0.22f,
             },
-            G("Road_Day",       new Color(0.97f, 0.98f, 1f),      -2f,   0f,   4f,   2f,  1.2f,  0.15f, 0.6f,   0.2f),
-            G("Road_Dusk",      new Color(1f, 0.93f, 0.86f),       8f,   0f,   8f,   2f,  1.1f,  0.4f,  0.65f,  0.26f),
-            G("Mine_Upper",     new Color(1f, 0.96f, 0.9f),        8f,   0f,  10f,  -4f,  1f,    0.55f, 0.7f,   0.3f),
-            G("Mine_Deep",      new Color(0.94f, 0.98f, 1f),      -6f,   0f,  10f,  -8f,  1f,    0.5f,  0.7f,   0.32f),
+            G("Road_Day",       new Color(0.97f, 0.98f, 1f),      -2f,   0f,   4f,   2f,  1.3f,  0.15f, 0.6f,   0.18f),
+            G("Road_Dusk",      new Color(1f, 0.93f, 0.86f),       8f,   0f,   8f,   2f,  1.15f, 0.4f,  0.65f,  0.22f),
+            new Grade
+            {
+                // QB-5: the Upper Workings: warm lamp pools in brown-grey dark. The darks are lifted a hair and tinted
+                // warm-brown, so the floor between the pools reads as rock, not as black.
+                Name = "Mine_Upper", Filter = new Color(1f, 0.96f, 0.9f), Temperature = 8f, Contrast = 10f, Saturation = -2f,
+                Lift = new Vector4(1.04f, 1f, 0.96f, 0.015f), BloomThreshold = 1f, BloomIntensity = 0.5f, BloomScatter = 0.7f, Vignette = 0.24f,
+            },
+            G("Mine_Deep",      new Color(0.94f, 0.98f, 1f),      -6f,   0f,  10f,  -8f,  1f,    0.5f,  0.7f,   0.25f),
             new Grade
             {
                 // The Breach: cold blue-white. The tint leans to green, never to magenta, so the grade itself cannot
                 // turn the place violet: violet comes only from the Touched's own lights and frost.
                 Name = "Breach", Filter = new Color(0.92f, 0.98f, 1f), Temperature = -14f, Tint = -6f, Contrast = 12f, Saturation = -6f,
-                BloomThreshold = 0.95f, BloomIntensity = 0.7f, BloomScatter = 0.75f, BloomTint = new Color(0.85f, 0.93f, 1f), Vignette = 0.3f,
+                BloomThreshold = 1f, BloomIntensity = 0.55f, BloomScatter = 0.75f, BloomTint = new Color(0.85f, 0.93f, 1f), Vignette = 0.25f,
             },
-            G("Chapel",         new Color(1f, 0.97f, 0.9f),       10f,   0f,   4f,   0f,  1f,    0.6f,  0.75f,  0.28f),
+            G("Chapel",         new Color(1f, 0.97f, 0.9f),       10f,   0f,   4f,   0f,  1f,    0.5f,  0.75f,  0.24f),
             // DD-1: the Lucky Strike inside: firelight warm, a little bloom on the flames, a soft vignette.
-            G("Tavern",         new Color(1f, 0.93f, 0.84f),      16f,   0f,   6f,   4f,  1f,    0.55f, 0.75f,  0.3f),
-            G("Gate",           new Color(1f, 0.95f, 0.88f),       8f,   0f,  10f,   0f,  1.05f, 0.5f,  0.65f,  0.28f),
+            G("Tavern",         new Color(1f, 0.93f, 0.84f),      16f,   0f,   6f,   4f,  1f,    0.5f,  0.75f,  0.25f),
+            // QB-5: the opening's last light (18:40 on the story clock): low gold sun, not night.
+            G("Gate",           new Color(1f, 0.95f, 0.87f),      10f,   0f,   8f,   4f,  1.1f,  0.4f,  0.65f,  0.2f),
             G("Title",          new Color(1f, 0.96f, 0.9f),        6f,   0f,   8f,  -4f,  1f,    0.5f,  0.7f,   0.35f),
             G("Studio",         Color.white,                       0f,   0f,   4f,   0f,  1.2f,  0.15f, 0.6f,   0.15f),
+        };
+
+        /// <summary>QB-5: the most vignette and bloom a place the party walks may have (the menus' backdrops may have more).</summary>
+        public const float MaxVignette = 0.25f;
+
+        public const float MaxBloom = 0.55f;
+
+        /// <summary>The menus' grades, which the caps above don't cover.</summary>
+        public static readonly string[] MenuGrades = { "Title", "Studio" };
+
+        /// <summary>
+        /// QB-5: the grades of the air laid over the area grades (Atmosphere.Layers order: morning mist, overcast,
+        /// rain), each weighted by how much of it shows. Only their contrast, saturation, temperature and
+        /// lift are used (the area keeps its own colour filter, bloom and vignette): mist is pale, cool and soft;
+        /// overcast flat and a little grey; rain cooler, greyer and a little harder in the darks.
+        /// </summary>
+        public static readonly Grade[] LayerGrades =
+        {
+            new Grade
+            {
+                Name = "Layer_Mist", Filter = new Color(0.97f, 0.99f, 1f), Temperature = -6f, Contrast = -6f, Saturation = -8f,
+                Lift = new Vector4(1f, 1.01f, 1.04f, 0.03f), BloomThreshold = 1.2f, BloomIntensity = 0.3f, BloomScatter = 0.75f, Vignette = 0.16f,
+            },
+            new Grade
+            {
+                Name = "Layer_Overcast", Filter = new Color(0.97f, 0.98f, 1f), Temperature = -4f, Contrast = 2f, Saturation = -12f,
+                Lift = new Vector4(1f, 1f, 1.02f, 0.01f), BloomThreshold = 1.3f, BloomIntensity = 0.15f, BloomScatter = 0.6f, Vignette = 0.18f,
+            },
+            new Grade
+            {
+                Name = "Layer_Rain", Filter = new Color(0.93f, 0.96f, 1f), Temperature = -8f, Contrast = 8f, Saturation = -18f,
+                Lift = new Vector4(0.98f, 1f, 1.04f, 0.01f), BloomThreshold = 1.1f, BloomIntensity = 0.25f, BloomScatter = 0.65f, Vignette = 0.22f,
+            },
         };
 
         // ---- Lights ----
@@ -128,17 +171,20 @@ namespace Crpg.Editor
                 // Old Dell: late golden sun, warm windows at dusk, a thin warm haze.
                 Id = "old-dell", FollowsClock = true,
                 //       key colour            int    pitch yaw      shadow sky                     equator                 ground                  refl  fog colour              start end   exp    warm   cool rim   grade
-                Day =   L(C(1f, 0.92f, 0.76f), 1.45f, 44f, TownYaw, 0.8f,  C(0.6f, 0.66f, 0.76f),  C(0.5f, 0.49f, 0.44f),  C(0.3f, 0.27f, 0.22f),  0.5f, C(0.74f, 0.72f, 0.66f), 30f, 260f, 0.2f,  1f,    1f,  0.2f, "OldDell_Day"),
-                Dusk =  L(C(1f, 0.74f, 0.48f), 1.3f,  20f, TownYaw, 0.85f, C(0.48f, 0.5f, 0.64f),  C(0.42f, 0.37f, 0.36f), C(0.22f, 0.19f, 0.17f), 0.4f, C(0.56f, 0.44f, 0.38f), 26f, 200f, 0.25f, 1.25f, 1f,  0.3f, "OldDell_Dusk"),
-                Night = L(Moon,                0.72f, 42f, TownYaw, 0.65f, C(0.34f, 0.42f, 0.62f), C(0.27f, 0.3f, 0.42f),  C(0.17f, 0.18f, 0.24f), 0.25f, C(0.15f, 0.19f, 0.29f), 22f, 150f, 0.3f,  1.5f,  1f,  0.5f, "Town_Night"),
+                // QB-5: the haze comes in closer (it starts 18 m from the camera, so the far half of the view is softened
+                // and the party at the usual 20 m zoom stays clear), warmer by day and gold at dusk.
+                Day =   L(C(1f, 0.92f, 0.76f), 1.45f, 44f, TownYaw, 0.8f,  C(0.6f, 0.66f, 0.76f),  C(0.5f, 0.49f, 0.44f),  C(0.3f, 0.27f, 0.22f),  0.5f, C(0.78f, 0.74f, 0.66f), 18f, 190f, 0.2f,  1f,    1f,  0.2f, "OldDell_Day"),
+                Dusk =  L(C(1f, 0.74f, 0.48f), 1.3f,  20f, TownYaw, 0.85f, C(0.48f, 0.5f, 0.64f),  C(0.42f, 0.37f, 0.36f), C(0.22f, 0.19f, 0.17f), 0.4f, C(0.62f, 0.47f, 0.38f), 16f, 150f, 0.25f, 1.35f, 1f,  0.3f, "OldDell_Dusk"),
+                Night = L(Moon,                0.74f, 42f, TownYaw, 0.65f, C(0.35f, 0.43f, 0.63f), C(0.27f, 0.3f, 0.42f),  C(0.17f, 0.18f, 0.24f), 0.25f, C(0.17f, 0.21f, 0.31f), 16f, 120f, 0.3f,  1.6f,  1f,  0.5f, "Town_Night"),
             },
             new Look
             {
                 // The Diggings: harsher light and harder shadows on raw timber and mud; dust by day, smoke at night, lanterns.
                 Id = "diggings", FollowsClock = true,
-                Day =   L(C(1f, 0.95f, 0.84f), 1.6f,  44f, TownYaw, 0.95f, C(0.58f, 0.63f, 0.72f), C(0.5f, 0.48f, 0.43f),  C(0.32f, 0.28f, 0.23f), 0.4f, C(0.72f, 0.67f, 0.58f), 26f, 210f, 0.15f, 1f,    1f,  0.2f, "Diggings_Day"),
-                Dusk =  L(C(1f, 0.7f, 0.44f),  1.35f, 20f, TownYaw, 0.95f, C(0.44f, 0.46f, 0.6f),  C(0.4f, 0.35f, 0.33f),  C(0.22f, 0.19f, 0.16f), 0.35f, C(0.52f, 0.4f, 0.33f),  24f, 180f, 0.25f, 1.3f,  1f,  0.3f, "Diggings_Dusk"),
-                Night = L(Moon,                0.7f,  42f, TownYaw, 0.7f,  C(0.33f, 0.4f, 0.6f),   C(0.26f, 0.29f, 0.4f),  C(0.17f, 0.17f, 0.22f), 0.2f, C(0.17f, 0.19f, 0.26f), 20f, 130f, 0.3f,  1.6f,  1f,  0.5f, "Town_Night"),
+                // QB-5: dust in the air by day (a dun haze that starts close), smoke at dusk and night.
+                Day =   L(C(1f, 0.95f, 0.84f), 1.6f,  44f, TownYaw, 0.95f, C(0.58f, 0.63f, 0.72f), C(0.5f, 0.48f, 0.43f),  C(0.32f, 0.28f, 0.23f), 0.4f, C(0.76f, 0.69f, 0.58f), 16f, 150f, 0.15f, 1f,    1f,  0.2f, "Diggings_Day"),
+                Dusk =  L(C(1f, 0.7f, 0.44f),  1.35f, 20f, TownYaw, 0.95f, C(0.44f, 0.46f, 0.6f),  C(0.4f, 0.35f, 0.33f),  C(0.22f, 0.19f, 0.16f), 0.35f, C(0.54f, 0.42f, 0.35f), 15f, 130f, 0.25f, 1.4f,  1f,  0.3f, "Diggings_Dusk"),
+                Night = L(Moon,                0.72f, 42f, TownYaw, 0.7f,  C(0.34f, 0.41f, 0.61f), C(0.26f, 0.29f, 0.4f),  C(0.17f, 0.17f, 0.22f), 0.2f, C(0.19f, 0.2f, 0.26f), 15f, 110f, 0.3f,  1.7f,  1f,  0.5f, "Town_Night"),
             },
             new Look
             {
@@ -151,18 +197,23 @@ namespace Crpg.Editor
             // The Upper Workings: lanterns and torches carry the picture (warm pools); a faint neutral fill from above
             // gives the rock its form and the one shadow. Dust in the air. The exposure makes up for the darkness
             // dimming the exploration controller lays on top (x0.6), which stays as it is.
-            Fixed("mine-upper", L(C(0.72f, 0.7f, 0.72f), 0.45f, 60f, -40f, 0.7f, C(0.34f, 0.33f, 0.36f), C(0.27f, 0.25f, 0.24f), C(0.16f, 0.14f, 0.12f), 0.15f, C(0.1f, 0.085f, 0.07f), 24f, 110f, 0.5f, 1.5f, 1f, 0.5f, "Mine_Upper")),
+            // QB-5: the lamps burn stronger (and there are more of them, GreyboxBuilder.Lighting), and the air is warm
+            // brown dust that starts close, so the floor between the pools reads as dusty rock instead of black.
+            Fixed("mine-upper", L(C(0.72f, 0.7f, 0.72f), 0.45f, 60f, -40f, 0.7f, C(0.34f, 0.33f, 0.36f), C(0.28f, 0.25f, 0.23f), C(0.17f, 0.14f, 0.12f), 0.3f, C(0.15f, 0.115f, 0.085f), 14f, 75f, 0.5f, 1.7f, 1f, 0.5f, "Mine_Upper")),
             // The Deep Works: the same lamps, but the fill turns cold and the air damp.
             Fixed("mine-deep", L(C(0.62f, 0.7f, 0.85f), 0.45f, 60f, -40f, 0.7f, C(0.3f, 0.34f, 0.42f), C(0.23f, 0.25f, 0.29f), C(0.13f, 0.13f, 0.14f), 0.2f, C(0.06f, 0.08f, 0.1f), 22f, 100f, 0.5f, 1.4f, 1.1f, 0.55f, "Mine_Deep")),
             // The Breach: cold blue-white ward-light; the fill is blue-green, with no violet in it anywhere.
             Fixed("breach", L(C(0.78f, 0.9f, 1f), 0.75f, 60f, -40f, 0.75f, C(0.36f, 0.44f, 0.56f), C(0.24f, 0.3f, 0.36f), C(0.12f, 0.15f, 0.16f), 0.3f, C(0.05f, 0.09f, 0.11f), 24f, 120f, 0.45f, 1f, 1.3f, 0.55f, "Breach")),
             // The chapel: the key is the one high window; candles do the rest; the fog is the incense haze.
-            Fixed("chapel", L(C(1f, 0.93f, 0.8f), 0.7f, 52f, -30f, 0.8f, C(0.4f, 0.38f, 0.36f), C(0.34f, 0.3f, 0.26f), C(0.18f, 0.15f, 0.12f), 0.3f, C(0.1f, 0.085f, 0.07f), 22f, 90f, 0.3f, 1.3f, 1f, 0.3f, "Chapel")),
+            // QB-5: the incense haze is warmer and starts closer; the high window's shaft is its own light (GreyboxBuilder.Lighting).
+            Fixed("chapel", L(C(1f, 0.93f, 0.8f), 0.7f, 52f, -30f, 0.8f, C(0.4f, 0.38f, 0.36f), C(0.34f, 0.3f, 0.26f), C(0.18f, 0.15f, 0.12f), 0.3f, C(0.2f, 0.16f, 0.12f), 14f, 70f, 0.3f, 1.3f, 1f, 0.3f, "Chapel")),
             // DD-1: the Lucky Strike's taproom: low firelight from the hearth and the table lamps, warm fill, a soft haze of
             // pipe smoke close in. The key barely matters (the roof shades it); the lamps do the work.
             Fixed("tavern", L(C(1f, 0.78f, 0.55f), 0.45f, 50f, TownYaw, 0.6f, C(0.36f, 0.3f, 0.26f), C(0.32f, 0.25f, 0.19f), C(0.18f, 0.13f, 0.09f), 0.2f, C(0.3f, 0.21f, 0.14f), 14f, 70f, 0.35f, 1.6f, 0.8f, 0.3f, "Tavern")),
-            // The Deepdelve gate (the opening): the mine's mouth under a low red sun.
-            Fixed("gate", L(C(1f, 0.64f, 0.42f), 1f, 16f, -60f, 0.9f, C(0.46f, 0.47f, 0.6f), C(0.38f, 0.34f, 0.34f), C(0.2f, 0.17f, 0.15f), 0.35f, C(0.38f, 0.31f, 0.3f), 18f, 120f, 0.25f, 1.3f, 1f, 0.4f, "Gate")),
+            // The Deepdelve gate (the opening): the mine's mouth in the last of the day (18:40 on the story clock).
+            // QB-5: it read as night (a 16 degree sun grazes flat ground at a quarter strength): the sun is a little
+            // higher and stronger, the fill warmer and brighter, and the air a gold haze of dust and campfire smoke.
+            Fixed("gate", L(C(1f, 0.68f, 0.44f), 1.35f, 24f, -60f, 0.8f, C(0.56f, 0.54f, 0.64f), C(0.48f, 0.41f, 0.38f), C(0.26f, 0.21f, 0.18f), 0.35f, C(0.6f, 0.46f, 0.37f), 16f, 120f, 0.35f, 1.2f, 1f, 0.4f, "Gate")),
             // The title screen's backdrop: dark and warm; the fog colour is the old menu background.
             Fixed("title", L(C(1f, 0.8f, 0.6f), 0.9f, 28f, -50f, 0.85f, C(0.3f, 0.3f, 0.36f), C(0.22f, 0.2f, 0.19f), C(0.1f, 0.09f, 0.08f), 0.3f, C(0.06f, 0.055f, 0.05f), 12f, 90f, 0.15f, 1.3f, 1f, 0.4f, "Title")),
             // Character creation's preview: the portrait studio's light (StudioLook), neutral and flattering, with the

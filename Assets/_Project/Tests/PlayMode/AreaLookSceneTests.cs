@@ -33,6 +33,13 @@ namespace Crpg.Tests.PlayMode
                 other.enabled = false;
             }
 
+            // QB-5: its weather too: the looks now lay the weather's grey sky or rain over themselves, and a leftover
+            // scene's weather (a rolled overcast) would grey the colours these tests set.
+            foreach (var other in Object.FindObjectsByType<WeatherDirector>(FindObjectsInactive.Exclude))
+            {
+                other.enabled = false;
+            }
+
             yield return null;
         }
 

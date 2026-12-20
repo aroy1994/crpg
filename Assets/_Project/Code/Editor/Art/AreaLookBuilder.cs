@@ -22,7 +22,14 @@ namespace Crpg.Editor
     public static class AreaLookBuilder
     {
         public const string Folder = "Assets/_Project/Art/Look";
-        public const string ProfileFolder = Folder + "/Profiles";
+        /// <summary>
+        /// QB-5: the grades moved to a new folder (new profiles, new GUIDs). The old Look/Profiles assets carried other
+        /// work's uncommitted changes, so they were left as they are, unused; the look assets point here after a build.
+        /// </summary>
+        public const string ProfileFolder = Folder + "/Grades";
+
+        /// <summary>The folder the grades were in before QB-5 (kept, no longer written).</summary>
+        public const string OldProfileFolder = Folder + "/Profiles";
         public const string LookFolder = Folder + "/Looks";
         public const string SetFolder = Folder + "/Sets";
         public const string RendererPath = "Assets/Settings/PC_Renderer.asset";
@@ -51,7 +58,9 @@ namespace Crpg.Editor
                 profiles[grade.Name] = BuildProfile(grade);
             }
 
-            report.AppendLine($"Profiles: {profiles.Count} in {ProfileFolder}");
+            // QB-5: the air's grades (morning mist, overcast, rain), laid over every scene's looks.
+            var layers = AreaLookNumbers.LayerGrades.Select(BuildLayerProfile).ToArray();
+            report.AppendLine($"Profiles: {profiles.Count} area grades and {layers.Length} air layers in {ProfileFolder}");
 
             var looks = new Dictionary<string, AreaLook>();
             foreach (var spec in AreaLookNumbers.Looks)
@@ -64,7 +73,7 @@ namespace Crpg.Editor
             var sets = 0;
             foreach (var scene in AreaLookNumbers.Scenes)
             {
-                sets += BuildSet(scene, looks, report) ? 1 : 0;
+                sets += BuildSet(scene, looks, layers, report) ? 1 : 0;
             }
 
             report.AppendLine($"Sets: {sets} in {SetFolder}");
@@ -178,6 +187,44 @@ namespace Crpg.Editor
             return profile;
         }
 
+        /// <summary>
+        /// QB-5: an air layer's grade. It overrides only contrast, saturation, temperature and lift, so where it lies
+        /// over an area grade the area keeps its own colour filter, bloom, vignette and tone mapping.
+        /// </summary>
+        private static VolumeProfile BuildLayerProfile(AreaLookNumbers.Grade grade)
+        {
+            var path = ProfilePath(grade.Name);
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (profile == null)
+            {
+                profile = ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(profile, path);
+            }
+
+            foreach (var component in profile.components.ToList())
+            {
+                Object.DestroyImmediate(component, true);
+            }
+
+            profile.components.Clear();
+            var colour = profile.Add<ColorAdjustments>(false);
+            colour.contrast.Override(grade.Contrast);
+            colour.saturation.Override(grade.Saturation);
+            var balance = profile.Add<WhiteBalance>(false);
+            balance.temperature.Override(grade.Temperature);
+            balance.tint.Override(grade.Tint);
+            profile.Add<LiftGammaGain>(false).lift.Override(grade.Lift);
+            foreach (var component in profile.components)
+            {
+                component.name = component.GetType().Name;
+                component.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
+                AssetDatabase.AddObjectToAsset(component, profile);
+            }
+
+            EditorUtility.SetDirty(profile);
+            return profile;
+        }
+
         // ---- Looks and sets ----
 
         private static AreaLook BuildLook(AreaLookNumbers.Look spec, Dictionary<string, VolumeProfile> profiles, StringBuilder report)
@@ -216,7 +263,7 @@ namespace Crpg.Editor
             };
         }
 
-        private static bool BuildSet(AreaLookNumbers.SceneLooks scene, Dictionary<string, AreaLook> looks, StringBuilder report)
+        private static bool BuildSet(AreaLookNumbers.SceneLooks scene, Dictionary<string, AreaLook> looks, VolumeProfile[] layers, StringBuilder report)
         {
             var entries = new List<AreaLookSet.Entry>();
             foreach (var (lookId, areas) in scene.Looks)
@@ -245,6 +292,7 @@ namespace Crpg.Editor
 
             set.Entries = entries.ToArray();
             set.BlendSeconds = AreaLookNumbers.BlendSeconds;
+            set.LayerProfiles = layers;
             EditorUtility.SetDirty(set);
             return true;
         }
@@ -400,7 +448,7 @@ namespace Crpg.Editor
             text.AppendLine();
             text.AppendLine("| Grade | Filter | Temp. | Tint | Contrast | Saturation | Lift (r, g, b, offset) | Bloom threshold | Bloom int. | Bloom scatter | Bloom tint | Vignette |");
             text.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|");
-            foreach (var g in AreaLookNumbers.Grades)
+            foreach (var g in AreaLookNumbers.Grades.Concat(AreaLookNumbers.LayerGrades))
             {
                 text.AppendLine($"| {g.Name} | {Rgb(g.Filter)} | {N(g.Temperature)} | {N(g.Tint)} | {N(g.Contrast)} | {N(g.Saturation)} | {N(g.Lift.x)}, {N(g.Lift.y)}, {N(g.Lift.z)}, {N(g.Lift.w)} | {N(g.BloomThreshold)} | {N(g.BloomIntensity)} | {N(g.BloomScatter)} | {Rgb(g.BloomTint)} | {N(g.Vignette)} |");
             }

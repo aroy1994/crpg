@@ -32,7 +32,7 @@ MonoBehaviour:
     WarmLights: 1.4
     CoolLights: 1.1
     FigureRim: 0.55
-    Profile: {fileID: 11400000, guid: 7ba0e30b5291dff45a69395ec9838dbc, type: 2}
+    Profile: {fileID: 11400000, guid: d04cbdbd5e7ac834fb8aa005c5efe6fa, type: 2}
   dusk:
     KeyColor: {r: 0.62, g: 0.7, b: 0.85, a: 1}
     KeyIntensity: 0.45
@@ -50,7 +50,7 @@ MonoBehaviour:
     WarmLights: 1.4
     CoolLights: 1.1
     FigureRim: 0.55
-    Profile: {fileID: 11400000, guid: 7ba0e30b5291dff45a69395ec9838dbc, type: 2}
+    Profile: {fileID: 11400000, guid: d04cbdbd5e7ac834fb8aa005c5efe6fa, type: 2}
   night:
     KeyColor: {r: 0.62, g: 0.7, b: 0.85, a: 1}
     KeyIntensity: 0.45
@@ -68,4 +68,4 @@ MonoBehaviour:
     WarmLights: 1.4
     CoolLights: 1.1
     FigureRim: 0.55
-    Profile: {fileID: 11400000, guid: 7ba0e30b5291dff45a69395ec9838dbc, type: 2}
+    Profile: {fileID: 11400000, guid: d04cbdbd5e7ac834fb8aa005c5efe6fa, type: 2}

@@ -22,17 +22,17 @@ MonoBehaviour:
     KeyYaw: -40
     ShadowStrength: 0.7
     Sky: {r: 0.34, g: 0.33, b: 0.36, a: 1}
-    Equator: {r: 0.27, g: 0.25, b: 0.24, a: 1}
-    Ground: {r: 0.16, g: 0.14, b: 0.12, a: 1}
-    Reflections: 0.15
-    FogColor: {r: 0.1, g: 0.085, b: 0.07, a: 1}
-    FogStart: 24
-    FogEnd: 110
+    Equator: {r: 0.28, g: 0.25, b: 0.23, a: 1}
+    Ground: {r: 0.17, g: 0.14, b: 0.12, a: 1}
+    Reflections: 0.3
+    FogColor: {r: 0.15, g: 0.115, b: 0.085, a: 1}
+    FogStart: 14
+    FogEnd: 75
     Exposure: 0.5
-    WarmLights: 1.5
+    WarmLights: 1.7
     CoolLights: 1
     FigureRim: 0.5
-    Profile: {fileID: 11400000, guid: 42c5f879bec152c46af9a5237dd445cf, type: 2}
+    Profile: {fileID: 11400000, guid: ace32ffc72115474e89615b54519cf7d, type: 2}
   dusk:
     KeyColor: {r: 0.72, g: 0.7, b: 0.72, a: 1}
     KeyIntensity: 0.45
@@ -40,17 +40,17 @@ MonoBehaviour:
     KeyYaw: -40
     ShadowStrength: 0.7
     Sky: {r: 0.34, g: 0.33, b: 0.36, a: 1}
-    Equator: {r: 0.27, g: 0.25, b: 0.24, a: 1}
-    Ground: {r: 0.16, g: 0.14, b: 0.12, a: 1}
-    Reflections: 0.15
-    FogColor: {r: 0.1, g: 0.085, b: 0.07, a: 1}
-    FogStart: 24
-    FogEnd: 110
+    Equator: {r: 0.28, g: 0.25, b: 0.23, a: 1}
+    Ground: {r: 0.17, g: 0.14, b: 0.12, a: 1}
+    Reflections: 0.3
+    FogColor: {r: 0.15, g: 0.115, b: 0.085, a: 1}
+    FogStart: 14
+    FogEnd: 75
     Exposure: 0.5
-    WarmLights: 1.5
+    WarmLights: 1.7
     CoolLights: 1
     FigureRim: 0.5
-    Profile: {fileID: 11400000, guid: 42c5f879bec152c46af9a5237dd445cf, type: 2}
+    Profile: {fileID: 11400000, guid: ace32ffc72115474e89615b54519cf7d, type: 2}
   night:
     KeyColor: {r: 0.72, g: 0.7, b: 0.72, a: 1}
     KeyIntensity: 0.45
@@ -58,14 +58,14 @@ MonoBehaviour:
     KeyYaw: -40
     ShadowStrength: 0.7
     Sky: {r: 0.34, g: 0.33, b: 0.36, a: 1}
-    Equator: {r: 0.27, g: 0.25, b: 0.24, a: 1}
-    Ground: {r: 0.16, g: 0.14, b: 0.12, a: 1}
-    Reflections: 0.15
-    FogColor: {r: 0.1, g: 0.085, b: 0.07, a: 1}
-    FogStart: 24
-    FogEnd: 110
+    Equator: {r: 0.28, g: 0.25, b: 0.23, a: 1}
+    Ground: {r: 0.17, g: 0.14, b: 0.12, a: 1}
+    Reflections: 0.3
+    FogColor: {r: 0.15, g: 0.115, b: 0.085, a: 1}
+    FogStart: 14
+    FogEnd: 75
     Exposure: 0.5
-    WarmLights: 1.5
+    WarmLights: 1.7
     CoolLights: 1
     FigureRim: 0.5
-    Profile: {fileID: 11400000, guid: 42c5f879bec152c46af9a5237dd445cf, type: 2}
+    Profile: {fileID: 11400000, guid: ace32ffc72115474e89615b54519cf7d, type: 2}

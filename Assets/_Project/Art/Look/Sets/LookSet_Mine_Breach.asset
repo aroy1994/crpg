@@ -16,3 +16,7 @@ MonoBehaviour:
   - Look: {fileID: 11400000, guid: 7c81eed782a7cf64b87d7751f2bcc732, type: 2}
     AreaIds: []
   blendSeconds: 2.5
+  layerProfiles:
+  - {fileID: 11400000, guid: 47988ba598244d843b62062a3531b9e5, type: 2}
+  - {fileID: 11400000, guid: e2a70fab62b5630488eb6c2c57e55e82, type: 2}
+  - {fileID: 11400000, guid: 6ea5b597c019c964baa0dac85317c844, type: 2}

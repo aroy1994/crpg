@@ -47,6 +47,7 @@ namespace Crpg.Unity.Art
         }
 
         private readonly List<Volume> _volumes = new List<Volume>();
+        private readonly List<Volume> _layerVolumes = new List<Volume>();
         private readonly List<VolumeProfile> _profiles = new List<VolumeProfile>();
         private readonly List<Volume> _silenced = new List<Volume>();
         private readonly List<LocalLight> _locals = new List<LocalLight>();
@@ -82,6 +83,9 @@ namespace Crpg.Unity.Art
 
         /// <summary>The mixed light last applied (for tests, the check tool and the developer readout).</summary>
         public AreaLookLight Current { get; private set; }
+
+        /// <summary>QB-5: the weights of the morning mist, overcast and rain layers last applied (Atmosphere.Layers order).</summary>
+        public float[] CurrentLayers { get; private set; } = new float[3];
 
         /// <summary>The short name of the look shown or being faded to.</summary>
         public string CurrentLookId => _transition != null && looks != null ? looks.Entries[_transition.Target].Look?.LookId : null;
@@ -303,6 +307,7 @@ namespace Crpg.Unity.Art
             }
 
             _volumes.Clear();
+            _layerVolumes.Clear();
             _profiles.Clear();
             _heldTime = null;
             _heldLook = false;
@@ -406,6 +411,22 @@ namespace Crpg.Unity.Art
             }
 
             _profileShares = new float[_profiles.Count];
+            // QB-5: the air's grades (mist, overcast, rain) lie over the area grades, weighted by how much of each shows.
+            _layerVolumes.Clear();
+            var layers = looks.LayerProfiles;
+            for (var i = 0; i < Atmosphere.Layers.Length; i++)
+            {
+                var profile = layers != null && i < layers.Length ? layers[i] : null;
+                var volume = profile != null ? AddVolume(profile.name, VolumePriority + 40f + i, profile) : null;
+                if (volume != null)
+                {
+                    volume.weight = 0f;
+                    volume.enabled = false;
+                }
+
+                _layerVolumes.Add(volume);
+            }
+
             var exposureProfile = ScriptableObject.CreateInstance<VolumeProfile>();
             exposureProfile.name = "Area Look Exposure (runtime)";
             exposureProfile.hideFlags = HideFlags.DontSave;
@@ -479,6 +500,41 @@ namespace Crpg.Unity.Art
             if (mixed == null)
             {
                 return;
+            }
+
+            // QB-5: the air over the look: morning mist where the look follows the clock, and the weather's grey sky or rain.
+            var onClock = 0f;
+            for (var i = 0; i < shares.Length; i++)
+            {
+                if (shares[i] > 0f && looks.Entries[i]?.Look != null && looks.Entries[i].Look.FollowsClock)
+                {
+                    onClock += shares[i];
+                }
+            }
+
+            var mistClock = _heldTime.HasValue ? AreaLookBlend.ClockMinutesFor(_heldTime.Value) : clockMinutes;
+            // Only this scene's own weather director, and only while it runs (a scene left loaded by an earlier one
+            // keeps its director, and its weather, until it is switched off).
+            var weather = Application.isPlaying ? InScene(WeatherDirector.Instance) : null;
+            if (weather != null && !weather.isActiveAndEnabled)
+            {
+                weather = null;
+            }
+
+            var layerWeights = Atmosphere.Weights(onClock, mistClock, weather != null ? weather.CloudAmount : 0f, weather != null ? weather.RainAmount : 0f);
+            CurrentLayers = layerWeights;
+            if (mixed.Length >= Atmosphere.MinRowLength)
+            {
+                mixed = Atmosphere.ApplyAll(mixed, layerWeights);
+            }
+
+            for (var i = 0; i < _layerVolumes.Count; i++)
+            {
+                if (_layerVolumes[i] != null)
+                {
+                    _layerVolumes[i].weight = layerWeights[i];
+                    _layerVolumes[i].enabled = layerWeights[i] > 0.001f;
+                }
             }
 
             var light = AreaLookLight.FromRow(mixed);

@@ -25,14 +25,14 @@ MonoBehaviour:
     Equator: {r: 0.5, g: 0.48, b: 0.43, a: 1}
     Ground: {r: 0.32, g: 0.28, b: 0.23, a: 1}
     Reflections: 0.4
-    FogColor: {r: 0.72, g: 0.67, b: 0.58, a: 1}
-    FogStart: 26
-    FogEnd: 210
+    FogColor: {r: 0.76, g: 0.69, b: 0.58, a: 1}
+    FogStart: 16
+    FogEnd: 150
     Exposure: 0.15
     WarmLights: 1
     CoolLights: 1
     FigureRim: 0.2
-    Profile: {fileID: 11400000, guid: 76fa3a9799507604a9fe348f47f745e8, type: 2}
+    Profile: {fileID: 11400000, guid: 69e368b863075fa478b0334e597b6120, type: 2}
   dusk:
     KeyColor: {r: 1, g: 0.7, b: 0.44, a: 1}
     KeyIntensity: 1.35
@@ -43,29 +43,29 @@ MonoBehaviour:
     Equator: {r: 0.4, g: 0.35, b: 0.33, a: 1}
     Ground: {r: 0.22, g: 0.19, b: 0.16, a: 1}
     Reflections: 0.35
-    FogColor: {r: 0.52, g: 0.4, b: 0.33, a: 1}
-    FogStart: 24
-    FogEnd: 180
+    FogColor: {r: 0.54, g: 0.42, b: 0.35, a: 1}
+    FogStart: 15
+    FogEnd: 130
     Exposure: 0.25
-    WarmLights: 1.3
+    WarmLights: 1.4
     CoolLights: 1
     FigureRim: 0.3
-    Profile: {fileID: 11400000, guid: 83637c7e83044504fa5a071024358e6a, type: 2}
+    Profile: {fileID: 11400000, guid: 08d3097562064c944974025b71d978f3, type: 2}
   night:
     KeyColor: {r: 0.56, g: 0.67, b: 0.96, a: 1}
-    KeyIntensity: 0.7
+    KeyIntensity: 0.72
     KeyPitch: 42
     KeyYaw: -55
     ShadowStrength: 0.7
-    Sky: {r: 0.33, g: 0.4, b: 0.6, a: 1}
+    Sky: {r: 0.34, g: 0.41, b: 0.61, a: 1}
     Equator: {r: 0.26, g: 0.29, b: 0.4, a: 1}
     Ground: {r: 0.17, g: 0.17, b: 0.22, a: 1}
     Reflections: 0.2
-    FogColor: {r: 0.17, g: 0.19, b: 0.26, a: 1}
-    FogStart: 20
-    FogEnd: 130
+    FogColor: {r: 0.19, g: 0.2, b: 0.26, a: 1}
+    FogStart: 15
+    FogEnd: 110
     Exposure: 0.3
-    WarmLights: 1.6
+    WarmLights: 1.7
     CoolLights: 1
     FigureRim: 0.5
-    Profile: {fileID: 11400000, guid: 1c624ce5f587b4a4ebb706fce8cd3dc4, type: 2}
+    Profile: {fileID: 11400000, guid: 72c91f148b6118e4685861b553dc927e, type: 2}
