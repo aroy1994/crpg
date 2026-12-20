@@ -107,6 +107,9 @@ namespace Crpg.Editor.World
                     spot.Id = data.Id;
                     spot.Kind = data.Kind;
                     spot.User = data.User;
+                    // QB-10: the seat itself, so a sitter's hips are drawn over it (SeatFit).
+                    spot.HasSeat = data.Seat != null && data.Seat.Count == 3;
+                    spot.Seat = spot.HasSeat ? new Vector3(data.Seat[0], data.Seat[1], data.Seat[2]) : Vector3.zero;
                 }
 
                 report.AppendLine($"{sceneName}: {spots.Count} spots ({string.Join(", ", spots.GroupBy(s => s.Kind).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count()}"))})");
@@ -214,6 +217,8 @@ namespace Crpg.Editor.World
                 var length = Mathf.Max(bounds.size.x, bounds.size.z);
                 var seats = (kind == UseKinds.Bench || kind == UseKinds.Pew) && length > 1.6f ? new[] { -0.45f, 0.45f } : new[] { 0f };
                 var seat = UseKinds.Seats.Contains(kind) || kind == UseKinds.Bed || kind == UseKinds.Bedroll;
+                // QB-10: furniture a body sits on records where it sits, so the sitter lands on it and not beside it.
+                var sitsOn = UseKinds.Seats.Contains(kind);
                 foreach (var offset in seats)
                 {
                     var middle = centre + (along * offset);
@@ -230,8 +235,16 @@ namespace Crpg.Editor.World
                             continue;
                         }
 
+                        // QB-10: the NavMesh may only be found a way off (round a table's end): a stand point too far
+                        // from the seat would sit the body on the floor beside it, so that side isn't used.
+                        var seatAt = new Vector3(middle.x, t.position.y, middle.z);
+                        if (sitsOn && !Crpg.Game.Animation.SeatPlacement.SeatInReach(ground.x, ground.z, seatAt.x, seatAt.z))
+                        {
+                            continue;
+                        }
+
                         var user = kind == UseKinds.Anvil && slug == "silverdell" && smithId != null ? smithId : UseSpotData.Anyone;
-                        Add(kind, ground, Yaw(seat ? side : -side, false), t.name, user);
+                        Add(kind, ground, Yaw(seat ? side : -side, false), t.name, user, sitsOn ? seatAt : (Vector3?)null);
                         placed = true;
                         break;
                     }
@@ -243,7 +256,7 @@ namespace Crpg.Editor.World
                 }
             }
 
-            void Add(string kind, Vector3 at, float yaw, string what, string user)
+            void Add(string kind, Vector3 at, float yaw, string what, string user, Vector3? seatAt = null)
             {
                 if (!Reachable(at, from, out var ground))
                 {
@@ -268,6 +281,7 @@ namespace Crpg.Editor.World
                     Yaw = Mathf.Round(yaw),
                     User = user ?? UseSpotData.Anyone,
                     From = what,
+                    Seat = seatAt is Vector3 on ? new List<float> { Round(on.x), Round(on.y), Round(on.z) } : null,
                 });
             }
 

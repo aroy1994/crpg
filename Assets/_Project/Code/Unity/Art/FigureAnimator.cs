@@ -27,7 +27,7 @@ namespace Crpg.Unity.Art
         [SerializeField, Tooltip("AA-1: the figure's own size against the 1.8 m figure the clips were measured on (a model made 1 m tall at scale 1 is 0.56), so short legs take quicker steps.")]
         private float strideScale = 1f;
 
-        private readonly List<(float at, AnimationCue cue)> _pending = new List<(float, AnimationCue)>();
+        private readonly List<(float at, AnimationCue cue, CombatFx fx)> _pending = new List<(float, AnimationCue, CombatFx)>();
         private readonly HashSet<string> _parameters = new HashSet<string>();
         private NavMeshAgent _agent;
         private Animator _animator;
@@ -214,9 +214,10 @@ namespace Crpg.Unity.Art
             {
                 if (Time.time >= _pending[i].at)
                 {
-                    var cue = _pending[i].cue;
+                    var (_, cue, fx) = _pending[i];
                     _pending.RemoveAt(i);
                     Fire(cue);
+                    Recoil(cue, fx);
                 }
             }
         }
@@ -310,19 +311,37 @@ namespace Crpg.Unity.Art
                 return;
             }
 
-            if (cue == AnimationCue.HitA || cue == AnimationCue.HitB)
+            if (cue == AnimationCue.HitA || cue == AnimationCue.HitB || cue == AnimationCue.Stagger)
             {
                 _hits++;
             }
 
             if (CombatAnimationPlanner.IsReaction(cue) && fx.Kind != CombatFxKind.ShieldBlock)
             {
-                _pending.Add((Time.time + CombatAnimationPlanner.ReactionDelaySeconds, cue));
+                _pending.Add((Time.time + CombatAnimationPlanner.ReactionDelaySeconds, cue, fx));
             }
             else
             {
                 Fire(cue);
             }
+        }
+
+        /// <summary>
+        /// QB-10: a hurt body also leans away from whoever hurt it, by how hard the blow was for it, and a critical hit
+        /// knocks it back a step (<see cref="HitRecoil"/>).
+        /// </summary>
+        private void Recoil(AnimationCue cue, CombatFx fx)
+        {
+            if (!CombatAnimationPlanner.IsHurt(cue) || fx == null || _down || _animator == null)
+            {
+                return;
+            }
+
+            var creature = _view != null && _view.Combatant != null ? _view.Combatant.Creature : null;
+            var weight = Crpg.Game.Animation.HitReaction.Weight(fx.Amount, creature != null ? creature.MaxHitPoints : 0, fx.IsHeavy);
+            var attacker = _controller != null ? _controller.ViewOf(fx.Source) : null;
+            var from = attacker != null ? attacker.transform.position : transform.position + transform.forward;
+            HitRecoil.For(_animator)?.Hit(from, weight, cue == AnimationCue.Stagger);
         }
 
         /// <summary>Plays a one-off movement now (story scenes may call this too).</summary>
@@ -336,6 +355,12 @@ namespace Crpg.Unity.Art
 
             LastCue = cue;
             CuesFired++;
+            if (cue == AnimationCue.Stagger && _ready && !_parameters.Contains(trigger))
+            {
+                // A controller built before QB-10 has no stagger: the heavier flinch stands in.
+                trigger = HumanoidAnimatorParameters.HitB;
+            }
+
             if (_ready && _parameters.Contains(trigger))
             {
                 _animator.SetTrigger(trigger);

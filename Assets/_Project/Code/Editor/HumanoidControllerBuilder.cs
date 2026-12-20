@@ -6,6 +6,7 @@ using System.Text;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using B = Crpg.Game.Animation.BlendTimes;
 using P = Crpg.Unity.Art.HumanoidAnimatorParameters;
 
 namespace Crpg.Editor
@@ -42,6 +43,9 @@ namespace Crpg.Editor
         private const float HitSpeed = 1.5f;
         private const float DodgeSpeed = 1.2f;
 
+        // QB-10: a stagger plays the heavier flinch at its own pace (slower than a flinch), so a critical hit reads as weight.
+        private const float StaggerSpeed = 1.0f;
+
         /// <summary>A one-off state: its trigger, the clips to try in order, how fast it plays, and whether asking again restarts it.</summary>
         private sealed class OneShot
         {
@@ -49,6 +53,10 @@ namespace Crpg.Editor
             public string[] Clips;
             public float Speed = 1f;
             public bool Restarts;
+
+            /// <summary>QB-10: the blend in and out (<see cref="Crpg.Game.Animation.BlendTimes"/>).</summary>
+            public float In = B.AttackIn;
+            public float Out = B.OneShotOut;
         }
 
         /// <summary>
@@ -65,10 +73,13 @@ namespace Crpg.Editor
             new OneShot { Trigger = P.Throw, Clips = new[] { "Attack_Throw", "Attack_SwordShieldSlash" }, Speed = ThrowSpeed, Restarts = true },
             // No casting clip in either set yet: the overarm throw stands in.
             new OneShot { Trigger = P.Cast, Clips = new[] { "Cast_Spell", "Attack_Throw" }, Speed = ThrowSpeed, Restarts = true },
-            new OneShot { Trigger = P.HitA, Clips = new[] { "Hit_Reaction_A", "Hit_Reaction_B" }, Speed = HitSpeed, Restarts = true },
-            new OneShot { Trigger = P.HitB, Clips = new[] { "Hit_Reaction_B", "Hit_Reaction_A" }, Speed = HitSpeed, Restarts = true },
-            new OneShot { Trigger = P.Block, Clips = new[] { "Shield_Block" } },
-            new OneShot { Trigger = P.Dodge, Clips = new[] { "Combat_Dodge" }, Speed = DodgeSpeed },
+            new OneShot { Trigger = P.HitA, Clips = new[] { "Hit_Reaction_A", "Hit_Reaction_B" }, Speed = HitSpeed, Restarts = true, In = B.HitIn },
+            new OneShot { Trigger = P.HitB, Clips = new[] { "Hit_Reaction_B", "Hit_Reaction_A" }, Speed = HitSpeed, Restarts = true, In = B.HitIn },
+            new OneShot { Trigger = P.Block, Clips = new[] { "Shield_Block" }, In = B.DefendIn },
+            new OneShot { Trigger = P.Dodge, Clips = new[] { "Combat_Dodge" }, Speed = DodgeSpeed, In = B.DefendIn },
+            // QB-10: a critical hit. "Hit_Stagger" is a Mixamo stagger-back if the owner downloads one (Tools/Mixamo/README.md);
+            // until then the heavier flinch at a slower pace, with the knock-back the game adds (HitRecoil).
+            new OneShot { Trigger = P.Stagger, Clips = new[] { "Hit_Stagger", "Hit_Reaction_B", "Hit_Reaction_A" }, Speed = StaggerSpeed, Restarts = true, In = B.StaggerIn, Out = B.StaggerOut },
         };
 
         [MenuItem("CRPG/Art/Build Humanoid Controller")]
@@ -240,10 +251,16 @@ namespace Crpg.Editor
                 }
 
                 var state = Add(shot.Trigger, clip, new Vector2(650, row++ * 60), shot.Speed);
-                var enter = AnyState(machine, state, 0.1f, shot.Restarts);
+                var enter = AnyState(machine, state, shot.In, shot.Restarts);
                 enter.AddCondition(AnimatorConditionMode.If, 0f, shot.Trigger);
                 enter.AddCondition(AnimatorConditionMode.IfNot, 0f, P.Dead);
-                Transition(state, locomotion, true, 0.2f, exitTime: 0.9f);
+                // QB-10: the blend out ends as the clip ends (no freeze on its last frame, no cut), and in a fight it goes
+                // straight back to the fighting stance instead of standing for a moment and then blending again.
+                var exitAt = B.ExitTime(clip.length, shot.Speed, shot.Out);
+                var toStance = Transition(state, combatIdle, true, shot.Out, exitTime: exitAt);
+                toStance.AddCondition(AnimatorConditionMode.If, 0f, P.Combat);
+                toStance.AddCondition(AnimatorConditionMode.Less, 0.1f, P.Speed);
+                Transition(state, locomotion, true, shot.Out, exitTime: exitAt);
                 var fallback = clip.name != shot.Clips[0];
                 report.AppendLine($"  {shot.Trigger}: {clip.name}{(fallback ? $" (FALLBACK: no {shot.Clips[0]})" : string.Empty)}, x{shot.Speed:0.0}");
             }
@@ -269,10 +286,10 @@ namespace Crpg.Editor
             {
                 var clip = deaths[i] != null ? deaths[i] : firstDeath;
                 var state = Add(P.DeathStates[i], clip, new Vector2(650, row++ * 60));
-                var fall = AnyState(machine, state, 0.15f, false);
+                var fall = AnyState(machine, state, B.DeathIn, false);
                 fall.AddCondition(AnimatorConditionMode.If, 0f, P.Dead);
                 fall.AddCondition(AnimatorConditionMode.Equals, i, P.DeathVariant);
-                var rise = Transition(state, standUp != null ? standUp : locomotion, false, 0.5f);
+                var rise = Transition(state, standUp != null ? standUp : locomotion, false, B.Rise);
                 rise.AddCondition(AnimatorConditionMode.IfNot, 0f, P.Dead);
                 report.AppendLine($"  {P.DeathStates[i]}: {clip.name}{(deaths[i] == null ? " (FALLBACK)" : string.Empty)}, holds its last frame");
             }
@@ -289,10 +306,10 @@ namespace Crpg.Editor
             {
                 var kneelDown = Add(P.KneelDownState, kneelDownClip, new Vector2(0, 220));
                 var kneel = Add(P.KneelIdleState, kneelIdleClip, new Vector2(0, 300));
-                Transition(locomotion, kneelDown, false, 0.2f).AddCondition(AnimatorConditionMode.If, 0f, P.Kneel);
+                Transition(locomotion, kneelDown, false, B.KneelIn).AddCondition(AnimatorConditionMode.If, 0f, P.Kneel);
                 Transition(kneelDown, kneel, true, 0.15f, exitTime: 0.95f);
-                Transition(kneelDown, locomotion, false, 0.45f).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Kneel);
-                Transition(kneel, standUp != null ? standUp : locomotion, false, standUp != null ? 0.2f : 0.45f).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Kneel);
+                Transition(kneelDown, locomotion, false, B.KneelOut).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Kneel);
+                Transition(kneel, standUp != null ? standUp : locomotion, false, standUp != null ? 0.2f : B.KneelOut).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Kneel);
                 report.AppendLine($"  {P.KneelDownState}: {kneelDownClip.name}; {P.KneelIdleState}: {kneelIdleClip.name}");
 
                 var prayClip = Mixamo(P.PrayState);
@@ -329,7 +346,103 @@ namespace Crpg.Editor
             }
 
             CheckClips();
+            var problems = Audit(controller);
+            Debug.Log(problems.Count == 0 ? "HUMANOID audit: no state without a clip, no dead end, no instant cut." : "HUMANOID audit PROBLEMS:\n  " + string.Join("\n  ", problems));
             return controller;
+        }
+
+        // ---- QB-10: pops and T-poses ----
+
+        /// <summary>
+        /// QB-10: what makes a figure pop or stand in the bind pose (arms out): a state with no clip (or a blend tree with
+        /// an empty slot), a one-off with no way back to standing (it freezes on its last frame forever), a cut with no
+        /// blend, a layer over the first with no avatar mask (it would pose the whole body), or a trigger with no state.
+        /// Death states are meant to hold their last frame.
+        /// </summary>
+        public static List<string> Audit(AnimatorController controller)
+        {
+            var problems = new List<string>();
+            if (controller == null)
+            {
+                problems.Add("no controller");
+                return problems;
+            }
+
+            for (var i = 0; i < controller.layers.Length; i++)
+            {
+                var layer = controller.layers[i];
+                if (i > 0 && layer.avatarMask == null && layer.defaultWeight > 0f)
+                {
+                    problems.Add($"layer {layer.name}: no avatar mask, so it poses the whole body");
+                }
+
+                var machine = layer.stateMachine;
+                foreach (var child in machine.states)
+                {
+                    var state = child.state;
+                    if (state.motion == null)
+                    {
+                        problems.Add($"{state.name}: no clip (the bind pose shows)");
+                        continue;
+                    }
+
+                    if (state.motion is BlendTree tree && tree.children.Any(c => c.motion == null))
+                    {
+                        problems.Add($"{state.name}: a blend tree slot with no clip");
+                    }
+
+                    var holds = P.DeathStates.Contains(state.name);
+                    var loops = state.motion is BlendTree || (state.motion is AnimationClip clip && clip.isLooping);
+                    var timedOut = state.transitions.Any(t => t.hasExitTime && t.conditions.Length == 0);
+                    var anyOut = state.transitions.Length > 0;
+                    // A one-off sat in by code (a life clip, the kneel) leaves by a switch; a one-off from a trigger must end by itself.
+                    if (!holds && !loops && !timedOut && (P.Triggers.Contains(state.name) || !anyOut))
+                    {
+                        problems.Add($"{state.name}: plays once with no way back to standing (it freezes on its last frame)");
+                    }
+
+                    foreach (var t in state.transitions.Where(t => t.duration <= 0f && t.destinationState != state))
+                    {
+                        problems.Add($"{state.name} -> {(t.destinationState != null ? t.destinationState.name : "exit")}: no blend (a pop)");
+                    }
+                }
+
+                foreach (var t in machine.anyStateTransitions.Where(t => t.duration <= 0f))
+                {
+                    problems.Add($"any -> {(t.destinationState != null ? t.destinationState.name : "?")}: no blend (a pop)");
+                }
+
+                if (i == 0)
+                {
+                    var names = new HashSet<string>(machine.states.Select(s => s.state.name));
+                    foreach (var trigger in P.Triggers.Where(t => controller.parameters.Any(p => p.name == t) && !names.Contains(t)))
+                    {
+                        problems.Add($"trigger {trigger}: no state plays it");
+                    }
+                }
+            }
+
+            return problems;
+        }
+
+        /// <summary>QB-10: the audit over every generated character and animal controller, logged for the owner.</summary>
+        [MenuItem("CRPG/Art/Audit Animator Controllers")]
+        public static void AuditAll()
+        {
+            var report = new StringBuilder("ANIMATOR audit (states with no clip, dead ends, cuts, unmasked layers):\n");
+            foreach (var guid in AssetDatabase.FindAssets("t:AnimatorController", new[] { "Assets/_Project/Art/Generated" }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path.Contains("/Bot/"))
+                {
+                    continue;
+                }
+
+                var problems = Audit(AssetDatabase.LoadAssetAtPath<AnimatorController>(path));
+                report.AppendLine($"  {path}: {(problems.Count == 0 ? "ok" : string.Join("; ", problems))}");
+            }
+
+            Debug.Log(report.ToString());
         }
 
         // ---- FF-A: sneaking and the life clips ----
@@ -346,11 +459,11 @@ namespace Crpg.Editor
 
             var sneak = machine.AddState(P.SneakState, new Vector2(300, -280));
             sneak.motion = clip;
-            var enter = Transition(locomotion, sneak, false, 0.2f);
+            var enter = Transition(locomotion, sneak, false, B.SneakIn);
             enter.AddCondition(AnimatorConditionMode.If, 0f, P.Sneak);
             enter.AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
-            Transition(sneak, locomotion, false, 0.2f).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Sneak);
-            Transition(sneak, locomotion, false, 0.25f).AddCondition(AnimatorConditionMode.Less, 0.1f, P.Speed);
+            Transition(sneak, locomotion, false, B.SneakOut).AddCondition(AnimatorConditionMode.IfNot, 0f, P.Sneak);
+            Transition(sneak, locomotion, false, B.SneakOut).AddCondition(AnimatorConditionMode.Less, 0.1f, P.Speed);
             report.AppendLine($"  {P.SneakState}: {clip.name}");
         }
 
@@ -368,12 +481,12 @@ namespace Crpg.Editor
                 state.motion = clip;
                 if (!clip.isLooping)
                 {
-                    Transition(state, locomotion, true, 0.25f, exitTime: 0.95f);
+                    Transition(state, locomotion, true, B.LifeOut, exitTime: B.ExitTime(clip.length, 1f, B.LifeOut));
                 }
 
                 if (!clip.name.Contains("Walk"))
                 {
-                    Transition(state, locomotion, false, 0.2f).AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
+                    Transition(state, locomotion, false, B.LifeToMoving).AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
                 }
 
                 count++;
@@ -510,11 +623,11 @@ namespace Crpg.Editor
         /// </summary>
         private static void Held(AnimatorState standing, AnimatorState held, string flag)
         {
-            var enter = Transition(standing, held, false, 0.25f);
+            var enter = Transition(standing, held, false, B.HeldIn);
             enter.AddCondition(AnimatorConditionMode.If, 0f, flag);
             enter.AddCondition(AnimatorConditionMode.Less, 0.1f, P.Speed);
-            Transition(held, standing, false, 0.25f).AddCondition(AnimatorConditionMode.IfNot, 0f, flag);
-            Transition(held, standing, false, 0.18f).AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
+            Transition(held, standing, false, B.HeldOut).AddCondition(AnimatorConditionMode.IfNot, 0f, flag);
+            Transition(held, standing, false, B.HeldToMoving).AddCondition(AnimatorConditionMode.Greater, 0.1f, P.Speed);
             if (held.motion is AnimationClip clip && !clip.isLooping)
             {
                 var again = Transition(held, held, true, 0.1f, exitTime: 0.95f);

@@ -40,6 +40,9 @@ namespace Crpg.Unity.World
         private float? _faceYaw;
         private bool _crowdHome;
         private bool _inCrowd;
+        private Vector3 _settlePlaceFrom;
+        private bool _lifeSnap;
+        private UseSpot _fitted;
 
         /// <summary>The spot they're using now (null when walking, indoors or simply standing).</summary>
         public UseSpot Using => _using;
@@ -230,6 +233,11 @@ namespace Crpg.Unity.World
             }
 
             _settleStart = -1f;
+            if (_fitted != null)
+            {
+                _fitted = null;
+                SeatFit.For(FigureAnimator(), transform)?.Stand();
+            }
         }
 
         /// <summary>At the spot: turn to its way and settle (at once when simply put there).</summary>
@@ -250,16 +258,34 @@ namespace Crpg.Unity.World
                 return;
             }
 
+            if (_using.IsFurnitureSeat && !SeatInReach())
+            {
+                // QB-10: their walk ended too far from the seat (a crowd, a blocked path): they stand rather than sit on air.
+                ReleaseUse();
+                SetStandIn("idle");
+                return;
+            }
+
             if (instant)
             {
                 transform.rotation = _using.transform.rotation;
+                if (_using.IsFurnitureSeat)
+                {
+                    var stand = _using.transform.position;
+                    transform.position = new Vector3(stand.x, transform.position.y, stand.z);
+                }
+
                 _settleStart = -1f;
             }
             else
             {
                 _settleFrom = transform.rotation;
+                _settlePlaceFrom = transform.position;
                 _settleStart = Time.time;
             }
+
+            // Put there already (out of sight, or a loaded game): seated at once, not sitting down in front of everyone.
+            _lifeSnap = instant;
 
             var pose = Animation.Pose(_using.Kind);
             _lifeEnterFade = pose?.EnterFade ?? 0.3f;
@@ -271,6 +297,14 @@ namespace Crpg.Unity.World
             }
 
             SetStandIn(pose == null ? "idle" : Animation.Clip(pose.Idle)?.StandIn ?? "idle");
+        }
+
+        /// <summary>QB-10: near enough the seat's stand point (and the seat near enough that) to sit down here.</summary>
+        private bool SeatInReach()
+        {
+            var stand = _using.transform.position;
+            var seat = _using.SeatPoint;
+            return Crpg.Game.Animation.SeatPlacement.CanSit(stand.x, stand.z, transform.position.x, transform.position.z, seat.x, seat.z);
         }
 
         /// <summary>Remembers a pose's life clips when the figure's controller has the idle one.</summary>
@@ -321,6 +355,14 @@ namespace Crpg.Unity.World
             {
                 var t = Mathf.Clamp01((Time.time - _settleStart) / Mathf.Max(0.05f, Animation.SettleSeconds));
                 transform.rotation = Quaternion.Slerp(_settleFrom, _using.transform.rotation, t);
+                if (_using.IsFurnitureSeat)
+                {
+                    // QB-10: the last step onto the seat's stand point while turning to sit (the walk stops within a pace of it).
+                    var stand = _using.transform.position;
+                    var from = new Vector3(_settlePlaceFrom.x, transform.position.y, _settlePlaceFrom.z);
+                    transform.position = Vector3.Lerp(from, new Vector3(stand.x, transform.position.y, stand.z), Mathf.SmoothStep(0f, 1f, t));
+                }
+
                 if (t >= 1f)
                 {
                     _settleStart = -1f;
@@ -386,9 +428,17 @@ namespace Crpg.Unity.World
         /// <summary>A word with a neighbour: hands move for a few seconds.</summary>
         private void TalkFor(float seconds) => _talkUntil = Time.time + seconds;
 
+        /// <summary>
+        /// QB-10: true while the spot's life clip is really being played. <see cref="Playing"/> names the pose they hold,
+        /// but beyond <see cref="AnimationLifeData.FullAnimationRange"/> of the party a body only stands idle (and stands up
+        /// from a seat), so a seat held far away is not sat on.
+        /// </summary>
+        public bool ShowsLife { get; private set; }
+
         private void Drive(string play)
         {
             var animator = FigureAnimator();
+            ShowsLife = play == Life && _life != null && animator != null && animator.runtimeAnimatorController != null;
             if (animator == null || animator.runtimeAnimatorController == null)
             {
                 return;
@@ -399,8 +449,21 @@ namespace Crpg.Unity.World
                 SetBool(animator, HumanoidAnimatorParameters.Kneel, false);
                 SetBool(animator, HumanoidAnimatorParameters.Pray, false);
                 SetBool(animator, HumanoidAnimatorParameters.Talk, false);
-                _life.Play(_lifeEnter, _lifeIdle, _lifeEnterFade);
+                _life.Play(_lifeSnap ? null : _lifeEnter, _lifeIdle, _lifeSnap ? 0f : _lifeEnterFade);
                 _life.Tick();
+                if (_using != null && _using.IsFurnitureSeat && _fitted != _using)
+                {
+                    // QB-10: the hips go over the seat, whatever the clip does with them (tried again next frame if
+                    // the figure can't take it yet).
+                    var fit = SeatFit.For(animator, transform);
+                    if (fit != null)
+                    {
+                        _fitted = _using;
+                        fit.Sit(_using.SeatPoint, _lifeEnter, _lifeIdle, _lifeExit, _lifeSnap);
+                    }
+                }
+
+                _lifeSnap = false;
                 if (_using != null && _using.Kind == UseKinds.Anvil && Time.time >= _nextStrike)
                 {
                     // The ring of metal, about once a blow of the hammering clip.

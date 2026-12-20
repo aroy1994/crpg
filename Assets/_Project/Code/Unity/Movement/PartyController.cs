@@ -398,14 +398,56 @@ namespace Crpg.Unity.Movement
             var facing = velocity.sqrMagnitude > 0.01f ? velocity : Leader.transform.forward;
             var heading = new GroundPoint(facing.x, facing.z);
             var places = Formation.Place(Leader.Ground, heading, followers.Count + 1, formationSpacing);
+            var moving = new Vector2(velocity.x, velocity.z).magnitude >= FollowPace.StoppedBelow;
+            var ahead = new Vector3(facing.x, 0f, facing.z).normalized;
             for (var i = 0; i < followers.Count; i++)
             {
                 var place = places[i + 1];
-                if (GroundPoint.Distance(followers[i].Ground, place) > followSlack)
+                var follower = followers[i];
+                // QB-10: aim a little ahead while the leader walks (no braking mid-walk), catch up or ease off to keep
+                // the spacing, and brake into the exact place once the leader stops.
+                var toPlace = new Vector3(place.X - follower.transform.position.x, 0f, place.Z - follower.transform.position.z);
+                var pace = FollowPace.Pace(Vector3.Dot(toPlace, ahead), formationSpacing, moving, GapAhead(follower, ahead));
+                // Still walking: kept going to a fresh aim; once the leader stops, sent to the exact place (not past it to the
+                // last aim, into the leader).
+                if (GroundPoint.Distance(follower.Ground, place) > followSlack || follower.IsMoving)
                 {
-                    followers[i].Trail(new Vector3(place.X, Leader.transform.position.y, place.Z));
+                    var aim = FollowPace.Aim(place, velocity.x, velocity.z);
+                    follower.Trail(new Vector3(aim.X, Leader.transform.position.y, aim.Z), pace);
+                }
+                else
+                {
+                    follower.SetPace(1f);
                 }
             }
+        }
+
+        /// <summary>QB-10: meters to the nearest party member in front of this one (along the way they walk), or null.</summary>
+        private float? GapAhead(PartyMember follower, Vector3 ahead)
+        {
+            float? gap = null;
+            foreach (var other in members)
+            {
+                if (other == null || other == follower)
+                {
+                    continue;
+                }
+
+                var to = other.transform.position - follower.transform.position;
+                to.y = 0f;
+                if (Vector3.Dot(to, ahead) <= 0f)
+                {
+                    continue;
+                }
+
+                var d = to.magnitude;
+                if (gap == null || d < gap.Value)
+                {
+                    gap = d;
+                }
+            }
+
+            return gap;
         }
 
         private void UpdateMarker()

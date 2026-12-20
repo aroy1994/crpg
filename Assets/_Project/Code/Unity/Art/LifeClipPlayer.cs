@@ -49,6 +49,14 @@ namespace Crpg.Unity.Art
             _idle = Animator.StringToHash(idle);
             _entering = CanPlay(enter);
             _enter = _entering ? Animator.StringToHash(enter) : 0;
+            if (fade <= 0f && !_entering)
+            {
+                // QB-10: put straight into the pose (out of sight, or a loaded game): at a random point of its loop, so a
+                // room of people seated at once doesn't breathe and sip in step.
+                _animator.Play(_idle, 0, Random.value);
+                return true;
+            }
+
             _animator.CrossFadeInFixedTime(_entering ? _enter : _idle, fade, 0);
             return true;
         }

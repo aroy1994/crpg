@@ -457,6 +457,7 @@ namespace Crpg.Unity.Combat
                     break;
                 case AnimationCue.HitA:
                 case AnimationCue.HitB:
+                case AnimationCue.Stagger: // QB-10: a critical hit (heavy, so the flinch is the stronger one)
                     _hits++;
                     _flinchStrength = fx.IsHeavy ? 1.5f : 1f;
                     _flinchAt = Time.time + ReactionDelay(fx);

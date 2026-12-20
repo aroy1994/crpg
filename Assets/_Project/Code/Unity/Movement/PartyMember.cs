@@ -71,14 +71,19 @@ namespace Crpg.Unity.Movement
                 return false;
             }
 
+            ResetPace();
             Agent.SetPath(_path);
             PlannedCorners = ToGround(_path.corners);
             return true;
         }
 
-        /// <summary>Moves without recording a planned path (used to trail the leader).</summary>
-        public void Trail(Vector3 destination)
+        /// <summary>
+        /// Moves without recording a planned path (used to trail the leader). QB-10: <paramref name="pace"/> is against
+        /// the member's own speed (a follower catching up walks a little faster, one closing on the next a little slower).
+        /// </summary>
+        public void Trail(Vector3 destination, float pace = 1f)
         {
+            SetPace(pace);
             // P-1: a member not standing on the NavMesh yet (just placed, or hidden) can't take a destination.
             if (!Agent.isActiveAndEnabled || !Agent.isOnNavMesh)
             {
@@ -90,6 +95,19 @@ namespace Crpg.Unity.Movement
                 Agent.SetDestination(hit.position);
             }
         }
+
+        /// <summary>QB-10: walk at this share of the member's own pace (1 = as built); it's the turning that sets the pace.</summary>
+        public void SetPace(float pace)
+        {
+            var turn = GetComponent<TurnInPlace>();
+            if (turn != null)
+            {
+                turn.PaceScale = Mathf.Clamp(pace, FollowPace.MinPace, FollowPace.MaxCatchUp);
+            }
+        }
+
+        /// <summary>QB-10: back to the member's own pace (an order of the player's own is walked at it).</summary>
+        public void ResetPace() => SetPace(1f);
 
         /// <summary>Ground path still to walk, as points, starting from where the member stands.</summary>
         public IReadOnlyList<GroundPoint> RemainingCorners()

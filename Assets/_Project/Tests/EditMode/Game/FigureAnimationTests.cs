@@ -160,7 +160,8 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(CombatAnimationPlanner.ForAttack(weapon), CombatAnimationPlanner.CueFor(fx, fighter, 0));
             if (!CombatAnimationPlanner.IsDown(foe))
             {
-                Assert.AreEqual(AnimationCue.HitA, CombatAnimationPlanner.CueFor(fx, foe, 0), "the one hit flinches");
+                // QB-10: a natural 20 is usually a critical hit, which staggers rather than flinches.
+                Assert.AreEqual(fx.IsHeavy ? AnimationCue.Stagger : AnimationCue.HitA, CombatAnimationPlanner.CueFor(fx, foe, 0), "the one hit flinches (or staggers on a critical)");
             }
         }
 

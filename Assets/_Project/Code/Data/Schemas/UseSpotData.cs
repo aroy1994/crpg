@@ -44,6 +44,11 @@ namespace Crpg.Data
                     yield return $"{spot.Id}: at needs x, y and z.";
                 }
 
+                if (spot.Seat != null && spot.Seat.Count != 3)
+                {
+                    yield return $"{spot.Id}: seat needs x, y and z.";
+                }
+
                 if (spot.User != UseSpotData.Anyone && spot.User != UseSpotData.Party && (spot.User == null || !spot.User.StartsWith("person.")))
                 {
                     yield return $"{spot.Id}: user must be \"anyone\", \"party\" or a person id.";
@@ -80,6 +85,13 @@ namespace Crpg.Data
 
         /// <summary>The furniture it was found on (for the owner's checks).</summary>
         public string From { get; set; }
+
+        /// <summary>
+        /// QB-10: for a seat on furniture (bench, chair, stool, pew), the middle of where the body sits (x y z), so the
+        /// sitter's hips are drawn over it; null for every other spot (and for steps, where the stand point is the seat).
+        /// </summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<float> Seat { get; set; }
     }
 
     /// <summary>The kinds of use spot, and what each lets a body do.</summary>

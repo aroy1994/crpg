@@ -20,6 +20,9 @@ namespace Crpg.Game.Animation
         HitB,
         Block,
         Dodge,
+
+        /// <summary>QB-10: knocked back by a critical hit (or a critically failed save that hurt), then recovering.</summary>
+        Stagger,
     }
 
     /// <summary>Z-6: poses a story scene can ask for.</summary>
@@ -82,7 +85,7 @@ namespace Crpg.Game.Animation
 
         /// <summary>
         /// What <paramref name="self"/> plays for one visual beat of the fight: the attacker swings or casts; the target
-        /// flinches when hurt, and ducks (or lifts a raised shield) when missed. Nothing for a creature that's down.
+        /// flinches when hurt (QB-10: staggers on a critical hit), and ducks (or lifts a raised shield) when missed. Nothing for a creature that's down.
         /// </summary>
         public static AnimationCue CueFor(CombatFx fx, Combatant self, int hitsSoFar)
         {
@@ -116,12 +119,12 @@ namespace Crpg.Game.Animation
                 case CombatFxKind.Strike:
                     if (fx.IsHit)
                     {
-                        return fx.Amount > 0 ? ForHit(hitsSoFar) : AnimationCue.None;
+                        return fx.Amount > 0 ? (fx.IsHeavy ? AnimationCue.Stagger : ForHit(hitsSoFar)) : AnimationCue.None;
                     }
 
                     return self.ShieldRaised ? AnimationCue.Block : AnimationCue.Dodge;
                 case CombatFxKind.SpellHit:
-                    return fx.Amount > 0 && !fx.Healing ? ForHit(hitsSoFar) : AnimationCue.None;
+                    return fx.Amount > 0 && !fx.Healing ? (fx.IsHeavy ? AnimationCue.Stagger : ForHit(hitsSoFar)) : AnimationCue.None;
                 default:
                     return AnimationCue.None;
             }
@@ -129,7 +132,10 @@ namespace Crpg.Game.Animation
 
         /// <summary>True when the cue is the target's answer to someone else's move (so it waits for the blow).</summary>
         public static bool IsReaction(AnimationCue cue) =>
-            cue == AnimationCue.HitA || cue == AnimationCue.HitB || cue == AnimationCue.Dodge || cue == AnimationCue.Block;
+            cue == AnimationCue.HitA || cue == AnimationCue.HitB || cue == AnimationCue.Stagger || cue == AnimationCue.Dodge || cue == AnimationCue.Block;
+
+        /// <summary>QB-10: a cue that means the body was hurt (it leans away from the blow).</summary>
+        public static bool IsHurt(AnimationCue cue) => cue == AnimationCue.HitA || cue == AnimationCue.HitB || cue == AnimationCue.Stagger;
 
         /// <summary>On the ground: dead, or dying and unconscious. A stunned creature still stands.</summary>
         public static bool IsDown(Combatant combatant)

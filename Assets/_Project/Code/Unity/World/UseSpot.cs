@@ -19,7 +19,21 @@ namespace Crpg.Unity.World
         /// <summary>"anyone", "party" or a person id.</summary>
         public string User = UseSpotData.Anyone;
 
+        /// <summary>QB-10: for a seat on furniture, the middle of where the body sits (<see cref="UseSpotData.Seat"/>).</summary>
+        public bool HasSeat;
+
+        public Vector3 Seat;
+
+        /// <summary>A seat spot made before QB-10 has no seat point: the furniture is behind the stand point, about this far.</summary>
+        public const float FallbackSeatDepth = 0.5f;
+
         public Component Occupant { get; private set; }
+
+        /// <summary>True for a spot sat on (a bench, chair, stool or pew; steps are sat on where the body stands).</summary>
+        public bool IsFurnitureSeat => Kind != UseKinds.Steps && UseKinds.Seats.Contains(Kind);
+
+        /// <summary>Where the hips go when sitting here: the recorded seat, else just behind the stand point.</summary>
+        public Vector3 SeatPoint => HasSeat ? Seat : transform.position - (transform.forward * FallbackSeatDepth);
 
         public static IReadOnlyList<UseSpot> All => Spots;
 

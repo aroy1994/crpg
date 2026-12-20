@@ -412,6 +412,24 @@ namespace Crpg.Unity.World
             }
         }
 
+        /// <summary>
+        /// QB-10: a body coming out of hiding is posed before it's drawn. Its Animator culls while the body is hidden, so
+        /// the first frame shown was the last pose it had, or the bind pose (arms out) for one never posed yet.
+        /// </summary>
+        private void PoseNow()
+        {
+            var animator = FigureAnimator();
+            if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+            {
+                return;
+            }
+
+            var culling = animator.cullingMode;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.Update(0f);
+            animator.cullingMode = culling;
+        }
+
         /// <summary>Indoors: no body, no click target.</summary>
         private void Show(bool shown)
         {
@@ -437,6 +455,11 @@ namespace Crpg.Unity.World
             if (_obstacle != null)
             {
                 _obstacle.enabled = shown && !_walking;
+            }
+
+            if (shown)
+            {
+                PoseNow();
             }
 
             if (!shown)

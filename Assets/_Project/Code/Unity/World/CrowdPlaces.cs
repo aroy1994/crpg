@@ -197,6 +197,12 @@ namespace Crpg.Unity.World
                 }
 
                 var at = use.transform.position;
+                var seat = use.SeatPoint;
+                if (use.IsFurnitureSeat && !Crpg.Game.Animation.SeatPlacement.SeatInReach(at.x, at.z, seat.x, seat.z))
+                {
+                    continue; // QB-10: its furniture is too far off to sit on from there: nobody is seated on air
+                }
+
                 if (Flat(at - centre).magnitude <= data.Reach && Mathf.Abs(at.y - venue.Floor) < 1.5f && Reachable(middlePoint, at, data.Reach))
                 {
                     seats.Add(new GatherPoint(use.Id, at.x, at.z, true));

@@ -334,7 +334,9 @@ namespace Crpg.Editor
                 agent.baseOffset = 0f;
                 agent.speed = 3.5f;
                 agent.angularSpeed = 720f;
-                agent.acceleration = 20f;
+                // QB-10: 20 stopped a running member in a sixth of a second (a jolt the run-to-idle blend couldn't hide);
+                // 14 brakes over about half a metre, so the party slows into its places.
+                agent.acceleration = 14f;
                 agent.stoppingDistance = 0.05f;
                 agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
                 agent.avoidancePriority = 40 + slot;

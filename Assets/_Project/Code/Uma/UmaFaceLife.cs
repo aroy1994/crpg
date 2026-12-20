@@ -18,6 +18,8 @@ namespace Crpg.Uma
         private UMAExpressionPlayer _player;
         private float _nextTry;
         private bool _counted;
+        private Crpg.Unity.Art.FigureAnimator _figure;
+        private bool _figureLooked;
 
         /// <summary>Bodies whose race had no expression set (so no blinks): for the owner's checks.</summary>
         public static int Missing { get; private set; }
@@ -40,6 +42,17 @@ namespace Crpg.Uma
 
                 return;
             }
+
+            // QB-10: a body that's down lies still: no blinks, no flicking eyes.
+            if (!_figureLooked)
+            {
+                _figureLooked = true;
+                _figure = GetComponentInParent<Crpg.Unity.Art.FigureAnimator>();
+            }
+
+            var still = _figure != null && _figure.ShowsDown;
+            _player.enableBlinking = !still;
+            _player.enableSaccades = !still;
 
             var life = IdleLifeDirector.Instance;
             var animator = _avatar != null && _avatar.umaData != null ? _avatar.umaData.animator : null;

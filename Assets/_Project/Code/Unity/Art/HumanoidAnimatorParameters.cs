@@ -39,8 +39,11 @@ namespace Crpg.Unity.Art
         public const string Block = "Block";
         public const string Dodge = "Dodge";
 
+        /// <summary>QB-10: knocked back by a critical hit.</summary>
+        public const string Stagger = "Stagger";
+
         /// <summary>Every trigger, in the order of <see cref="AnimationCue"/> (after None).</summary>
-        public static readonly string[] Triggers = { AttackSlash, AttackStab, AttackGreat, Bow, Throw, Cast, HitA, HitB, Block, Dodge };
+        public static readonly string[] Triggers = { AttackSlash, AttackStab, AttackGreat, Bow, Throw, Cast, HitA, HitB, Block, Dodge, Stagger };
 
         // State names (the builder makes them; tests and the driver look them up).
         public const string LocomotionState = "Locomotion";
@@ -87,6 +90,7 @@ namespace Crpg.Unity.Art
                 case AnimationCue.HitB: return HitB;
                 case AnimationCue.Block: return Block;
                 case AnimationCue.Dodge: return Dodge;
+                case AnimationCue.Stagger: return Stagger;
                 default: return null;
             }
         }

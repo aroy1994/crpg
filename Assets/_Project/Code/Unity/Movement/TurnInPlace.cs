@@ -26,6 +26,12 @@ namespace Crpg.Unity.Movement
         /// <summary>True while turning on the spot before setting off (for tests).</summary>
         public bool TurningOnTheSpot { get; private set; }
 
+        /// <summary>
+        /// QB-10: a share of the walker's pace set by whoever leads them (a party follower catching up or easing off),
+        /// applied here because this is what sets the agent's speed each frame.
+        /// </summary>
+        public float PaceScale { get; set; } = 1f;
+
         /// <summary>Puts one on a walker (once) with these settings.</summary>
         public static TurnInPlace Ensure(GameObject walker, TurnSettings settings)
         {
@@ -99,7 +105,7 @@ namespace Crpg.Unity.Movement
                 }
             }
 
-            _setSpeed = _baseSpeed * scale;
+            _setSpeed = _baseSpeed * scale * PaceScale;
             _agent.speed = _setSpeed;
         }
 

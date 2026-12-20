@@ -21,6 +21,9 @@ namespace Crpg.Unity.World
         {
             public Animator Animator;
             public Renderer Skin;
+
+            /// <summary>QB-10: the fight's driver on this figure, if any (a body that's down lies still).</summary>
+            public FigureAnimator Figure;
             public Transform Head, Neck, Spine, Chest, Hips, LeftArm, RightArm, LeftFore, RightFore;
             public Transform LookAt;
             public Transform TalkTo, TalkToHead;
@@ -128,6 +131,13 @@ namespace Crpg.Unity.World
                     continue;
                 }
 
+                if (life.Figure != null && life.Figure.ShowsDown)
+                {
+                    // QB-10: the dead (and the knocked-out) settle into a still final pose: no breath, no glance, no
+                    // turning to a fire, no weight shift.
+                    continue;
+                }
+
                 var body = life.Animator.transform;
                 var flat = body.position - focus;
                 flat.y = 0f;
@@ -175,6 +185,7 @@ namespace Crpg.Unity.World
         {
             Animator = animator,
             Skin = animator.GetComponentInChildren<SkinnedMeshRenderer>(),
+            Figure = animator.GetComponentInParent<FigureAnimator>(),
             Head = animator.GetBoneTransform(HumanBodyBones.Head),
             Neck = animator.GetBoneTransform(HumanBodyBones.Neck),
             Spine = animator.GetBoneTransform(HumanBodyBones.Spine),
