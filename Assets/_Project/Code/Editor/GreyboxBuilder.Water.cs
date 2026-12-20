@@ -269,7 +269,7 @@ namespace Crpg.Editor
             var seep = Nearest(river, TailingsSeep);
             var mouth = Nearest(river, ClearspringMouth);
             var upBrook = Clearspring[Clearspring.Length - 2];
-            var silverrun = WaterRibbon(valley, "Silverrun Water", river, RiverProfile.Silverrun.HalfWidth + 0.2f, WaterMaterialAsset("Water Silverrun", 0f), row =>
+            var silverrun = WaterRibbon(valley, "Silverrun Water", river, RiverProfile.Silverrun.HalfWidth + 0.2f, WaterMaterialAsset("Water Silverrun", 0f, RiverProfile.Silverrun.MiddleDepth), row =>
             {
                 var below = row.Along - river[seep].Along;
                 var riffle = Mathf.Clamp01((row.Drop - 0.01f) * 12f);
@@ -289,7 +289,7 @@ namespace Crpg.Editor
             silverrun.AddComponent<WaterStones>().Stones = RiverStones(silverrun.transform.parent.gameObject, river);
 
             var brookRows = RiverRows(Clearspring, -RiverProfile.Brook.WaterBelowBank);
-            var brook = WaterRibbon(valley, "Clearspring Water", brookRows, RiverProfile.Brook.HalfWidth + 0.15f, WaterMaterialAsset("Water Clearspring", 0f), row =>
+            var brook = WaterRibbon(valley, "Clearspring Water", brookRows, RiverProfile.Brook.HalfWidth + 0.15f, WaterMaterialAsset("Water Clearspring", 0f, RiverProfile.Brook.MiddleDepth), row =>
             {
                 var riffle = Mathf.Clamp01((row.Drop - 0.01f) * 12f);
                 return new RibbonLook { Flow = WaterLook.Flow(WaterKind.Brook, riffle), Foam = riffle * 0.3f };
@@ -298,7 +298,7 @@ namespace Crpg.Editor
 
             // The race's water starts and ends at the river's edge (the river's own water covers the junctions).
             var raceRows = RiverRows(TrimNear(MillRace, Silverrun, RiverProfile.Silverrun.HalfWidth - 0.2f), MillRaceDrop);
-            WaterRibbon(valley, "Mill Race Water", raceRows, MillRaceHalfWidth + 0.15f, WaterMaterialAsset("Water Mill Race", 0f), row =>
+            WaterRibbon(valley, "Mill Race Water", raceRows, MillRaceHalfWidth + 0.15f, WaterMaterialAsset("Water Mill Race", 0f, 0.6f), row =>
             {
                 var wheel = Mathf.Clamp01(1f - (Vector2.Distance(row.At, MillWheelAt) / 3.2f));
                 var gate = Mathf.Clamp01(1f - (Vector2.Distance(row.At, SluiceGateAt) / 2.2f));
@@ -488,28 +488,32 @@ namespace Crpg.Editor
         }
 
         /// <summary>A Crpg/Water material in Art/Water (its name holds "Water", which the ground cover reads as water).</summary>
-        private static Material WaterMaterialAsset(string name, float still)
+        private static Material WaterMaterialAsset(string name, float still, float bedDepth)
         {
             var material = ShaderMaterial(name, WaterShaderName);
             material.SetFloat("_Still", still);
+            material.SetFloat("_BedDepth", bedDepth); // used when the camera's depth can't be read
+            material.SetFloat("_Debug", 0f);
 
             // Set every time (the asset outlives a change of the shader's defaults): clear enough to see the bed in the
             // shallows, ripples strong enough to read from the game camera (run B's water read as flat and opaque).
-            material.SetColor("_ClearShallow", new Color(0.42f, 0.46f, 0.36f));
-            material.SetColor("_ClearDeep", new Color(0.08f, 0.15f, 0.16f));
-            material.SetFloat("_ClearAbsorb", 0.85f);
-            material.SetColor("_GreyShallow", new Color(0.5f, 0.5f, 0.47f));
-            material.SetColor("_GreyDeep", new Color(0.27f, 0.28f, 0.27f));
-            material.SetFloat("_GreyAbsorb", 7f);
+            // Round 3: above the seep clear brown-green with the gravel bed showing in the shallows; below it a
+            // grey-green silt, still not a mirror (run C's water read as a milky grey sheet of sky).
+            material.SetColor("_ClearShallow", new Color(0.38f, 0.37f, 0.22f));
+            material.SetColor("_ClearDeep", new Color(0.1f, 0.14f, 0.09f));
+            material.SetFloat("_ClearAbsorb", 0.6f);
+            material.SetColor("_GreyShallow", new Color(0.44f, 0.47f, 0.41f));
+            material.SetColor("_GreyDeep", new Color(0.24f, 0.28f, 0.25f));
+            material.SetFloat("_GreyAbsorb", 4.5f);
             material.SetFloat("_RippleStrength", 1.4f);
-            material.SetFloat("_Reflection", 0.3f);
+            material.SetFloat("_Reflection", WaterLook.FlowingReflection);
             if (still > 0.5f)
             {
                 // The tailings: milky, flat, a grey sheen and nothing seen below.
                 material.SetColor("_GreyShallow", new Color(0.55f, 0.55f, 0.52f));
                 material.SetColor("_GreyDeep", new Color(0.36f, 0.37f, 0.35f));
                 material.SetFloat("_GreyAbsorb", 10f);
-                material.SetFloat("_Reflection", 0.3f);
+                material.SetFloat("_Reflection", WaterLook.StillReflection);
             }
 
             return material;
@@ -669,7 +673,7 @@ namespace Crpg.Editor
         /// </summary>
         private static void TailingsPondsDressing(GameObject parent, System.Random random)
         {
-            var water = WaterMaterialAsset("Water Tailings", 1f);
+            var water = WaterMaterialAsset("Water Tailings", 1f, 0.55f);
             var mud = ShaderMaterial("Tailings Mud Cracks", MudCracksShaderName);
             mud.SetFloat("_CellSize", 0.2f); // small plates (0.42 read as paving in run B)
             for (var i = 0; i < TailingsPonds.Length; i++)

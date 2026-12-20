@@ -25,20 +25,21 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _ClearAbsorb: 0.85
+    - _BedDepth: 0.95
+    - _ClearAbsorb: 0.6
     - _Debug: 0
-    - _GreyAbsorb: 7
-    - _Reflection: 0.3
+    - _GreyAbsorb: 4.5
+    - _Reflection: 0.13
     - _RippleScale: 1.6
     - _RippleStrength: 1.4
     - _Still: 0
     m_Colors:
-    - _ClearDeep: {r: 0.08, g: 0.15, b: 0.16, a: 1}
-    - _ClearShallow: {r: 0.42, g: 0.46, b: 0.36, a: 1}
+    - _ClearDeep: {r: 0.1, g: 0.14, b: 0.09, a: 1}
+    - _ClearShallow: {r: 0.38, g: 0.37, b: 0.22, a: 1}
     - _CrustColor: {r: 0.56, g: 0.54999995, b: 0.5, a: 1}
     - _FoamColor: {r: 0.86, g: 0.86, b: 0.8, a: 1}
-    - _GreyDeep: {r: 0.27, g: 0.28, b: 0.27, a: 1}
-    - _GreyShallow: {r: 0.5, g: 0.5, b: 0.47, a: 1}
+    - _GreyDeep: {r: 0.24, g: 0.28, b: 0.25, a: 1}
+    - _GreyShallow: {r: 0.44, g: 0.47, b: 0.41, a: 1}
     - _SkyTint: {r: 0.52, g: 0.58, b: 0.62, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

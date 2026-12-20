@@ -9,18 +9,19 @@ namespace Crpg.Game.World
     /// </summary>
     public static class WorldEdge
     {
-        /// <summary>The mist starts this far inside the walkable edge (m, negative is inside)...</summary>
-        public const float MistStart = -4f;
+        /// <summary>The mist starts at the walkable edge (m past it; round 3: was 4 m inside)...</summary>
+        public const float MistStart = 0f;
 
         /// <summary>...and is at its thickest this far out.</summary>
-        public const float MistFull = 46f;
+        public const float MistFull = 50f;
 
         /// <summary>How thick the edge mist is (0..1) at <paramref name="outside"/> metres past the walkable edge.</summary>
         public static float MistDensity(float outside)
         {
             var t = Math.Max(0f, Math.Min(1f, (outside - MistStart) / (MistFull - MistStart)));
-            // Slow to start (the playable ground stays clear), then thickening.
-            return t * t * (3f - (2f * t));
+            // Slow to start (the playable ground and the first trees past it stay clear), then thickening. Round 3: a
+            // smoother start than smoothstep, so close to the camera it never lies over the wood as a flat pale sheet.
+            return t * t * t * ((t * ((6f * t) - 15f)) + 10f);
         }
 
         /// <summary>

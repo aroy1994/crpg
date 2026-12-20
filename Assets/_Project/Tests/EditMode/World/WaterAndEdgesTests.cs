@@ -318,5 +318,99 @@ namespace Crpg.Tests.EditMode.World
 
             Assert.That(xMax - land.Play.xMax, Is.LessThan(GreyboxBuilder.BackdropReach), "and the limits stop short of the backdrop's own far edge");
         }
+
+        [Test]
+        public void WaterFootprint_FollowsTheWaterTriangles_NotTheirBounds()
+        {
+            // An L-shaped strip of water: its bounds cover the empty corner, its triangles do not.
+            var mesh = new Mesh();
+            mesh.vertices = new[]
+            {
+                new Vector3(0f, 0f, 0f), new Vector3(10f, 0f, 0f), new Vector3(10f, 0f, 2f), new Vector3(0f, 0f, 2f),
+                new Vector3(8f, 0f, 2f), new Vector3(10f, 0f, 10f), new Vector3(8f, 0f, 10f),
+            };
+            mesh.triangles = new[] { 0, 3, 2, 0, 2, 1, 4, 6, 5, 4, 5, 2 };
+            var holder = new GameObject("water footprint test");
+            try
+            {
+                var water = new WaterFootprint();
+                water.Add(mesh, holder.transform);
+                Assert.That(water.Near(5f, 1f, 0f), Is.True, "on the water");
+                Assert.That(water.Near(9f, 6f, 0f), Is.True, "on the second arm");
+                Assert.That(water.Near(3f, 6f, 0.3f), Is.False, "the dry corner inside the bounds");
+                Assert.That(water.Near(5f, 2.2f, 0.3f), Is.True, "within the margin of the bank");
+                Assert.That(water.Near(5f, 2.5f, 0.3f), Is.False, "past the margin");
+            }
+            finally
+            {
+                Object.DestroyImmediate(holder);
+                Object.DestroyImmediate(mesh);
+            }
+        }
+
+        [Test]
+        public void RunningWater_MirrorsOnlyASheenOfSky_FromTheGameCamera()
+        {
+            // The game camera looks 50 degrees down; at 30 (zoomed in, the top of the picture) it is a little more.
+            var clear = WaterLook.Reflectance(WaterLook.FlowingReflection, 0f, 50f);
+            Assert.That(clear, Is.InRange(0.1f, 0.2f), "clear river: about a tenth to a fifth sky, the rest its colour and bed");
+            Assert.That(WaterLook.Reflectance(WaterLook.FlowingReflection, 1f, 50f), Is.LessThan(clear), "the silty river below the seep mirrors less");
+            Assert.That(WaterLook.Reflectance(WaterLook.FlowingReflection, 0f, 30f), Is.LessThan(0.25f), "never a mirror, even looking flatter");
+            Assert.That(WaterLook.Reflectance(WaterLook.StillReflection, 0f, 50f), Is.GreaterThan(clear), "the still ponds keep their milky sheen");
+            Assert.That(WaterLook.Reflectance(WaterLook.FlowingReflection, 0f, 5f), Is.GreaterThan(0.5f), "and grazing water is a mirror (Fresnel)");
+        }
+
+        [Test]
+        public void TheWoodPastTheWestEdge_RisesOnARaggedLine_NotAWall()
+        {
+            var land = GreyboxBuilder.SilverdellEdgeLand();
+            var x0 = land.Play.xMin;
+            var starts = new System.Collections.Generic.List<float>();
+            for (var z = land.Play.yMin + 10f; z < land.Play.yMax - 10f; z += 3f)
+            {
+                var lastHeight = GreyboxBuilder.BackdropHeight(land, x0 - 0.5f, z, out _, out _);
+                for (var o = 1f; o <= 16f; o += 0.5f)
+                {
+                    var h = GreyboxBuilder.BackdropHeight(land, x0 - o, z, out var forest, out _);
+                    Assert.That(h - lastHeight, Is.LessThan(2.6f), $"z {z}: the crowns climb over metres, no wall at {o} m out");
+                    lastHeight = h;
+                    if (forest > 0.5f)
+                    {
+                        starts.Add(o);
+                        break;
+                    }
+                }
+            }
+
+            Assert.That(starts.Max() - starts.Min(), Is.GreaterThan(1f), "where the wood starts wanders along the edge");
+        }
+
+        [Test]
+        public void TheEdgeMist_StaysThinOverTheFirstTreesPastTheEdge()
+        {
+            Assert.That(WorldEdge.MistDensity(10f), Is.LessThan(0.1f), "10 m past the edge: a breath of mist, the trees show");
+            Assert.That(WorldEdge.MistDensity(20f), Is.LessThan(0.35f));
+        }
+
+        [Test]
+        public void TheOldDarkPlane_SinksWellBelowEveryGroundOfSilverdell()
+        {
+            // The P-4 plane at -0.35 m hid the river (about -1 m). Wherever it now goes must be under all of the map: the
+            // land, its river bed (about 2 m under the land at most) and the backdrop past the edge.
+            var land = GreyboxBuilder.SilverdellEdgeLand();
+            var lowest = float.MaxValue;
+            for (var x = land.Play.xMin - 150f; x <= land.Play.xMax + 150f; x += 2f)
+            {
+                for (var z = land.Play.yMin - 150f; z <= land.Play.yMax + 150f; z += 2f)
+                {
+                    var inside = land.Play.Contains(new Vector2(x, z));
+                    var height = inside ? land.Lift(x, z) : GreyboxBuilder.BackdropHeight(land, x, z, out _, out _);
+                    lowest = Mathf.Min(lowest, height);
+                }
+            }
+
+            Assert.That(lowest - 2.5f, Is.GreaterThan(GreyboxBuilder.UnderMapY + 1f), $"lowest ground {lowest:0.00} m, river bed under it, all above the sunk plane");
+            Assert.That(GreyboxBuilder.UnderMapY, Is.LessThan(-1.05f - 3f), "and the plane is well under the river's water");
+        }
     }
 }

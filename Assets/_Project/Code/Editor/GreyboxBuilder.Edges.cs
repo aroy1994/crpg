@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Crpg.Game.World;
 using Crpg.Unity.Movement;
 using UnityEditor;
@@ -26,6 +27,13 @@ namespace Crpg.Editor
 
         /// <summary>How far the backdrop reaches past the walkable edge (m). The camera's far clip is 200 m.</summary>
         public const float BackdropReach = 190f;
+
+        /// <summary>
+        /// Where the old P-4 dark plane goes in a scene with a QB-3 backdrop: well under the lowest ground (the river bed
+        /// is about 2 m down). At its old -0.35 m it was an opaque sheet over the whole valley that hid everything below
+        /// it, the Silverrun and the race at about -1 m included, so they showed as flat dark ground.
+        /// </summary>
+        public const float UnderMapY = -8f;
 
         /// <summary>Where the forest's first crowns stand past the walkable edge (m): just beyond the edge brush.</summary>
         public const float ForestStarts = 3.5f;
@@ -98,6 +106,7 @@ namespace Crpg.Editor
             root.transform.SetParent(env.transform, false);
             Backdrop(root, land);
             EdgeMist(root, land);
+            SinkOldBackdrop(env.scene);
 
             var rig = UnityEngine.Object.FindAnyObjectByType<IsometricCameraRig>();
             if (rig != null)
@@ -117,6 +126,19 @@ namespace Crpg.Editor
             root.transform.SetParent(env.transform, false);
             Backdrop(root, land);
             EdgeMist(root, land);
+        }
+
+        /// <summary>
+        /// Moves the P-4 dark plane (made by SetLighting before the level) down to <see cref="UnderMapY"/>: the QB-3
+        /// backdrop now covers the void past the edge, and the plane must never sit over any part of the map.
+        /// </summary>
+        private static void SinkOldBackdrop(UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var plane in scene.GetRootGameObjects().Where(g => g.name == "Backdrop"))
+            {
+                var at = plane.transform.position;
+                plane.transform.position = new Vector3(at.x, Mathf.Min(at.y, UnderMapY), at.z);
+            }
         }
 
         // ---- The land past the edge ----
@@ -177,7 +199,10 @@ namespace Crpg.Editor
                 forest = Mathf.Lerp(forest, Mathf.Max(hedge * 0.75f, copse) * land.SouthForest * 1.6f, s);
             }
 
-            forest *= Mathf.SmoothStep(0f, 1f, (o - ForestStarts) / 2.5f);
+            // Round 3: the wood starts on a ragged line and its crowns climb over a few metres (run C's started on a
+            // straight line in a 9 m wall, which read as a flat slab seen from the camera beside it).
+            var starts = ForestStarts - 1f + (3f * Mathf.PerlinNoise((z * 0.08f) + 3f, (x * 0.08f) + 11f));
+            forest *= Mathf.SmoothStep(0f, 1f, (o - starts) / 6f);
             forest *= 1f - Mathf.SmoothStep(0f, 1f, (hills - 28f) / 18f); // the treeline
             forest *= 1f - gorge;
             if (land.Lane(x, z))
@@ -186,7 +211,7 @@ namespace Crpg.Editor
             }
 
             forest = Mathf.Clamp01(forest);
-            var crowns = forest > 0.3f ? (4.2f + (3f * Mathf.PerlinNoise(x * 0.23f, z * 0.23f))) * Mathf.SmoothStep(0f, 1f, (forest - 0.3f) / 0.3f) : 0f;
+            var crowns = forest > 0.15f ? (4.2f + (3f * Mathf.PerlinNoise(x * 0.23f, z * 0.23f))) * Mathf.SmoothStep(0f, 1f, (forest - 0.15f) / 0.6f) : 0f;
 
             // Under the painted rim, the bare land keeps below the painted ground.
             var under = o <= land.Margin ? -0.3f : -0.3f * (1f - Mathf.Clamp01((o - land.Margin) / 4f));

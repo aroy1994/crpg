@@ -15,20 +15,21 @@ Shader "Crpg/Water"
 {
     Properties
     {
-        _ClearShallow("Clear water, shallow", Color) = (0.42, 0.46, 0.36, 1)
-        _ClearDeep("Clear water, deep", Color) = (0.08, 0.15, 0.16, 1)
-        _GreyShallow("Grey water, shallow", Color) = (0.50, 0.50, 0.47, 1)
-        _GreyDeep("Grey water, deep", Color) = (0.27, 0.28, 0.27, 1)
-        _ClearAbsorb("Clear water: absorption per metre", Float) = 0.85
-        _GreyAbsorb("Grey water: absorption per metre", Float) = 7
+        _ClearShallow("Clear water, shallow", Color) = (0.38, 0.37, 0.22, 1)
+        _ClearDeep("Clear water, deep", Color) = (0.10, 0.14, 0.09, 1)
+        _GreyShallow("Grey water, shallow", Color) = (0.44, 0.47, 0.41, 1)
+        _GreyDeep("Grey water, deep", Color) = (0.24, 0.28, 0.25, 1)
+        _ClearAbsorb("Clear water: absorption per metre", Float) = 0.6
+        _GreyAbsorb("Grey water: absorption per metre", Float) = 4.5
         _FoamColor("Foam", Color) = (0.86, 0.86, 0.80, 1)
         _CrustColor("Crust", Color) = (0.56, 0.55, 0.50, 1)
         _RippleScale("Ripple scale", Float) = 1.6
         _RippleStrength("Ripple strength", Range(0, 2)) = 1.4
-        _Reflection("Reflection floor", Range(0, 1)) = 0.3
+        _Reflection("Reflection floor", Range(0, 1)) = 0.13
         _Still("Still water (ponds)", Range(0, 1)) = 0
         _SkyTint("Sky when no reflection probe is rendered", Color) = (0.52, 0.58, 0.62, 1)
-        [Enum(Off,0,Depth,1,SceneColour,2,Reflection,3,Body,4,NaN,5,VertexData,6)] _Debug("Debug view", Float) = 0
+        _BedDepth("Depth in the middle (m), when the camera's depth can't be read", Float) = 0.95
+        [Enum(Off,0,Depth,1,SceneColour,2,Reflection,3,Body,4,NaN,5,VertexData,6,Magenta,7)] _Debug("Debug view", Float) = 0
     }
 
     SubShader
@@ -63,6 +64,7 @@ Shader "Crpg/Water"
                 float _ClearAbsorb, _GreyAbsorb, _RippleScale, _RippleStrength, _Reflection, _Still;
                 half4 _SkyTint;
                 float _Debug;
+                float _BedDepth;
             CBUFFER_END
 
             struct Attributes
@@ -89,6 +91,8 @@ Shader "Crpg/Water"
             // QB-2: the stones standing in this water (set by WaterStones): x, z, radius, strength.
             float4 _Stones[16];
             float _StoneCount;
+            // Set by Crpg.Editor.WaterProbe for its swatches (a global reaches every water material at once).
+            float _CrpgWaterDebug;
 
             float Hash(float2 p)
             {
@@ -123,18 +127,55 @@ Shader "Crpg/Water"
 
             // The ripples' height at a point: a long swell drifting downstream and a fine chop over it, both carried by
             // the flow; still water gets only a faint wind shiver.
-            float Ripples(float2 p, float2 dir, float speed, float t)
+            //
+            // Round 3: everything the flow carries drifts in two phases (the usual flow-map trick). One drift that grows
+            // with time smears the pattern wherever the flow turns or changes speed (the race's bends drew out into long
+            // streaks after a minute); each phase here drifts for one period and starts again, the two half a period
+            // apart and cross-faded, so the smear never grows past one period's worth.
+            void FlowPhases(float t, float period, out float d0, out float d1, out float w0)
             {
-                float2 drift = dir * speed * t;
+                float ph0 = frac(t / period);
+                d0 = ph0 * period;
+                d1 = frac(t / period + 0.5) * period;
+                w0 = 1.0 - abs(1.0 - 2.0 * ph0);
+            }
+
+            float RippleLayer(float2 p, float2 drift)
+            {
                 float swell = Noise((p - drift) * (_RippleScale * 0.45));
                 float chop = Noise((p - drift * 1.35) * (_RippleScale * 1.7) + float2(17.0, 3.0));
+                return swell * 0.65 + chop * 0.35;
+            }
+
+            float Ripples(float2 p, float2 dir, float speed, float t)
+            {
+                float d0, d1, w0;
+                FlowPhases(t, 1.6, d0, d1, w0);
+                float2 v = dir * speed;
+                float layer = lerp(RippleLayer(p + float2(13.7, 5.3), v * d1), RippleLayer(p, v * d0), w0);
+                // The cross-fade flattens the pattern midway between the phases: give that contrast back.
+                layer = 0.5 + (layer - 0.5) * (1.0 + 0.4 * (1.0 - abs(2.0 * w0 - 1.0)));
                 float wind = Noise(p * 2.3 + float2(t * 0.21, t * 0.13));
                 float flowing = saturate(speed * 2.0);
-                return (swell * 0.65 + chop * 0.35) * flowing + wind * lerp(0.35, 0.08, flowing);
+                return layer * flowing + wind * lerp(0.35, 0.08, flowing);
+            }
+
+            // Foam streaks, drawn out downstream a little (round 3: rounder than before, 1.7 to 1 rather than 4 to 1).
+            float StreakLayer(float across, float along, float shift)
+            {
+                return Noise(float2(across * 2.4, along * 1.4 - shift * 1.1)) * 0.6
+                     + Noise(float2(across * 5.1, along * 2.6 - shift * 1.4) + 9.0) * 0.4;
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
+                float debugView = max(_Debug, _CrpgWaterDebug);
+                if (debugView > 6.5)
+                {
+                    // Proves the water is drawn at all: flat magenta, nothing read.
+                    return half4(1.0, 0.0, 1.0, 1.0);
+                }
+
                 float3 p = input.positionWS;
                 float2 dir = input.flowEye.xy;
                 float surfaceEye = input.flowEye.z;
@@ -162,16 +203,24 @@ Shader "Crpg/Water"
 
                 // How much water the eye looks through, and how deep that is straight down.
                 float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
-                float sceneEye = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
+                float rawDepth = SampleSceneDepth(screenUV);
+                float sceneEye = LinearEyeDepth(rawDepth, _ZBufferParams);
                 float3 viewDir = GetWorldSpaceNormalizeViewDir(p);
-                float through = max(0.0, sceneEye - surfaceEye);
-                float depth = through * saturate(viewDir.y);
+                // When the camera's depth can't be read (cleared, or not made for this camera) the water would come out
+                // as its deep colour everywhere: then the bed's shape across the channel (uv0 x, 0 and 1 at the banks)
+                // gives the depth instead.
+                float acrossBed = input.uvTongue.x * 2.0 - 1.0;
+                float geometric = (_BedDepth - 0.05) * saturate(1.0 - acrossBed * acrossBed) + 0.05;
+                bool depthValid = rawDepth > 1e-6 && rawDepth < 0.999999 && sceneEye > surfaceEye - 0.05 && sceneEye - surfaceEye < 25.0;
+                float through = depthValid ? max(0.0, sceneEye - surfaceEye) : geometric / max(saturate(viewDir.y), 0.25);
+                float depth = depthValid ? through * saturate(viewDir.y) : geometric;
 
                 // What lies under it, bent by the ripples (never pulling in something in front of the water).
                 float2 bentUV = screenUV + n.xz * 0.035 * saturate(depth * 3.0);
                 float bentEye = LinearEyeDepth(SampleSceneDepth(bentUV), _ZBufferParams);
                 bentUV = bentEye < surfaceEye ? screenUV : bentUV;
                 float3 under = SampleSceneColor(bentUV);
+                bool colourValid = dot(under, float3(1, 1, 1)) > 0.0005;
 
                 // The water's own colour and how much of the bed shows through it.
                 float absorb = lerp(_ClearAbsorb, _GreyAbsorb, silt);
@@ -184,11 +233,16 @@ Shader "Crpg/Water"
                 float shadow = sun.shadowAttenuation * sun.distanceAttenuation;
                 float3 ambient = SampleSH(n);
                 float3 diffuse = ambient + sun.color * shadow * saturate(dot(n, sun.direction)) * 0.55;
-                float3 colour = lerp(body * diffuse, under * lerp(float3(1, 1, 1), shallow * 1.8, 0.35), seen);
+                float3 seenUnder = colourValid ? under * lerp(float3(1, 1, 1), shallow * 1.8, 0.35) : shallow * diffuse;
+                float3 colour = lerp(body * diffuse, seenUnder, seen);
 
                 // Reflections: the probe by Fresnel (with a floor, or the iso angle would hide them), and the sun.
                 float nv = saturate(dot(n, viewDir));
+                // Round 3: the floor is low on running water (WaterLook.FlowingReflection: about 0.13 at the game's 50
+                // degrees), so the colour and the bed carry it; a soft sheen grows toward the top of the picture, where
+                // the far bank is.
                 float fresnel = _Reflection * (1.0 - 0.6 * silt) + (1.0 - _Reflection) * pow(1.0 - nv, 5.0);
+                fresnel += 0.06 * smoothstep(0.35, 1.0, screenUV.y) * (1.0 - _Still);
                 float roughness = lerp(0.05, 0.22, silt);
                 float3 probe = GlossyEnvironmentReflection(reflect(-viewDir, n), roughness, 1.0);
                 // Realtime probes refreshed by script are never rendered in an editor capture (and can hold garbage before
@@ -199,12 +253,18 @@ Shader "Crpg/Water"
                 // reflection (crests catch the sky, troughs show the water), which is what makes the flow read.
                 float flowing = saturate(speed * 2.0);
                 float crest = (h0 - 0.5) * lerp(0.9, 0.35, _Still);
-                float3 skyLift = max(sky, unity_FogColor.rgb * 0.8);
-                colour = lerp(colour, skyLift, saturate(fresnel + crest * lerp(0.35, 0.55, flowing)));
+                // Running water mirrors the sky itself; only the still ponds keep the fog-lifted milky sheen.
+                float3 skyLift = lerp(sky, max(sky, unity_FogColor.rgb * 0.8), _Still);
+                float crestGain = lerp(lerp(0.12, 0.16, flowing), 0.35, _Still);
+                colour = lerp(colour, skyLift, saturate(fresnel + crest * crestGain));
                 float3 halfway = normalize(sun.direction + viewDir);
                 colour += sun.color * shadow * pow(saturate(dot(n, halfway)), lerp(90.0, 40.0, silt)) * lerp(0.9, 0.35, silt);
                 // Sparkle: tiny glints on the chop where the flow is quick.
-                float sparkle = step(0.93, Noise(p.xz * 9.0 - dir * speed * t * 2.0)) * flowing * (1.0 - silt * 0.7);
+                float g0, g1, gw;
+                FlowPhases(t, 1.0, g0, g1, gw);
+                float glint = step(0.93, Noise(p.xz * 9.0 - dir * speed * g0 * 2.0)) * gw
+                            + step(0.93, Noise(p.xz * 9.0 + 3.3 - dir * speed * g1 * 2.0)) * (1.0 - gw);
+                float sparkle = glint * flowing * (1.0 - silt * 0.7);
                 colour += sun.color * shadow * sparkle * 0.35;
 
                 // Foam: at the shore where the water thins out, at stones and riffles (streaks drawn out downstream), at
@@ -212,8 +272,9 @@ Shader "Crpg/Water"
                 float2 side = float2(-dir.y, dir.x);
                 float along = dot(p.xz, dir);
                 float across = dot(p.xz, side);
-                float streak = Noise(float2(across * 2.4, along * 0.55 - speed * t * 1.1)) * 0.6
-                             + Noise(float2(across * 5.1, along * 1.3 - speed * t * 1.4) + 9.0) * 0.4;
+                float s0, s1, sw;
+                FlowPhases(t, 3.0, s0, s1, sw);
+                float streak = lerp(StreakLayer(across + 7.1, along, speed * s1), StreakLayer(across, along, speed * s0), sw);
                 float shore = saturate(1.0 - depth / 0.22) * (0.55 + 0.45 * Noise(p.xz * 3.1 + float2(0, t * 0.4)));
                 // Behind each stone a tail of foam, drawn out downstream.
                 float stoneFoam = 0.0;
@@ -237,18 +298,21 @@ Shader "Crpg/Water"
 
                 // The grey crust: slow rafts of scum where mine water slows, thickest at its edges.
                 float edge = pow(abs(uv.x * 2.0 - 1.0), 2.0);
-                float raft = Noise((p.xz - dir * speed * t * 0.12) * 1.4) * 0.7 + Noise(p.xz * 4.3 + 31.0) * 0.3;
+                float r0, r1, rw;
+                FlowPhases(t, 12.0, r0, r1, rw);
+                float drifted = lerp(Noise((p.xz + float2(5.9, 2.2) - dir * speed * r1 * 0.12) * 1.4), Noise((p.xz - dir * speed * r0 * 0.12) * 1.4), rw);
+                float raft = drifted * 0.7 + Noise(p.xz * 4.3 + 31.0) * 0.3;
                 float crust = smoothstep(0.62, 0.7, raft * vc.a * (0.55 + 0.75 * edge) + vc.a * 0.18);
                 float3 crustColour = _CrustColor.rgb * (0.8 + 0.3 * Noise(p.xz * 7.0)) * diffuse;
                 colour = lerp(colour, crustColour, crust);
 
                 colour = MixFog(colour, input.fogFactor);
             #if !defined(SHADER_API_MOBILE)
-                if (_Debug > 0.5)
+                if (debugView > 0.5)
                 {
-                    int mode = (int)round(_Debug);
-                    if (mode == 1) colour = float3(saturate(depth / 2.0), saturate(through / 20.0), saturate(sceneEye / 200.0));
-                    else if (mode == 2) colour = under;
+                    int mode = (int)round(debugView);
+                    if (mode == 1) colour = depthValid ? float3(saturate(depth / 2.0), saturate(through / 20.0), saturate(sceneEye / 200.0)) : float3(1, 0, 1);
+                    else if (mode == 2) colour = colourValid ? under : float3(1, 0, 1);
                     else if (mode == 3) colour = probeBad ? float3(1, 0, 1) : probe;
                     else if (mode == 4) colour = body * diffuse;
                     else if (mode == 5) colour = any(isnan(colour)) || any(isinf(colour)) ? float3(1, 0, 1) : float3(0, 0.4, 0);

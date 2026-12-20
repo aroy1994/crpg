@@ -84,7 +84,8 @@ Shader "Crpg/EdgeMist"
                 float t = _Time.y * _Drift;
                 float banks = Noise(p.xz * _Scale + float2(t * 0.031, t * 0.017)) * 0.6
                             + Noise(p.xz * _Scale * 2.9 - float2(t * 0.047, -t * 0.029) + 11.0) * 0.4;
-                float density = input.densityEye.x * _Density * smoothstep(0.2, 0.75, banks + input.densityEye.x * 0.35);
+                // Round 3: always in banks with gaps between (it filled in solid where it was thick, a flat pale sheet).
+                float density = input.densityEye.x * _Density * smoothstep(0.35, 0.8, banks + input.densityEye.x * 0.2);
 
                 // Soft where the sheet meets the ground or a crown.
                 float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);

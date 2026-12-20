@@ -205,7 +205,7 @@ namespace Crpg.Tests.PlayMode
             var chapel = OnTheGround(new Vector3(-22f, 0f, 16.5f), "the chapel door");
             foreach (var (place, at) in new[]
             {
-                ("the mill door", new Vector3(-66.5f, 0f, -23.6f)), ("the village green", new Vector3(-25.5f, 0f, -8.5f)), // the open east end: the tithe barn (-34, -12) covers the green's middle
+                ("the mill door", new Vector3(-66.5f, 0f, -23.6f)), ("the village green", new Vector3(-25.5f, 0f, -8.5f)), // the green's open east end (the tithe barn now stands below the green, by the race; QB-4)
                 ("the Diggings", new Vector3(24f, 0f, -9f)), ("the far side of the footbridge", west),
             })
             {

@@ -116,6 +116,26 @@ namespace Crpg.Game.World
             return most * Clamp01(silt);
         }
 
+        /// <summary>
+        /// Round 3: the share of the sky running water mirrors at its least (the shader's floor). Low, so from the game's
+        /// 50 degrees the river shows its own colour and its bed with only a sheen of sky (run C's 0.3 read as a mirror).
+        /// </summary>
+        public const float FlowingReflection = 0.13f;
+
+        /// <summary>The still tailings ponds keep a milky sheen of sky: they show nothing below.</summary>
+        public const float StillReflection = 0.3f;
+
+        /// <summary>
+        /// How much of the sky the water mirrors (0..1), as the shader works it out for flat water: the floor (less on
+        /// silty water) plus Schlick's Fresnel for a view <paramref name="viewDownDegrees"/> below the horizon.
+        /// </summary>
+        public static float Reflectance(float floor, float silt, float viewDownDegrees)
+        {
+            var nv = Math.Sin(viewDownDegrees * Math.PI / 180.0);
+            var fresnel = Math.Pow(1.0 - nv, 5.0);
+            return Clamp01((float)((floor * (1.0 - (0.6 * Clamp01(silt)))) + ((1.0 - floor) * fresnel)));
+        }
+
         private static float Clamp01(float v) => Math.Max(0f, Math.Min(1f, v));
     }
 
