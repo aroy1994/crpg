@@ -53,6 +53,9 @@ namespace Crpg.Unity.World
 
         public float RainAmount => _rain;
 
+        /// <summary>QB-5: how cloudy it is (0 clear, 1 grey sky), for the area look's overcast grade.</summary>
+        public float CloudAmount => _cloud;
+
         public float FogAmount => _fog;
 
         private WeatherSettingsData _settings;
@@ -119,6 +122,8 @@ namespace Crpg.Unity.World
             _rain = Mathf.MoveTowards(_rain, rain, step);
             _fog = Mathf.MoveTowards(_fog, fog, step);
             Wetness = Mathf.MoveTowards(Wetness, rain, rain > Wetness ? step : step * 0.4f);
+            // QB-2: wet ground, timber and stone after rain (none under a roof).
+            SurfaceWetness.Publish(Wetness, indoors);
             Apply();
         }
 

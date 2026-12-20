@@ -96,6 +96,8 @@ Shader "Crpg/World/Ground"
 
         // FF-1: frost on cold dawns (0 none, 1 white), set by NatureDirector.
         float _CrpgFrost;
+        // QB-2: wet ground after rain (the weather sets _CrpgWetness).
+        #include "CrpgWetness.hlsl"
 
         // A 4x4 ordered-dither threshold, the same pattern as Crpg/World/Painted.
         void DitherClip(float4 positionCS, float fade)
@@ -347,11 +349,21 @@ Shader "Crpg/World/Ground"
                 normalTS = normalize(normalTS + float3(0.0, 0.0, 0.0001));
                 float3 bumpedWS = normalize(tangentWS * normalTS.x + bitangentWS * normalTS.y + normalWS * normalTS.z);
 
+                // QB-2: the wet-mud hollows hold puddles after rain: smooth, dark and flat like water.
+                half puddle = CrpgPuddle((w.z + 0.3 * w.y) * (0.55 + 0.9 * GroundNoise(p.xz * 0.31 + 5.0)));
+                bumpedWS = normalize(lerp(bumpedWS, normalWS, puddle));
+
                 SurfaceData surface = (SurfaceData)0;
                 surface.albedo = albedo;
                 surface.metallic = mask.r;
                 surface.specular = half3(0, 0, 0);
                 surface.smoothness = saturate(mask.a * _Smoothness);
+                half wetSmoothness = surface.smoothness;
+                half3 wetAlbedo = surface.albedo;
+                // Rain soaks in: darker and with a sheen; bare rock (layer 5) soaks less.
+                CrpgApplyWetness(wetAlbedo, wetSmoothness, normalWS.y, 1.0 - 0.6 * w2.y);
+                surface.albedo = lerp(wetAlbedo, wetAlbedo * 0.55, puddle);
+                surface.smoothness = lerp(wetSmoothness, 0.93, puddle);
                 surface.occlusion = lerp(1.0, mask.g, _OcclusionStrength);
                 surface.emission = half3(0, 0, 0);
                 surface.alpha = 1.0;

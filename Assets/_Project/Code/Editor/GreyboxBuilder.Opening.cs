@@ -83,6 +83,7 @@ namespace Crpg.Editor
             // ---- Outside: the track and Coombs's camp ----
             HideRenderer(Floor(env, "Yard", OpeningYard, grass));
             PaintedGround(dressing, "Ground-Opening", OpeningYard, 26f, OpeningGround, MineFaceLift);
+            OpeningWorldEdges(env); // QB-3: forest, foothills and edge mist round the camp (GreyboxBuilder.Edges.cs)
             HideRenderer(Box(env, "Hill", new Vector3(-7f, 5f, 0f), new Vector3(6f, 10f, 40f), rock));
             Box(env, "Mine Mouth", new Vector3(-10.2f, 2f, 0f), new Vector3(0.6f, 4f, 5f), dark);
             // AA-2: the gate's timbers, the track, the crates by the powder and (inside) the tunnel frames, the carts,

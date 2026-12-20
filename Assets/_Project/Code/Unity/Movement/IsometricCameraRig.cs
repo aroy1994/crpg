@@ -47,6 +47,9 @@ namespace Crpg.Unity.Movement
         [SerializeField, Tooltip("The rig stays inside this area (X and Z, world units).")]
         private Rect panBounds = new Rect(-20f, -20f, 40f, 40f);
 
+        [SerializeField, Tooltip("QB-3: the ground the view may show (X and Z). The rig keeps the whole picture inside it at every zoom, so the scenery past the walkable edge never runs out on screen. Zero size: no limit.")]
+        private Rect viewLimits;
+
         [Header("Follow")]
         // B-8: the follow key is now the rebindable "Camera Follow" action (GameInput); the field stays so scenes that
         // saved it still load cleanly.
@@ -412,10 +415,35 @@ namespace Crpg.Unity.Movement
                 return new Vector3(Mathf.Clamp(position.x, room.min.x - 1f, room.max.x + 1f), 0f, Mathf.Clamp(position.z, room.min.z - 1f, room.max.z + 1f));
             }
 
-            return new Vector3(
+            var kept = new Vector3(
                 Mathf.Clamp(position.x, panBounds.xMin, panBounds.xMax),
                 0f,
                 Mathf.Clamp(position.z, panBounds.yMin, panBounds.yMax));
+            return KeepViewInside(kept);
+        }
+
+        /// <summary>QB-3: the view limits for this scene (set by the scene builder); zero size turns them off.</summary>
+        public Rect ViewLimits
+        {
+            get => viewLimits;
+            set => viewLimits = value;
+        }
+
+        /// <summary>
+        /// QB-3: moves the point looked at just enough that the whole picture (its corners on the ground, at this zoom)
+        /// stays inside <see cref="viewLimits"/>: zoomed out at the edge of the map the view stops short of the end of
+        /// the backdrop instead of showing past it.
+        /// </summary>
+        private Vector3 KeepViewInside(Vector3 position)
+        {
+            if (viewLimits.width <= 0f || viewLimits.height <= 0f || viewCamera == null)
+            {
+                return position;
+            }
+
+            var footprint = Crpg.Game.World.ViewFootprint.Of(pitch, yaw, distance, viewCamera.fieldOfView, viewCamera.aspect, viewCamera.farClipPlane);
+            var (x, z) = footprint.Keep(position.x, position.z, viewLimits.xMin, viewLimits.xMax, viewLimits.yMin, viewLimits.yMax);
+            return new Vector3(x, 0f, z);
         }
 
         private static bool IsInsideScreen(Vector2 position)

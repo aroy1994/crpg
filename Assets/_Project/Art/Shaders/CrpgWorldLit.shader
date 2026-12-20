@@ -87,6 +87,9 @@ Shader "Crpg/World/Lit"
         TEXTURE2D(_MetallicGlossMap);
         SAMPLER(sampler_MetallicGlossMap);
 
+        // QB-2: wet timber, thatch and stone after rain (the weather sets _CrpgWetness).
+        #include "CrpgWetness.hlsl"
+
         // A 4x4 ordered-dither threshold: a pixel is dropped when the fade is above its cell's threshold
         // (the same pattern as Crpg/World/Painted, so fading walls look as they did).
         void CrpgDitherClip(float4 positionCS, half fade)
@@ -398,6 +401,8 @@ Shader "Crpg/World/Lit"
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
+                // QB-2: rain on tops more than walls; metal soaks nothing up, it only shines.
+                CrpgApplyWetness(surfaceData.albedo, surfaceData.smoothness, inputData.normalWS.y, 0.75 * (1.0 - surfaceData.metallic));
             #if defined(_DBUFFER)
                 ApplyDecalToSurfaceData(input.positionCS, surfaceData, inputData);
             #endif

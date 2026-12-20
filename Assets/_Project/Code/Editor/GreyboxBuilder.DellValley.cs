@@ -195,14 +195,13 @@ namespace Crpg.Editor
             var fields = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-42f, -55f, z)) * 0.7f * noise;
             var northBank = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(60f, 72f, z)) * 2.5f;
             var hill = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(56f, 88f, x)) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-18f, -4f, z))
-                * (9f + (2.5f * noise));
+                * (9f + (2.5f * noise))
+                // QB-2: past the old workings the mine hill falls away to the river, which runs level along the valley's
+                // foot (it climbed the hill in a 10 m tilted sheet before; the tailings terrace is cut into the hill's toe).
+                * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(45f, 53f, z)));
             var height = Mathf.Max(wood + fields + northBank, hill, MineHillLift(x, z)) + (SpoilRidge(x, z) * (3.2f + Mathf.PerlinNoise(x * 0.3f, z * 0.3f)));
-            foreach (var pond in TailingsPonds)
-            {
-                // Each pond is dug flat into the slope, at the height of its lower (western) side.
-                var level = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(56f, 88f, pond.xMin)) * 9f - 0.6f;
-                height = Mathf.Lerp(level, height, Mathf.Clamp01(Outside(pond, x, z) / 2.5f));
-            }
+            // QB-2 (#5): the ponds are dug into a low terrace by the river (GreyboxBuilder.Water.cs).
+            height = TailingsGround(x, z, height);
 
             // Roads and tracks are levelled a little.
             return height * (1f - (0.5f * ValleyPathCoverage(x, z)));
@@ -218,9 +217,8 @@ namespace Crpg.Editor
         private static float ValleyHeight(float x, float z)
         {
             var height = LandHeight(x, z);
-            // Where the race meets the river the deeper cut wins (the two don't add up into a hole).
-            height -= Mathf.Max(RiverDepth * Channel(Silverrun, RiverHalfWidth, x, z), MillRaceDepth * Channel(MillRace, MillRaceHalfWidth, x, z, MillRaceBank));
-            height -= 0.45f * Channel(Clearspring, 0.7f, x, z);
+            // QB-2: the river's bed and banks, the race and the brook (the deepest cut wins where they meet; GreyboxBuilder.Water.cs).
+            height -= RiverCut(x, z, height);
             return height;
         }
 
@@ -261,18 +259,13 @@ namespace Crpg.Editor
             // The mine hill: thin turf over grey rock, and the spoil heaps' grey waste.
             var hill = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(60f, 80f, x)) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-14f, -4f, z));
             color = Color.Lerp(color, Color.Lerp(new Color(0.37f, 0.36f, 0.3f), new Color(0.47f, 0.46f, 0.43f), Mathf.PerlinNoise(x * 0.1f, z * 0.1f)), hill * 0.7f);
-            foreach (var pond in TailingsPonds)
-            {
-                color = Color.Lerp(new Color(0.46f, 0.46f, 0.44f), color, Mathf.Clamp01(Outside(pond, x, z) / 4f));
-            }
+            color = TailingsPaint(x, z, color);
 
             color = Color.Lerp(color, Color.Lerp(new Color(0.48f, 0.48f, 0.46f), new Color(0.38f, 0.38f, 0.37f), Mathf.PerlinNoise(x * 0.4f, z * 0.4f)), SpoilRidge(x, z));
 
             // Banks: wet mud at the water, a grey film below the mine (downstream of the ponds, west of x = 62).
-            var bank = Channel(Silverrun, RiverHalfWidth + 0.8f, x, z);
-            var grey = x < 62f || z < 50f;
-            color = Color.Lerp(color, grey ? new Color(0.36f, 0.35f, 0.32f) : new Color(0.3f, 0.27f, 0.21f), bank);
-            color = Color.Lerp(color, new Color(0.3f, 0.27f, 0.21f), Channel(Clearspring, 1.4f, x, z) * 0.8f);
+            // QB-2: mud, stones or reeds by stretch, dark at the waterline (GreyboxBuilder.Water.cs).
+            color = BankPaint(x, z, color);
             // The race is below the mine too: grey silt on its banks ("the race runs grey").
             color = Color.Lerp(color, new Color(0.36f, 0.35f, 0.32f), Channel(MillRace, MillRaceHalfWidth + 0.5f, x, z, MillRaceBank));
 
@@ -297,13 +290,10 @@ namespace Crpg.Editor
             ValleyGround(env, dressing);
             var valley = Root("Valley");
             valley.AddComponent<ValleyStreamer>();
-            var water = WaterMaterial();
 
             var river = Section(valley, "Silverrun", new Rect(-95f, 40f, 200f, 32f));
-            // The water is one long ribbon each, always drawn (a single draw call apiece).
-            RiverWater(valley, "Silverrun Water", Silverrun, RiverHalfWidth, water, -RiverDepth + 0.35f);
-            RiverWater(valley, "Clearspring Water", Clearspring, 0.7f, water, -0.3f);
-            RiverWater(valley, "Mill Race Water", MillRace, MillRaceHalfWidth, water, MillRaceDrop);
+            // The water is one long ribbon each, always drawn (a single draw call apiece). QB-2: GreyboxBuilder.Water.cs.
+            ValleyWater(valley);
             RiverBlocks(env);
             MillRaceBlocks(env, areas); // PT-3 #4 (GreyboxBuilder.DellMill.cs)
             RiverBanks(river, Section(valley, "Silverrun West Banks", new Rect(-95f, -100f, 26f, 145f)));
@@ -330,6 +320,7 @@ namespace Crpg.Editor
 
             ValleyEdges(env);
             OffTheMap(env);
+            SilverdellWorldEdges(env); // QB-3 (GreyboxBuilder.Edges.cs)
             System.IO.Directory.CreateDirectory("Logs");
             System.IO.File.WriteAllText(System.IO.Path.Combine("Logs", "dell-valley.txt"),
                 $"FF-0 Dell valley built {DateTime.Now:yyyy-MM-dd HH:mm}\nModels stood in for by old kit pieces: {(MissingArt.Count == 0 ? "none" : string.Join(", ", MissingArt))}\n");
@@ -650,11 +641,7 @@ namespace Crpg.Editor
             Put(parent, "washing_sheet", "Washing", at + new Vector2(0f, 4f), 0f, 1f, false);
             Put(parent, "bucket", "Bucket", at + new Vector2(2.4f, 1.8f), 20f, 1f, false);
             Put(parent, "basket_open", "Basket", at + new Vector2(-2.2f, 2f), 0f, 1f, false);
-            for (var s = 0; s < 5; s++)
-            {
-                var step = Vector2.Lerp(new Vector2(-98f, 36.4f), new Vector2(-94f, 37.2f), s / 4f);
-                DecorAt(parent, "stepping-stones", "Stepping Stone", new Vector3(step.x, GroundAt(step.x, step.y) + 0.05f, step.y), s * 70f, 0.6f);
-            }
+            // QB-2: the stepping stones across the brook and the washing stone are placed with the water (ClearspringStones).
         }
 
         private static void Graveyard(GameObject env, ValleySection section, GameObject labels)
@@ -747,21 +734,8 @@ namespace Crpg.Editor
             Put(parent, "house_small_a", "Lamp Room", new Vector2(54f, 33.5f), 270f, 0.8f, true);
             PlaceLabel(labels, "Lamp room", new Vector3(54f, 7f, 33.5f), 1f, lockedDoor: true);
 
-            // The tailings ponds, flat and grey, with their warning board.
-            var tailings = Mat("Tailings Water", new Color(0.42f, 0.43f, 0.42f), 0.75f);
-            foreach (var pond in TailingsPonds)
-            {
-                var level = LandHeight(pond.center.x, pond.center.y) + 0.05f;
-                var water = Box(parent, "Tailings Pond", new Vector3(pond.center.x, level, pond.center.y), new Vector3(pond.width, 0.04f, pond.height), tailings);
-                UnityEngine.Object.DestroyImmediate(water.GetComponent<Collider>());
-                for (var r = 0; r < 4; r++)
-                {
-                    var at = new Vector2(pond.xMin + ((float)random.NextDouble() * pond.width), pond.yMin - 0.4f);
-                    Put(parent, "reeds-cluster-02", "Dead Reeds", at, (float)random.NextDouble() * 360f, 0.6f, false);
-                }
-            }
-
-            Put(parent, Available("guild_sign_post_blank") ? "guild_sign_post_blank" : "road-signpost", "KEEP OUT. SOFT GROUND.", new Vector2(66f, 42f), 180f, 1f, true);
+            // The tailings ponds, still and grey in their cracked mud, with their warning board (QB-2, GreyboxBuilder.Water.cs).
+            TailingsPondsDressing(parent, random);
             PlaceLabel(labels, "Tailings ponds", new Vector3(72f, 10f, 48f));
 
             // The old lead workings, higher up: two boarded adits and one fallen in.

@@ -338,14 +338,16 @@ namespace Crpg.Editor
                 foreach (var tree in trees)
                 {
                     var d = Vector2.Distance(tree, new Vector2(x, z));
-                    if (d < 5f)
+                    if (d < 3.8f)
                     {
-                        leaf = Mathf.Max(leaf, 1f - GroundShape.Step(1.2f, 5f, d));
+                        leaf = Mathf.Max(leaf, 1f - GroundShape.Step(0.8f, 3.8f, d));
                     }
                 }
 
                 var drift = Mathf.PerlinNoise((x * 0.35f) + 21f, (z * 0.35f) + 2f);
-                var toLeaf = grass * Mathf.Clamp01(leaf * (0.4f + drift)) * 0.8f;
+                // QB-2 (run B): solid litter discs under a row of trees merged into dark flat pools that read as water;
+                // now drifts (the noise cuts holes in them) and never all of the grass.
+                var toLeaf = grass * Mathf.Clamp01(leaf * ((drift * 1.7f) - 0.35f)) * 0.55f;
                 c.a -= toLeaf;
                 colours[i] = c;
 
