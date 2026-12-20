@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e515b50f679d7045aa3583d8d33b84a, type: 3}
+  m_Name: FxLibrary
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Fx.FxLibrary
+  glow: {fileID: 2100000, guid: c635e6b3f77883f469a073e437637aab, type: 2}
+  soft: {fileID: 2100000, guid: 85b23a38dd8f92448ba74a9799efe234, type: 2}
+  facet: {fileID: 2100000, guid: 5c6e0dc88c08c55458a76f286bf3ff34, type: 2}
+  flake: {fileID: 2100000, guid: fb8e413ea1e080b42b62a3e7a015d9a4, type: 2}
+  growth: {fileID: 2100000, guid: 8cfcb250e83ecce4f81aaa14d426a10c, type: 2}
+  leaf: {fileID: 2100000, guid: b7612f6a39bf126499b0ed84415178db, type: 2}

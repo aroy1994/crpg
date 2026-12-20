@@ -156,7 +156,8 @@ namespace Crpg.Game.Combat
             [DamageTypes.Vitality] = new ElementLook(DamageTypes.Vitality, 1f, 0.9f, 0.55f, EffectMotif.Motes) { Gravity = -0.4f, Speed = 0.6f, Life = 1.3f },
             [DamageTypes.Void] = new ElementLook(DamageTypes.Void, 0.62f, 0.66f, 0.7f, EffectMotif.Shade) { Dark = true, Speed = 0.6f, Size = 1.6f, Life = 1.2f, Count = 0.6f },
             [DamageTypes.Spirit] = new ElementLook(DamageTypes.Spirit, 0.5f, 0.95f, 0.9f, EffectMotif.Motes) { Gravity = -0.2f, Speed = 0.8f },
-            [DamageTypes.Bleed] = new ElementLook(DamageTypes.Bleed, 0.75f, 0.12f, 0.12f, EffectMotif.Sparks) { Gravity = 1f, Size = 0.5f, Life = 0.6f },
+            [DamageTypes.Bleed] = new ElementLook(DamageTypes.Bleed, 0.32f, 0.24f, 0.22f, // QB-6: dark and muted, never blood-red (Teen)
+                EffectMotif.Sparks) { Gravity = 1f, Size = 0.5f, Life = 0.6f },
         };
 
         /// <summary>

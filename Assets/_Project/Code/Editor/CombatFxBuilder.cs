@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Crpg.Unity.Combat;
+using Crpg.Unity.Fx;
 using UnityEditor;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ namespace Crpg.Editor
     public static class CombatFxBuilder
     {
         public const string LibraryPath = "Assets/_Project/Art/Resources/" + CombatFxLibrary.ResourceName + ".asset";
+        public const string FxLibraryPath = "Assets/_Project/Art/Resources/" + FxLibrary.ResourceName + ".asset";
         private const string MaterialFolder = "Assets/_Project/Art/Generated/Materials/Fx";
         private const string FxFolder = "Assets/_Project/Art/ThirdParty/HovlStudio/Fx";
         private const string HovlPack = "Assets/Hovl Studio/Magic effects pack/Prefabs/";
@@ -79,6 +81,9 @@ namespace Crpg.Editor
             }).ToArray();
             library.shieldSpark = havePack ? Copy(ShieldSpark, made) : null;
 
+            // QB-6: the life and accent effects' materials (they share the soft dots).
+            EnsureFxLibrary();
+
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();
             Debug.Log($"Combat effects: library built with {made.Count} Hovl effects.");
@@ -96,6 +101,45 @@ namespace Crpg.Editor
                 Debug.LogException(e);
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// QB-6: builds (or refreshes) the life and accent effects' library (<see cref="FxLibrary"/>): the combat library's
+        /// soft dots plus hard-edged facets, frost flakes and leaves (Crpg/Effects/HardFleck). Safe to call from any
+        /// rebuild step; returns the library.
+        /// </summary>
+        public static FxLibrary EnsureFxLibrary()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(FxLibraryPath));
+            Directory.CreateDirectory(MaterialFolder);
+            AssetDatabase.Refresh();
+            var library = AssetDatabase.LoadAssetAtPath<FxLibrary>(FxLibraryPath);
+            if (library == null)
+            {
+                library = ScriptableObject.CreateInstance<FxLibrary>();
+                AssetDatabase.CreateAsset(library, FxLibraryPath);
+            }
+
+            // The soft dots are the combat library's own: used as they are, made only where they're missing.
+            library.glow = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Fx_SoftGlow.mat") ?? SaveMaterial("Fx_SoftGlow", "Crpg/Effects/SoftGlow", m => m.SetColor("_Color", Color.white));
+            library.soft = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Fx_SoftShade.mat") ?? SaveMaterial("Fx_SoftShade", "Crpg/Effects/SoftShade", m => m.SetColor("_Color", Color.white));
+            library.facet = SaveMaterial("Fx_Facet", "Crpg/Effects/HardFleck", m => Fleck(m, 0f, 0.06f, true));
+            library.flake = SaveMaterial("Fx_Flake", "Crpg/Effects/HardFleck", m => Fleck(m, 1f, 0.1f, true));
+            library.growth = SaveMaterial("Fx_Growth", "Crpg/Effects/HardFleck", m => Fleck(m, 2f, 0.12f, true));
+            library.leaf = SaveMaterial("Fx_Leaf", "Crpg/Effects/HardFleck", m => Fleck(m, 2f, 0.08f, false));
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssets();
+            return library;
+        }
+
+        private static void Fleck(Material material, float shape, float edge, bool additive)
+        {
+            material.SetColor("_Color", Color.white);
+            material.SetFloat("_Shape", shape);
+            material.SetFloat("_Edge", edge);
+            material.SetFloat("_Additive", additive ? 1f : 0f);
+            material.SetFloat("_SrcBlend", (float)(additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.SrcAlpha));
+            material.SetFloat("_DstBlend", (float)(additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha));
         }
 
         private static Material SaveMaterial(string name, string shaderName, Action<Material> setup)
