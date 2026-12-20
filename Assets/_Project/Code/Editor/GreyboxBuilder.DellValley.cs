@@ -851,6 +851,7 @@ namespace Crpg.Editor
                 }
             }
 
+            WestEdgeStand(parent); // QB-13: real trees in front of the backdrop at the west edge (GreyboxBuilder.EdgeStand.cs)
             PlaceLabel(labels, "The Dellwood", new Vector3(-100f, 10f, 40f), 1.3f);
 
             // The Hoar Stone: one grey standing stone, leaning, waist-high to a tall man; offerings at its foot.
