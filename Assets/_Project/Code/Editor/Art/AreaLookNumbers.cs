@@ -67,10 +67,11 @@ namespace Crpg.Editor
             G("Road_Dusk",      new Color(1f, 0.93f, 0.86f),       8f,   0f,   8f,   2f,  1.15f, 0.4f,  0.65f,  0.22f),
             new Grade
             {
-                // QB-5: the Upper Workings: warm lamp pools in brown-grey dark. The darks are lifted a hair and tinted
-                // warm-brown, so the floor between the pools reads as rock, not as black.
-                Name = "Mine_Upper", Filter = new Color(1f, 0.96f, 0.9f), Temperature = 8f, Contrast = 10f, Saturation = -2f,
-                Lift = new Vector4(1.04f, 1f, 0.96f, 0.015f), BloomThreshold = 1f, BloomIntensity = 0.5f, BloomScatter = 0.7f, Vignette = 0.24f,
+                // QB-5: the Upper Workings: warm lamp pools in cool grey-brown dark. The grade itself is nearly neutral
+                // (round 2: a warm grade on top of warm air washed every shot sepia): the lamps bring the warmth, and the
+                // darks lean a little cool so rock away from the lamps reads cooler.
+                Name = "Mine_Upper", Filter = new Color(1f, 0.98f, 0.96f), Temperature = 2f, Contrast = 12f, Saturation = 0f,
+                Lift = new Vector4(0.99f, 1f, 1.03f, 0.008f), BloomThreshold = 1f, BloomIntensity = 0.5f, BloomScatter = 0.7f, Vignette = 0.24f,
             },
             G("Mine_Deep",      new Color(0.94f, 0.98f, 1f),      -6f,   0f,  10f,  -8f,  1f,    0.5f,  0.7f,   0.25f),
             new Grade
@@ -197,9 +198,11 @@ namespace Crpg.Editor
             // The Upper Workings: lanterns and torches carry the picture (warm pools); a faint neutral fill from above
             // gives the rock its form and the one shadow. Dust in the air. The exposure makes up for the darkness
             // dimming the exploration controller lays on top (x0.6), which stays as it is.
-            // QB-5: the lamps burn stronger (and there are more of them, GreyboxBuilder.Lighting), and the air is warm
-            // brown dust that starts close, so the floor between the pools reads as dusty rock instead of black.
-            Fixed("mine-upper", L(C(0.72f, 0.7f, 0.72f), 0.45f, 60f, -40f, 0.7f, C(0.34f, 0.33f, 0.36f), C(0.28f, 0.25f, 0.23f), C(0.17f, 0.14f, 0.12f), 0.3f, C(0.15f, 0.115f, 0.085f), 14f, 75f, 0.5f, 1.7f, 1f, 0.5f, "Mine_Upper")),
+            // QB-5: the lamps burn stronger (and there are more of them, GreyboxBuilder.Lighting) and carry the picture.
+            // Round 2: the warm dust (0.15, 0.115, 0.085 from 14 m) washed every shot in a flat sepia haze; the air is now
+            // a thin, dark, slightly cool grey that only deepens the distance, and the fill is cooler, so rock away from
+            // the lamps reads cool and the warm pools stand out.
+            Fixed("mine-upper", L(C(0.7f, 0.72f, 0.78f), 0.45f, 60f, -40f, 0.7f, C(0.3f, 0.32f, 0.37f), C(0.24f, 0.24f, 0.25f), C(0.14f, 0.13f, 0.12f), 0.3f, C(0.05f, 0.05f, 0.055f), 20f, 120f, 0.5f, 1.7f, 1f, 0.5f, "Mine_Upper")),
             // The Deep Works: the same lamps, but the fill turns cold and the air damp.
             Fixed("mine-deep", L(C(0.62f, 0.7f, 0.85f), 0.45f, 60f, -40f, 0.7f, C(0.3f, 0.34f, 0.42f), C(0.23f, 0.25f, 0.29f), C(0.13f, 0.13f, 0.14f), 0.2f, C(0.06f, 0.08f, 0.1f), 22f, 100f, 0.5f, 1.4f, 1.1f, 0.55f, "Mine_Deep")),
             // The Breach: cold blue-white ward-light; the fill is blue-green, with no violet in it anywhere.

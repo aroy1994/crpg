@@ -59,18 +59,21 @@ namespace Crpg.Game.Exploration
             FogStartScale = 0.45f, FogEndScale = 0.4f, KeyScale = 0.85f, ShadowScale = 0.6f, ExposureShift = 0.05f,
         };
 
-        /// <summary>A grey sky: flatter, closer air. The weather's own sun and shadow factors (WeatherDirector) do the rest.</summary>
+        /// <summary>
+        /// A grey sky: flatter, closer air and soft shadows. The shadows are this layer's (the area look owns the sun's
+        /// shadow strength; WeatherDirector's old 45 % cut is here now). The sun's dimming stays the weather director's.
+        /// </summary>
         public static readonly AtmosphereOverlay Overcast = new AtmosphereOverlay
         {
             Name = "Overcast", FogR = 0.56f, FogG = 0.59f, FogB = 0.62f, FogColourShare = 0.5f,
-            FogStartScale = 0.8f, FogEndScale = 0.7f, ExposureShift = 0.05f,
+            FogStartScale = 0.8f, FogEndScale = 0.7f, ShadowScale = 0.55f, ExposureShift = 0.05f,
         };
 
         /// <summary>Rain: darker, wetter, close grey air.</summary>
         public static readonly AtmosphereOverlay Rain = new AtmosphereOverlay
         {
             Name = "Rain", FogR = 0.42f, FogG = 0.46f, FogB = 0.5f, FogColourShare = 0.55f,
-            FogStartScale = 0.6f, FogEndScale = 0.55f, ExposureShift = -0.05f,
+            FogStartScale = 0.6f, FogEndScale = 0.55f, ShadowScale = 0.5f, ExposureShift = -0.05f,
         };
 
         /// <summary>The three layers in the order their weights come from <see cref="Weights"/>.</summary>

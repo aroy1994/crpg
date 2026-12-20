@@ -81,6 +81,14 @@ namespace Crpg.Unity.Art
             set => keyLight = value;
         }
 
+        private static Light _shadowOwner;
+
+        /// <summary>
+        /// QB-5: true while a running area look sets this light's shadow strength (its base, times the weather's
+        /// layers): the weather director then leaves the shadows alone, so the two never fight frame to frame.
+        /// </summary>
+        public static bool OwnsShadows(Light light) => light != null && _shadowOwner == light;
+
         /// <summary>The mixed light last applied (for tests, the check tool and the developer readout).</summary>
         public AreaLookLight Current { get; private set; }
 
@@ -113,16 +121,24 @@ namespace Crpg.Unity.Art
 
             if (!_heldLook)
             {
-                var area = _exploration != null && _exploration.CurrentArea != null ? looks.IndexForArea(_exploration.CurrentArea.Id) : -1;
+                // QB-5: while a time is held for a screenshot, the look is the one of the area the camera looks at (the
+                // fixed camera spots don't always bring the party along: the opening's adit was shot lit as the yard).
+                var area = _heldTime.HasValue ? AreaAtCamera() : -1;
+                if (area < 0)
+                {
+                    area = _exploration != null && _exploration.CurrentArea != null ? looks.IndexForArea(_exploration.CurrentArea.Id) : -1;
+                }
+
                 if (area >= 0)
                 {
-                    if (_areaSeen)
+                    if (_areaSeen && !_heldTime.HasValue)
                     {
                         _transition.GoTo(area);
                     }
-                    else
+                    else if (!_areaSeen || _transition.Target != area || _transition.Blending)
                     {
-                        // The first area after a load: the party is already there, so there is nothing to fade from.
+                        // The first area after a load (the party is already there: nothing to fade from), or a held
+                        // screenshot moving to another spot: at once, no fade.
                         _transition.Snap(area);
                         _appliedMinute = long.MinValue;
                     }
@@ -237,6 +253,7 @@ namespace Crpg.Unity.Art
             _timeOfDay = InScene(FindAnyObjectByType<TimeOfDayLighting>());
             _camera = InScene(Camera.main);
             _key = keyLight != null ? keyLight : BrightestDirectional();
+            _shadowOwner = _key;
             CollectLocalLights();
             BuildVolumes();
             CacheRows();
@@ -257,6 +274,28 @@ namespace Crpg.Unity.Art
             _prepared = true;
         }
 
+        /// <summary>The look of the smallest area zone around the camera rig's ground point, or -1.</summary>
+        private int AreaAtCamera()
+        {
+            var rig = InScene(FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>());
+            if (rig == null)
+            {
+                return -1;
+            }
+
+            var at = rig.transform.position + new Vector3(0f, 1f, 0f);
+            AreaZone best = null;
+            foreach (var zone in FindObjectsByType<AreaZone>(FindObjectsInactive.Exclude))
+            {
+                if (zone.gameObject.scene == gameObject.scene && zone.Contains(at) && (best == null || zone.Volume < best.Volume))
+                {
+                    best = zone;
+                }
+            }
+
+            return best != null ? looks.IndexForArea(best.AreaId) : -1;
+        }
+
         private T InScene<T>(T found) where T : Component => found != null && found.gameObject.scene == gameObject.scene ? found : null;
 
         private void Unprepare()
@@ -267,6 +306,11 @@ namespace Crpg.Unity.Art
             }
 
             _prepared = false;
+            if (_shadowOwner == _key)
+            {
+                _shadowOwner = null;
+            }
+
             foreach (var volume in _silenced)
             {
                 if (volume != null)

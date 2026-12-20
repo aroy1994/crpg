@@ -137,7 +137,12 @@ namespace Crpg.Unity.World
             Greyness = Mathf.Clamp01((0.45f * _cloud) + (0.2f * _rain) + (0.25f * _fog));
             if (_sun != null)
             {
-                _sun.shadowStrength = _sunShadows * (1f - (0.45f * _cloud) - (0.2f * _fog));
+                // QB-5: one owner for the sun's shadows. Where an area look lights the scene, it sets them (its base,
+                // scaled by its overcast and rain layers from this director's amounts); this only does it elsewhere.
+                if (!Crpg.Unity.Art.AreaLookDirector.OwnsShadows(_sun))
+                {
+                    _sun.shadowStrength = _sunShadows * (1f - (0.45f * _cloud) - (0.2f * _fog));
+                }
             }
 
             if (_fog > 0.001f)
@@ -283,6 +288,19 @@ namespace Crpg.Unity.World
             }
 
             return drops;
+        }
+
+        /// <summary>
+        /// QB-5: a switched-off weather director shows no weather: its light factors go back to clear at once. (They are
+        /// statics the scene's lighting reads every frame; left as they were, a director switched off in the rain kept
+        /// greying and dimming whatever was lit next, as the area-look tests found.) Wetness dries as it always has.
+        /// </summary>
+        private void OnDisable()
+        {
+            SunFactor = 1f;
+            AmbientFactor = 1f;
+            Greyness = 0f;
+            _first = true;
         }
 
         private void OnDestroy()

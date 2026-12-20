@@ -216,12 +216,17 @@ namespace Crpg.Tests.EditMode.Art
         }
 
         [Test]
-        public void TheMine_HasWarmPoolsInDusty_NotBlack_Air()
+        public void TheMine_LampsCarryThePicture_InThinCoolAir()
         {
+            // Round 2 (Run B shots): warm dust air washed the Upper Workings sepia edge to edge. The warmth is the lamps';
+            // the air is dark and leans cool, and the fill is cooler than the lamps.
             var mine = Field<object>(Look("mine-upper"), "Day");
             var fog = Field<Color>(mine, "Fog");
-            Assert.Greater(fog.r, fog.b, "warm dust, not cold damp");
-            Assert.Greater(fog.grayscale, 0.1f, "the air between the pools is not black");
+            Assert.LessOrEqual(fog.r, fog.b, "the air is not warm");
+            Assert.Less(fog.grayscale, 0.08f, "the far floor darkens rather than hazing");
+            Assert.GreaterOrEqual(Field<float>(mine, "FogStart"), 18f, "the air starts beyond the party");
+            var sky = Field<Color>(mine, "Sky");
+            Assert.GreaterOrEqual(sky.b, sky.r, "rock away from the lamps reads cool");
             Assert.GreaterOrEqual(Field<float>(mine, "Warm"), 1.6f, "the lamps carry the picture");
         }
     }
