@@ -809,7 +809,7 @@ namespace Crpg.Editor
                     var roll = random.NextDouble();
                     if (roll < 0.62f)
                     {
-                        Put(parent, Pick(random, "tree-oak-01", "tree-oak-02", "tree-oak-03", "tree_a", "tree_b"), "Tree (oak)", at, yaw, 0.85f + ((float)random.NextDouble() * 0.45f), true);
+                        Put(parent, Pick(random, DellwoodOaks(KitLibrary.Has)), "Tree (oak)", at, yaw, 0.85f + ((float)random.NextDouble() * 0.45f), true);
                     }
                     else if (roll < 0.78f)
                     {
@@ -1164,7 +1164,7 @@ namespace Crpg.Editor
             string[] candidates;
             if (kitName.StartsWith("tree", StringComparison.Ordinal))
             {
-                candidates = new[] { "tree_b", "tree_a" };
+                candidates = TreeStandIns(kitName, KitLibrary.Has);
             }
             else if (kitName.Contains("bush") || kitName.Contains("fern") || kitName.Contains("bracken") || kitName.Contains("reeds") || kitName.Contains("cattails"))
             {
@@ -1203,6 +1203,20 @@ namespace Crpg.Editor
         }
 
         private static string Pick(System.Random random, params string[] names) => names[random.Next(names.Length)];
+
+        /// <summary>
+        /// QB-13: the Dellwood's oak picks. The two kit trees at the end are the r3 Dellwood broadleaves where this computer
+        /// has them, else the old tree_a and tree_b (same count, so the wood's random layout doesn't move).
+        /// </summary>
+        public static string[] DellwoodOaks(Func<string, bool> has) =>
+            new[] { "tree-oak-01", "tree-oak-02", "tree-oak-03", R3Trees.Prefer("tree_a", has), R3Trees.Prefer("tree_b", has) };
+
+        /// <summary>
+        /// QB-13: the kit trees that stand in for a missing tree model, the Dellwood broadleaves first where they're here.
+        /// A willow keeps the old ones (the riverbank's willows stay as they were).
+        /// </summary>
+        public static string[] TreeStandIns(string kitName, Func<string, bool> has) =>
+            kitName.Contains("willow") ? new[] { "tree_b", "tree_a" } : R3Trees.PreferAll(has, "tree_b", "tree_a");
 
         /// <summary>A plain point light (no lantern post, no light zone): a niche lamp, a window.</summary>
         private static Light SmallLight(GameObject parent, string name, Vector3 at, Color color, float range)

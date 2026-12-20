@@ -543,7 +543,8 @@ namespace Crpg.Unity.World
 
             _pauseUntil = Time.time + 5f + (float)(_random.NextDouble() * 15f);
             var spot = PatchPoint();
-            if (!WaterSurface.Near(spot, Mathf.Max(3f, _group.Radius), out var water))
+            // QB-4 round 2: fish rise only in clear water, never in the grey below the tailings seep.
+            if (!WaterSurface.NearClear(spot, Mathf.Max(3f, _group.Radius), out var water))
             {
                 return;
             }

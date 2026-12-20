@@ -115,8 +115,26 @@ namespace Crpg.Editor.Dressing
 
                 Physics.SyncTransforms();
                 var decals = Plan(sceneName, scene);
+                // QB-2 (W): nothing painted on the ground over or at the edge of the water (the river bed sits below the
+                // water, and a mark laid on it, or on the bank lip, would float on the surface or show through it).
+                var water = WaterFootprint.Of(scene);
+                var dry = decals.Count;
+                decals = decals.Where(d => !OverWater(water, d)).ToList();
+                var wetDropped = dry - decals.Count;
                 var root = new GameObject(RootName);
-                var chunks = Build(root, sceneName, decals, matte, wet);
+                // QB-4 round 2: the planning above reads the walk collider (puddles in its hollows); the decals are bent
+                // over the ground that is drawn, so the painted ground never shows through them (DrawnGround).
+                var drawn = DrawnGround.AddTemporary(scene);
+                int chunks;
+                try
+                {
+                    chunks = Build(root, sceneName, decals, matte, wet);
+                }
+                finally
+                {
+                    DrawnGround.Remove(drawn);
+                }
+                report.AppendLine($"{sceneName}: {wetDropped} decals left off the water ({water.TriangleCount} water triangles)");
                 report.AppendLine($"{sceneName}: {decals.Count} decals in {chunks} meshes ("
                     + string.Join(", ", decals.GroupBy(d => d.Slot).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count()}")) + ")");
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -347,6 +365,23 @@ namespace Crpg.Editor.Dressing
 
             Puddles(sceneName, decals, Next);
             return decals;
+        }
+
+        /// <summary>A decal any of whose corners or middle is on the water or within 0.3 m of it.</summary>
+        private static bool OverWater(WaterFootprint water, Decal decal)
+        {
+            var yaw = decal.Yaw * Mathf.Deg2Rad;
+            var right = new Vector2(Mathf.Cos(yaw), -Mathf.Sin(yaw)) * (decal.Size.x * 0.5f);
+            var forward = new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw)) * (decal.Size.y * 0.5f);
+            foreach (var p in new[] { decal.At, decal.At + right + forward, decal.At + right - forward, decal.At - right + forward, decal.At - right - forward })
+            {
+                if (water.Near(p.x, p.y, 0.3f))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static Vector2 Random2(Func<float> next) => new Vector2(next() - 0.5f, next() - 0.5f) * 2f;

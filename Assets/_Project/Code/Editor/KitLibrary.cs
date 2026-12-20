@@ -51,7 +51,13 @@ namespace Crpg.Editor
         };
 
         /// <summary>Trees and posts block only at the trunk, not under the whole crown.</summary>
-        private static readonly HashSet<string> TrunkOnly = new HashSet<string> { "tree_a", "tree_b", "tree_c", "banner_pole", "lantern_post" };
+        private static readonly HashSet<string> TrunkOnly = new HashSet<string>
+        {
+            "tree_a", "tree_b", "tree_c", R3Trees.DellA, R3Trees.DellB, R3Trees.DellPine, "banner_pole", "lantern_post",
+        };
+
+        /// <summary>Whether this piece blocks only at its trunk (a 0.6 m post), so the party walks under its crown.</summary>
+        public static bool BlocksAtTrunkOnly(string name) => TrunkOnly.Contains(name);
 
         /// <summary>Pieces with a light of their own (warm, flickering).</summary>
         private static readonly Dictionary<string, (Vector3 at, float range, float intensity)> Lights = new Dictionary<string, (Vector3, float, float)>
@@ -122,8 +128,11 @@ namespace Crpg.Editor
             // computer); Find() then prefers them. The old prefabs above are still built: they are the fallback, and
             // the new ones copy their colliders.
             var rebuilt = Blender2Prefabs.Build();
+
+            // QB-13: the Dellwood trees (r3 art pass), after the old trees whose colliders they copy.
+            var trees = R3Trees.Build();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Built {count} kit prefabs and {rebuilt} Blender 2 prefabs");
+            Debug.Log($"Built {count} kit prefabs, {rebuilt} Blender 2 prefabs and {trees} Dellwood trees");
         }
 
         public static void BuildFromCommandLine()
@@ -180,6 +189,12 @@ namespace Crpg.Editor
         /// <summary>The old kit's prefab with this name (the flat-colour piece tracked in the repository), or null.</summary>
         public static GameObject FindOld(string name)
         {
+            // QB-13: a Dellwood tree's prefab is committed but its model is not: without the model it isn't there.
+            if (!R3Trees.ModelPresent(name, File.Exists))
+            {
+                return null;
+            }
+
             var guid = AssetDatabase.FindAssets($"{name} t:Prefab", new[] { PrefabFolder })
                 .Where(g => !AssetDatabase.GUIDToAssetPath(g).Replace('\\', '/').Contains(StrayFolder)) // leftovers made by mistake, same names
                 .Where(g => !AssetDatabase.GUIDToAssetPath(g).Replace('\\', '/').StartsWith(Blender2Names.PrefabFolder + "/", StringComparison.Ordinal))

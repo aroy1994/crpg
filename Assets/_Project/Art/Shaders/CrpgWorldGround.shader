@@ -121,7 +121,8 @@ Shader "Crpg/World/Ground"
         {
             float2 i = floor(p);
             float2 f = frac(p);
-            f = f * f * (3.0 - 2.0 * f);
+            // QB-4 round 2: the quintic fade (C2), so thresholds of the noise don't follow the lattice in steps.
+            f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
             float a = GroundHash(i);
             float b = GroundHash(i + float2(1.0, 0.0));
             float c = GroundHash(i + float2(0.0, 1.0));
@@ -133,8 +134,17 @@ Shader "Crpg/World/Ground"
         void EdgeClip(float2 strip, float2 size, float2 worldXZ)
         {
         #if defined(_GROUND_EDGE)
-            float fromEdge = min(min(strip.x, size.x - strip.x), min(strip.y, size.y - strip.y));
-            float ragged = GroundNoise(worldXZ * 2.3) * 0.65 + GroundNoise(worldXZ * 7.1) * 0.35;
+            // QB-4 round 2: a rounded rectangle, and noise on turned, unrelated lattices, three octaves: the mine's scree
+            // and rubble strips read as squares with stepped, grid-aligned edges (the noise's lattice ran with the strip).
+            float2 halfSize = size * 0.5;
+            float2 q = abs(strip - halfSize);
+            float corner = min(halfSize.x, halfSize.y) * 0.85;
+            float2 k = q - (halfSize - corner);
+            float fromEdge = corner - length(max(k, 0.0)) - min(max(k.x, k.y), 0.0);
+            float2 r1 = float2(worldXZ.x * 0.80 - worldXZ.y * 0.60, worldXZ.x * 0.60 + worldXZ.y * 0.80);
+            float2 r2 = float2(worldXZ.x * 0.31 + worldXZ.y * 0.95, -worldXZ.x * 0.95 + worldXZ.y * 0.31);
+            float2 r3 = float2(worldXZ.x * 0.97 + worldXZ.y * 0.26, -worldXZ.x * 0.26 + worldXZ.y * 0.97);
+            float ragged = GroundNoise(r1 * 0.9 + 3.7) * 0.5 + GroundNoise(r2 * 2.3 + 11.3) * 0.32 + GroundNoise(r3 * 6.1 + 29.1) * 0.18;
             clip(fromEdge - _EdgeWidth * ragged);
         #endif
         }

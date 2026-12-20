@@ -76,9 +76,19 @@ namespace Crpg.Editor.Dressing
 
                 var wear = new GameObject("Wear");
                 wear.transform.SetParent(root.transform, false);
-                for (var i = 0; i < set.Wear.Count; i++)
+                // QB-4 round 2: wear lies on the ground that is drawn (DrawnGround), so the painted ground never shows
+                // through a patch where it sits a little above the walk collider.
+                var drawn = DrawnGround.AddTemporary(scene);
+                try
                 {
-                    Wear(wear.transform, set.Wear[i], i, report);
+                    for (var i = 0; i < set.Wear.Count; i++)
+                    {
+                        Wear(wear.transform, set.Wear[i], i, report);
+                    }
+                }
+                finally
+                {
+                    DrawnGround.Remove(drawn);
                 }
 
                 // QB-4: the buildings' weather and lives (Silverdell, the opening yard), and no two mine rocks alike.
@@ -241,32 +251,35 @@ namespace Crpg.Editor.Dressing
         /// </summary>
         private static void ConformToGround(GameObject quad, Transform skip, float lift)
         {
-            const int cells = 6;
+            // QB-4 round 2: a cell every half metre or so each way. A fixed 6 x 6 grid gave a 14 m rut patch 2.3 m cells,
+            // and the shaped ground's hollows poked up through the straight runs between samples as pale polygons.
             var t = quad.transform;
-            var vertices = new Vector3[(cells + 1) * (cells + 1)];
+            var cellsX = ConformCells(t.localScale.x);
+            var cellsY = ConformCells(t.localScale.y);
+            var vertices = new Vector3[(cellsX + 1) * (cellsY + 1)];
             var uv = new Vector2[vertices.Length];
-            for (var iy = 0; iy <= cells; iy++)
+            for (var iy = 0; iy <= cellsY; iy++)
             {
-                for (var ix = 0; ix <= cells; ix++)
+                for (var ix = 0; ix <= cellsX; ix++)
                 {
-                    var local = new Vector3(((float)ix / cells) - 0.5f, ((float)iy / cells) - 0.5f, 0f);
+                    var local = new Vector3(((float)ix / cellsX) - 0.5f, ((float)iy / cellsY) - 0.5f, 0f);
                     var world = t.TransformPoint(local);
                     var rise = Ground(world, skip) + lift - world.y;
                     // Never more than a few centimetres off the quad's own plane where a ray found something odd (a prop's top).
                     local.z = -Mathf.Clamp(rise, -0.6f, 0.6f);
-                    vertices[(iy * (cells + 1)) + ix] = local;
-                    uv[(iy * (cells + 1)) + ix] = new Vector2((float)ix / cells, (float)iy / cells);
+                    vertices[(iy * (cellsX + 1)) + ix] = local;
+                    uv[(iy * (cellsX + 1)) + ix] = new Vector2((float)ix / cellsX, (float)iy / cellsY);
                 }
             }
 
             var triangles = new List<int>();
-            for (var iy = 0; iy < cells; iy++)
+            for (var iy = 0; iy < cellsY; iy++)
             {
-                for (var ix = 0; ix < cells; ix++)
+                for (var ix = 0; ix < cellsX; ix++)
                 {
-                    var a = (iy * (cells + 1)) + ix;
+                    var a = (iy * (cellsX + 1)) + ix;
                     // The same winding as Unity's quad (it faces -Z).
-                    triangles.AddRange(new[] { a, a + cells + 1, a + 1, a + 1, a + cells + 1, a + cells + 2 });
+                    triangles.AddRange(new[] { a, a + cellsX + 1, a + 1, a + 1, a + cellsX + 1, a + cellsX + 2 });
                 }
             }
 
@@ -275,6 +288,9 @@ namespace Crpg.Editor.Dressing
             mesh.RecalculateBounds();
             quad.GetComponent<MeshFilter>().sharedMesh = mesh;
         }
+
+        /// <summary>How many cells a ground patch this long (m) is bent over: about one every half metre, at least 4.</summary>
+        public static int ConformCells(float length) => Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(length) / 0.5f), 4, 64);
 
         /// <summary>The ground height under a point, skipping clickable things and the dressing itself.</summary>
         public static float Ground(Vector3 at, Transform skip)

@@ -285,7 +285,7 @@ namespace Crpg.Editor
             Decor(env, "cart", "Broken Cart", new Vector3(-6.5f, 0f, -24f), 70f);
             var start = Spawn(spawns, SilverdellRoadSpawn, new Vector3(0f, 0f, -30f), 0f);
 
-            var trees = new[] { "tree_a", "tree_b", "tree_c", "tree_c" };
+            var trees = SilverdellWoodTrees(KitLibrary.Has);
             for (var i = 0; i < 26; i++)
             {
                 var x = -58f + ((i % 7) * 3.6f) + Mathf.PerlinNoise(i * 0.7f, 1f) * 2.5f;
@@ -738,5 +738,11 @@ namespace Crpg.Editor
 
             Object.DestroyImmediate(capsule.GetComponent<MeshRenderer>());
         }
+
+        /// <summary>
+        /// QB-13: the wood south-west of the green (tree_c twice: more conifers than broadleaves). The r3 Dellwood trees
+        /// where this computer has them, else the old tree_a, tree_b and tree_c.
+        /// </summary>
+        public static string[] SilverdellWoodTrees(System.Func<string, bool> has) => R3Trees.PreferAll(has, "tree_a", "tree_b", "tree_c", "tree_c");
     }
 }
