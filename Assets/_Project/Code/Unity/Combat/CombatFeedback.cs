@@ -16,7 +16,7 @@ namespace Crpg.Unity.Combat
     /// library are used where the pack is in the project; plain particles stand in for anything missing.
     /// </summary>
     [RequireComponent(typeof(CombatController))]
-    public sealed class CombatFeedback : MonoBehaviour
+    public sealed partial class CombatFeedback : MonoBehaviour
     {
         /// <summary>Meters a normal hit pushes its target back (a critical hit pushes twice as far).</summary>
         public const float HitNudge = 0.14f;
@@ -45,12 +45,13 @@ namespace Crpg.Unity.Combat
         /// <summary>Every beat played so far (tests check combat showed what happened).</summary>
         public List<CombatFxKind> Played { get; } = new List<CombatFxKind>();
 
-        /// <summary>How many effect objects (bolts, bursts, impacts, lights) are alive right now.</summary>
-        public int LiveEffects => transform.Cast<Transform>().Count(t => t.name.StartsWith("Fx "));
+        /// <summary>How many effect objects (bolts, bursts, impacts, lights) are alive right now (pooled ones waiting to be reused are switched off and not counted).</summary>
+        public int LiveEffects => transform.Cast<Transform>().Count(t => t.gameObject.activeSelf && t.name.StartsWith("Fx "));
 
         private void Awake()
         {
             _controller = GetComponent<CombatController>();
+            SetUpPools();
             _library = CombatFxLibrary.Load();
             _glow = _library != null && _library.glow != null ? _library.glow : MakeMaterial("Crpg/Effects/SoftGlow");
             _flash = _library != null && _library.flash != null ? _library.flash : MakeMaterial("Crpg/Effects/HitFlash");
@@ -127,6 +128,7 @@ namespace Crpg.Unity.Combat
 
         private void Update()
         {
+            ReturnDue();
             for (var i = _flashes.Count - 1; i >= 0; i--)
             {
                 if (!_flashes[i].Step(Time.deltaTime))
@@ -607,9 +609,9 @@ namespace Crpg.Unity.Combat
 
         private LineRenderer Line(string name, Color color, float width)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, true);
-            var line = go.AddComponent<LineRenderer>();
+            var line = _lines.Take();
+            line.name = name;
+            line.gameObject.SetActive(true);
             line.sharedMaterial = _trail;
             line.useWorldSpace = true;
             line.widthMultiplier = width;
@@ -621,7 +623,7 @@ namespace Crpg.Unity.Combat
             return line;
         }
 
-        private static IEnumerator FadeLine(LineRenderer line, float width, float seconds, System.Action jag)
+        private IEnumerator FadeLine(LineRenderer line, float width, float seconds, System.Action jag)
         {
             var start = Time.time;
             var color = line.startColor;
@@ -642,10 +644,7 @@ namespace Crpg.Unity.Combat
                 yield return null;
             }
 
-            if (line != null)
-            {
-                Destroy(line.gameObject);
-            }
+            ReleaseLine(line);
         }
 
         private void SpellHit(CombatFx fx)
@@ -710,10 +709,8 @@ namespace Crpg.Unity.Combat
         /// <summary>A glowing orb with a trail flying from one point to another; returns its flight time.</summary>
         private float Bolt(Vector3 from, Vector3 to, Color color, float size, float speed, bool light, ElementLook look = null)
         {
-            var bolt = new GameObject("Fx Bolt");
-            bolt.transform.SetParent(transform, true);
-            bolt.transform.position = from;
-            var trail = bolt.AddComponent<TrailRenderer>();
+            var trail = TakeBolt(from);
+            var bolt = trail.gameObject;
             trail.sharedMaterial = _trail;
             trail.time = 0.18f;
             trail.widthMultiplier = Mathf.Max(0.05f, size * 2.5f);
@@ -742,15 +739,14 @@ namespace Crpg.Unity.Combat
                 }
             }
 
+            // The pooled bolt carries its own light, switched on only for spells.
+            var glow = bolt.GetComponentInChildren<Light>(true);
+            glow.enabled = light;
             if (light)
             {
-                var glow = new GameObject("Bolt Light").AddComponent<Light>();
-                glow.transform.SetParent(bolt.transform, false);
-                glow.type = LightType.Point;
                 glow.color = color;
                 glow.intensity = 2.5f;
                 glow.range = 4f;
-                glow.shadows = LightShadows.None;
             }
 
             var seconds = Mathf.Clamp(Vector3.Distance(from, to) / speed, 0.08f, 0.6f);
@@ -785,7 +781,7 @@ namespace Crpg.Unity.Combat
                 lamp.enabled = false;
             }
 
-            Destroy(bolt.gameObject, 0.5f);
+            _boltDue.Add(bolt.gameObject, Time.time + 0.5f);
         }
 
         /// <summary>A ring of light spreading over the ground to the area's edge, with sparks thrown up inside it.</summary>
@@ -806,15 +802,12 @@ namespace Crpg.Unity.Combat
 
         private ParticleSystem Burst(Vector3 at, Color color, int count, float speed, float size, float life, Vector3? direction, float angle, float gravity, float radius = 0.1f)
         {
-            var go = new GameObject("Fx Burst");
-            go.transform.SetParent(transform, true);
+            var system = TakeBurst();
+            var go = system.gameObject;
             go.transform.position = at;
             go.transform.rotation = direction.HasValue && direction.Value.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(direction.Value) : Quaternion.identity;
-            var system = go.AddComponent<ParticleSystem>();
-            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             var main = system.main;
-            main.playOnAwake = false;
             main.loop = false;
             main.duration = 0.25f;
             main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.6f, life);
@@ -827,9 +820,10 @@ namespace Crpg.Unity.Combat
 
             var emission = system.emission;
             emission.rateOverTime = 0f;
+            emission.burstCount = count > 0 ? 1 : 0;
             if (count > 0)
             {
-                emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) });
+                emission.SetBurst(0, new ParticleSystem.Burst(0f, (short)count));
             }
 
             var shape = system.shape;
@@ -838,24 +832,9 @@ namespace Crpg.Unity.Combat
             shape.angle = Mathf.Clamp(angle, 0f, 90f);
             shape.radius = radius;
 
-            var fade = system.colorOverLifetime;
-            fade.enabled = true;
-            var gradient = new Gradient();
-            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.8f, 0.4f), new GradientAlphaKey(0f, 1f) });
-            fade.color = gradient;
-
-            var shrink = system.sizeOverLifetime;
-            shrink.enabled = true;
-            shrink.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.3f));
-
-            var renderer = go.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = _glow;
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-
             system.Play();
-            Destroy(go, life + 1.5f);
+            // The fade, shrink and renderer were set when the pooled burst was made (see CombatFeedback.Pooling).
+            _burstDue.Add(system, Time.time + life + 1.5f);
             return system;
         }
 
@@ -867,23 +846,26 @@ namespace Crpg.Unity.Combat
                 return false;
             }
 
-            var effect = Instantiate(prefab, at, Quaternion.identity, transform);
+            var effect = TakeSpawn(prefab, at);
             effect.name = "Fx " + prefab.name;
             effect.transform.localScale = Vector3.one * scale;
             effect.SetActive(true);
-            foreach (var system in effect.GetComponentsInChildren<ParticleSystem>(true))
+            effect.GetComponentsInChildren(true, _childSystems);
+            foreach (var system in _childSystems)
             {
+                // A reused effect starts again from the top, as a fresh one would.
+                system.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
                 system.Play(false);
             }
 
-            Destroy(effect, 3f);
+            _childSystems.Clear();
+            _spawnDue.Add(effect, Time.time + 3f);
             return true;
         }
 
         private void FlashLight(Vector3 at, Color color, float intensity, float seconds, float range = 5f)
         {
-            var lamp = new GameObject("Fx Light").AddComponent<Light>();
-            lamp.transform.SetParent(transform, true);
+            var lamp = TakeLight();
             lamp.transform.position = at;
             lamp.type = LightType.Point;
             lamp.color = color;
@@ -893,7 +875,7 @@ namespace Crpg.Unity.Combat
             StartCoroutine(FadeLight(lamp, intensity, seconds));
         }
 
-        private static IEnumerator FadeLight(Light lamp, float intensity, float seconds)
+        private IEnumerator FadeLight(Light lamp, float intensity, float seconds)
         {
             var start = Time.time;
             while (lamp != null && Time.time - start < seconds)
@@ -902,10 +884,7 @@ namespace Crpg.Unity.Combat
                 yield return null;
             }
 
-            if (lamp != null)
-            {
-                Destroy(lamp.gameObject);
-            }
+            ReleaseLight(lamp);
         }
 
         private void Flash(CombatantView view, float strength, Color color)

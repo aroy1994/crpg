@@ -1,8 +1,11 @@
-// QB-2: the tailings ponds' warning board. Run: node Tools/Art/build-keep-out-sign.mjs
+// QB-2: the tailings ponds' warning board. Run: node Tools/Art/build-keep-out-sign.mjs [--preview <folder>]
 //
 // Writes Assets/_Project/Art/Water/Textures/T_keep_out_sign.png (256 x 128): three weathered planks with "KEEP OUT"
-// daubed big in dark tar and "SOFT GROUND" smaller under it, drips and wear knocked out of the paint. Painted with a
-// blocky hand-made letter set (below) rather than a font, so it reads as crude and rebuilds the same every time.
+// brushed big in dark tar and "SOFT GROUND" smaller under it. Batch 16: the letters are brush strokes, not a font or a
+// pixel grid. Each letter is a few strokes (below) swept with a round brush that swells where it lands, thins and
+// goes dry towards the end of the stroke (bristle streaks), wobbles a little, and sometimes drips. It rebuilds the
+// same every time. --preview also writes a 4x close-up and a "game distance" view (the board shrunk to the ~150 px it
+// covers on a 1080p screen from about 20 m, then blown up) so the lettering can be checked for readability.
 import { deflateSync } from 'node:zlib';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -33,27 +36,53 @@ function fbm(x, y, seed, octaves = 4) {
   return total;
 }
 
-// A 5 x 7 letter set, only the letters the board needs.
-const GLYPHS = {
-  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
-  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01110'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+// ---- The letters: strokes in letter space (x across, y down, the letter is 1 tall), in the order a hand paints them.
+// Plain sturdy capitals, the way a miner would letter a board, only the ones this board needs.
+function arc(cx, cy, rx, ry, fromDeg, toDeg, steps = 14) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = ((fromDeg + ((toDeg - fromDeg) * i) / steps) * Math.PI) / 180;
+    pts.push([cx + rx * Math.cos(a), cy - ry * Math.sin(a)]);
+  }
+  return pts;
+}
+
+const LETTERS = {
+  K: { w: 0.66, strokes: [[[0.1, 0], [0.1, 1]], [[0.6, 0.01], [0.13, 0.56]], [[0.3, 0.38], [0.64, 1]]] },
+  E: { w: 0.58, strokes: [[[0.1, 0], [0.1, 1]], [[0.1, 0.02], [0.56, 0]], [[0.1, 0.49], [0.46, 0.5]], [[0.1, 0.98], [0.58, 1]]] },
+  P: { w: 0.6, strokes: [[[0.1, 1], [0.1, 0]], [[0.1, 0.02], [0.36, 0.01], [0.54, 0.1], [0.58, 0.26], [0.52, 0.42], [0.34, 0.52], [0.1, 0.53]]] },
+  O: { w: 0.74, strokes: [arc(0.37, 0.5, 0.33, 0.5, 100, 470, 20)] },
+  U: { w: 0.68, strokes: [[[0.08, 0], [0.08, 0.62], [0.13, 0.86], [0.34, 1], [0.56, 0.86], [0.61, 0.62], [0.61, 0]]] },
+  T: { w: 0.66, strokes: [[[0, 0.03], [0.66, 0]], [[0.33, 0.02], [0.34, 1]]] },
+  S: { w: 0.6, strokes: [[[0.56, 0.12], [0.42, 0.01], [0.22, 0.01], [0.08, 0.13], [0.1, 0.32], [0.3, 0.46], [0.5, 0.58], [0.58, 0.76], [0.5, 0.93], [0.3, 1], [0.1, 0.96], [0.02, 0.86]]] },
+  F: { w: 0.54, strokes: [[[0.1, 0], [0.1, 1]], [[0.1, 0.02], [0.54, 0]], [[0.1, 0.49], [0.44, 0.5]]] },
+  G: { w: 0.72, strokes: [arc(0.37, 0.5, 0.34, 0.5, 40, 340, 18), [[0.4, 0.57], [0.7, 0.57], [0.69, 0.9]]] },
+  R: { w: 0.62, strokes: [[[0.1, 1], [0.1, 0]], [[0.1, 0.02], [0.36, 0.01], [0.54, 0.1], [0.58, 0.26], [0.52, 0.42], [0.34, 0.52], [0.1, 0.53]], [[0.32, 0.52], [0.62, 1]]] },
+  N: { w: 0.7, strokes: [[[0.1, 1], [0.1, 0]], [[0.11, 0], [0.6, 1]], [[0.61, 1], [0.6, 0]]] },
+  D: { w: 0.68, strokes: [[[0.1, 0], [0.1, 1]], [[0.1, 0.02], [0.32, 0.02], [0.54, 0.14], [0.64, 0.5], [0.54, 0.86], [0.32, 0.98], [0.1, 0.98]]] },
+  ' ': { w: 0.3, strokes: [] },
 };
 
+// Catmull-Rom through the points, so curved letters sweep instead of bending at corners.
+function smooth(points, per = 6) {
+  if (points.length < 3) return points;
+  const out = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) {
+      const t = k / per, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
+// ---- The planks: three boards, grain along x, dark gaps, a weathered grey-brown.
 const px = new Float32Array(W * H * 3);
 const paint = new Float32Array(W * H); // how much tar covers each pixel
 
-// The planks: three boards, grain along x, dark gaps, a weathered grey-brown.
 for (let y = 0; y < H; y++) {
   for (let x = 0; x < W; x++) {
     const board = Math.floor(y / (H / 3));
@@ -70,58 +99,105 @@ for (let y = 0; y < H; y++) {
   }
 }
 
-// Daub a line of text: each glyph cell is a rough blob of tar, the stroke wobbles, and drips run down.
-function daub(text, cx, cy, cell, seed) {
-  const width = text.length * 6 * cell - cell;
-  const x0 = Math.round(cx - width / 2);
-  const y0 = Math.round(cy - (7 * cell) / 2);
-  for (let c = 0; c < text.length; c++) {
-    const glyph = GLYPHS[text[c]];
-    const lean = (hash(c, 0, seed) - 0.5) * 0.12;
-    const lift = (hash(c, 1, seed) - 0.5) * cell * 0.8;
-    for (let gy = 0; gy < 7; gy++) {
-      for (let gx = 0; gx < 5; gx++) {
-        if (glyph[gy][gx] !== '1') continue;
-        const bx = x0 + (c * 6 + gx) * cell + gy * cell * lean;
-        const by = y0 + gy * cell + lift;
-        const r = cell * 0.78;
-        for (let y = Math.floor(by - r); y <= Math.ceil(by + cell + r); y++) {
-          for (let x = Math.floor(bx - r); x <= Math.ceil(bx + cell + r); x++) {
-            if (x < 0 || y < 0 || x >= W || y >= H) continue;
-            const dx = Math.max(0, Math.abs(x - (bx + cell / 2)) - cell / 2);
-            const dy = Math.max(0, Math.abs(y - (by + cell / 2)) - cell / 2);
-            const d = Math.hypot(dx, dy) + (fbm(x * 0.3, y * 0.3, seed + 5, 2) - 0.5) * cell * 0.45;
-            if (d < r * 0.4) paint[y * W + x] = 1;
-          }
-        }
-        // A drip off the bottom of some strokes.
-        if ((gy === 6 || glyph[gy + 1]?.[gx] !== '1') && hash(c * 7 + gx, gy, seed + 9) > 0.72) {
-          const len = 3 + hash(c, gx + gy, seed + 3) * cell * 3;
-          const dx = Math.round(bx + cell * (0.3 + 0.4 * hash(gx, c, seed)));
-          for (let k = 0; k < len; k++) {
-            const y = Math.round(by + cell + k);
-            if (y < H) { paint[y * W + dx] = 1; if (k < len * 0.6 && dx + 1 < W) paint[y * W + dx + 1] = 1; }
-          }
-        }
+// ---- The brush.
+// Sweeps a round brush of radius r along a path (pixel coordinates). Each pixel keeps the most paint any dab gave it.
+// Across the brush, bristle streaks: near the end of a stroke the brush runs dry and some streaks leave bare wood.
+function brush(path, r, seed, dryFrom = 0.7) {
+  const pts = [];
+  let total = 0;
+  for (let i = 0; i < path.length; i++) {
+    if (i > 0) total += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+    pts.push({ x: path[i][0], y: path[i][1], at: total });
+  }
+
+  if (total < 0.5) return;
+  const step = 0.35;
+  let seg = 0;
+  for (let d = 0; d <= total; d += step) {
+    while (seg < pts.length - 2 && pts[seg + 1].at < d) seg++;
+    const a = pts[seg], b = pts[seg + 1];
+    const t = b.at > a.at ? (d - a.at) / (b.at - a.at) : 0;
+    const s = d / total;
+    // Tangent and normal, then a slow wobble of the hand across the stroke.
+    let tx = b.x - a.x, ty = b.y - a.y;
+    const tl = Math.hypot(tx, ty) || 1;
+    tx /= tl; ty /= tl;
+    const nx = -ty, ny = tx;
+    const wobble = (valueNoise(d * 0.08, 0.5, seed) - 0.5) * r * 0.35;
+    const cx = a.x + (b.x - a.x) * t + nx * wobble;
+    const cy = a.y + (b.y - a.y) * t + ny * wobble;
+    // Pressure: the brush lands full, swells a touch, and lifts off thinner.
+    const press = (s < 0.08 ? 1.08 : 1) * (1 - 0.25 * Math.max(0, (s - 0.75) / 0.25)) * (0.92 + 0.16 * valueNoise(d * 0.05, 3.5, seed + 1));
+    const rr = r * press;
+    const dry = Math.max(0, (s - dryFrom) / (1 - dryFrom));
+    for (let y = Math.floor(cy - rr - 1); y <= Math.ceil(cy + rr + 1); y++) {
+      for (let x = Math.floor(cx - rr - 1); x <= Math.ceil(cx + rr + 1); x++) {
+        if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        const ragged = (valueNoise(x * 0.7, y * 0.7, seed + 7) - 0.5) * 0.9; // a rough, not a ruled, edge
+        let cov = Math.min(1, Math.max(0, rr - Math.hypot(dx, dy) + 0.5 + ragged));
+        if (cov <= 0) continue;
+        // Bristle streaks run along the stroke: which streak a pixel is in depends on its place across the brush.
+        const across = (dx * nx + dy * ny) / rr;
+        const streak = valueNoise(across * 3.2 + 10, d * 0.04, seed + 13);
+        if (streak < 0.2 + dry * 0.6) cov *= 0.3 + 0.35 * (1 - dry);
+        const i = y * W + x;
+        if (cov > paint[i]) paint[i] = cov;
       }
     }
   }
 }
 
-daub('KEEP OUT', W / 2, 50, 5, 21);
-daub('SOFT GROUND', W / 2, 101, 2.4, 37);
+// A drip running down from (x, y): a thin line that thickens into a bead at its end.
+function drip(x, y, len, r) {
+  const path = [];
+  for (let k = 0; k <= len; k += 1) path.push([x + Math.sin(k * 0.3) * 0.3, y + k]);
+  brush(path, r, 99, 1);
+  brush([[x, y + len], [x, y + len + 0.6]], r * 1.5, 98, 1);
+}
 
-// The tar: near-black, thinner where it has worn off the grain, flaked in places.
+// Paints a line of text centred at (cx, cy) with letters `size` pixels tall and a brush of radius `r`.
+function letter(text, cx, cy, size, r, seed, drips) {
+  const gap = 0.13;
+  let width = 0;
+  for (const ch of text) width += (LETTERS[ch].w + gap) * size;
+  width -= gap * size;
+  let x = cx - width / 2;
+  [...text].forEach((ch, c) => {
+    const glyph = LETTERS[ch];
+    // A hand doesn't keep a ruler's line: each letter sits a little high or low, leans, and is a touch bigger or smaller.
+    const scale = size * (0.96 + 0.08 * hash(c, 2, seed));
+    const lift = (hash(c, 1, seed) - 0.5) * size * 0.07;
+    const lean = (hash(c, 0, seed) - 0.5) * 0.08;
+    const top = cy - scale / 2 + lift;
+    glyph.strokes.forEach((stroke, k) => {
+      const path = smooth(stroke).map(([u, v]) => [x + (u + (0.5 - v) * lean) * scale, top + v * scale]);
+      brush(path, r, seed + c * 31 + k * 7);
+      // Some downstrokes that end on the baseline let a drip of tar run.
+      const end = stroke[stroke.length - 1];
+      if (drips && end[1] > 0.95 && hash(c, k, seed + 5) > 0.72) {
+        const [ex, ey] = path[path.length - 1];
+        drip(ex + (hash(k, c, seed) - 0.5) * r, ey + r * 0.4, 3 + hash(c, k, seed + 8) * size * 0.22, Math.max(0.9, r * 0.32));
+      }
+    });
+    x += (glyph.w + gap) * scale;
+  });
+}
+
+letter('KEEP OUT', W / 2, 44, 40, 4.2, 21, true);
+letter('SOFT GROUND', W / 2, 104, 25, 2.6, 37, false);
+
+// ---- The tar: near-black, thinner where it has soaked into the grain or flaked off. Kept dark enough to read.
 for (let y = 0; y < H; y++) {
   for (let x = 0; x < W; x++) {
     let t = paint[y * W + x];
     if (t <= 0) continue;
     const wear = fbm(x * 0.12, y * 0.6, 51, 3);
-    t *= wear > 0.62 ? 0.35 : 0.92;
+    t *= wear > 0.66 ? 0.55 : 0.94;
     const i = (y * W + x) * 3;
     px[i] = px[i] * (1 - t) + 0.07 * t;
-    px[i + 1] = px[i + 1] * (1 - t) + 0.065 * t;
-    px[i + 2] = px[i + 2] * (1 - t) + 0.06 * t;
+    px[i + 1] = px[i + 1] * (1 - t) + 0.062 * t;
+    px[i + 2] = px[i + 2] * (1 - t) + 0.055 * t;
   }
 }
 
@@ -135,7 +211,7 @@ for (let y = 0; y < H; y++) {
   }
 }
 
-// PNG (RGB, 8 bit).
+// ---- PNG (RGB, 8 bit).
 function crc32(buf) {
   let c, crc = 0xffffffff;
   for (let n = 0; n < buf.length; n++) {
@@ -153,15 +229,48 @@ function chunk(type, data) {
   return Buffer.concat([len, td, crc]);
 }
 
-const raw = Buffer.alloc((W * 3 + 1) * H);
-for (let y = 0; y < H; y++) {
-  raw[y * (W * 3 + 1)] = 0;
-  for (let x = 0; x < W * 3; x++) raw[y * (W * 3 + 1) + 1 + x] = Math.max(0, Math.min(255, Math.round(Math.pow(px[y * W * 3 + x], 1 / 1.0) * 255)));
+function encodePng(rgb, w, h) {
+  const raw = Buffer.alloc((w * 3 + 1) * h);
+  for (let y = 0; y < h; y++) {
+    raw[y * (w * 3 + 1)] = 0;
+    for (let x = 0; x < w * 3; x++) raw[y * (w * 3 + 1) + 1 + x] = Math.max(0, Math.min(255, Math.round(rgb[y * w * 3 + x] * 255)));
+  }
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-const ihdr = Buffer.alloc(13);
-ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 2; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
-const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+const png = encodePng(px, W, H);
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, png);
 console.log(`wrote ${OUT} (${png.length} bytes)`);
+
+// ---- Previews (not part of the game): a close-up, and the board as small as it is on screen in play.
+function resample(src, sw, sh, dw, dh) {
+  // Box filter going down, nearest going up: the small view averages like a GPU's mip, the big one shows pixels.
+  const out = new Float32Array(dw * dh * 3);
+  for (let y = 0; y < dh; y++) {
+    for (let x = 0; x < dw; x++) {
+      const x0 = Math.floor((x * sw) / dw), x1 = Math.max(x0 + 1, Math.floor(((x + 1) * sw) / dw));
+      const y0 = Math.floor((y * sh) / dh), y1 = Math.max(y0 + 1, Math.floor(((y + 1) * sh) / dh));
+      for (let k = 0; k < 3; k++) {
+        let sum = 0;
+        for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) sum += src[(yy * sw + xx) * 3 + k];
+        out[(y * dw + x) * 3 + k] = sum / ((x1 - x0) * (y1 - y0));
+      }
+    }
+  }
+  return out;
+}
+
+const previewAt = process.argv.indexOf('--preview');
+if (previewAt >= 0 && process.argv[previewAt + 1]) {
+  const dir = resolve(process.argv[previewAt + 1]);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'keep-out-close.png'), encodePng(resample(px, W, H, W * 4, H * 4), W * 4, H * 4));
+  // About 150 x 75 px on a 1080p screen from 20 m with the camera 50 degrees down (foreshortened a little).
+  const small = resample(px, W, H, 150, 62);
+  writeFileSync(join(dir, 'keep-out-game.png'), encodePng(resample(small, 150, 62, 600, 248), 600, 248));
+  console.log(`previews in ${dir}`);
+}
