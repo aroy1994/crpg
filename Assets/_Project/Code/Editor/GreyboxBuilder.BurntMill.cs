@@ -130,6 +130,15 @@ namespace Crpg.Editor
                 ("rock-granite-01", 9f, -13f, 120f), ("tree-stump-01", -7.5f, -13.5f, 0f),
             })
             {
+                // QB-13 round 2: the Dellwood oak and willow where this computer has them, as kit prefabs (a trunk
+                // collider, LODs and fading), else the bot kit's model (whose collider is its whole crown).
+                var dell = R3Trees.Prefer(piece);
+                if (dell != piece)
+                {
+                    Kit(env, dell, dell, new Vector3(x, 0f, z), yaw);
+                    continue;
+                }
+
                 Bot(env, Biomes, piece, new Vector3(x, 0f, z), yaw, 1f, true);
             }
 

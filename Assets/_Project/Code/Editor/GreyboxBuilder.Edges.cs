@@ -211,7 +211,12 @@ namespace Crpg.Editor
             }
 
             forest = Mathf.Clamp01(forest);
-            var crowns = forest > 0.15f ? (4.2f + (3f * Mathf.PerlinNoise(x * 0.23f, z * 0.23f))) * Mathf.SmoothStep(0f, 1f, (forest - 0.15f) / 0.6f) : 0f;
+            // QB-13: the crowns' height and their colour come from the same share, so wherever the land rises into
+            // crowns it is painted and shaded as canopy. Round 3 raised the crowns from forest 0.15 while the colour
+            // waited for 0.25 to 0.55: a bare, heath-coloured shelf 2 to 5 m high stood along the west edge, which the
+            // camera there saw close up as a flat pale slab.
+            var canopy = CanopyShare(forest);
+            var crowns = canopy > 0f ? (4.2f + (3f * Mathf.PerlinNoise(x * 0.23f, z * 0.23f))) * canopy : 0f;
 
             // Under the painted rim, the bare land keeps below the painted ground.
             var under = o <= land.Margin ? -0.3f : -0.3f * (1f - Mathf.Clamp01((o - land.Margin) / 4f));
@@ -271,10 +276,14 @@ namespace Crpg.Editor
             var turn = Mathf.PerlinNoise((x * 0.09f) + 31f, (z * 0.09f) + 17f);
             var crown = turn < 0.4f ? Color.Lerp(olive, bronze, turn / 0.4f) : Color.Lerp(bronze, rust, (turn - 0.4f) / 0.6f);
             crown = Color.Lerp(crown, evergreen, Mathf.Clamp01((0.35f * west) + (n2 < 0.35f ? 0.45f : 0f)));
-            var color = Color.Lerp(ground, crown, Mathf.SmoothStep(0f, 1f, (forest - 0.25f) / 0.3f));
-            color.a = forest;
+            var canopy = CanopyShare(forest);
+            var color = Color.Lerp(ground, crown, canopy);
+            color.a = canopy; // the shader's crown breakup and bulge follow the same share
             return color;
         }
+
+        /// <summary>How much of the backdrop at a point is canopy (0..1) for its forest share: crowns' height, colour and shading.</summary>
+        public static float CanopyShare(float forest) => Mathf.SmoothStep(0f, 1f, (forest - 0.15f) / 0.6f);
 
         /// <summary>The grid's lines along one axis: 2.5 m apart within 80 m of the edge, 8 m apart beyond.</summary>
         private static List<float> BackdropLines(float min, float max)

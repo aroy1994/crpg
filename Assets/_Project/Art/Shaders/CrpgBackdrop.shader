@@ -96,14 +96,16 @@ Shader "Crpg/Backdrop"
                 half3 albedo = input.color.rgb;
                 float canopy = saturate(input.color.a);
                 // Crowns: clumps a few metres across, darker in the gaps between them, lit on top.
-                float crowns = Crowns(p.xz);
+                // QB-13: sampled on x, z shifted by the height, so the clumps carry on up a steep face of crowns.
+                float2 q = p.xz + p.y * float2(0.55, -0.45);
+                float crowns = Crowns(q);
                 // Round 3: each crown bulges (a normal from the clumps' slope) and has its own shade, so the wood reads
                 // as trees close up too, not as a smooth painted slab (run C, the map's west edge).
                 const float e = 0.35;
-                float cx = Crowns(p.xz + float2(e, 0.0));
-                float cz = Crowns(p.xz + float2(0.0, e));
+                float cx = Crowns(q + float2(e, 0.0));
+                float cz = Crowns(q + float2(0.0, e));
                 n = normalize(n + float3(-(cx - crowns), 0.0, -(cz - crowns)) * (_CrownBump / e) * canopy);
-                float tree = Hash(floor(p.xz * _CanopyScale * 1.3));
+                float tree = Hash(floor(q * _CanopyScale * 1.3));
                 albedo *= lerp(1.0, (0.4 + 0.9 * crowns) * (0.8 + 0.4 * tree) * 0.85, canopy);
                 // Rock and field: a little broken colour so the far land isn't flat paint.
                 albedo *= lerp(0.9 + 0.2 * Noise(p.xz * 0.21 + 3.0), 1.0, canopy);

@@ -361,6 +361,35 @@ namespace Crpg.Tests.EditMode.World
         }
 
         [Test]
+        public void WhereTheBackdropRisesIntoCrowns_ItIsCanopy_NeverABareShelf()
+        {
+            // QB-13: the same land without any forest is the bare ground; whatever stands above that is crowns and must be
+            // coloured and shaded as canopy (the colour's alpha is the shader's canopy share).
+            var land = GreyboxBuilder.SilverdellEdgeLand();
+            var bare = GreyboxBuilder.SilverdellEdgeLand();
+            bare.NorthForest = bare.EastForest = bare.SouthForest = bare.WestForest = 0f;
+            bare.SouthFarmed = false;
+            var checkedPoints = 0;
+            for (var z = land.Play.yMin; z <= land.Play.yMax; z += 2.5f)
+            {
+                for (var o = 0f; o <= 30f; o += 1.25f)
+                {
+                    var x = land.Play.xMin - o;
+                    var h = GreyboxBuilder.BackdropHeight(land, x, z, out var forest, out var color);
+                    var ground = GreyboxBuilder.BackdropHeight(bare, x, z, out _, out _);
+                    Assert.AreEqual(GreyboxBuilder.CanopyShare(forest), color.a, 1e-4f, "the colour carries the canopy share");
+                    if (h - ground > 1f)
+                    {
+                        checkedPoints++;
+                        Assert.That(color.a, Is.GreaterThanOrEqualTo(0.12f), $"({x}, {z}): {h - ground:0.0} m of crowns, canopy {color.a:0.00}");
+                    }
+                }
+            }
+
+            Assert.That(checkedPoints, Is.GreaterThan(50), "the west edge has a wood to check");
+        }
+
+        [Test]
         public void TheWoodPastTheWestEdge_RisesOnARaggedLine_NotAWall()
         {
             var land = GreyboxBuilder.SilverdellEdgeLand();

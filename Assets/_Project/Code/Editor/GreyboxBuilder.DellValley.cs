@@ -593,7 +593,7 @@ namespace Crpg.Editor
                         var downstream = at.x < 62f || at.y < 50f;
                         if (roll < 0.06f)
                         {
-                            Put(river.gameObject, Pick(random, "tree-willow-01", "tree-willow-02", "tree-willow-03", "tree_c"), "Tree (willow)", at, yaw, 0.9f + ((float)random.NextDouble() * 0.3f), true);
+                            Put(river.gameObject, Pick(random, RiverWillows(KitLibrary.Has)), "Tree (willow)", at, yaw, 0.9f + ((float)random.NextDouble() * 0.3f), true);
                         }
                         else if (roll < 0.42f && !downstream)
                         {
@@ -931,7 +931,7 @@ namespace Crpg.Editor
                         continue;
                     }
 
-                    Put(parent, Pick(random, "tree-oak-02", "tree-oak-03", "tree_b"), "Tree (apple)", at, (float)random.NextDouble() * 360f, 0.5f + ((float)random.NextDouble() * 0.12f), true);
+                    Put(parent, Pick(random, OrchardTrees(KitLibrary.Has)), "Tree (apple)", at, (float)random.NextDouble() * 360f, 0.5f + ((float)random.NextDouble() * 0.12f), true);
                     if (random.NextDouble() < 0.6f)
                     {
                         Put(parent, "apples_three", "Windfalls", at + new Vector2(1.4f, 0.6f), (float)random.NextDouble() * 360f, 1f, false);
@@ -1205,15 +1205,26 @@ namespace Crpg.Editor
         private static string Pick(System.Random random, params string[] names) => names[random.Next(names.Length)];
 
         /// <summary>
-        /// QB-13: the Dellwood's oak picks. The two kit trees at the end are the r3 Dellwood broadleaves where this computer
-        /// has them, else the old tree_a and tree_b (same count, so the wood's random layout doesn't move).
+        /// QB-13: the Dellwood's oak picks: the r3 Dellwood oaks and broadleaves where this computer has them, else the
+        /// bot kit's oaks and the old tree_a and tree_b (same count, so the wood's random layout doesn't move).
         /// </summary>
         public static string[] DellwoodOaks(Func<string, bool> has) =>
-            new[] { "tree-oak-01", "tree-oak-02", "tree-oak-03", R3Trees.Prefer("tree_a", has), R3Trees.Prefer("tree_b", has) };
+            R3Trees.PreferAll(has, "tree-oak-01", "tree-oak-02", "tree-oak-03", "tree_a", "tree_b");
+
+        /// <summary>
+        /// QB-13 round 2: the riverbank's willows (and the odd conifer among them), the Dellwood willows and pine where this
+        /// computer has them. Same count as before, so the banks' random layout doesn't move.
+        /// </summary>
+        public static string[] RiverWillows(Func<string, bool> has) =>
+            R3Trees.PreferAll(has, "tree-willow-01", "tree-willow-02", "tree-willow-03", "tree_c");
+
+        /// <summary>QB-13 round 2: the orchard's apple trees (small oaks, scaled down), the Dellwood oak and broadleaf where here.</summary>
+        public static string[] OrchardTrees(Func<string, bool> has) => R3Trees.PreferAll(has, "tree-oak-02", "tree-oak-03", "tree_b");
 
         /// <summary>
         /// QB-13: the kit trees that stand in for a missing tree model, the Dellwood broadleaves first where they're here.
-        /// A willow keeps the old ones (the riverbank's willows stay as they were).
+        /// A willow keeps the old ones: a willow model is only missing where the Dellwood willows are too (RiverWillows
+        /// prefers those), and a broadleaf crown reads more like a willow from afar than a missing tree does.
         /// </summary>
         public static string[] TreeStandIns(string kitName, Func<string, bool> has) =>
             kitName.Contains("willow") ? new[] { "tree_b", "tree_a" } : R3Trees.PreferAll(has, "tree_b", "tree_a");

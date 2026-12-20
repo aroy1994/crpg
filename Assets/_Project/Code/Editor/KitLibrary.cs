@@ -53,7 +53,9 @@ namespace Crpg.Editor
         /// <summary>Trees and posts block only at the trunk, not under the whole crown.</summary>
         private static readonly HashSet<string> TrunkOnly = new HashSet<string>
         {
-            "tree_a", "tree_b", "tree_c", R3Trees.DellA, R3Trees.DellB, R3Trees.DellPine, "banner_pole", "lantern_post",
+            "tree_a", "tree_b", "tree_c", R3Trees.DellA, R3Trees.DellB, R3Trees.DellPine,
+            R3Trees.DellOak1, R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellWillow1, R3Trees.DellWillow2, R3Trees.DellWillow3,
+            "banner_pole", "lantern_post",
         };
 
         /// <summary>Whether this piece blocks only at its trunk (a 0.6 m post), so the party walks under its crown.</summary>

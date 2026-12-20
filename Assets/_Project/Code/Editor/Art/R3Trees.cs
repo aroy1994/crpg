@@ -11,7 +11,8 @@ namespace Crpg.Editor
 {
     /// <summary>
     /// QB-13: the Dellwood trees from the r3 art pass (CRPG-blender-out\r3\trees, see its NOTES.md): two broadleaves and
-    /// a conifer that stand in for the old round-crowned tree_a, tree_b and tree_c. <see cref="Build"/> copies their FBX
+    /// a conifer that stand in for the old round-crowned tree_a, tree_b and tree_c, and (round 2) three oaks and three
+    /// willows that stand in for world-biomes-expanded's tree-oak-01..03 and tree-willow-01..03. <see cref="Build"/> copies their FBX
     /// and maps into Art/Generated/Blender/r3-trees (git-ignored there, as every Blender model: only the .meta files,
     /// materials and prefabs are committed), gives them Crpg/World/Lit materials (foliage alpha-cut at 0.5, two-sided,
     /// all of it swaying on the vertex colours), and makes kit prefabs beside the old trees with a LOD group from the
@@ -25,8 +26,14 @@ namespace Crpg.Editor
         public const string DellA = "tree_dell_a";
         public const string DellB = "tree_dell_b";
         public const string DellPine = "tree_dell_pine";
+        public const string DellOak1 = "tree_dell_oak_1";
+        public const string DellOak2 = "tree_dell_oak_2";
+        public const string DellOak3 = "tree_dell_oak_3";
+        public const string DellWillow1 = "tree_dell_willow_1";
+        public const string DellWillow2 = "tree_dell_willow_2";
+        public const string DellWillow3 = "tree_dell_willow_3";
 
-        public static readonly string[] Names = { DellA, DellB, DellPine };
+        public static readonly string[] Names = { DellA, DellB, DellPine, DellOak1, DellOak2, DellOak3, DellWillow1, DellWillow2, DellWillow3 };
 
         /// <summary>Where the art pass writes them, from the project folder (so no user name is written down here).</summary>
         public static readonly string DefaultSource = Path.Combine("..", "CRPG-blender-out", "r3", "trees");
@@ -45,6 +52,14 @@ namespace Crpg.Editor
             ["tree_a"] = DellA,
             ["tree_b"] = DellB,
             ["tree_c"] = DellPine,
+            // Round 2: the bot kit's oaks and willows (heights within 0.2 m; tree-oak-02's crown was 0.7 m off its trunk,
+            // the new one is centred on it).
+            ["tree-oak-01"] = DellOak1,
+            ["tree-oak-02"] = DellOak2,
+            ["tree-oak-03"] = DellOak3,
+            ["tree-willow-01"] = DellWillow1,
+            ["tree-willow-02"] = DellWillow2,
+            ["tree-willow-03"] = DellWillow3,
         };
 
         public static bool IsDellTree(string name) => Array.IndexOf(Names, name) >= 0;
@@ -72,6 +87,24 @@ namespace Crpg.Editor
         {
             var extension = Path.GetExtension(fileName).ToLowerInvariant();
             return (extension == ".fbx" || extension == ".png") && !fileName.StartsWith("_preview_", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// The leaf material's name and its alpha-cut map: the pine's needles, the oaks' lobed leaves, the willows' hanging
+        /// strands, and the Dellwood broadleaves' shared leaves. Every one ends in _needles or _foliage, so NatureAssets
+        /// turns the foliage in autumn and leaves the needles green.
+        /// </summary>
+        public static (string Material, string Map) LeavesFor(string name)
+        {
+            if (name == DellPine)
+            {
+                return ($"{name}_needles", "T_tree_dell_pine_needles.png");
+            }
+
+            var map = name.StartsWith("tree_dell_oak_", StringComparison.Ordinal) ? "T_tree_dell_oak_leaves.png"
+                : name.StartsWith("tree_dell_willow_", StringComparison.Ordinal) ? "T_tree_dell_willow_leaves.png"
+                : "T_tree_dell_leaves.png";
+            return ($"{name}_foliage", map);
         }
 
         /// <summary>The alpha-cut maps: leaves and needles (everything else is tiling bark).</summary>
@@ -127,9 +160,9 @@ namespace Crpg.Editor
                 }
 
                 var bark = MakeMaterial($"{name}_bark", $"T_{name}_bark.png", false);
-                var leaves = name == DellPine
-                    ? MakeMaterial($"{name}_needles", "T_tree_dell_pine_needles.png", true)
-                    : MakeMaterial($"{name}_foliage", "T_tree_dell_leaves.png", true);
+                // Every leaf material is alpha-cut at 0.5 and two-sided (MakeMaterial): the willows' strands need both.
+                var (leafMaterial, leafMap) = LeavesFor(name);
+                var leaves = MakeMaterial(leafMaterial, leafMap, true);
                 Remap(name, bark, leaves, report);
 
                 var old = KitLibrary.FindOld(OldFor(name));

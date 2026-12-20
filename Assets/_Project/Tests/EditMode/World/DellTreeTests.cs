@@ -20,7 +20,7 @@ namespace Crpg.Tests.EditMode.World
         public void TheDellwoodOaks_PreferTheNewTrees_WhenPresent()
         {
             var picks = GreyboxBuilder.DellwoodOaks(All);
-            CollectionAssert.AreEqual(new[] { "tree-oak-01", "tree-oak-02", "tree-oak-03", R3Trees.DellA, R3Trees.DellB }, picks);
+            CollectionAssert.AreEqual(new[] { R3Trees.DellOak1, R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellA, R3Trees.DellB }, picks);
         }
 
         [Test]
@@ -28,6 +28,53 @@ namespace Crpg.Tests.EditMode.World
         {
             var picks = GreyboxBuilder.DellwoodOaks(None);
             CollectionAssert.AreEqual(new[] { "tree-oak-01", "tree-oak-02", "tree-oak-03", "tree_a", "tree_b" }, picks);
+        }
+
+        [Test]
+        public void TheRiverbankWillows_PreferTheNewWillows_WhenPresent()
+        {
+            CollectionAssert.AreEqual(new[] { R3Trees.DellWillow1, R3Trees.DellWillow2, R3Trees.DellWillow3, R3Trees.DellPine }, GreyboxBuilder.RiverWillows(All));
+            CollectionAssert.AreEqual(new[] { "tree-willow-01", "tree-willow-02", "tree-willow-03", "tree_c" }, GreyboxBuilder.RiverWillows(None));
+        }
+
+        [Test]
+        public void TheOrchard_PreferTheNewOaks_WhenPresent()
+        {
+            CollectionAssert.AreEqual(new[] { R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellB }, GreyboxBuilder.OrchardTrees(All));
+            CollectionAssert.AreEqual(new[] { "tree-oak-02", "tree-oak-03", "tree_b" }, GreyboxBuilder.OrchardTrees(None));
+        }
+
+        [Test]
+        public void EachOldOakAndWillow_IsReplacedByItsNumber()
+        {
+            for (var i = 1; i <= 3; i++)
+            {
+                Assert.AreEqual($"tree_dell_oak_{i}", R3Trees.Prefer($"tree-oak-0{i}", All));
+                Assert.AreEqual($"tree_dell_willow_{i}", R3Trees.Prefer($"tree-willow-0{i}", All));
+                Assert.AreEqual($"tree-oak-0{i}", R3Trees.Prefer($"tree-oak-0{i}", None), "the old model when the new one is missing");
+                Assert.AreEqual($"tree-oak-0{i}", R3Trees.OldFor($"tree_dell_oak_{i}"));
+                Assert.AreEqual($"tree-willow-0{i}", R3Trees.OldFor($"tree_dell_willow_{i}"));
+            }
+
+            // Only the missing one keeps its old model.
+            Assert.AreEqual("tree-oak-02", R3Trees.Prefer("tree-oak-02", n => n != R3Trees.DellOak2));
+            Assert.AreEqual(R3Trees.DellOak1, R3Trees.Prefer("tree-oak-01", n => n != R3Trees.DellOak2));
+            CollectionAssert.AreEquivalent(R3Trees.Names, R3Trees.Names.Distinct(), "nine different trees");
+            Assert.AreEqual(9, R3Trees.Names.Length);
+        }
+
+        [Test]
+        public void EachFamily_TakesItsOwnLeaves()
+        {
+            Assert.AreEqual(("tree_dell_oak_2_foliage", "T_tree_dell_oak_leaves.png"), R3Trees.LeavesFor(R3Trees.DellOak2));
+            Assert.AreEqual(("tree_dell_willow_3_foliage", "T_tree_dell_willow_leaves.png"), R3Trees.LeavesFor(R3Trees.DellWillow3));
+            Assert.AreEqual(("tree_dell_a_foliage", "T_tree_dell_leaves.png"), R3Trees.LeavesFor(R3Trees.DellA));
+            Assert.AreEqual(("tree_dell_pine_needles", "T_tree_dell_pine_needles.png"), R3Trees.LeavesFor(R3Trees.DellPine));
+            foreach (var name in R3Trees.Names)
+            {
+                Assert.IsTrue(R3Trees.IsLeafMap(R3Trees.LeavesFor(name).Map), name);
+                Assert.IsTrue(R3Trees.IsSourceFile(R3Trees.LeavesFor(name).Map), name);
+            }
         }
 
         [Test]
@@ -55,7 +102,7 @@ namespace Crpg.Tests.EditMode.World
         [Test]
         public void Prefer_LeavesOtherPiecesAlone()
         {
-            foreach (var name in new[] { "tree-willow-01", "tree-oak-02", "bush_a", "rock_a", R3Trees.DellA })
+            foreach (var name in new[] { "tree-birch-01", "tree-pine-02", "tree-oak-04", "bush_a", "rock_a", R3Trees.DellA, R3Trees.DellWillow1 })
             {
                 Assert.AreEqual(name, R3Trees.Prefer(name, All), name);
             }
@@ -125,6 +172,19 @@ namespace Crpg.Tests.EditMode.World
             // At the wood's edge the pine (named "Tree" in Silverdell, so it is looked at) takes no shade copy either.
             Assert.IsFalse(NatureAssets.IsLeafyName("tree_dell_pine_needles"));
             Assert.IsFalse(NatureAssets.IsLeafyName("tree_dell_pine_bark"));
+        }
+
+        [Test]
+        public void TheOaksAndWillows_TurnInAutumn_AndTakeTheEdgeShade()
+        {
+            foreach (var name in new[] { R3Trees.DellOak1, R3Trees.DellOak2, R3Trees.DellOak3, R3Trees.DellWillow1, R3Trees.DellWillow2, R3Trees.DellWillow3 })
+            {
+                Assert.IsTrue(NatureAssets.IsBroadleafName(name), name);
+                Assert.IsTrue(NatureAssets.TurnsWithTheSeason(R3Trees.LeavesFor(name).Material), name);
+                Assert.IsFalse(NatureAssets.TurnsWithTheSeason($"{name}_bark"), name);
+                Assert.IsTrue(NatureAssets.IsLeafyName(R3Trees.LeavesFor(name).Material), name);
+                Assert.IsFalse(NatureAssets.IsLeafyName($"{name}_bark"), name);
+            }
         }
     }
 }
