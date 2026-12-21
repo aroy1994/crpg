@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Deadly Simplicity",
-  "description": "While you wield your saint's favored weapon, its damage die goes up one size. If that favored weapon is an unarmed attack whose damage die is below d6, its damage die becomes d6 instead.",
+  "description": "While you wield your saint's favoured weapon, its damage die goes up one size. If that favoured weapon is an unarmed attack whose damage die is below d6, its damage die becomes d6 instead.",
   "traits": [
     "trait.cleric"
   ],
@@ -11,7 +11,7 @@
   "featType": "class",
   "prerequisites": [
     {
-      "text": "deity with a simple or unarmed attack favored weapon, trained with your deity's favored weapon"
+      "text": "deity with a simple or unarmed attack favoured weapon, trained with your deity's favoured weapon"
     }
   ],
   "needsEngineSupport": true

@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.story-rumble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Low rumble",
+  "description": "QB-13: the ground shifting, low and short. Yarn: <<sfx rumble>>.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/story-rumble_01.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0,
+  "fade": 0
+}

@@ -51,6 +51,9 @@ namespace Crpg.Game.Lore
 
             /// <summary>Rules pages (built from data, open from the start) never get a "new" dot.</summary>
             public bool Rules;
+
+            /// <summary>QB-13: IDs of pages merged into this one (aliasOf); they still find it.</summary>
+            public List<string> Aliases = new List<string>();
         }
 
         private static readonly ConditionalWeakTable<ContentRegistry, List<Def>> Cache = new ConditionalWeakTable<ContentRegistry, List<Def>>();
@@ -141,20 +144,46 @@ namespace Crpg.Game.Lore
             }
 
             // Hand-written pages: core rules and the world.
-            foreach (var entry in registry.OfType<EncyclopediaEntryData>())
+            foreach (var entry in registry.OfType<EncyclopediaEntryData>().Where(e => string.IsNullOrEmpty(e.AliasOf)))
+            {
+                defs.Add(HandWritten(entry));
+            }
+
+            // QB-13: a page merged into another (aliasOf) adds its text to that page under its own flags, its keywords
+            // link there, and its own ID still finds it. A missing target keeps it as its own page, so nothing is lost.
+            foreach (var entry in registry.OfType<EncyclopediaEntryData>().Where(e => !string.IsNullOrEmpty(e.AliasOf)))
             {
                 var e = entry;
-                defs.Add(new Def
+                var target = defs.FirstOrDefault(d => d.Id == e.AliasOf);
+                if (target == null)
                 {
-                    Id = e.Id, Title = e.Name, Category = e.Category, Short = e.Short, Keywords = KeywordsFor(e.Name).Concat(e.Keywords).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
-                    Open = party => string.IsNullOrEmpty(e.Unlock) || party.Flags.GetBool(e.Unlock),
-                    Text = party => string.Join("\n\n", new[] { e.Text }.Concat(e.Sections.Where(s => party.Flags.GetBool(s.Flag)).Select(s => string.IsNullOrEmpty(s.Title) ? s.Text : s.Title + "\n" + s.Text))),
-                    Rules = e.Category == "Rules" && string.IsNullOrEmpty(e.Unlock),
-                });
+                    defs.Add(HandWritten(e));
+                    continue;
+                }
+
+                var before = target.Text;
+                target.Text = party => string.Join("\n\n", new[] { before(party), MergedText(e, party) }.Where(t => !string.IsNullOrEmpty(t)));
+                target.Keywords = target.Keywords.Concat(KeywordsFor(e.Name)).Concat(e.Keywords).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                target.Aliases.Add(e.Id);
             }
 
             return defs;
         }
+
+        private static Def HandWritten(EncyclopediaEntryData e) => new Def
+        {
+            Id = e.Id, Title = e.Name, Category = e.Category, Short = e.Short, Keywords = KeywordsFor(e.Name).Concat(e.Keywords).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+            Open = party => string.IsNullOrEmpty(e.Unlock) || party.Flags.GetBool(e.Unlock),
+            Text = party => string.Join("\n\n", new[] { e.Text }.Concat(OpenSections(e, party))),
+            Rules = e.Category == "Rules" && string.IsNullOrEmpty(e.Unlock),
+        };
+
+        private static IEnumerable<string> OpenSections(EncyclopediaEntryData e, PartyState party) =>
+            e.Sections.Where(s => party.Flags.GetBool(s.Flag)).Select(s => string.IsNullOrEmpty(s.Title) ? s.Text : s.Title + "\n" + s.Text);
+
+        /// <summary>A merged page's share of its target: nothing until its own unlock is set, then its text and open sections.</summary>
+        private static string MergedText(EncyclopediaEntryData e, PartyState party) =>
+            !string.IsNullOrEmpty(e.Unlock) && !party.Flags.GetBool(e.Unlock) ? string.Empty : string.Join("\n\n", new[] { e.Text }.Concat(OpenSections(e, party)));
 
         private static string Facts(IReadOnlyList<string> facts) =>
             facts.Count == 0 ? "\n\nRecall Knowledge in a fight to learn more." : "\n\nWhat you've recalled:\n" + string.Join("\n", facts.Select(f => "• " + f));
@@ -206,9 +235,16 @@ namespace Crpg.Game.Lore
         /// <summary>A page if it's open to the party, else null.</summary>
         public static EncyclopediaPage Find(PartyState party, string id)
         {
-            var def = Defs(party.Registry).FirstOrDefault(d => d.Id == id);
+            var def = DefFor(party.Registry, id);
             return def == null || !def.Open(party) ? null : Page(def, party);
         }
+
+        /// <summary>QB-13: the real page ID for an ID that may be a merged page's; the ID itself when it names no page.</summary>
+        public static string Resolve(ContentRegistry registry, string id) => DefFor(registry, id)?.Id ?? id;
+
+        /// <summary>The page an ID names: its own, or the one it was merged into.</summary>
+        private static Def DefFor(ContentRegistry registry, string id) =>
+            Defs(registry).FirstOrDefault(d => d.Id == id) ?? Defs(registry).FirstOrDefault(d => d.Aliases.Contains(id));
 
         /// <summary>
         /// The "More" key (owner, 2026-12-18): the open page about a content item, given its ID ("condition.frightened")
@@ -222,7 +258,7 @@ namespace Crpg.Game.Lore
             }
 
             var pageId = id.StartsWith("ency.", StringComparison.Ordinal) ? id : PageIdFor(id);
-            return Find(party, pageId) != null ? pageId : null;
+            return Find(party, pageId)?.Id;
         }
 
         /// <summary>
@@ -248,7 +284,8 @@ namespace Crpg.Game.Lore
 
         private static EncyclopediaPage Page(Def d, PartyState party)
         {
-            var text = d.Text(party) ?? string.Empty;
+            // QB-13: writers' working markers ("GG-4 (draft): ...", a closing "Draft.") never reach the page.
+            var text = Crpg.Game.Text.ShownText.Of(d.Text(party)) ?? string.Empty;
             return new EncyclopediaPage { Id = d.Id, Title = d.Title, Category = d.Category, Text = text, Short = string.IsNullOrEmpty(d.Short) ? FirstSentence(text) : d.Short, Source = d.Source };
         }
 

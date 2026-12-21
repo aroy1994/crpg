@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-wisp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire spirit",
+  "description": "QB-13: a flare and a crackle when a small spirit of flame is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_03.ogg"
+  ],
+  "volume": 0.65,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

@@ -60,6 +60,42 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>
+        /// QB-13: the developer tools that aren't on a screen are shut too: every area unlocked for travel, the senses
+        /// overlay (F8), and the test grounds as the scene for a save that names none. (The F7 camera spots:
+        /// CameraSpotTests; the floating labels of every story scene: QbDetailSweepTests.)
+        /// </summary>
+        [UnityTest]
+        public IEnumerator AReleaseBuild_KeepsTheOtherDeveloperToolsShut()
+        {
+            DeveloperMode.Override = false;
+            var unlock = TravelService.UnlockAll;
+            var overlay = new GameObject("Senses overlay (test)").AddComponent<Crpg.Unity.Exploration.SensesDebugOverlay>();
+            try
+            {
+                TravelService.UnlockAll = true;
+                Assert.IsFalse(TravelService.Unlocked, "every area unlocked for testing");
+                Assert.AreEqual(SceneNames.Silverdell, SaveService.SceneFor(null), "a save with no scene opens the test grounds");
+                Assert.AreEqual(SceneNames.Silverdell, SaveService.SceneFor(string.Empty));
+                Assert.AreEqual(SceneNames.Chapel, SaveService.SceneFor(SceneNames.Chapel), "a save's own scene wins");
+
+                Crpg.Unity.Exploration.SensesDebugOverlay.Show = true;
+                yield return null;
+                yield return null;
+                Assert.IsFalse(Crpg.Unity.Exploration.SensesDebugOverlay.Show, "the senses overlay");
+
+                DeveloperMode.Override = true;
+                Assert.IsTrue(TravelService.Unlocked, "the editor can still unlock every area");
+                Assert.AreEqual(SceneNames.TestMovement, SaveService.SceneFor(null));
+            }
+            finally
+            {
+                TravelService.UnlockAll = unlock;
+                Crpg.Unity.Exploration.SensesDebugOverlay.Show = false;
+                Object.Destroy(overlay.gameObject);
+            }
+        }
+
         /// <summary>P-4 fix 26: an item caption shrinks until its longest word fits the box, so names break between words.</summary>
         [Test]
         public void Fix26_ItemCaptions_FitTheirLongestWord()

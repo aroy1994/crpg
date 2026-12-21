@@ -120,12 +120,30 @@ namespace Crpg.Editor
         private static readonly Color32 Missing = new Color32(90, 30, 30, 255);
 
         /// <summary>
-        /// All of a time's shots on one 1920-wide JPG (6 x 4, each labelled), from the PNGs in the output folder, written
-        /// to the sheet folder. Returns the path; <paramref name="missing"/> counts spots with no picture.
+        /// All of a time's shots on 1920-wide JPGs (6 across, each labelled), from the PNGs in the output folder, written
+        /// to the sheet folder: the slice's 24 on one 6 x 4 sheet (as since QB-0), QB-13's bigger area set on even pages
+        /// (<see cref="QualityBar.SheetPages"/>). Returns the paths; <paramref name="missing"/> counts spots with no picture.
         /// </summary>
-        public static string ContactSheet(CameraSpotFile file, QualityBarJob job, string time, out int missing)
+        public static List<string> ContactSheets(CameraSpotFile file, QualityBarJob job, string time, out int missing)
         {
-            var spots = file.Spots.ToList();
+            var all = file.Spots.ToList();
+            var pages = QualityBar.SheetPages(all.Count);
+            var written = new List<string>();
+            missing = 0;
+            var first = 0;
+            for (var page = 0; page < pages.Length; page++)
+            {
+                written.Add(ContactSheet(all.GetRange(first, pages[page]), first, job, time, page + 1, pages.Length, out var gone));
+                missing += gone;
+                first += pages[page];
+            }
+
+            return written;
+        }
+
+        /// <summary>One page: <paramref name="spots"/>, numbered on from <paramref name="first"/> (the set's order).</summary>
+        private static string ContactSheet(List<CameraSpot> spots, int first, QualityBarJob job, string time, int page, int pages, out int missing)
+        {
             var rows = Mathf.Max(Rows, (spots.Count + Columns - 1) / Columns);
             var height = TitleHeight + (rows * (CellImageHeight + CellLabelHeight));
             var sheet = new Color32[SheetWidth * height];
@@ -157,21 +175,23 @@ namespace Crpg.Editor
 
                     // The scene part of a long name goes first (the sheet runs in the file's order, scene by scene).
                     var maxChars = (CellWidth - 8) / 12;
-                    var tag = $"{n + 1} {spot.Slug}";
+                    var tag = $"{first + n + 1} {spot.Slug}";
                     if (tag.Length > maxChars && spot.Slug.Contains("-"))
                     {
-                        tag = $"{n + 1} {spot.Slug.Substring(spot.Slug.IndexOf('-') + 1)}";
+                        tag = $"{first + n + 1} {spot.Slug.Substring(spot.Slug.IndexOf('-') + 1)}";
                     }
 
                     Text(sheet, height, tag, cellX + 4, cellTop + CellImageHeight + 4, 2, maxChars);
                 }
 
-                Text(sheet, height, $"QB-{job.task}  {time}  {job.phase}  {DateTime.Now:yyyy-MM-dd HH:mm}  {spots.Count - missing}/{spots.Count} shots", 8, 8, 2);
+                var set = string.IsNullOrEmpty(job.SetTag) ? string.Empty : job.set + "  ";
+                var pageNote = pages > 1 ? $"  page {page}/{pages}" : string.Empty;
+                Text(sheet, height, $"QB-{job.task}  {set}{time}  {job.phase}  {DateTime.Now:yyyy-MM-dd HH:mm}  {spots.Count - missing}/{spots.Count} shots{pageNote}", 8, 8, 2);
                 var output = new Texture2D(SheetWidth, height, TextureFormat.RGB24, false);
                 output.SetPixels32(Flip(sheet, SheetWidth, height));
                 output.Apply(false);
                 Directory.CreateDirectory(job.sheetDir);
-                var sheetPath = Path.Combine(job.sheetDir, job.SheetName(time));
+                var sheetPath = Path.Combine(job.sheetDir, job.SheetName(time, page));
                 File.WriteAllBytes(sheetPath, ImageConversion.EncodeToJPG(output, 80));
                 UnityEngine.Object.DestroyImmediate(output);
                 return sheetPath;

@@ -221,7 +221,7 @@ namespace Crpg.UI.Creation
         private string SaintFacts(SaintData saint)
         {
             var domains = string.Join(", ", saint.Domains.Select(d => Names.Of(_registry, d)));
-            var facts = $"{Names.Title(saint.DivineFont ?? string.Empty)} font · domains {domains} · favored weapon {Names.Of(_registry, saint.FavoredWeapon)} · divine skill {Names.Of(_registry, saint.DivineSkill)}";
+            var facts = $"{Names.Title(saint.DivineFont ?? string.Empty)} font · domains {domains} · favoured weapon {Names.Of(_registry, saint.FavoredWeapon)} · divine skill {Names.Of(_registry, saint.DivineSkill)}";
             var creed = saint.Edicts?.FirstOrDefault();
             return string.IsNullOrEmpty(creed) ? facts : facts + $"\n<i>“{char.ToUpperInvariant(creed[0])}{creed.Substring(1)}.”</i>";
         }
@@ -1092,7 +1092,7 @@ namespace Crpg.UI.Creation
 
             _options.Add(UiKit.Section("Clothing"));
             var row = UiKit.Box("choice-grid");
-            var own = UiKit.Button("Own colors", () => Change(() => a.ClothingTint = null), "choice");
+            var own = UiKit.Button("Own colours", () => Change(() => a.ClothingTint = null), "choice");
             own.EnableInClassList("choice--selected", string.IsNullOrEmpty(a.ClothingTint));
             row.Add(own);
             foreach (var tint in tints)
@@ -1100,7 +1100,8 @@ namespace Crpg.UI.Creation
                 var id = tint.Id;
                 var swatch = UiKit.Swatch(tint.Color, a.ClothingTint == id, () => Change(() => a.ClothingTint = id));
                 swatch.name = "clothing-tint-" + id;
-                swatch.tooltip = tint.Name;
+                var tintName = tint.Name;
+                _tip?.Attach(swatch, () => tintName); // QB-13: tooltip only shows in the Editor
                 row.Add(swatch);
             }
 

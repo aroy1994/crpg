@@ -96,13 +96,13 @@ title: S2_Ledger
 title: S2_Penn
 ---
 // Penn's hub once the party has the ledger.
-Osric Penn: Ah. You have the look of someone who's been reading. Close the door, would you?
-Osric Penn: Let me guess. You found a little red book. And now you'd like something.
+Master Penn: Ah. You have the look of someone who's been reading. Close the door, would you?
+Master Penn: Let me guess. You found a little red book. And now you'd like something.
 <<if flag("flag.gg4-ledger-night") and not $s2_clerk_told>>
     <<set $s2_clerk_told to true>>
     // GG-4: the night theft's consequence. Penn blamed the only other key holder.
-    Osric Penn: I put my clerk on the road for losing it, you know. Twelve years with me. He swore he'd never touched it.
-    Osric Penn: I suppose he was telling the truth. Well. That's done now.
+    Master Penn: I put my clerk on the road for losing it, you know. Twelve years with me. He swore he'd never touched it.
+    Master Penn: I suppose he was telling the truth. Well. That's done now.
 <<endif>>
 -> I'm taking this to Lady Thorne. #line:s2_expose
     <<jump S2_Expose>>
@@ -113,17 +113,17 @@ Osric Penn: Let me guess. You found a little red book. And now you'd like someth
 // Z-5: opens once the party has read the House's rules (book.fennimore-rules). Said once.
 -> Rule 5 of your House. "An agent who keeps his own books keeps them for the last time." <<if flag("flag.book-fennimore-rules-read") and not $s2_rule5>> #line:s2_penn_rule5
     <<set $s2_rule5 to true>>
-    Osric Penn: You've read the card. Most people stop at the motto. Shall we agree that Avonmere needn't hear of one small red book, and discuss what that's worth to you? Quietly, please.
+    Master Penn: You've read the card. Most people stop at the motto. Shall we agree that Avonmere needn't hear of one small red book, and discuss what that's worth to you? Quietly, please.
     <<jump S2_Penn>>
 -> Not yet. #line:s2_penn_later
-    Osric Penn: Of course. Take your time. Everything's for sale eventually.
+    Master Penn: Of course. Take your time. Everything's for sale eventually.
 ===
 
 title: S2_Expose
 ---
 <<set_flag flag.s2-penn-exposed true>>
 <<set_flag flag.s2-done true>>
-Osric Penn: She can't pay them anyway, you know. Somebody will own those notes. Better a House that keeps accounts.
+Master Penn: She can't pay them anyway, you know. Somebody will own those notes. Better a House that keeps accounts.
 Lady Thorne has the ledger by evening. Penn's door is shut by morning, and a letter goes south to Dame Constance.
 <<standing individual.elinor-thorne 10>>
 <<standing individual.osric-penn -10>>
@@ -138,14 +138,14 @@ Lady Thorne has the ledger by evening. Penn's door is shut by morning, and a let
 
 title: S2_Blackmail
 ---
-Osric Penn: Fifty. You know, I think I've misjudged you. I do hate that.
+Master Penn: Fifty. You know, I think I've misjudged you. I do hate that.
 -> Pay, Penn. #check:intimidation:16 #line:s2_blackmail_press
     <<if check_passed()>>
         <<set_flag flag.s2-penn-blackmailed true>>
         <<set_flag flag.s2-done true>>
         <<give_copper 5000>>
         Penn counts it out without looking at it. You keep the ledger. He knows you will.
-        Osric Penn: A pleasure. I'll remember you.
+        Master Penn: A pleasure. I'll remember you.
         <<standing individual.osric-penn -5>>
         <<standing standing.good-evil -5>>
         <<standing standing.law-chaos -5>>
@@ -159,7 +159,7 @@ Osric Penn: Fifty. You know, I think I've misjudged you. I do hate that.
         <<endif>>
         <<quest_complete quest.s2-paper-debts>>
     <<else>>
-        Osric Penn: No. I don't think you will. Show it to whomever you like, and we'll see whose word the Lady trusts.
+        Master Penn: No. I don't think you will. Show it to whomever you like, and we'll see whose word the Lady trusts.
         <<set $s2_pressed to true>>
         <<jump S2_Penn>>
     <<endif>>
@@ -170,7 +170,7 @@ title: S2_Cut
 <<set_flag flag.s2-penn-cut true>>
 <<set_flag flag.s2-ledger-taken false>>
 <<set_flag flag.s2-done true>>
-Osric Penn: Now that's the most sensible thing anyone's said to me in Silverdell. Thirty crowns, and the book.
+Master Penn: Now that's the most sensible thing anyone's said to me in Silverdell. Thirty crowns, and the book.
 <<take_item item.penn-ledger>>
 <<give_copper 3000>>
 Penn drops the ledger into the fire and watches it curl. The sale goes ahead.

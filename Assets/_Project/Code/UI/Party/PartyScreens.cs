@@ -882,7 +882,6 @@ namespace Crpg.UI.Party
                 {
                     var pips = UiKit.Label(new string('◆', member.HeroPoints.Current), "member-tab-hero");
                     pips.pickingMode = PickingMode.Ignore;
-                    pips.tooltip = $"{member.HeroPoints.Current} hero point{(member.HeroPoints.Current == 1 ? string.Empty : "s")}";
                     tab.Add(pips);
                 }
 
@@ -890,7 +889,6 @@ namespace Crpg.UI.Party
                 if (Crpg.Unity.Story.StoryDirector.TalkNodeFor(Party, member) != null)
                 {
                     // U-1: right-click a companion's portrait to talk to them.
-                    tab.tooltip = $"Right-click to talk to {member.Name}";
                     tab.RegisterCallback<PointerDownEvent>(e =>
                     {
                         if (e.button == 1)
@@ -900,8 +898,34 @@ namespace Crpg.UI.Party
                     });
                 }
 
+                // QB-13: the tab's hover box (VisualElement.tooltip only shows in the Editor).
+                var talks = Crpg.Unity.Story.StoryDirector.TalkNodeFor(Party, member) != null;
+                _tip?.Attach(tab, () => MemberTabTip(member, talks));
                 tabs.Add(tab);
             }
+        }
+
+        /// <summary>QB-13: a member tab's hover box: the name, then what the marks on the tab mean, and the talk hint.</summary>
+        public static string MemberTabTip(PartyMember member, bool canTalk)
+        {
+            var lines = new System.Collections.Generic.List<string> { $"<b>{member.Name}</b>" };
+            var points = member.HeroPoints.Current;
+            if (points > 0)
+            {
+                lines.Add($"◆ {points} hero point{(points == 1 ? string.Empty : "s")}");
+            }
+
+            if (member.CanLevelUp)
+            {
+                lines.Add("▲ Ready to level up");
+            }
+
+            if (canTalk)
+            {
+                lines.Add($"Right-click to talk to {member.Name}");
+            }
+
+            return string.Join("\n", lines);
         }
 
         private void OpenSide()

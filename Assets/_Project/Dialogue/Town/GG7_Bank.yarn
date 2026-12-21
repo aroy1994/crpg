@@ -4,14 +4,14 @@
 title: GG7_Bank
 ---
 <<if standing("faction.house-fennimore") < -20>>
-    Master Osric Penn: The House has closed its books to you. I'm sorry. Truly.
+    Master Penn: The House has closed its books to you. I'm sorry. Truly.
     <<stop>>
 <<endif>>
-Master Osric Penn: The House holds {coins(banked())} of yours.
+Master Penn: The House holds {coins(banked())} of yours.
 <<if owed() > 0 and loan_due() > 0>>
-    Master Osric Penn: And you owe the House {coins(owed())}, due in {loan_due()} days.
+    Master Penn: And you owe the House {coins(owed())}, due in {loan_due()} days.
 <<elseif owed() > 0>>
-    Master Osric Penn: And you owe the House {coins(owed())}. It was due. The House notices such things.
+    Master Penn: And you owe the House {coins(owed())}. It was due. The House notices such things.
 <<endif>>
 <<jump GG7_Bank_Menu>>
 ===
@@ -20,7 +20,7 @@ title: GG7_Bank_Menu
 ---
 -> Leave a crown with the House. <<if copper() >= 100>>
     <<bank_deposit 100>>
-    Master Osric Penn: Two pennies in the hundred for the keeping. Safer than under a floorboard.
+    Master Penn: Two pennies in the hundred for the keeping. Safer than under a floorboard.
     <<jump GG7_Bank_Menu>>
 -> Leave ten crowns with the House. <<if copper() >= 1000>>
     <<bank_deposit 1000>>
@@ -32,7 +32,7 @@ title: GG7_Bank_Menu
     <<bank_withdraw {banked()}>>
     <<jump GG7_Bank_Menu>>
 -> Ask for a loan. <<if owed() == 0 and loan_limit() > 0>>
-    Master Osric Penn: The House will lend you up to {coins(loan_limit())}. A tenth on top, and thirty days to pay. Miss the day and the House remembers.
+    Master Penn: The House will lend you up to {coins(loan_limit())}. A tenth on top, and thirty days to pay. Miss the day and the House remembers.
     -> Borrow it.
         <<bank_borrow {loan_limit()}>>
     -> Not today.

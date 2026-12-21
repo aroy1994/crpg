@@ -587,12 +587,12 @@
       "yarnName": "sfx",
       "definitionName": "sfx",
       "language": "csharp",
-      "documentation": "PT-1: play a generated story sound once, through the Effects volume.",
+      "documentation": "PT-1: play a story sound once, through the Effects volume. QB-13: generated or recorded.",
       "parameters": [
         {
           "name": "sound",
           "type": "string",
-          "documentation": "blast, rockfall, cold-rush or cold-release."
+          "documentation": "Generated: blast, rockfall, cold-rush, cold-release. Recorded (audio.sfx.story-<name>): bell, riders, rumble, crows, swell. Or a whole cue id, such as audio.sfx.door-stone."
         }
       ]
     },

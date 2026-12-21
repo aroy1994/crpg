@@ -40,6 +40,7 @@ title: S4_Holloway
 <<if flag("flag.s4-done")>>
     <<stop>>
 <<endif>>
+<<sfx crows>>
 A broad woman sits by a smoky fire in the mill's black shell, a sword across her knees. Six others watch you come.
 Sergeant Bea Holloway: That's close enough. Hale send you? He always did hate doing his own work.
 <<if in_party("companion.wren-ashby")>>

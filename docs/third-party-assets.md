@@ -66,6 +66,7 @@ Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\U
 | Bird,cricket,frog and mosquito sounds | Aj_ | https://opengameart.org/content/birdcricketfrog-and-mosquito-sounds | `oga-aj-birdcricketfrog-and-mosquito-sounds\` | night-insects |
 | Bat Screeches | AntumDeluge | https://opengameart.org/content/bat-screeches | `oga-antumdeluge-bat-screeches\` | animal-bat |
 | Bear Growls | AntumDeluge | https://opengameart.org/content/bear-growls | `oga-antumdeluge-bear-growls\` | creature-bear |
+| Fire Crackling | AntumDeluge | https://opengameart.org/content/fire-crackling | `oga-antumdeluge-fire-crackling\` | creature-wisp (QB-13) |
 | Kitten Mew | AntumDeluge | https://opengameart.org/content/kitten-mew | `oga-antumdeluge-kitten-mew\` | animal-cat |
 | Sheep Baa | AntumDeluge | https://opengameart.org/content/sheep-baa | `oga-antumdeluge-sheep-baa\` | animal-sheep |
 | Tree Creaking | AntumDeluge | https://opengameart.org/content/tree-creaking | `oga-antumdeluge-tree-creaking\` | tree-creak |
@@ -141,6 +142,7 @@ Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\U
 | Their Coming (generic horn sound) | StumpyStrust | https://opengameart.org/content/their-coming-generic-horn-sound | `oga-stumpystrust-their-coming-generic-horn-sound\` | sting-combat |
 | Ambient horror | techiew | https://opengameart.org/content/ambient-horror | `oga-techiew-ambient-horror\` | tension |
 | Breaking Rock | themightyglider | https://opengameart.org/content/breaking-rock | `oga-themightyglider-breaking-rock\` | rock-break |
+| Catching fire | themightyglider | https://opengameart.org/content/catching-fire | `oga-themightyglider-catching-fire\` | creature-wisp (QB-13) |
 | Hammer on Anvil | themightyglider | https://opengameart.org/content/hammer-on-anvil | `oga-themightyglider-hammer-on-anvil\` | forge |
 | Moving Boulder | themightyglider | https://opengameart.org/content/moving-boulder | `oga-themightyglider-moving-boulder\` | rockfall |
 | Different steps on wood, stone, leaves, gravel and mud | TinyWorlds | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | `oga-tinyworlds-different-steps-on-wood-stone-leaves-gravel-and-mud\` | footstep-gravel, footstep-leaves, footstep-mud, footstep-stone, footstep-wood |
@@ -155,7 +157,7 @@ Our processed copies are **staged, not in the game yet, and laptop-only**: `C:\U
 
 The staged clips also reuse four packs already listed above: Kenney's RPG Audio (cloth), rubberduck's 80 CC0 creature SFX (a howl), PagDev's fireplace and qubodup's ghost breath.
 
-**Downloaded but not used yet** (CC0, same folder, each with a `SOURCE.txt`): 85 short music jingles (Kenney), 80 CC0 creature SFX #2 (rubberduck), 35 wooden cracks (qubodup), Swamp Environment Audio's other loops (LokiF), Metal interactions (qubodup), Equipment clicks II (LFA), UI sounds (StumpyStrust), 3 melee sounds (remaxim), Fantasy magic spell (Almitory), Catching fire and Fire crackling, Wind whoosh loop (SketchMan3), Reversing time (isaiah658), Water splash and sand footsteps (Peludo), Stone, rock or wood moved (pauliuw), Who killed one of our own (Nocturnal_Vanguard; not checked for speech), Rain and long thunder (WuxiaScrub).
+**Downloaded but not used yet** (CC0, same folder, each with a `SOURCE.txt`): 85 short music jingles (Kenney), 80 CC0 creature SFX #2 (rubberduck), 35 wooden cracks (qubodup), Swamp Environment Audio's other loops (LokiF), Metal interactions (qubodup), Equipment clicks II (LFA), UI sounds (StumpyStrust), 3 melee sounds (remaxim), Fantasy magic spell (Almitory), Wind whoosh loop (SketchMan3), Reversing time (isaiah658), Water splash and sand footsteps (Peludo), Stone, rock or wood moved (pauliuw), Who killed one of our own (Nocturnal_Vanguard; not checked for speech), Rain and long thunder (WuxiaScrub).
 
 **Used under CC0 (dual-licensed).** These five OpenGameArt pages list other licences beside CC0. We use each set under its CC0 option (the owner's "go with recommendations" rule, relayed by the coordinator on 2026-12-19); each `SOURCE.txt` says the same.
 
@@ -217,6 +219,17 @@ QB-9 copied **115** of the staged clips above into the game, at `Assets/_Project
 | `audio.sfx.sit` | sfx/sit | 3 | `in:kenney-rpg-audio`, `oga-rubberduck-100-cc0-metal-and-wood-sfx`, `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
 | `audio.sfx.weapon-draw` | sfx/weapon-draw | 3 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
 | `audio.sfx.weapon-sheathe` | sfx/weapon-sheathe | 4 | `oga-vehicle-fantasy-weapons-and-apparel-sfx-library` |
+| `audio.sfx.creature-construct` | sfx/creature-construct | 3 | `kenney-impact-sounds`, `oga-rubberduck-75-cc0-breaking-falling-hit-sfx`, `oga-rubberduck-100-cc0-metal-and-wood-sfx` |
+| `audio.sfx.creature-stone` | sfx/creature-stone | 3 | `oga-themightyglider-moving-boulder`, `oga-themightyglider-breaking-rock`, `kenney-impact-sounds` |
+| `audio.sfx.creature-bones` | sfx/creature-bones | 3 | `oga-rubberduck-100-cc0-metal-and-wood-sfx` |
+| `audio.sfx.creature-wisp` | sfx/creature-wisp | 3 | `oga-themightyglider-catching-fire`, `oga-antumdeluge-fire-crackling` |
+| `audio.sfx.creature-plant` | sfx/creature-plant | 3 | `oga-qubodup-20-rustles-dry-leaves`, `oga-rubberduck-100-cc0-metal-and-wood-sfx` |
+| `audio.sfx.creature-wood` | sfx/creature-wood | 3 | `oga-rubberduck-100-cc0-metal-and-wood-sfx`, `oga-artisticdude-swishes-sound-pack` |
+| `audio.sfx.story-bell` | sfx/story-bell | 1 | `kenney-impact-sounds` |
+| `audio.sfx.story-crows` | sfx/story-crows | 1 | `oga-zeroisnotnull-crow-caw` |
+| `audio.sfx.story-riders` | sfx/story-riders | 1 | `oga-ezduzziteh-horse-trotting` |
+| `audio.sfx.story-rumble` | sfx/story-rumble | 1 | `oga-cinameng-rumble-fx` |
+| `audio.sfx.story-swell` | sfx/story-swell | 2 | `oga-qubodup-4-atmospheric-ghostly-loops` |
 
 ## Fonts (V-3)
 Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us ship and redistribute them, as long as the licence text travels with them (it does: `OFL-*.txt` next to each font) and we don't sell the fonts on their own. All three come from the Google Fonts collection; the Alegreya and Cinzel files are Fontsource's Latin subsets.

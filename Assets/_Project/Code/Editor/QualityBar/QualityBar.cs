@@ -19,7 +19,9 @@ namespace Crpg.Editor
     /// <item><see cref="SheetsFromCommandLine"/>: only rebuilds the contact sheets from PNGs already shot.</item>
     /// </list>
     /// Arguments (each also as an environment variable, e.g. <c>QB_TASK</c>): <c>-qbTask 0</c>, <c>-qbPhase before</c>
-    /// (or after), <c>-qbTimes noon,dusk</c>, <c>-qbSpots &lt;file&gt;</c>, <c>-qbRun &lt;file&gt;</c>,
+    /// (or after), <c>-qbSet slice</c> (or <c>areas</c>: QB-13's spots for the other story areas,
+    /// <c>Data/Dev/camera-spots-areas.json</c>, with their own contact sheets <c>qb-&lt;task&gt;-areas-&lt;time&gt;-&lt;phase&gt;-sheet[-2].jpg</c>),
+    /// <c>-qbTimes noon,dusk</c>, <c>-qbSpots &lt;file&gt;</c>, <c>-qbRun &lt;file&gt;</c>,
     /// <c>-qbOut &lt;folder&gt;</c> (default <c>%USERPROFILE%\CRPG-shots\qb</c>), <c>-qbSheetDir &lt;folder&gt;</c>
     /// (default <c>docs/screenshots/qb</c>), <c>-qbOnly id,id</c>, <c>-qbSettle 4</c> (seconds), <c>-qbQuality Medium</c>,
     /// <c>-qbTimeout 90</c> (minutes), <c>-qbNoSheets</c>, <c>-qbNoAudio</c>, <c>-qbFrames png|jpg</c> (record a frame
@@ -43,6 +45,37 @@ namespace Crpg.Editor
 
         public static string DefaultSheetDir => Path.Combine(ProjectRoot, "docs", "screenshots", "qb");
 
+        /// <summary>QB-13: at most this many spots on one contact sheet (6 x 6); a bigger set goes on even pages.</summary>
+        public const int MaxSpotsPerSheet = 36;
+
+        /// <summary>
+        /// A contact sheet's file name: "qb-13-noon-after-sheet.jpg" for the slice (as since QB-0), the set's name in it
+        /// for another set ("qb-13-areas-noon-after-sheet.jpg"), and the page after the first ("...-sheet-2.jpg").
+        /// </summary>
+        public static string SheetFileName(string task, string set, string time, string phase, int page)
+        {
+            var tag = string.IsNullOrEmpty(set) || set == CameraSpots.SetSlice ? string.Empty : set + "-";
+            return $"qb-{task}-{tag}{time}-{phase}-sheet{(page > 1 ? "-" + page : string.Empty)}.jpg";
+        }
+
+        /// <summary>How many spots go on each sheet: one sheet up to <see cref="MaxSpotsPerSheet"/>, else even pages (51: 26 and 25).</summary>
+        public static int[] SheetPages(int spots)
+        {
+            if (spots <= 0)
+            {
+                return new[] { 0 };
+            }
+
+            var pages = (spots + MaxSpotsPerSheet - 1) / MaxSpotsPerSheet;
+            var result = new int[pages];
+            for (var i = 0; i < pages; i++)
+            {
+                result[i] = (spots / pages) + (i < spots % pages ? 1 : 0);
+            }
+
+            return result;
+        }
+
         /// <summary>Command line: the before (or after) set of stills, at noon and dusk.</summary>
         public static void CaptureFromCommandLine() => StartJob(KindCapture);
 
@@ -59,8 +92,8 @@ namespace Crpg.Editor
                 var file = CameraSpots.Load(job.spotsPath);
                 foreach (var time in job.times)
                 {
-                    var written = QualityBarImages.ContactSheet(file, job, time, out var missing);
-                    Debug.Log($"[QB] sheet {written} ({missing} missing)");
+                    var written = QualityBarImages.ContactSheets(file, job, time, out var missing);
+                    Debug.Log($"[QB] sheets {string.Join(", ", written)} ({missing} missing)");
                     if (missing > 0)
                     {
                         code = ExitShotsFailed;
@@ -82,6 +115,9 @@ namespace Crpg.Editor
         [MenuItem("CRPG/Quality Bar/Capture camera spots (noon, dusk)")]
         private static void CaptureMenu() => StartJob(KindCapture);
 
+        [MenuItem("CRPG/Quality Bar/Capture the other story areas (noon, dusk)")]
+        private static void CaptureAreasMenu() => StartJob(KindCapture, CameraSpots.SetAreas);
+
         [MenuItem("CRPG/Quality Bar/Record the scripted walk")]
         private static void RunMenu() => StartJob(KindRun);
 
@@ -89,11 +125,11 @@ namespace Crpg.Editor
         private static void SheetsMenu() => SheetsFromCommandLine();
 
         /// <summary>Writes the job down (it has to outlive entering play mode), opens the first scene and presses Play.</summary>
-        private static void StartJob(string kind)
+        private static void StartJob(string kind, string set = null)
         {
             try
             {
-                var job = JobFromArgs(kind);
+                var job = JobFromArgs(kind, set);
                 if (EditorApplication.isPlayingOrWillChangePlaymode)
                 {
                     throw new InvalidOperationException("Stop play mode first.");
@@ -119,7 +155,7 @@ namespace Crpg.Editor
                 }
 
                 EditorSceneManager.OpenScene(first.path, OpenSceneMode.Single);
-                Debug.Log($"[QB] {job.kind}: task {job.task}, {job.phase}, times {string.Join(",", job.times)}; output {job.outDir}. Entering play mode.");
+                Debug.Log($"[QB] {job.kind}: task {job.task}, set {job.set}, {job.phase}, times {string.Join(",", job.times)}; output {job.outDir}. Entering play mode.");
                 QualityBarDriver.Armed(job);
                 EditorApplication.EnterPlaymode();
             }
@@ -134,16 +170,23 @@ namespace Crpg.Editor
             }
         }
 
-        private static QualityBarJob JobFromArgs(string kind)
+        private static QualityBarJob JobFromArgs(string kind, string set = null)
         {
+            set = (set ?? Arg("qbSet", CameraSpots.SetSlice)).Trim().ToLowerInvariant();
+            if (!CameraSpots.IsSet(set))
+            {
+                throw new ArgumentException($"-qbSet is {CameraSpots.SetSlice} or {CameraSpots.SetAreas}, not \"{set}\".");
+            }
+
             var job = new QualityBarJob
             {
                 kind = kind,
+                set = set,
                 pid = System.Diagnostics.Process.GetCurrentProcess().Id,
                 startedTicks = DateTime.UtcNow.Ticks,
                 task = Arg("qbTask", "0"),
                 phase = Arg("qbPhase", "before"),
-                spotsPath = FullPath(Arg("qbSpots", Path.Combine(Application.dataPath, CameraSpots.RelativePath))),
+                spotsPath = FullPath(Arg("qbSpots", Path.Combine(Application.dataPath, CameraSpots.RelativePathOf(set)))),
                 runPath = FullPath(Arg("qbRun", Path.Combine(Application.dataPath, CameraSpots.RunRelativePath))),
                 outDir = FullPath(Arg("qbOut", DefaultOutDir)),
                 sheetDir = FullPath(Arg("qbSheetDir", DefaultSheetDir)),
@@ -240,6 +283,9 @@ namespace Crpg.Editor
     internal sealed class QualityBarJob
     {
         public string kind;
+
+        /// <summary>QB-13: the spot set (slice or areas); null in a job written before QB-13 (the slice).</summary>
+        public string set;
         public int pid;
         public long startedTicks;
         public string task;
@@ -270,7 +316,10 @@ namespace Crpg.Editor
         /// <summary>"qb-0-silverdell-green-noon-before.png".</summary>
         public string ShotName(string spotSlug, string time) => $"qb-{task}-{spotSlug}-{time}-{phase}.png";
 
-        public string SheetName(string time) => $"qb-{task}-{time}-{phase}-sheet.jpg";
+        public string SheetName(string time, int page = 1) => QualityBar.SheetFileName(task, set, time, phase, page);
+
+        /// <summary>QB-13: "" for the slice (its files keep their names), "areas-" for the areas (the log, the summary).</summary>
+        public string SetTag => string.IsNullOrEmpty(set) || set == CameraSpots.SetSlice ? string.Empty : set + "-";
 
         public string RunName => $"qb-{task}-run-{phase}";
 

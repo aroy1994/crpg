@@ -505,61 +505,61 @@ title: Silverdell_OsricPenn
     <<stop>>
 <<endif>>
 <<if flag("flag.m2-penn-admitted") or flag("flag.m2-penn-refused")>>
-    Osric Penn: A pleasure, as always. Do give Lady Thorne my regards. While she can still afford them.
+    Master Penn: A pleasure, as always. Do give Lady Thorne my regards. While she can still afford them.
     <<stop>>
 <<endif>>
-Osric Penn: Lady Thorne's new investigator. How exciting. House Fennimore is always glad to help, within reason.
+Master Penn: Lady Thorne's new investigator. How exciting. House Fennimore is always glad to help, within reason.
 -> I hear someone's buying up Lady Thorne's debts. Through you. <<if flag("flag.m2-lead-penn")>> #line:m2_penn_heard
-    Osric Penn: You hear a great deal. The Diggings are full of ears and empty of sense.
+    Master Penn: You hear a great deal. The Diggings are full of ears and empty of sense.
 -> Who gains if Lady Thorne's mine fails? <<if not flag("flag.m2-lead-penn")>> #line:m2_penn_ask
-    Osric Penn: Everyone she owes money to, and some she doesn't. I couldn't possibly name names.
+    Master Penn: Everyone she owes money to, and some she doesn't. I couldn't possibly name names.
 <<autosave>>
 -> Five crowns says you could tell me more. <<if copper() >= 500>> #line:m2_penn_pay
     <<pay_copper 500>>
     <<set_flag flag.m2-paid-penn true>>
     <<standing individual.osric-penn 5>>
     <<standing standing.law-chaos -5>>
-    Osric Penn: How refreshingly direct.
+    Master Penn: How refreshingly direct.
     <<jump M2_PennTalks>>
 -> House Fennimore holds her notes. Nothing moves without your hand on it. #check:diplomacy:17 #line:m2_penn_diplomacy
     <<if check_passed()>>
-        Osric Penn: Clever. And flattering. I do like flattering.
+        Master Penn: Clever. And flattering. I do like flattering.
         <<jump M2_PennTalks>>
     <<else>>
         <<set_flag flag.m2-penn-refused true>>
-        Osric Penn: Fennimore's ledgers are as private as a confessional. More, in fact. Priests gossip.
+        Master Penn: Fennimore's ledgers are as private as a confessional. More, in fact. Priests gossip.
     <<endif>>
 -> My family has banked with Fennimore for three generations. Shall I write to your masters? <<if pc_is("background.minor-noble")>> #pc:background.minor-noble #line:ff13_penn_noble
     <<standing individual.osric-penn -2>>
-    Osric Penn: There's no need to involve the House. None at all.
+    Master Penn: There's no need to involve the House. None at all.
     <<jump M2_PennTalks>>
 -> I've read ledgers like yours. Ink on the cuffs, debts in the grate. <<if pc_is("background.merchant")>> #pc:background.merchant #line:ff13_penn_merchant
-    Osric Penn: Ah. A professional. Then we can skip the dance.
+    Master Penn: Ah. A professional. Then we can skip the dance.
     <<jump M2_PennTalks>>
 -> Nine people died. Tell me, or I'll tell the whole town you wouldn't. #check:intimidation:15 #line:m2_penn_intimidate
     <<if check_passed()>>
-        Osric Penn: There's no need for that. None at all. Very well.
+        Master Penn: There's no need for that. None at all. Very well.
         <<standing individual.osric-penn -5>>
         <<jump M2_PennTalks>>
     <<else>>
         <<set_flag flag.m2-penn-refused true>>
-        Osric Penn: Tell them. They'll still owe me money in the morning.
+        Master Penn: Tell them. They'll still owe me money in the morning.
     <<endif>>
 -> \[The Mark\] Say nothing. Let the cold do the asking. <<if not mark_forbidden()>> #line:m2_penn_mark
     <<mark favor>>
     <<set_flag flag.m2-penn-whispered true>>
     Ravens on a seal. Silver from the north. He bought her debts for Blackwood. #mark
-    Osric Penn: I... yes. Quite. There's no need to look at me like that.
+    Master Penn: I... yes. Quite. There's no need to look at me like that.
     <<jump M2_PennTalks>>
 -> \[The Mark\] \[Anathema\] Let the cold do the asking, against your saint. <<if mark_forbidden()>> #line:m2_penn_mark_anathema
     <<mark favor>>
     <<anathema>>
     <<set_flag flag.m2-penn-whispered true>>
     Ravens on a seal. Silver from the north. He bought her debts for Blackwood. #mark
-    Osric Penn: I... yes. Quite. There's no need to look at me like that.
+    Master Penn: I... yes. Quite. There's no need to look at me like that.
     <<jump M2_PennTalks>>
 -> Keep your secrets. #line:m2_penn_leave
-    Osric Penn: I always do. Come back when you've something to trade.
+    Master Penn: I always do. Come back when you've something to trade.
     <<if in_party("companion.wren-ashby")>>
         Wren: Man's a counting-frame in a good coat.
     <<endif>>
@@ -568,10 +568,10 @@ Osric Penn: Lady Thorne's new investigator. How exciting. House Fennimore is alw
 title: M2_PennTalks
 ---
 <<set_flag flag.m2-penn-admitted true>>
-Osric Penn: Strictly between us. An offer was made for Lady Thorne's notes. An offer I was obliged to pass on.
-Osric Penn: To whom, and from whom, is a matter for the House. A bank that talks is a bank that closes.
+Master Penn: Strictly between us. An offer was made for Lady Thorne's notes. An offer I was obliged to pass on.
+Master Penn: To whom, and from whom, is a matter for the House. A bank that talks is a bank that closes.
 -> Who made the offer? #line:m2_penn_who
-    Osric Penn: I'm discreet, not suicidal. Someone with a great deal of silver and a long memory for the war.
+    Master Penn: I'm discreet, not suicidal. Someone with a great deal of silver and a long memory for the war.
 <<if in_party("companion.wren-ashby")>>
     Wren: Long memory for the war. There's only one lord around here who fits that.
 <<endif>>

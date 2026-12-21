@@ -214,6 +214,7 @@ Lady Thorne: The vale's thanks, in coin. It's not enough. Nothing would be.
 <<detour M7_BlackwoodLetter>>
 <<if flag("flag.m7-proof-strong")>>
     <<set_flag flag.m7-harwick-came true>>
+    <<sfx riders>>
     Before the day is out, Baron Harwick himself rides in. Grey, heavy, mud to the knee, twenty riders behind him.
     Baron Harwick: I read the copy on the road. It's enough. The Free Lords will not be bought and blown up one mine at a time.
     Baron Harwick: I'm calling the banners. Blackwood will call his. You did the vale a service. You also started a war.
@@ -459,12 +460,12 @@ title: M7_VaneHarrow
         <<endif>>
     <<elseif $harrow_here>>
         <<set_flag flag.m7-vane-arrested true>>
-        Sergeant Ada Moss: Sir Garrick Vane. Captain Edwin Harrow. By Lady Thorne's order, you're under arrest.
+        Sergeant Moss: Sir Garrick Vane. Captain Edwin Harrow. By Lady Thorne's order, you're under arrest.
         Sir Garrick: How tiresome. Very well. Harrow, do try not to break anything.
         Harrow says nothing. He looks at the crowd as if he were counting it.
     <<else>>
         <<set_flag flag.m7-vane-arrested true>>
-        Sergeant Ada Moss: Sir Garrick Vane. By Lady Thorne's order, you're under arrest.
+        Sergeant Moss: Sir Garrick Vane. By Lady Thorne's order, you're under arrest.
         Sir Garrick: How tiresome. Very well. Do lead on, Sergeant.
     <<endif>>
 <<elseif flag("flag.m7-proof-church")>>
@@ -680,6 +681,7 @@ title: M7_Dream
 // The epilogue dream: the partner version if the Mark is at Marked or higher; otherwise by the ward choice.
 <<set_flag flag.m7-dream-seen true>>
 <<fade_out 1.5>>
+<<sfx swell>>
 That night you sleep, and the cold comes to find you.
 <<fade_in 1.5>>
 <<if mark_stage() >= 2>>

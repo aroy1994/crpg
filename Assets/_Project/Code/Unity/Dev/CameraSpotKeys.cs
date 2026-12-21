@@ -11,7 +11,7 @@ namespace Crpg.Unity.Dev
 {
     /// <summary>
     /// QB-0, developer switch only: F7 jumps the game camera to the next fixed camera spot in this scene
-    /// (<c>Data/Dev/camera-spots.json</c>), Shift+F7 to the previous one, and a toast names the spot. Off in a release
+    /// (<c>Data/Dev/camera-spots.json</c>, then QB-13's <c>camera-spots-areas.json</c>), Shift+F7 to the previous one, and a toast names the spot. Off in a release
     /// build unless it was started with -dev. The spots file is developer data and isn't in any content pack: the
     /// editor reads it from the project; a development player looks for <c>Dev/camera-spots.json</c> beside its
     /// data folder.
@@ -23,6 +23,7 @@ namespace Crpg.Unity.Dev
         private static CameraSpotKeys _instance;
         private static CameraSpotFile _file;
         private static DateTime _fileTime;
+        private static DateTime _areasFileTime;
         private static string _currentId;
         private static string _toast;
         private static float _toastUntil;
@@ -39,6 +40,14 @@ namespace Crpg.Unity.Dev
             Path.Combine(Application.dataPath, CameraSpots.RelativePath);
 #else
             Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Dev", "camera-spots.json"));
+#endif
+
+        /// <summary>QB-13: the other story areas' spots, beside the slice's (optional).</summary>
+        public static string AreasFilePath =>
+#if UNITY_EDITOR
+            Path.Combine(Application.dataPath, CameraSpots.AreasRelativePath);
+#else
+            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Dev", "camera-spots-areas.json"));
 #endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -112,12 +121,16 @@ namespace Crpg.Unity.Dev
             }
 
             var written = File.GetLastWriteTimeUtc(path);
-            if (_file == null || written != _fileTime)
+            var areasPath = AreasFilePath;
+            var areasWritten = File.Exists(areasPath) ? File.GetLastWriteTimeUtc(areasPath) : DateTime.MinValue;
+            if (_file == null || written != _fileTime || areasWritten != _areasFileTime)
             {
                 try
                 {
-                    _file = CameraSpots.Load(path);
+                    var slice = CameraSpots.Load(path);
+                    _file = File.Exists(areasPath) ? CameraSpots.Merge(new[] { slice, CameraSpots.Load(areasPath) }) : slice;
                     _fileTime = written;
+                    _areasFileTime = areasWritten;
                 }
                 catch (Exception e)
                 {

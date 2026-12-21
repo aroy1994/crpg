@@ -77,7 +77,8 @@ namespace Crpg.Editor
         public const string BeamTexturePath = Folder + "/T_LightBeam.png";
         public const string ReportPath = "Logs/qb5-lighting.txt";
 
-        public static readonly string[] Scenes = { SceneNames.Opening, SceneNames.Silverdell, SceneNames.Chapel, SceneNames.MineUpperWorkings };
+        // QB-13: the Deep Works too (its flooded gallery was black: only the lamps carry a mine picture).
+        public static readonly string[] Scenes = { SceneNames.Opening, SceneNames.Silverdell, SceneNames.Chapel, SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks };
 
         /// <summary>The mine's lamp colour (GreyboxBuilder.LampWarm).</summary>
         public static readonly Color LampWarm = new Color(1f, 0.66f, 0.36f);
@@ -149,8 +150,22 @@ namespace Crpg.Editor
             new SliceLamp("Dropped Lantern", 70.5f, -5.8f, 6f, 1.6f, LampCarrier.Floor),
         };
 
+        /// <summary>
+        /// QB-13: the Deep Works' flooded gallery (x 30-50, z -12..12) had no lamp at all, so its water and walls sank
+        /// into the dark between the landing and the hideout. Posts against the gallery walls, where the miners would have
+        /// stood them clear of the water's middle (none by the sump), and one in the flooded tunnel; the water picks up
+        /// their pools. No cold glow: only Elder Age things get cold light. The rules' light zones are unchanged.
+        /// </summary>
+        public static readonly SliceLamp[] DeepWorks =
+        {
+            new SliceLamp("Flood Tunnel Lamp", 20f, 1.9f, 6.5f, 1.9f, LampCarrier.Post, 270f),
+            new SliceLamp("Gallery Lamp South", 35f, -10.6f, 8.5f, 2.4f, LampCarrier.Post, 90f, true),
+            new SliceLamp("Gallery Lamp North", 41f, 10.6f, 8.5f, 2.4f, LampCarrier.Post, 270f, true),
+            new SliceLamp("Gallery Lamp East", 48.9f, 5f, 7f, 2f, LampCarrier.Post, 0f),
+        };
+
         public static SliceLamp[] LampsFor(string scene) =>
-            scene == SceneNames.MineUpperWorkings ? UpperWorkings : scene == SceneNames.Opening ? Opening : new SliceLamp[0];
+            scene == SceneNames.MineUpperWorkings ? UpperWorkings : scene == SceneNames.Opening ? Opening : scene == SceneNames.MineDeepWorks ? DeepWorks : new SliceLamp[0];
 
         /// <summary>The probes, per scene: rooms and yards, sized to their walls so box projection lines reflections up.</summary>
         public static SliceProbe[] ProbesFor(string scene)
@@ -166,6 +181,9 @@ namespace Crpg.Editor
                         new SliceProbe("Tobs", new Vector3(42f, 1.6f, -26f), new Vector3(14f, 4f, 22f)),
                         new SliceProbe("Saboteurs", new Vector3(68f, 1.6f, 0f), new Vector3(28f, 4f, 18f)),
                     };
+                case SceneNames.MineDeepWorks:
+                    // QB-13: the gallery's water reflects its own lamps, not the sky probe.
+                    return new[] { new SliceProbe("Flooded Gallery", new Vector3(39f, 1.6f, 0f), new Vector3(20f, 4f, 24f)) };
                 case SceneNames.Opening:
                     return new[]
                     {

@@ -275,7 +275,7 @@ namespace Crpg.UI.Exploration
             foreach (var member in party.Members)
             {
                 var who = UiKit.Label(ShortName(member), "explore-name");
-                who.tooltip = member.Name;
+                _screens.Tip?.Attach(who, () => member.Name); // QB-13: the full name on hover (tooltip only shows in the Editor)
                 var button = UiKit.Button(ExplorationActivities.Name(member.Activity), () =>
                 {
                     var choices = ExplorationActivities.Available(member).ToList();

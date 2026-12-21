@@ -51,6 +51,11 @@ namespace Crpg.UI.Story
             _lastCard = StoryEnding.LastCard;
             ShowSummary();
             _panel.style.display = DisplayStyle.Flex;
+            if (UnityEngine.Application.isPlaying)
+            {
+                // QB-13: audio.music.victory is "the end screen" in data, over whatever the area plays.
+                Crpg.Unity.Audio.AudioDirector.Instance.MusicOverride = Crpg.Game.Audio.AudioIds.MusicVictory;
+            }
         }
 
         private void ShowSummary()
@@ -121,6 +126,10 @@ namespace Crpg.UI.Story
             _lastCard = null;
             OnLastCard = false;
             StoryEnding.Close();
+            if (UnityEngine.Application.isPlaying && Crpg.Unity.Audio.AudioDirector.Instance.MusicOverride == Crpg.Game.Audio.AudioIds.MusicVictory)
+            {
+                Crpg.Unity.Audio.AudioDirector.Instance.MusicOverride = null; // back to the vale's own music
+            }
         }
     }
 }

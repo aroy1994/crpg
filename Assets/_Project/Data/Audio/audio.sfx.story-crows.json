@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.story-crows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crows lifting",
+  "description": "QB-13: a few crows calling as they leave a roof. Yarn: <<sfx crows>>.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/story-crows_01.ogg"
+  ],
+  "volume": 0.55,
+  "pitchVariation": 0,
+  "fade": 0
+}

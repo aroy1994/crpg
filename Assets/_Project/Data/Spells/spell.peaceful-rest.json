@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Peaceful Rest",
-  "description": "The touched corpse is preserved: it cannot rot away and cannot rise as an undead creature. Ordinary vermin such as maggots will not feed on it either. If another spell only works on a body that died within a set time limit (raise dead, for example), the time this spell is active is not counted toward that limit.",
+  "description": "The touched body is preserved: it cannot decay and cannot rise as an undead creature. Ordinary pests leave it alone, too. If another spell only works on a body that died within a set time limit (raise dead, for example), the time this spell is active is not counted toward that limit.",
   "traits": [
     "trait.concentrate",
     "trait.manipulate"

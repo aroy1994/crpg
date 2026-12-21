@@ -63,6 +63,24 @@ namespace Crpg.Tests.EditMode.Art
         }
 
         [Test]
+        public void DeepWorks_TheFloodedGalleryHasLampPools()
+        {
+            // QB-13: the gallery and the flooded tunnel of GreyboxBuilder.BuildDeepWorks (x, z, width, depth).
+            var gallery = new Rect(30f, -12f, 20f, 24f);
+            var tunnel = new Rect(12f, -3f, 18f, 6f);
+            var sump = new Vector2(44f, 0f);
+            var lamps = SliceLightPlan.LampsFor("Mine_DeepWorks");
+            CollectionAssert.Contains(SliceLightPlan.Scenes, "Mine_DeepWorks");
+            Assert.GreaterOrEqual(lamps.Count(l => gallery.Contains(new Vector2(l.At.x, l.At.z))), 2, "the gallery has at least two pools");
+            foreach (var lamp in lamps)
+            {
+                var at = new Vector2(lamp.At.x, lamp.At.z);
+                Assert.IsTrue(gallery.Contains(at) || tunnel.Contains(at), lamp.Name + " stands in the flooded rooms");
+                Assert.Greater(Vector2.Distance(at, sump), 5f, lamp.Name + " stands clear of the sump");
+            }
+        }
+
+        [Test]
         public void Probes_StayWithinTheBudget()
         {
             foreach (var scene in SliceScenes)

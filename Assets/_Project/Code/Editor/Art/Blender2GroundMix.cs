@@ -210,6 +210,8 @@ namespace Crpg.Editor
             new Blender2Surface { Name = "Chapel Whitewash", Base = "plaster_whitewash" },
             // QB-1: the Lucky Strike's taproom had no floor (grass grew under the tables): worn boards, mud trodden in.
             new Blender2Surface { Name = "Tavern Floorboards", Base = "oak_weathered", Patch = "mud_packed", PatchAmount = 0.12f },
+            // QB-13: the Burnt Mill's footing was a flat pale slab: rough stone with soot and wet ash lying in it.
+            new Blender2Surface { Name = "Burnt Mill Floor", Base = "mine_rock", Patch = "mud_wet", PatchAmount = 0.42f },
         };
 
         public static Blender2Surface Find(string name)

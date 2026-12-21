@@ -234,7 +234,7 @@ namespace Crpg.Editor
             foreach (var (kitName, x, z, scale) in new[]
             {
                 ("rock_wall_c", 55.5f, 12f, 1.6f), ("rock_wall_c", 55.5f, 24.5f, 1.6f), ("rock_wall_a", 56f, 7f, 1.5f), ("rock_wall_a", 56f, 29f, 1.5f),
-                ("rock_wall_b", 58f, 18f, 1.8f), ("boulder", 55f, 3f, 1f), ("boulder", 55f, 33f, 1.1f),
+                ("rock_wall_b", 58f, 18f, 1.8f), ("boulder", 55f, 3f, 1f), ("boulder", 49.6f, 33.6f, 1.1f), // QB-13: was (55, 33), inside the lamp room (DellValley MineHill, 54, 33.5)
             })
             {
                 Decor(env, kitName, "Hill Rock", new Vector3(x, 0f, z), x * z, scale);

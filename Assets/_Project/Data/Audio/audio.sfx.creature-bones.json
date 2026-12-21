@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-bones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bones",
+  "description": "QB-13: a dry knock and a rattle when a thing of bare bones is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

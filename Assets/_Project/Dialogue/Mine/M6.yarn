@@ -165,6 +165,7 @@ title: M6_Vigil
 ---
 <<set_flag flag.m6-vigil-met true>>
 <<camera_to wardens 1.2 0>>
+<<sfx swell>>
 Light gathers in the passage into tall figures, robed and masked, ring-topped staffs raised. They fade at the edges.
 They turn their smooth masks toward you. Toward your hand.
 The cold under your skin goes very still, the way a fox goes still.
@@ -300,6 +301,7 @@ title: M6_Horror
 <<camera_to horror 1.2 0>>
 Beyond the last ring arch, a ward stone lies broken on its dais, violet frost crawling out across the floor.
 Something has wrapped itself around the stone and is drinking from it. Frost, shadow, a crawler's shell, stolen light.
+<<sfx rumble>>
 Flickering shapes rise from the cracks, lantern-shaped, and turn toward you.
 That is not me. Only what I spilled. You may tidy it. #mark
 <<if in_party("companion.tobias-underhill")>>
@@ -341,6 +343,7 @@ title: M6_Mend
 <<mark rite>>
 <<grant_feat feat.vigils-blessing>>
 <<standing standing.good-evil 10>>
+<<sfx audio.sfx.door-stone>>
 You press the halves together. The rings line up, one by one, and the light runs back into them, steady and cold.
 The violet frost shrinks back across the floor and is gone.
 For a moment the cold in your hand is very small, and very far away.

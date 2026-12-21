@@ -22,6 +22,13 @@ namespace Crpg.Unity.Session
     /// </summary>
     public sealed class SaveService : MonoBehaviour
     {
+        /// <summary>
+        /// The scene a loaded save opens in. QB-13: a save that names none (the oldest test saves) opened the test grounds
+        /// even in a release build; the test grounds are a developer tool, so with the switch off it opens Silverdell.
+        /// </summary>
+        public static string SceneFor(string saved) =>
+            !string.IsNullOrEmpty(saved) ? saved : DeveloperMode.IsOn ? SceneNames.TestMovement : SceneNames.Silverdell;
+
         /// <summary>Location names for the slot list, by scene.</summary>
         public static readonly IReadOnlyDictionary<string, string> LocationNames = new Dictionary<string, string>
         {
@@ -275,7 +282,7 @@ namespace Crpg.Unity.Session
             LastMissing = loaded.Missing;
             GameSession.LoadGame(loaded);
             MarkSaved();
-            var scene = string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene;
+            var scene = SceneFor(loaded.Scene?.Scene);
             GameSession.RaiseSceneLoading(scene);
             SceneManager.LoadScene(scene);
             _loadMessage = loaded.Missing.Count == 0 ? $"Loaded \"{slot.Label}\"." : $"Loaded \"{slot.Label}\", but some content is missing: {string.Join(", ", loaded.Missing.Take(6))}{(loaded.Missing.Count > 6 ? "…" : string.Empty)}. Its data is kept.";

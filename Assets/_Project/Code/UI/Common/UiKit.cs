@@ -27,19 +27,7 @@ namespace Crpg.UI.Common
         {
             // U-6: every button clicks (silent until the cue has a clip).
             var button = new Button { text = text };
-            ActOnPress(button, () =>
-            {
-                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClick);
-                onClick?.Invoke();
-            });
-            // BB-3: a quiet tick as the pointer comes onto a button that can be pressed.
-            button.RegisterCallback<PointerEnterEvent>(_ =>
-            {
-                if (button.enabledInHierarchy)
-                {
-                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiHover);
-                }
-            });
+            ActOnPress(button, onClick); // the click and the hover tick come with it (QB-13)
             button.AddToClassList("crpg-button");
             foreach (var c in classes)
             {
@@ -57,6 +45,22 @@ namespace Crpg.UI.Common
         /// </summary>
         public static void ActOnPress(Button button, Action act)
         {
+            // U-6, BB-3, QB-13: everything pressable sounds the same, the cards, portraits, member tabs and map pins
+            // as well as UiKit.Button's buttons: a click when it acts, a quiet tick as the pointer comes onto it.
+            var inner = act;
+            act = () =>
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClick);
+                inner?.Invoke();
+            };
+            button.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                if (button.enabledInHierarchy)
+                {
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiHover);
+                }
+            });
+
             var pressHandled = false;
             button.RegisterCallback<PointerDownEvent>(e =>
             {
@@ -131,11 +135,49 @@ namespace Crpg.UI.Common
         /// <summary>A small square showing a color, outlined when chosen.</summary>
         public static Button Swatch(string hex, bool selected, Action onClick)
         {
-            var swatch = new Button(onClick);
+            var swatch = new Button();
+            ActOnPress(swatch, onClick); // QB-13: a swatch clicks and ticks like any other choice
             swatch.AddToClassList("swatch");
             swatch.EnableInClassList("swatch--selected", selected);
             swatch.style.backgroundColor = ColorUtility.TryParseHtmlString(hex, out var color) ? color : Color.grey;
             return swatch;
+        }
+
+        /// <summary>
+        /// QB-13: a hover box for an element on a screen that wasn't handed a <see cref="HoverTip"/> (the look
+        /// generator's colour swatches). <c>VisualElement.tooltip</c> only shows in the Editor, never in the game. One box
+        /// per screen root (the nearest "crpg-root", else the panel's own root), made the first time one is needed there.
+        /// </summary>
+        public static void Tip(VisualElement element, Func<string> text)
+        {
+            var attached = false;
+            element.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                var root = attached ? null : TipRoot(element);
+                if (root == null)
+                {
+                    return;
+                }
+
+                attached = true;
+                ScreenTips.GetValue(root, r => new HoverTip(r)).Attach(element, text);
+            });
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, HoverTip> ScreenTips =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, HoverTip>();
+
+        private static VisualElement TipRoot(VisualElement element)
+        {
+            for (var e = element.parent; e != null; e = e.parent)
+            {
+                if (e.ClassListContains("crpg-root"))
+                {
+                    return e;
+                }
+            }
+
+            return element.panel?.visualTree;
         }
 
         public static string Signed(int value) => value >= 0 ? "+" + value : value.ToString();
@@ -215,6 +257,9 @@ namespace Crpg.UI.Common
         // QB-8: a framed box with a header and the rules text (TipBox), not a single label.
         private readonly VisualElement _label;
 
+        // QB-13: the element the box is up for, so a redraw that takes it away can take the box away too.
+        private VisualElement _shownFor;
+
         public HoverTip(VisualElement root)
         {
             _root = root;
@@ -230,7 +275,11 @@ namespace Crpg.UI.Common
         public string Text => _label.style.display == DisplayStyle.Flex ? TipBox.TextOf(_label) : null;
 
         /// <summary>Shows <paramref name="text"/> at a point in the root's space (screenshots and tests).</summary>
-        public void ShowAt(string text, Vector2 worldPosition) => Show(text, worldPosition);
+        public void ShowAt(string text, Vector2 worldPosition)
+        {
+            _shownFor = null;
+            Show(text, worldPosition);
+        }
 
         /// <summary>
         /// P-3 fix 19: the tip sits beside the hovered card (right of it, or left when there's no room) and stays put,
@@ -249,6 +298,7 @@ namespace Crpg.UI.Common
             string page = null;
             element.RegisterCallback<PointerEnterEvent>(e =>
             {
+                _shownFor = element;
                 page = contentId == null ? null : Crpg.UI.Story.EncyclopediaMore.PageFor(contentId());
                 Crpg.UI.Story.EncyclopediaMore.PointAt(page);
                 Show(Crpg.UI.Story.EncyclopediaMore.WithHint(text(), page), e.position);
@@ -270,8 +320,17 @@ namespace Crpg.UI.Common
                 Hide();
             });
 
-            // A screen closed under the pointer: the key mustn't open a page for a box that's gone.
-            element.RegisterCallback<DetachFromPanelEvent>(_ => Crpg.UI.Story.EncyclopediaMore.Leave(page));
+            // A screen closed or redrawn under the pointer: the key mustn't open a page for a box that's gone, and
+            // (QB-13) the box itself mustn't stay up when no pointer-leave will come to hide it.
+            element.RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                Crpg.UI.Story.EncyclopediaMore.Leave(page);
+                if (_shownFor == element)
+                {
+                    _shownFor = null;
+                    Hide();
+                }
+            });
         }
 
         private void PlaceBeside(VisualElement element)

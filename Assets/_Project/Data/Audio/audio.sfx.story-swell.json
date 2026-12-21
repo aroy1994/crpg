@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.story-swell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold swell",
+  "description": "QB-13: a slow, low swell, for the cold gathering. Yarn: <<sfx swell>>.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/story-swell_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/story-swell_02.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0,
+  "fade": 0
+}

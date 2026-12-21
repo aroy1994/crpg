@@ -220,6 +220,7 @@ title: M5_Check
 <<if flag("flag.m5-evidence-found") and not flag("flag.m5-done")>>
     <<set_flag flag.m5-done true>>
     <<quest_stage quest.unwritten-door breach>>
+    <<sfx swell>>
     Somewhere below the hideout, a crack in the floor breathes cold air. It wasn't there before the blast.
 <<endif>>
 ===

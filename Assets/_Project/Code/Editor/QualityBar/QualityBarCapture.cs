@@ -69,8 +69,8 @@ namespace Crpg.Editor
 
                     if (job.sheets)
                     {
-                        var sheet = QualityBarImages.ContactSheet(file, job, time, out var missing);
-                        log.Line($"Contact sheet {sheet} ({missing} missing).");
+                        var sheets = QualityBarImages.ContactSheets(file, job, time, out var missing);
+                        log.Line($"Contact sheet{(sheets.Count > 1 ? "s" : string.Empty)} {string.Join(", ", sheets)} ({missing} missing).");
                     }
                 }
             }
@@ -80,9 +80,9 @@ namespace Crpg.Editor
             }
 
             log.Line($"Summary: {shot - failed.Count} of {shot} shots good, {failed.Count} failed or blank{(failed.Count > 0 ? ": " + string.Join("; ", failed) : ".")} PNGs in {job.outDir}.");
-            File.WriteAllLines(Path.Combine(job.outDir, $"qb-{job.task}-capture-{job.phase}-summary.txt"), new[]
+            File.WriteAllLines(Path.Combine(job.outDir, $"qb-{job.task}-{job.SetTag}capture-{job.phase}-summary.txt"), new[]
             {
-                $"QB-{job.task} {job.phase} capture, {System.DateTime.Now:yyyy-MM-dd HH:mm}",
+                $"QB-{job.task} {job.phase} capture ({job.set ?? CameraSpots.SetSlice} set), {System.DateTime.Now:yyyy-MM-dd HH:mm}",
                 $"{shot - failed.Count}/{shot} good",
             }.Concat(failed.Select(f => "FAILED " + f)));
             QualityBarDriver.ExitCode = failed.Count > 0 || problems.Count > 0 ? QualityBar.ExitShotsFailed : QualityBar.ExitOk;

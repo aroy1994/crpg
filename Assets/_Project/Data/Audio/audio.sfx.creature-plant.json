@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-plant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twigs and bramble",
+  "description": "QB-13: dry leaves and a twig snapping when a plant creature is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

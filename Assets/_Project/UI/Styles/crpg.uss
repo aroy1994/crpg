@@ -3357,3 +3357,34 @@
     -unity-font-style: normal;
     color: rgb(176, 162, 136);
 }
+
+/* ---- QB-13: everything pressable answers the pointer ---- */
+
+/* Quiet buttons (Cancel, Back, the close crosses, the map's tabs, the atlas path) had no hover at all. */
+.crpg-button--quiet:hover {
+    background-color: rgba(92, 68, 36, 0.45);
+    color: rgb(255, 226, 150);
+}
+
+/* Portrait cards, the party's member tabs and colour swatches: the brass edge the option cards use (they showed the
+   default theme's grey before). */
+.portrait:hover,
+.member-tab:hover {
+    border-color: rgb(184, 150, 90);
+    background-color: rgb(52, 44, 36);
+}
+
+.swatch:hover {
+    border-color: rgb(184, 150, 90);
+}
+
+/* A chosen one keeps its chosen look under the pointer. */
+.portrait--selected:hover,
+.swatch--selected:hover {
+    border-color: rgb(255, 226, 150);
+}
+
+.member-tab--selected:hover {
+    border-color: rgb(232, 196, 120);
+    background-color: rgb(70, 52, 30);
+}

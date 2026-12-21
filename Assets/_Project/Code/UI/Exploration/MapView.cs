@@ -119,6 +119,11 @@ namespace Crpg.UI.Exploration
             // The map takes the whole safe area; windows left open would show through its dimmed edges.
             _screens.CloseAll();
             Draw();
+            if (!IsOpen)
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiOpen); // QB-13: as every window does
+            }
+
             _screen.style.display = DisplayStyle.Flex;
         }
 
@@ -135,6 +140,11 @@ namespace Crpg.UI.Exploration
 
         public void Close()
         {
+            if (IsOpen)
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClose); // QB-13
+            }
+
             _screen.style.display = DisplayStyle.None;
             _screens.Tip?.Hide();
         }

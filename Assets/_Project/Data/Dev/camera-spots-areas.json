@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "note": "QB-13 fixed camera spots for every story area outside the slice (developer data, in no content pack): the rest of the Dell valley, the Grey Company camp, every interior room, the Burnt Mill, the Deep Works and the Breach. Same fields as camera-spots.json (focus is the ground point the rig looks at; zoom is its distance in metres, 4 to 70). Ids are permanent: screenshots are named after them. Shoot with -executeMethod Crpg.Editor.QualityBar.CaptureFromCommandLine -qbSet areas (the slice's 24 stay the default set); in play, F7 / Shift+F7 steps through these too (developer switch only).",
+  "times": [ "noon", "dusk" ],
+  "scenes": [
+    { "scene": "Silverdell", "spawn": "silverdell.road" },
+    { "scene": "Road_BurntMill", "spawn": "burntmill.road" },
+    { "scene": "Mine_DeepWorks", "spawn": "deep.from-upper" },
+    { "scene": "Mine_Breach", "spawn": "breach.from-deep" }
+  ],
+  "spots": [
+    {
+      "id": "qb.area.dellwood.holloway",
+      "scene": "Silverdell",
+      "label": "Dellwood: the holloway in from the footbridge",
+      "focus": { "x": -95.0, "y": 0, "z": -0.5 },
+      "zoom": 18,
+      "party": { "x": -91.0, "y": 0, "z": -0.5 },
+      "why": "Leaving town over the Dell footbridge: the sunken lane between banks under the first oaks and beeches, the wood closing in, the party on the path."
+    },
+    {
+      "id": "qb.area.dellwood.hoar-stone",
+      "scene": "Silverdell",
+      "label": "Dellwood: the Hoar Stone",
+      "focus": { "x": -100.5, "y": 0, "z": 19.5 },
+      "zoom": 12,
+      "why": "The old leaning standing stone in its clearing, the apples, candle dish and bowl left at its foot, the side path up from the holloway."
+    },
+    {
+      "id": "qb.area.dellwood.clearspring",
+      "scene": "Silverdell",
+      "label": "Dellwood: the Clearspring",
+      "focus": { "x": -97.0, "y": 0, "z": 35.0 },
+      "zoom": 16,
+      "why": "The little clean brook out of the wood: stepping stones and the washing stone, mint on the bank, the water running clear into the Silverrun (against the grey below the mine)."
+    },
+    {
+      "id": "qb.area.dellwood.charcoal-hearth",
+      "scene": "Silverdell",
+      "label": "Dellwood: the charcoal hearth",
+      "focus": { "x": -96.0, "y": 0, "z": -30.0 },
+      "zoom": 15,
+      "why": "The burnt clearing in the wood: the turf-covered stack, cut wood and split logs, the felling axe, the cut stumps and the hollow under the fallen beech nearby."
+    },
+    {
+      "id": "qb.area.dellwood.holloway-south",
+      "scene": "Silverdell",
+      "label": "Dellwood: the holloway south through the wood",
+      "focus": { "x": -99.0, "y": 0, "z": -50.0 },
+      "zoom": 20,
+      "why": "The long walk to Reed's Hollow: the sunken path under old oak, beech and holly, the sandy bank and the old elder, the woodland floor of ferns, logs and leaf litter."
+    },
+    {
+      "id": "qb.area.reeds-hollow.approach",
+      "scene": "Silverdell",
+      "label": "Reed's Hollow: the way in",
+      "focus": { "x": -100.5, "y": 0, "z": -71.0 },
+      "zoom": 20,
+      "why": "Arriving at the south-western edge of the wood: the holloway's end, the dark holly screen round the hollow and its one gap, the hut's roof showing over it."
+    },
+    {
+      "id": "qb.area.reeds-hollow.hut",
+      "scene": "Silverdell",
+      "label": "Reed's Hollow: Elsa's hut and spring",
+      "focus": { "x": -103.0, "y": 0, "z": -83.0 },
+      "zoom": 13,
+      "why": "The hedge-witch's hiding place: the lean-to hut, the stone basin of the spring, the herb sacks, Elsa Reed, the holly ring all round."
+    },
+    {
+      "id": "qb.area.dell.graveyard",
+      "scene": "Silverdell",
+      "label": "The Dell graveyard",
+      "focus": { "x": -20.5, "y": 0, "z": 43.5 },
+      "zoom": 16,
+      "why": "Behind the chapel: the dry-stone walls, the old leaning stones and the yew, the new row of six fresh mounds with painted markers, Brannoc Stone's cairn in the corner."
+    },
+    {
+      "id": "qb.area.dell.lychgate",
+      "scene": "Silverdell",
+      "label": "The graveyard's lychgate and St. Corvin's lamp",
+      "focus": { "x": -13.5, "y": 0, "z": 39.5 },
+      "zoom": 10,
+      "why": "The way in from the chapel path: the lychgate in the east wall, St. Corvin's niche and its lamp (the focal light at dusk), the path worn through the gate."
+    },
+    {
+      "id": "qb.area.dell.manor",
+      "scene": "Silverdell",
+      "label": "Thorne Manor and its yard",
+      "focus": { "x": -46.0, "y": 0, "z": 17.0 },
+      "zoom": 20,
+      "why": "The lady's house at Old Dell's north-west: the manor front, its yard walls, the guards' whetstone, dice and lantern in the yard where the night before happens."
+    },
+    {
+      "id": "qb.area.dell.counting-house",
+      "scene": "Silverdell",
+      "label": "House Fennimore counting-house (the bank)",
+      "focus": { "x": 6.0, "y": 0, "z": 21.0 },
+      "zoom": 15,
+      "why": "The money-changer's: the counting-house front up its path, Master Penn at his door, the strongbox and the house rules, the back room's window."
+    },
+    {
+      "id": "qb.area.dell.strips",
+      "scene": "Silverdell",
+      "label": "Old Dell's strips and the headland",
+      "focus": { "x": -44.0, "y": 0, "z": -50.0 },
+      "zoom": 26,
+      "why": "The open fields south-west of town: strips of stubble and fresh ploughing with grass baulks, the haystacks along the headland, the tagged stake at the field edge, the wood beyond."
+    },
+    {
+      "id": "qb.area.dell.orchard",
+      "scene": "Silverdell",
+      "label": "The orchard and the cider press",
+      "focus": { "x": -52.0, "y": 0, "z": -74.0 },
+      "zoom": 20,
+      "why": "Old apple and pear trees on the slope, windfalls in the grass, the cider press under its lean-to with tub and basket, the hay barn at the edge."
+    },
+    {
+      "id": "qb.area.dell.farms",
+      "scene": "Silverdell",
+      "label": "Thatcher's farm and the pound",
+      "focus": { "x": -27.0, "y": 0, "z": -76.0 },
+      "zoom": 22,
+      "why": "Old Dell's farms: the Thatchers' longhouse, Faith Thatcher at work, the fenced pound for strayed beasts, the farm track and hedges."
+    },
+    {
+      "id": "qb.area.dell.road-south",
+      "scene": "Silverdell",
+      "label": "The Ravensmoor road south: milestone and shrine",
+      "focus": { "x": 5.0, "y": 0, "z": -58.0 },
+      "zoom": 24,
+      "why": "The road out of the valley: hawthorn hedges, the milestone with its hacked-off stag, the overturned cart, St. Gerard's wayside shrine, Brindle's farmstead off to the east."
+    },
+    {
+      "id": "qb.area.dell.lamp-room",
+      "scene": "Silverdell",
+      "label": "The mine hill: the lamp room",
+      "focus": { "x": 55.0, "y": 0, "z": 35.0 },
+      "zoom": 14,
+      "why": "The small stone lamp room above the gate where the lamps of the dead still hang: a quiet memorial; the miners' path steps past it."
+    },
+    {
+      "id": "qb.area.dell.mine-hill",
+      "scene": "Silverdell",
+      "label": "The mine hill: spoil heaps and the old lead workings",
+      "focus": { "x": 80.0, "y": 0, "z": 22.0 },
+      "zoom": 28,
+      "why": "The scarred hill north-east of town: long grey spoil ridges with waste rock spilling off them, thin turf over rock, the boarded and fallen-in adits of the old lead workings."
+    },
+    {
+      "id": "qb.area.camp.fire",
+      "scene": "Silverdell",
+      "label": "Grey Company camp: the fire",
+      "focus": { "x": 28.0, "y": 0, "z": -30.0 },
+      "zoom": 13,
+      "party": { "x": 25.0, "y": 0, "z": -34.5 },
+      "why": "The camp's heart and its rest point: the fire ring with flames and smoke, the pot on its tripod, bedrolls and packs, the four tents round it, the party come to rest."
+    },
+    {
+      "id": "qb.area.camp.captain",
+      "scene": "Silverdell",
+      "label": "Grey Company camp: Captain Hale and the wagon",
+      "focus": { "x": 30.0, "y": 0, "z": -23.0 },
+      "zoom": 15,
+      "why": "The company's business end: Captain Hale by the banner, the company wagon, the pay chest and supply crate, the company's articles, Sergeant Gorse nearby."
+    },
+    {
+      "id": "qb.area.camp.wide",
+      "scene": "Silverdell",
+      "label": "Grey Company camp in the outskirts",
+      "focus": { "x": 29.0, "y": 0, "z": -29.0 },
+      "zoom": 28,
+      "why": "The whole camp as the player first sees it from the road: tents round the fire on trodden ground, the wagon and lean-to, the outskirts' trees and the town's back fences."
+    },
+    {
+      "id": "qb.area.interior.smithy",
+      "scene": "Silverdell",
+      "label": "Interior: the Ironvein smithy",
+      "focus": { "x": 202.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "Brick and stone round the forge's orange light: anvil on its stump, quench trough, bellows, grindstone, the vise bench, bar stock, coal heap and tool rack."
+    },
+    {
+      "id": "qb.area.interior.hesketh",
+      "scene": "Silverdell",
+      "label": "Interior: Hesketh's Wares",
+      "focus": { "x": 202.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "A general shop: shelves of goods, the counter table with scales and coin box, rope, packs and lantern for sale, a brazier's warmth."
+    },
+    {
+      "id": "qb.area.interior.pratt",
+      "scene": "Silverdell",
+      "label": "Interior: Pratt's Supply, the back room",
+      "focus": { "x": 218.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "A wattle store room on an earth floor: crates, a sledge, picks and shovels, spikes and rope, the blasting powder jar, the coin box, a brazier."
+    },
+    {
+      "id": "qb.area.interior.pike",
+      "scene": "Silverdell",
+      "label": "Interior: Pike's Remedies, the back room",
+      "focus": { "x": 218.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "The herbalist's workroom: drying rack and hanging herbs, mortar and pestle, jars, roots on a cloth, the small cauldron by the brazier."
+    },
+    {
+      "id": "qb.area.interior.assay",
+      "scene": "Silverdell",
+      "label": "Interior: the Assay House",
+      "focus": { "x": 234.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "The assayer's office: writing desk, scales and crucible tongs, the alembic, ingots and the iron strongbox, books and a slate, stone walls."
+    },
+    {
+      "id": "qb.area.interior.bakery",
+      "scene": "Silverdell",
+      "label": "Interior: the Mill Bakehouse",
+      "focus": { "x": 234.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "The bake hearth's glow on stone: loaves on the table, flour sacks, firewood, pans and bowls, a working kitchen."
+    },
+    {
+      "id": "qb.area.interior.compact-hall",
+      "scene": "Silverdell",
+      "label": "Interior: the Compact Hall",
+      "focus": { "x": 250.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "The miners' guildhall: the trestle table and benches, the master's chair, the banner, tankards, slate and books, the brick hearth."
+    },
+    {
+      "id": "qb.area.interior.guardhouse",
+      "scene": "Silverdell",
+      "label": "Interior: the guardhouse",
+      "focus": { "x": 250.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "The watch's room: table and stools, tankards, bedrolls by the hearth, chains and the padlock, the notice sheet, the tool rack."
+    },
+    {
+      "id": "qb.area.interior.vestry",
+      "scene": "Silverdell",
+      "label": "Interior: the chapel vestry",
+      "focus": { "x": 170.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "Father Tobin's vestry, lit by candles only: the writing desk and clasped book, candle stand and candelabrum, the scroll case and chest."
+    },
+    {
+      "id": "qb.area.interior.chapel-stores",
+      "scene": "Silverdell",
+      "label": "Interior: St. Wendel's stores",
+      "focus": { "x": 186.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "The chapel's store room for the town's needy: shelves, crate, sacks and barrel, lamp and candle dish, a bedroll for whoever sleeps here."
+    },
+    {
+      "id": "qb.area.interior.manor-hall",
+      "scene": "Silverdell",
+      "label": "Interior: Thorne Manor, the hall",
+      "focus": { "x": 202.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "The lady's hall: the long table and bench, two banners, the iron candelabrum, the hearth, the Thorne seal on a letter."
+    },
+    {
+      "id": "qb.area.interior.manor-study",
+      "scene": "Silverdell",
+      "label": "Interior: Thorne Manor, the study",
+      "focus": { "x": 218.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "Lady Thorne's study: the writing desk with ink and seal, books and the scroll case, the shelf, a brass candlestick by the hearth."
+    },
+    {
+      "id": "qb.area.interior.manor-kitchen",
+      "scene": "Silverdell",
+      "label": "Interior: Thorne Manor, the kitchen",
+      "focus": { "x": 234.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "The manor's kitchen: the pot on its tripod at the hearth, the copper kettle, bread, cabbage, carrots and sausages, bucket and shelf."
+    },
+    {
+      "id": "qb.area.interior.lucky-upstairs",
+      "scene": "Silverdell",
+      "label": "Interior: the Lucky Strike, upstairs",
+      "focus": { "x": 250.0, "y": 0, "z": 46.0 },
+      "zoom": 9,
+      "why": "The tavern's rooms to rent: three bedrolls on the boards, a chest, the washing basin and jug, someone's pack and satchel, a candle and a brazier."
+    },
+    {
+      "id": "qb.area.interior.larch-home",
+      "scene": "Silverdell",
+      "label": "Interior: the Larch home",
+      "focus": { "x": 266.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "A poor washerwoman's home of wattle on an earth floor: the laundry line, basket and bucket, two bedrolls by the hearth, a jug and bowl."
+    },
+    {
+      "id": "qb.area.interior.thatcher-home",
+      "scene": "Silverdell",
+      "label": "Interior: Thatcher farmhouse",
+      "focus": { "x": 266.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "A farming family's room: table and bench, three bedrolls, the hoe and pitchfork, a cheese wheel, the seed sack, the hearth."
+    },
+    {
+      "id": "qb.area.interior.coombs-home",
+      "scene": "Silverdell",
+      "label": "Interior: the Coombs home",
+      "focus": { "x": 170.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "A miner's family home: three beds, the table laid with bread and bowl, his pick and lamp by the door, the family cupboard, Pip's copybook and cup, the hearth's warm light."
+    },
+    {
+      "id": "qb.area.interior.gerta-stone-home",
+      "scene": "Silverdell",
+      "label": "Interior: Gerta Stone's house",
+      "focus": { "x": 186.0, "y": 0, "z": 30.0 },
+      "zoom": 9,
+      "why": "A widow's house kept neat: one bed, a candle by his letters, herbs drying, the prayer book, the keepsake box and the mourning candle."
+    },
+    {
+      "id": "qb.area.interior.diggings-shack",
+      "scene": "Silverdell",
+      "label": "Interior: a Diggings shack",
+      "focus": { "x": 170.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "A boomtown shack: two men sleeping on sacks, a crate for a table, pick, shovel and bucket, the hidden strongbox, a brazier's light on wattle."
+    },
+    {
+      "id": "qb.area.interior.old-hamm-cottage",
+      "scene": "Silverdell",
+      "label": "Interior: Old Hamm's cottage",
+      "focus": { "x": 186.0, "y": 0, "z": 14.0 },
+      "zoom": 9,
+      "why": "Old Hamm's cottage: his stool by the fire, books and tankard on the table, the firewood, a bed in the corner, the mine's lamp roll."
+    },
+    {
+      "id": "qb.area.burnt-mill.road",
+      "scene": "Road_BurntMill",
+      "label": "Burnt Mill: arriving on the Ravensmoor road",
+      "focus": { "x": 0.0, "y": 0, "z": -7.0 },
+      "zoom": 22,
+      "why": "The road south as the party arrives: wheel ruts in the dirt, the milestone and the broken fence, the taken cart, the black shell of the mill ahead."
+    },
+    {
+      "id": "qb.area.burnt-mill.camp",
+      "scene": "Road_BurntMill",
+      "label": "Burnt Mill: Holloway's camp in the mill yard",
+      "focus": { "x": 4.0, "y": 0, "z": -1.0 },
+      "zoom": 13,
+      "why": "The deserters' camp: the fire and its light, the tent, bedrolls and the pot, the toll crate and travel chest, Sergeant Bea Holloway by the fire."
+    },
+    {
+      "id": "qb.area.burnt-mill.mill",
+      "scene": "Road_BurntMill",
+      "label": "Burnt Mill: the burnt mill",
+      "focus": { "x": 9.0, "y": 0, "z": 5.0 },
+      "zoom": 15,
+      "why": "The focal ruin: the stone footing and charred wall stumps open to the sky, the fallen beam and rubble, the wheel, embers still glowing, soot on the ground."
+    },
+    {
+      "id": "qb.area.deep-works.landing",
+      "scene": "Mine_DeepWorks",
+      "label": "Deep Works: the shaft landing",
+      "focus": { "x": 6.0, "y": 0, "z": 0.0 },
+      "zoom": 14,
+      "why": "Coming down the shaft from the Upper Workings: the ladder in the shaft's timbers, the pump crew's toolbox, the pump man's lantern pool, the landing crate."
+    },
+    {
+      "id": "qb.area.deep-works.flooded-gallery",
+      "scene": "Mine_DeepWorks",
+      "label": "Deep Works: the flooded gallery",
+      "focus": { "x": 40.0, "y": 0, "z": 0.0 },
+      "zoom": 20,
+      "why": "Knee-deep water through the middle of the level: the sump and its grey slime, the silt banks, the dropped gear, the dark beyond the lamps."
+    },
+    {
+      "id": "qb.area.deep-works.hideout",
+      "scene": "Mine_DeepWorks",
+      "label": "Deep Works: Vettel's hideout",
+      "focus": { "x": 73.0, "y": 0, "z": 0.0 },
+      "zoom": 16,
+      "why": "The Hollow Banner's den: bedrolls and kit bags, the food stores, the broken tablet, the sergeant's strongbox, candle stubs and lamp oil (Vettel's crew while the parley waits)."
+    },
+    {
+      "id": "qb.area.deep-works.evidence-room",
+      "scene": "Mine_DeepWorks",
+      "label": "Deep Works: the evidence room",
+      "focus": { "x": 75.0, "y": 0, "z": 15.0 },
+      "zoom": 12,
+      "why": "What the party came for: the evidence table and the strongbox, the paymaster's coin box, ink and paper, the candle stub's light."
+    },
+    {
+      "id": "qb.area.breach.edge",
+      "scene": "Mine_Breach",
+      "label": "Breach: where the mine breaks into Elder stone",
+      "focus": { "x": 9.0, "y": 0, "z": 0.0 },
+      "zoom": 14,
+      "why": "The crack in from the Deep Works: rough mine rock meeting the smooth green-black Elder stone, the cold ward-light beyond, the blast-thrown crate and the miner's lamp."
+    },
+    {
+      "id": "qb.area.breach.halls",
+      "scene": "Mine_Breach",
+      "label": "Breach: the stone halls",
+      "focus": { "x": 26.0, "y": 0, "z": 0.0 },
+      "zoom": 22,
+      "why": "The Elder halls: smooth pillars with spiral ward channels, the floor ring, the cracked ward stone where Vance waits, frost-rimed cups, alcoves and script bands."
+    },
+    {
+      "id": "qb.area.breach.ward-passage",
+      "scene": "Mine_Breach",
+      "label": "Breach: the ward passage and the Vigil",
+      "focus": { "x": 48.0, "y": 0, "z": 0.0 },
+      "zoom": 16,
+      "why": "The narrow way between ring arches: cracked ward stones, the Vigil's wardens waiting, the ward-light at its coldest."
+    },
+    {
+      "id": "qb.area.breach.final-chamber",
+      "scene": "Mine_Breach",
+      "label": "Breach: the final chamber",
+      "focus": { "x": 68.0, "y": 0, "z": 0.0 },
+      "zoom": 22,
+      "why": "The end of the first release: the broken ward stone on its dais, the horror feeding, the round door cracked open where the Prisoner went out, violet where it passed."
+    }
+  ]
+}

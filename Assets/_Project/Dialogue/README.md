@@ -163,7 +163,7 @@ is being said and no fight is on. Props the script moves are **StageMarker**s (a
 | `<<show collapse>>`, `<<hide carvings>>` | Shows or hides a staged object. |
 | `<<burst blast>>` | Plays the marker's particle effects once. |
 | `<<move_party opening.gallery>>` | Moves the party to a spawn point in this scene. |
-| `<<sfx blast>>` | PT-1: plays a generated story sound once, through the Effects volume: `blast`, `rockfall`, `cold-rush`, `cold-release`. |
+| `<<sfx blast>>` | PT-1: plays a story sound once, through the Effects volume. Generated: `blast`, `rockfall`, `cold-rush`, `cold-release`. QB-13, recorded: `bell`, `riders`, `rumble`, `crows`, `swell` (the cue `audio.sfx.story-<name>`; a new one is a cue file, no code), or a whole cue id such as `audio.sfx.door-stone`. |
 | `<<party_fall>>`, `<<party_lie>>`, `<<party_get_up 2>>` | PT-1: the party is knocked down (falls backwards), lies down at once (while the screen is black), or gets back up (the conversation waits the seconds given; PT-2: with the "Getting Up" clip when the controller has it). |
 | `<<hero_clip climb-start>>` | PT-2: the hero plays a passage clip (`door`, `gate`, `climb-start`, `climb-top`, `get-up`, `stand-up`); the conversation waits. Skipped while the clip isn't in the humanoid controller. |
 | `<<party_thrown blast>>` | PT-2: the blast throws the party a short way toward a stage marker, and they fall forward. |

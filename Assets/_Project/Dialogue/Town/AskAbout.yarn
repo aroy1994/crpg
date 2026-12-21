@@ -9,7 +9,7 @@ title: Ask_ElinorThorne
 ---
 <<set $opinion to opinion("person.elinor-thorne")>>
 <<if $opinion != "">>
-    Lady Elinor Thorne: {$opinion}
+    Lady Thorne: {$opinion}
 <<endif>>
 <<jump Ask_ElinorThorne_Menu>>
 ===
@@ -25,7 +25,7 @@ title: Ask_ElinorThorne_Menu
 ---
 -> Ask about the blast. <<if topic_open("topic.thorne.blast")>>
     <<topic_heard topic.thorne.blast>>
-    Lady Elinor Thorne: I sent you down with an order to stop the digging. A day late. I'll carry that; you needn't.
+    Lady Thorne: I sent you down with an order to stop the digging. A day late. I'll carry that; you needn't.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Nine. Say their names when you can. It's all we've got to give them.
     <<endif>>
@@ -35,14 +35,14 @@ title: Ask_ElinorThorne_Menu
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about the dead. <<if topic_open("topic.thorne.dead")>>
     <<topic_heard topic.thorne.dead>>
-    Lady Elinor Thorne: Nine. I knew seven of them by name and two by their mothers. That's how small this place was, three years ago.
+    Lady Thorne: Nine. I knew seven of them by name and two by their mothers. That's how small this place was, three years ago.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Nine. Say their names when you can. It's all we've got to give them.
     <<endif>>
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about the silver. <<if topic_open("topic.thorne.silver")>>
     <<topic_heard topic.thorne.silver>>
-    Lady Elinor Thorne: It was supposed to pay for everything. It's going to cost me everything instead, unless someone is very clever or very lucky.
+    Lady Thorne: It was supposed to pay for everything. It's going to cost me everything instead, unless someone is very clever or very lucky.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
     <<endif>>
@@ -52,41 +52,41 @@ title: Ask_ElinorThorne_Menu
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about the debts. <<if topic_open("topic.thorne.debts")>>
     <<topic_heard topic.thorne.debts>>
-    Lady Elinor Thorne: Yes, I owe the bank. Yes, someone is buying the paper. No, I am not selling Silverdell to a raven. Is that all?
+    Lady Thorne: Yes, I owe the bank. Yes, someone is buying the paper. No, I am not selling Silverdell to a raven. Is that all?
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: Money is a spell most people cast badly.
     <<endif>>
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about Blackwood. <<if topic_open("topic.thorne.blackwood")>>
     <<topic_heard topic.thorne.blackwood>>
-    Lady Elinor Thorne: He'll be charming about it. That's the worst of him. He'll mean every kind word.
+    Lady Thorne: He'll be charming about it. That's the worst of him. He'll mean every kind word.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Charming men burn villages too. They just send someone else to hold the torch.
     <<endif>>
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about Rook. <<if topic_open("topic.thorne.rook")>>
     <<topic_heard topic.thorne.rook>>
-    Lady Elinor Thorne: The Ashen are the Archbishop of Stonehaven's dogs, and he is Blackwood's friend. Draw your own line between them; I have.
+    Lady Thorne: The Ashen are the Archbishop of Stonehaven's dogs, and he is Blackwood's friend. Draw your own line between them; I have.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
     <<endif>>
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about Rowan. <<if topic_open("topic.thorne.rowan")>>
     <<topic_heard topic.thorne.rowan>>
-    Lady Elinor Thorne: My son. The Ravensmoor campaign. Eighteen.
+    Lady Thorne: My son. The Ravensmoor campaign. Eighteen.
     She says no more.
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about the surveyor's stakes. <<if topic_open("topic.thorne.the-stakes")>>
     <<topic_heard topic.thorne.the-stakes>>
-    Lady Elinor Thorne: So he's measuring for the coffin. Good. Now I know.
+    Lady Thorne: So he's measuring for the coffin. Good. Now I know.
     <<jump Ask_ElinorThorne_Menu>>
 -> Ask about the houses, as one born to one. <<if topic_open("topic.thorne.noble-houses")>> #pc:background.minor-noble
     <<topic_heard topic.thorne.noble-houses>>
-    Lady Elinor Thorne: Then you know what a Free Lord's word costs when the bank holds the paper. Nothing, by spring.
-    Lady Elinor Thorne: Your family's name may open doors at Fennimore that mine has closed. Use it, if you can stand to.
+    Lady Thorne: Then you know what a Free Lord's word costs when the bank holds the paper. Nothing, by spring.
+    Lady Thorne: Your family's name may open doors at Fennimore that mine has closed. Use it, if you can stand to.
     <<jump Ask_ElinorThorne_Menu>>
 -> Prudence is worried about the plate. She thinks there's a thief. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
-    Lady Elinor Thorne: Prudence. Of course she's counting. I'll sit down with her tonight. Thank you for coming to me and not the street.
+    Lady Thorne: Prudence. Of course she's counting. I'll sit down with her tonight. Thank you for coming to me and not the street.
     <<remember person.elinor-thorne mem.elinor-thorne.missing-plate-kind>>
     <<standing individual.elinor-thorne 3>>
     <<remember person.prudence-eastley mem.prudence-eastley.missing-plate-kind>>
@@ -174,7 +174,7 @@ title: Ask_AdaMoss
 ---
 <<set $opinion to opinion("person.ada-moss")>>
 <<if $opinion != "">>
-    Sergeant Ada Moss: {$opinion}
+    Sergeant Moss: {$opinion}
 <<endif>>
 <<jump Ask_AdaMoss_Menu>>
 ===
@@ -190,7 +190,7 @@ title: Ask_AdaMoss_Menu
 ---
 -> Ask about the blast. <<if topic_open("topic.ada.blast")>>
     <<topic_heard topic.ada.blast>>
-    Sergeant Ada Moss: I carried four of them up myself. Don't ask me which four.
+    Sergeant Moss: I carried four of them up myself. Don't ask me which four.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Nine. Say their names when you can. It's all we've got to give them.
     <<endif>>
@@ -200,59 +200,59 @@ title: Ask_AdaMoss_Menu
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about the watch. <<if topic_open("topic.ada.watch")>>
     <<topic_heard topic.ada.watch>>
-    Sergeant Ada Moss: Four guards. Gate, market, lane, night. Pick any two and I'll tell you which two we leave empty.
+    Sergeant Moss: Four guards. Gate, market, lane, night. Pick any two and I'll tell you which two we leave empty.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Hale's people would take her back tomorrow. So would I.
     <<endif>>
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about Vane and his captain. <<if topic_open("topic.ada.vane-and-his-captain")>>
     <<topic_heard topic.ada.vane-and-his-captain>>
-    Sergeant Ada Moss: They're polite, they pay for their drinks, and I'd like them both a long way from here. None of that's a crime.
+    Sergeant Moss: They're polite, they pay for their drinks, and I'd like them both a long way from here. None of that's a crime.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Charming men burn villages too. They just send someone else to hold the torch.
     <<endif>>
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about Rook. <<if topic_open("topic.ada.rook")>>
     <<topic_heard topic.ada.rook>>
-    Sergeant Ada Moss: He has the right to question and hold. He doesn't have the right to try anyone here. I've read the law twice this week to make sure.
+    Sergeant Moss: He has the right to question and hold. He doesn't have the right to try anyone here. I've read the law twice this week to make sure.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
     <<endif>>
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about the Grey Company. <<if topic_open("topic.ada.grey-company")>>
     <<topic_heard topic.ada.grey-company>>
-    Sergeant Ada Moss: Hale's people keep the road. I'd hire the lot of them if the Lady had the coin. She doesn't.
+    Sergeant Moss: Hale's people keep the road. I'd hire the lot of them if the Lady had the coin. She doesn't.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Hale's people would take her back tomorrow. So would I.
     <<endif>>
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about pay. <<if topic_open("topic.ada.pay")>>
     <<topic_heard topic.ada.pay>>
-    Sergeant Ada Moss: The Lady's two weeks behind. I paid my lot one week from my own purse. Don't tell her, she'd be ashamed, and she's carrying enough.
+    Sergeant Moss: The Lady's two weeks behind. I paid my lot one week from my own purse. Don't tell her, she'd be ashamed, and she's carrying enough.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Hale's people would take her back tomorrow. So would I.
     <<endif>>
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.ada.town-talk")>>
     <<topic_heard topic.ada.town-talk>>
-    Sergeant Ada Moss: {rumour(dice(1000))}
+    Sergeant Moss: {rumour(dice(1000))}
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about snares in the wood. <<if topic_open("topic.ada.snares")>>
     <<topic_heard topic.ada.snares>>
-    Sergeant Ada Moss: Cotterill. Of course. I'll have to fine him, and he can't pay, and then I'll have to do something worse. Next time, maybe don't tell me.
+    Sergeant Moss: Cotterill. Of course. I'll have to fine him, and he can't pay, and then I'll have to do something worse. Next time, maybe don't tell me.
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about the watch rota, guard to guard. <<if topic_open("topic.ada.guard-watch")>> #pc:background.guard
     <<topic_heard topic.ada.guard-watch>>
-    Sergeant Ada Moss: You've stood a gate before. You'll know three of mine are asleep by the second bell.
-    Sergeant Ada Moss: The Diggings gate is the weak one. If you hear the bar go after midnight, it's not my people opening it.
+    Sergeant Moss: You've stood a gate before. You'll know three of mine are asleep by the second bell.
+    Sergeant Moss: The Diggings gate is the weak one. If you hear the bar go after midnight, it's not my people opening it.
     <<jump Ask_AdaMoss_Menu>>
 -> Ask about drilling her guards. <<if topic_open("topic.ada.fighter-drill")>> #pc:class.fighter
     <<topic_heard topic.ada.fighter-drill>>
-    Sergeant Ada Moss: You fight. Properly. Would you drill my lot one morning? They'd listen to someone who isn't me.
-    Sergeant Ada Moss: I can't pay much. I can owe you.
+    Sergeant Moss: You fight. Properly. Would you drill my lot one morning? They'd listen to someone who isn't me.
+    Sergeant Moss: I can't pay much. I can owe you.
     <<jump Ask_AdaMoss_Menu>>
 -> I caught three children opening the miller's sluice. <<if quest_state("quest.favour-mill-sluice") == "active" and flag("flag.favour-mill-sluice-found")>>
-    Sergeant Ada Moss: Children. Saints. Fine. They'll sweep the watch-house for a week. Their mothers won't thank you.
+    Sergeant Moss: Children. Saints. Fine. They'll sweep the watch-house for a week. Their mothers won't thank you.
     <<give_copper 10>>
     <<remember person.pip-coombs mem.pip-coombs.mill-sluice-selfish>>
     <<remember person.lark mem.lark.mill-sluice-selfish>>
@@ -261,7 +261,7 @@ title: Ask_AdaMoss_Menu
     <<quest_complete quest.favour-mill-sluice>>
     <<jump Ask_AdaMoss_Menu>>
 -> Eat one of Sybil Yeadon's pies with me. On the Rows, where people see. <<if quest_state("quest.favour-sybil-pies") == "active">>
-    Sergeant Ada Moss: On duty? ...Oh, give it here. Mutton. Saints, that's good.
+    Sergeant Moss: On duty? ...Oh, give it here. Mutton. Saints, that's good.
     By Wendelsday there's a queue at the Yeadons' stall.
     <<remember person.col-beckett mem.col-beckett.sybil-pies-kind>>
     <<remember person.sybil-yeadon mem.sybil-yeadon.sybil-pies-kind>>
@@ -509,7 +509,7 @@ title: Ask_FatherTobin_Menu
         Vance: Write that down, would you? Exactly as they said it. I'll want it later.
     <<endif>>
     <<jump Ask_FatherTobin_Menu>>
--> Ask about the unwritten king. <<if topic_open("topic.tobin.unwritten-king")>>
+-> Ask about the Unwritten King. <<if topic_open("topic.tobin.unwritten-king")>>
     <<topic_heard topic.tobin.unwritten-king>>
     Father Tobin: A scholar's phrase. A name struck so hard nobody remembers it. The rhyme the children sing is all most folk have. I'd rather they kept it that way.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
@@ -720,7 +720,7 @@ title: Ask_BrunnaIronvein
 ---
 <<set $opinion to opinion("person.brunna-ironvein")>>
 <<if $opinion != "">>
-    Brunna Ironvein: {$opinion}
+    Brunna: {$opinion}
 <<endif>>
 <<jump Ask_BrunnaIronvein_Menu>>
 ===
@@ -736,7 +736,7 @@ title: Ask_BrunnaIronvein_Menu
 ---
 -> Ask about the blast. <<if topic_open("topic.brunna.blast")>>
     <<topic_heard topic.brunna.blast>>
-    Brunna Ironvein: Powder, and nine dead. It was not gas. A Compact mine doesn't have gas.
+    Brunna: Powder, and nine dead. It was not gas. A Compact mine doesn't have gas.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Nine. Say their names when you can. It's all we've got to give them.
     <<endif>>
@@ -746,25 +746,25 @@ title: Ask_BrunnaIronvein_Menu
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about the Compact. <<if topic_open("topic.brunna.compact")>>
     <<topic_heard topic.brunna.compact>>
-    Brunna Ironvein: We dig, we keep the tunnels, we keep our own law under the hill. Above it, we pay the Lady and the Crown and we keep our tempers. Mostly.
+    Brunna: We dig, we keep the tunnels, we keep our own law under the hill. Above it, we pay the Lady and the Crown and we keep our tempers. Mostly.
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about reopening. <<if topic_open("topic.brunna.reopening")>>
     <<topic_heard topic.brunna.reopening>>
-    Brunna Ironvein: When I know who did this. When I know nothing else is down there. Not before.
+    Brunna: When I know who did this. When I know nothing else is down there. Not before.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
     <<endif>>
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about Penn. <<if topic_open("topic.brunna.penn")>>
     <<topic_heard topic.brunna.penn>>
-    Brunna Ironvein: The bank's man counts things that aren't his. I've told the Lady so. I'll tell him so, soon.
+    Brunna: The bank's man counts things that aren't his. I've told the Lady so. I'll tell him so, soon.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: Money is a spell most people cast badly.
     <<endif>>
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about the deep gallery. <<if topic_open("topic.brunna.deep-gallery")>>
     <<topic_heard topic.brunna.deep-gallery>>
-    Brunna Ironvein: I have dug in stone for a hundred years and I never saw stone like it. I don't want to see it again.
+    Brunna: I have dug in stone for a hundred years and I never saw stone like it. I don't want to see it again.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
     <<endif>>
@@ -774,23 +774,23 @@ title: Ask_BrunnaIronvein_Menu
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about Gerta. <<if topic_open("topic.brunna.gerta")>>
     <<topic_heard topic.brunna.gerta>>
-    Brunna Ironvein: She blames me a little. She's right a little. I gave the order to dig that seam.
+    Brunna: She blames me a little. She's right a little. I gave the order to dig that seam.
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.brunna.town-talk")>>
     <<topic_heard topic.brunna.town-talk>>
-    Brunna Ironvein: {rumour(dice(1000))}
+    Brunna: {rumour(dice(1000))}
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Ask about Compact business, in the old tongue. <<if topic_open("topic.brunna.dwarf-compact")>> #pc:ancestry.dwarf
     <<topic_heard topic.brunna.dwarf-compact>>
-    Brunna Ironvein: You speak it with a mountain accent. Good. Then hear it plain. The Compact will not go back down until the props are honest.
-    Brunna Ironvein: And if a dwarf asks you why, tell them Brunna said so. It will save you a long argument.
+    Brunna: You speak it with a mountain accent. Good. Then hear it plain. The Compact will not go back down until the props are honest.
+    Brunna: And if a dwarf asks you why, tell them Brunna said so. It will save you a long argument.
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Gerta Stone wants to go home. Could the widows' fund carry her, as the Compact's custom? <<if quest_state("quest.favour-road-home") == "active" and !flag("flag.favour-road-home-fare")>> #check:diplomacy:16 #line:ask_check_1
     <<if check_passed()>>
-        Brunna Ironvein: The Compact's custom. Yes. That's the way to put it; she'd throw it back at me any other way. Here's the fare. Tell her it's owed.
+        Brunna: The Compact's custom. Yes. That's the way to put it; she'd throw it back at me any other way. Here's the fare. Tell her it's owed.
         <<set_flag flag.favour-road-home-fare true>>
     <<else>>
-        Brunna Ironvein: If Gerta wants something from me she can ask me. She knows where I am.
+        Brunna: If Gerta wants something from me she can ask me. She knows where I am.
     <<endif>>
     <<jump Ask_BrunnaIronvein_Menu>>
 -> Goodbye.
@@ -1030,7 +1030,7 @@ title: Ask_DaceHollin
 ---
 <<set $opinion to opinion("person.dace-hollin")>>
 <<if $opinion != "">>
-    Dace Hollin: {$opinion}
+    Dace: {$opinion}
 <<endif>>
 <<jump Ask_DaceHollin_Menu>>
 ===
@@ -1046,7 +1046,7 @@ title: Ask_DaceHollin_Menu
 ---
 -> Ask about the blast. <<if topic_open("topic.dace.blast")>>
     <<topic_heard topic.dace.blast>>
-    Dace Hollin: I don't remember the noise. I remember the dark after, and your hand.
+    Dace: I don't remember the noise. I remember the dark after, and your hand.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Nine. Say their names when you can. It's all we've got to give them.
     <<endif>>
@@ -1056,7 +1056,7 @@ title: Ask_DaceHollin_Menu
     <<jump Ask_DaceHollin_Menu>>
 -> Ask about the cold. <<if topic_open("topic.dace.cold")>>
     <<topic_heard topic.dace.cold>>
-    Dace Hollin: It went past me. Like a door opening in winter. I haven't been warm since.
+    Dace: It went past me. Like a door opening in winter. I haven't been warm since.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: (quietly) I was under the hill that night. Ask me another time. Not today.
     <<endif>>
@@ -1066,15 +1066,15 @@ title: Ask_DaceHollin_Menu
     <<jump Ask_DaceHollin_Menu>>
 -> Ask about going back down. <<if topic_open("topic.dace.going-back-down")>>
     <<topic_heard topic.dace.going-back-down>>
-    Dace Hollin: Bodvar says I'll be ready when I'm ready. I don't think he believes it either.
+    Dace: Bodvar says I'll be ready when I'm ready. I don't think he believes it either.
     <<jump Ask_DaceHollin_Menu>>
 -> Ask about thanks. <<if topic_open("topic.dace.thanks")>>
     <<topic_heard topic.dace.thanks>>
-    Dace Hollin: If you ever need a pick-man, or a man to stand somewhere and not run, ask me.
+    Dace: If you ever need a pick-man, or a man to stand somewhere and not run, ask me.
     <<jump Ask_DaceHollin_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.dace.town-talk")>>
     <<topic_heard topic.dace.town-talk>>
-    Dace Hollin: {rumour(dice(1000))}
+    Dace: {rumour(dice(1000))}
     <<jump Ask_DaceHollin_Menu>>
 -> Goodbye.
 ===
@@ -1584,7 +1584,7 @@ title: Ask_LudoBrack
 ---
 <<set $opinion to opinion("person.ludo-brack")>>
 <<if $opinion != "">>
-    Master Ludo Brack: {$opinion}
+    Master Brack: {$opinion}
 <<endif>>
 <<jump Ask_LudoBrack_Menu>>
 ===
@@ -1600,7 +1600,7 @@ title: Ask_LudoBrack_Menu
 ---
 -> Ask about the silver. <<if topic_open("topic.brack.silver")>>
     <<topic_heard topic.brack.silver>>
-    Master Ludo Brack: It's a good vein. A very good vein. I shouldn't say how good.
+    Master Brack: It's a good vein. A very good vein. I shouldn't say how good.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
     <<endif>>
@@ -1610,36 +1610,36 @@ title: Ask_LudoBrack_Menu
     <<jump Ask_LudoBrack_Menu>>
 -> Ask about the scales. <<if topic_open("topic.brack.scales")>>
     <<topic_heard topic.brack.scales>>
-    Master Ludo Brack: St. Isolde watches my scales. And Edda Orefast, every Wendelsday.
+    Master Brack: St. Isolde watches my scales. And Edda Orefast, every Wendelsday.
     <<if in_party("companion.tobias-underhill") and dice(100) <= 35>>
         Tobs: Everything costs double since the gate shut. Except advice. That's still free and still worthless.
     <<endif>>
     <<jump Ask_LudoBrack_Menu>>
 -> Ask about Penn. <<if topic_open("topic.brack.penn")>>
     <<topic_heard topic.brack.penn>>
-    Master Ludo Brack: Somebody's buying up her debts. Cheap. I shouldn't have told you that.
+    Master Brack: Somebody's buying up her debts. Cheap. I shouldn't have told you that.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: Money is a spell most people cast badly.
     <<endif>>
     <<jump Ask_LudoBrack_Menu>>
 -> Ask about the shares. <<if topic_open("topic.brack.shares")>>
     <<topic_heard topic.brack.shares>>
-    Master Ludo Brack: One for the Crown, four for the Compact, five for the Lady. The Church says one for them. The Lady says 'on grain'. I just weigh.
+    Master Brack: One for the Crown, four for the Compact, five for the Lady. The Church says one for them. The Lady says 'on grain'. I just weigh.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: Money is a spell most people cast badly.
     <<endif>>
     <<jump Ask_LudoBrack_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.brack.town-talk")>>
     <<topic_heard topic.brack.town-talk>>
-    Master Ludo Brack: {rumour(dice(1000))}
+    Master Brack: {rumour(dice(1000))}
     <<jump Ask_LudoBrack_Menu>>
 -> Ask about the assay, scholar to scholar. <<if topic_open("topic.brack.scholar-assay")>> #pc:background.scholar
     <<topic_heard topic.brack.scholar-assay>>
-    Master Ludo Brack: You've read Hollin's tables? Then look. The silver from the deep gallery is too pure. That isn't ore. That's worked metal, melted down.
-    Master Ludo Brack: I haven't written that anywhere. I'd like to keep my hands.
+    Master Brack: You've read Hollin's tables? Then look. The silver from the deep gallery is too pure. That isn't ore. That's worked metal, melted down.
+    Master Brack: I haven't written that anywhere. I'd like to keep my hands.
     <<jump Ask_LudoBrack_Menu>>
 -> You look like a man who can't leave his shop. <<if quest_state("quest.favour-brack-weights") == "not_started">>
-    Ludo Brack: Edda checks my weights every Wendelsday. I can't leave, not with certain people counting things. Would you carry them? Honestly, I mean.
+    Master Brack: Edda checks my weights every Wendelsday. I can't leave, not with certain people counting things. Would you carry them? Honestly, I mean.
     <<quest_start quest.favour-brack-weights>>
     <<jump Ask_LudoBrack_Menu>>
 -> Goodbye.
@@ -1920,7 +1920,7 @@ title: Ask_AgnaPike
 ---
 <<set $opinion to opinion("person.agna-pike")>>
 <<if $opinion != "">>
-    Goodwife Agna Pike: {$opinion}
+    Goodwife Pike: {$opinion}
 <<endif>>
 <<jump Ask_AgnaPike_Menu>>
 ===
@@ -1936,51 +1936,51 @@ title: Ask_AgnaPike_Menu
 ---
 -> Ask about remedies. <<if topic_open("topic.pike.remedies")>>
     <<topic_heard topic.pike.remedies>>
-    Goodwife Agna Pike: Willow for pain, feverfew for the head, honey for most things. Bring me what grows and I'll tell you what it's for.
+    Goodwife Pike: Willow for pain, feverfew for the head, honey for most things. Bring me what grows and I'll tell you what it's for.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
     <<endif>>
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about the sleepers. <<if topic_open("topic.pike.sleepers")>>
     <<topic_heard topic.pike.sleepers>>
-    Goodwife Agna Pike: The old folk of the woods know a cold sleep when they see one. That's all I'll say inside these walls.
+    Goodwife Pike: The old folk of the woods know a cold sleep when they see one. That's all I'll say inside these walls.
     <<if in_party("companion.aurelian-vance") and dice(100) <= 35>>
         Vance: A cold sleep. Not a fever, then. How very interesting, and how very unpleasant.
     <<endif>>
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about the Ashen. <<if topic_open("topic.pike.ashen")>>
     <<topic_heard topic.pike.ashen>>
-    Goodwife Agna Pike: The inquisitor has been to look at my herbs. He found herbs.
+    Goodwife Pike: The inquisitor has been to look at my herbs. He found herbs.
     <<if in_party("companion.wren-ashby") and dice(100) <= 35>>
         Wren: Polite men with a list. I've met that sort on the other side of a shield wall.
     <<endif>>
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about Elsa Reed. <<if topic_open("topic.pike.elsa-reed")>>
     <<topic_heard topic.pike.elsa-reed>>
-    Goodwife Agna Pike: If I knew where a frightened old woman was, would I tell a stranger?
+    Goodwife Pike: If I knew where a frightened old woman was, would I tell a stranger?
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about elves. <<if topic_open("topic.pike.elves")>>
     <<topic_heard topic.pike.elves>>
-    Goodwife Agna Pike: I came out of the deep woods a long time ago. The woods haven't forgiven me and the town hasn't noticed.
+    Goodwife Pike: I came out of the deep woods a long time ago. The woods haven't forgiven me and the town hasn't noticed.
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.pike.town-talk")>>
     <<topic_heard topic.pike.town-talk>>
-    Goodwife Agna Pike: {rumour(dice(1000))}
+    Goodwife Pike: {rumour(dice(1000))}
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about the old names for herbs. <<if topic_open("topic.pike.elf-herbs")>> #pc:ancestry.elf
     <<topic_heard topic.pike.elf-herbs>>
-    Goodwife Agna Pike: You call feverfew by a name I've only read. Tell me the others. I'll write them down.
-    Goodwife Agna Pike: In trade, take a salve. You'll need it before I need your names.
+    Goodwife Pike: You call feverfew by a name I've only read. Tell me the others. I'll write them down.
+    Goodwife Pike: In trade, take a salve. You'll need it before I need your names.
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about the sick in the Diggings. <<if topic_open("topic.pike.cleric-sick")>> #pc:class.cleric
     <<topic_heard topic.pike.cleric-sick>>
-    Goodwife Agna Pike: You can heal? Then come to Shack Lane with me tomorrow. There's a cough there my herbs won't touch.
-    Goodwife Agna Pike: I'll owe you. The Diggings will owe you more.
+    Goodwife Pike: You can heal? Then come to Shack Lane with me tomorrow. There's a cough there my herbs won't touch.
+    Goodwife Pike: I'll owe you. The Diggings will owe you more.
     <<jump Ask_AgnaPike_Menu>>
 -> Ask about the cold in your hand. <<if topic_open("topic.pike.mark-hand")>> #pc:mark.2
     <<topic_heard topic.pike.mark-hand>>
-    Goodwife Agna Pike: Show me. Hm. That's not frost and it's not burn. I've no salve for it.
-    Goodwife Agna Pike: Keep it warm. And keep it covered. Some here would call it a sign.
+    Goodwife Pike: Show me. Hm. That's not frost and it's not burn. I've no salve for it.
+    Goodwife Pike: Keep it warm. And keep it covered. Some here would call it a sign.
     <<jump Ask_AgnaPike_Menu>>
 -> Goodbye.
 ===
@@ -2471,7 +2471,7 @@ title: Ask_FelixBrindle_Menu
     <<endif>>
     <<jump Ask_FelixBrindle_Menu>>
 -> (Post Kell's letter.) <<if quest_state("quest.favour-kell-letter") == "active">>
-    Felix Brindle: The Ash House? ...None of my business. It goes Thursday.
+    Felix Brindle: The Ash House? ...None of my business. It goes Gerardsday.
     <<set_flag flag.kell-letter-posted true>>
     <<remember person.brother-kell mem.brother-kell.kell-letter-kind>>
     <<set_flag flag.favour-kell-letter-done true>>
@@ -2865,7 +2865,7 @@ title: Ask_OsricPenn
 ---
 <<set $opinion to opinion("person.osric-penn")>>
 <<if $opinion != "">>
-    Master Osric Penn: {$opinion}
+    Master Penn: {$opinion}
 <<endif>>
 <<jump Ask_OsricPenn_Menu>>
 ===
@@ -2883,10 +2883,10 @@ title: Ask_OsricPenn_Menu
     <<jump GG7_Bank>>
 -> Ask about the counting-house. <<if topic_open("topic.penn.the-counting-house")>>
     <<topic_heard topic.penn.the-counting-house>>
-    Master Osric Penn: Glass in the windows and honest ledgers. People find it reassuring, or they ought to.
+    Master Penn: Glass in the windows and honest ledgers. People find it reassuring, or they ought to.
     <<jump Ask_OsricPenn_Menu>>
 -> (Let Penn's clerk see Brack's weights.) <<if quest_state("quest.favour-brack-weights") == "active">>
-    Master Osric Penn: How interesting. Do thank Master Brack for me.
+    Master Penn: How interesting. Do thank Master Brack for me.
     <<give_copper 10>>
     <<remember person.ludo-brack mem.ludo-brack.brack-weights-selfish>>
     <<set_flag flag.favour-brack-weights-done true>>
@@ -2894,19 +2894,19 @@ title: Ask_OsricPenn_Menu
     <<jump Ask_OsricPenn_Menu>>
 -> Give Rafe Cotterill a month on his loan. <<if quest_state("quest.favour-rafe-loan") == "active">> #check:diplomacy:18 #line:ask_check_11
     <<if check_passed()>>
-        Master Osric Penn: A month. Very well. Goodwill is an asset too.
+        Master Penn: A month. Very well. Goodwill is an asset too.
         <<standing faction.deepdelve-compact 2>>
         <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-kind>>
         <<set_flag flag.favour-rafe-loan-done true>>
         <<inc_flag flag.favours-kind>>
         <<quest_complete quest.favour-rafe-loan>>
     <<else>>
-        Master Osric Penn: The bank's terms are the bank's terms.
+        Master Penn: The bank's terms are the bank's terms.
     <<endif>>
     <<jump Ask_OsricPenn_Menu>>
 -> I'll pay Rafe Cotterill's four shillings myself. <<if quest_state("quest.favour-rafe-loan") == "active" and copper() >= 40>>
     <<pay_copper 40>>
-    Master Osric Penn: Paid in full. How generous.
+    Master Penn: Paid in full. How generous.
     <<standing faction.deepdelve-compact 2>>
     <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-kind>>
     <<set_flag flag.favour-rafe-loan-done true>>
@@ -2914,7 +2914,7 @@ title: Ask_OsricPenn_Menu
     <<quest_complete quest.favour-rafe-loan>>
     <<jump Ask_OsricPenn_Menu>>
 -> Rafe keeps his savings in his boot. <<if quest_state("quest.favour-rafe-loan") == "active">>
-    Master Osric Penn: Does he. How useful.
+    Master Penn: Does he. How useful.
     <<give_copper 10>>
     <<standing faction.deepdelve-compact -3>>
     <<remember person.rafe-cotterill mem.rafe-cotterill.rafe-loan-selfish>>
@@ -2961,7 +2961,7 @@ title: Ask_PipCoombs
 ---
 <<set $opinion to opinion("person.pip-coombs")>>
 <<if $opinion != "">>
-    Pip Coombs: {$opinion}
+    Pip: {$opinion}
 <<endif>>
 <<jump Ask_PipCoombs_Menu>>
 ===
@@ -2977,19 +2977,19 @@ title: Ask_PipCoombs_Menu
 ---
 -> Ask about your stones. <<if topic_open("topic.pip-coombs.your-stones")>>
     <<topic_heard topic.pip-coombs.your-stones>>
-    Pip Coombs: I collect them. This one's got a stripe. This one looks like a dog if you squint.
+    Pip: I collect them. This one's got a stripe. This one looks like a dog if you squint.
     <<jump Ask_PipCoombs_Menu>>
 -> Ask about Poppy. <<if topic_open("topic.pip-coombs.poppy")>>
     <<topic_heard topic.pip-coombs.poppy>>
-    Pip Coombs: Poppy's my best friend. She's braver than me but I'm better at stones.
+    Pip: Poppy's my best friend. She's braver than me but I'm better at stones.
     <<jump Ask_PipCoombs_Menu>>
 -> Ask about what people are saying. <<if topic_open("topic.pip-coombs.town-talk")>>
     <<topic_heard topic.pip-coombs.town-talk>>
-    Pip Coombs: {rumour(dice(1000))}
+    Pip: {rumour(dice(1000))}
     <<jump Ask_PipCoombs_Menu>>
 -> You look like you've lost something. <<if quest_state("quest.favour-lucky-stone") == "not_started">>
-    Pip Coombs: Dad's stone. Grey, with a white band right round. He had it in his pocket every shift.
-    Pip Coombs: I had it last week on the miners' path. Now I don't.
+    Pip: Dad's stone. Grey, with a white band right round. He had it in his pocket every shift.
+    Pip: I had it last week on the miners' path. Now I don't.
     <<quest_start quest.favour-lucky-stone>>
     <<jump Ask_PipCoombs_Menu>>
 -> Search the miners' path for it. <<if quest_state("quest.favour-lucky-stone") == "active" and !flag("flag.favour-lucky-stone-have")>> #check:perception:15 #line:ask_check_12
@@ -3012,7 +3012,7 @@ title: Ask_PipCoombs_Menu
     <<quest_complete quest.favour-lucky-stone>>
     <<stop>>
 -> Would you like to learn smithing? <<if quest_state("quest.favour-durgan-apprentice") == "active">>
-    Pip Coombs: Ma says I'm too little. She's right. I can't lift the hammer.
+    Pip: Ma says I'm too little. She's right. I can't lift the hammer.
     <<jump Ask_PipCoombs_Menu>>
 -> Goodbye.
 ===

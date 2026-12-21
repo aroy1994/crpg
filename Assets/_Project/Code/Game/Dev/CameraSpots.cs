@@ -85,6 +85,22 @@ namespace Crpg.Game.Dev
         /// <summary>The scripted walk's file, beside the spots.</summary>
         public const string RunRelativePath = "_Project/Data/Dev/camera-run.json";
 
+        /// <summary>
+        /// QB-13: the spots for every story area outside the slice (the rest of the Dell valley, the Grey Company camp,
+        /// every interior room, the Burnt Mill, the Deep Works, the Breach), beside the slice's.
+        /// </summary>
+        public const string AreasRelativePath = "_Project/Data/Dev/camera-spots-areas.json";
+
+        /// <summary>QB-13: the capture's spot sets. The slice's 24 stay the default, so the QB-0 to QB-12 shots still compare.</summary>
+        public const string SetSlice = "slice";
+
+        public const string SetAreas = "areas";
+
+        public static bool IsSet(string set) => set == SetSlice || set == SetAreas;
+
+        /// <summary>The spots file of a set, relative to the project's Assets folder.</summary>
+        public static string RelativePathOf(string set) => set == SetAreas ? AreasRelativePath : RelativePath;
+
         public const string IdPrefix = "qb.";
 
         public static CameraSpotFile Parse(string json) => JsonConvert.DeserializeObject<CameraSpotFile>(json, ContentLoader.Settings) ?? new CameraSpotFile();
@@ -100,6 +116,24 @@ namespace Crpg.Game.Dev
             }
 
             return text.Replace('.', '-');
+        }
+
+        /// <summary>
+        /// QB-13: several spot files as one (the F7 key steps through the slice's and the areas' spots together): the
+        /// files' spots in order, each scene once (the first file's spawn wins), the times of any. Null files are skipped.
+        /// </summary>
+        public static CameraSpotFile Merge(IEnumerable<CameraSpotFile> files)
+        {
+            var merged = new CameraSpotFile();
+            foreach (var file in files.Where(f => f != null))
+            {
+                merged.Note ??= file.Note;
+                merged.Times.AddRange(file.Times.Where(t => !merged.Times.Contains(t)));
+                merged.Scenes.AddRange(file.Scenes.Where(s => !merged.Scenes.Any(m => m.Scene == s.Scene)));
+                merged.Spots.AddRange(file.Spots);
+            }
+
+            return merged;
         }
 
         /// <summary>The spots in one scene, in the file's order.</summary>

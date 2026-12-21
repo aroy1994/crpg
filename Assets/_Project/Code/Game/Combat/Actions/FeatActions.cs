@@ -419,7 +419,7 @@ namespace Crpg.Game.Combat.Actions
 
         public string Id => "action.dueling-parry";
 
-        public string Name => "Dueling Parry";
+        public string Name => "Duelling Parry";
 
         public ActionTargetKind TargetKind => ActionTargetKind.None;
 
@@ -444,7 +444,7 @@ namespace Crpg.Game.Combat.Actions
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
             encounter.AddEffect(actor, new CombatEffect(Name, CombatEffectKind.ArmorClass, actor, 2) { StillApplies = MeetsRequirements }.UntilStartOfNextTurn(actor));
-            var summary = $"{actor.Name} takes a dueling stance (+2 AC until their next turn).";
+            var summary = $"{actor.Name} takes a duelling stance (+2 AC until their next turn).";
             encounter.Log.Add(summary);
             encounter.Log.Float(actor, Name);
             return new ActionOutcome(summary);

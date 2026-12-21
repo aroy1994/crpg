@@ -83,8 +83,8 @@ namespace Crpg.UI.Common
                 (c.BonusHitPointsPerLevel != 0 ? $" {UiKit.Signed(c.BonusHitPointsPerLevel)} feats" : string.Empty) + $") × level {c.Level}" +
                 (c.BonusHitPoints != 0 ? $"\n  {UiKit.Signed(c.BonusHitPoints)} other" : string.Empty));
             var ac = c.ArmorClass();
-            Stat(grid, "AC", ac.Dc.ToString(), () => UiKit.Breakdown("Armor Class", ac, asDc: true) + (built.Shield != null ? $"\n  (+{built.Shield.AcBonus} more with {built.Shield.Name} raised)" : string.Empty));
-            Stat(grid, "Speed", $"{c.Speed} ft", () => $"<b>Speed</b>: {c.Speed} feet" + (c.Speed != c.BaseSpeed ? $"\n  {c.BaseSpeed} base, {UiKit.Signed(c.Speed - c.BaseSpeed)} from armor, conditions or Bulk" : string.Empty));
+            Stat(grid, "AC", ac.Dc.ToString(), () => UiKit.Breakdown("Armour Class", ac, asDc: true) + (built.Shield != null ? $"\n  (+{built.Shield.AcBonus} more with {built.Shield.Name} raised)" : string.Empty));
+            Stat(grid, "Speed", $"{c.Speed} ft", () => $"<b>Speed</b>: {c.Speed} feet" + (c.Speed != c.BaseSpeed ? $"\n  {c.BaseSpeed} base, {UiKit.Signed(c.Speed - c.BaseSpeed)} from armour, conditions or Bulk" : string.Empty));
             foreach (var id in new[] { StandardStatistics.Perception, StandardStatistics.Fortitude, StandardStatistics.Reflex, StandardStatistics.Will, StandardStatistics.ClassDc })
             {
                 var value = c.GetStatistic(id);

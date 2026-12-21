@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-construct",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Metal construct",
+  "description": "QB-13: a blow ringing off a made thing of metal bands (the Ward-Frame).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

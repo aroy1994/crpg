@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.story-bell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel bell",
+  "description": "QB-13: two slow strokes of a chapel bell, heard from inside. Yarn: <<sfx bell>>.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/story-bell_01.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0,
+  "fade": 0
+}

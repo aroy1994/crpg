@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-wood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bewitched tool",
+  "description": "QB-13: a knock on a wooden handle and a swish of bristles.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

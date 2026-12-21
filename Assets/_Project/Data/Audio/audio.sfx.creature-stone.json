@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone construct",
+  "description": "QB-13: a blow on worked stone, and the stone grinding as it turns (the Hands).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_01.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_02.ogg",
+    "Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

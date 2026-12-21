@@ -30,7 +30,8 @@ namespace Crpg.Editor
             var grass = Mat("Road Grass", new Color(0.29f, 0.33f, 0.23f));
             var road = Mat("Road Dirt", new Color(0.36f, 0.3f, 0.23f));
             var charred = Mat("Charred Timber", new Color(0.12f, 0.1f, 0.09f));
-            var stone = Mat("Mill Stone", new Color(0.4f, 0.38f, 0.36f));
+            // QB-13: the footing read as a pale untextured slab: the library's sooty stone (dark flat stone without it).
+            var footing = Surface("Burnt Mill Floor", new Color(0.17f, 0.15f, 0.13f));
             var water = Mat("Mill Water", new Color(0.18f, 0.24f, 0.28f), 0.7f);
 
             // X-3: painted ground (worn road with ruts, grass edges, mud, hills past the edges) over the hidden floor.
@@ -42,7 +43,7 @@ namespace Crpg.Editor
 
             // The mill: a stone footing and the charred stumps of its walls, open to the sky.
             var mill = new Vector3(8f, 0f, 6f);
-            Box(env, "Mill Footing", mill + new Vector3(0f, 0.25f, 0f), new Vector3(8f, 0.5f, 7f), stone);
+            Box(env, "Mill Footing", mill + new Vector3(0f, 0.25f, 0f), new Vector3(8f, 0.5f, 7f), footing);
             Box(env, "Mill Wall North", mill + new Vector3(0f, 1.4f, 3.3f), new Vector3(8f, 2.8f, 0.4f), charred);
             Box(env, "Mill Wall East", mill + new Vector3(3.8f, 1f, 0f), new Vector3(0.4f, 2f, 7f), charred);
             Box(env, "Mill Wall West Stub", mill + new Vector3(-3.8f, 0.7f, 2f), new Vector3(0.4f, 1.4f, 3f), charred);
@@ -116,8 +117,20 @@ namespace Crpg.Editor
             Bot(env, Camp, "road-fence-post-rail", new Vector3(-5.5f, 0f, 6.5f), 90f, 1f, true);
             Bot(env, Camp, "road-barricade", new Vector3(0f, 0f, 9.5f), 5f, 1f, true);
             Bot(dressing, Village, "wooden-cartwheel", new Vector3(-8.4f, 0f, -4.6f), 30f);
-            Bot(dressing, Camp, "ruin-rubble-scatter-beams", mill + new Vector3(-1.5f, 0f, -2.2f), 40f);
-            Bot(dressing, Camp, "ruin-rubble-scatter-medium", mill + new Vector3(2.5f, 0f, 2f), 160f);
+            // QB-13: on the footing (its top is 0.5 m; at 0 they were buried in it).
+            Bot(dressing, Camp, "ruin-rubble-scatter-beams", mill + new Vector3(-1.5f, 0.5f, -2.2f), 40f);
+            Bot(dressing, Camp, "ruin-rubble-scatter-medium", mill + new Vector3(2.5f, 0.5f, 2f), 160f);
+            // QB-13: fallen stone along the footing's yard edges (south and west, the ones the camera sees), so its edge
+            // is not a straight line. Decoration only: the party still steps up onto the footing anywhere.
+            foreach (var (piece, dx, dz, yaw, scale) in new[]
+            {
+                ("stone-rubble-pile", -2.9f, -3.65f, 20f, 0.7f), ("ruin-rubble-scatter-small", 0.6f, -3.75f, 110f, 1f),
+                ("stone-rubble-pile", 3.4f, -3.6f, 250f, 0.6f), ("ruin-rubble-scatter-small", -4.2f, -0.4f, 200f, 1f),
+                ("stone-rubble-pile", -4.1f, 2.6f, 75f, 0.65f),
+            })
+            {
+                RemoveColliders(DecorAt(dressing, piece, "Mill Footing Rubble", mill + new Vector3(dx, 0f, dz), yaw, scale));
+            }
             Bot(dressing, Camp, "camp-bedroll-unrolled", camp + new Vector3(-2f, 0f, -1f), 70f);
             Bot(dressing, Camp, "camp-bedroll-rolled", camp + new Vector3(-1.2f, 0f, 2.2f), 10f);
             Bot(dressing, Camp, "camp-cooking-pot-tripod", camp + new Vector3(0.9f, 0f, -0.6f), 0f);

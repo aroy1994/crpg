@@ -10,6 +10,7 @@ title: Chapel_Waking
 // evening of day 1, and the hero wakes at nine on day 4 (the old three commands made it day 5).
 <<recover 3 9>>
 // PT-2 (item 8): the scene opens on black, the hero lying on a pallet; the light comes, then they get up.
+<<sfx bell>>
 Candlelight. Rough wool. Someone nearby is praying under their breath, the same few words over and over.
 <<fade_in 2.5>>
 <<meet individual.father-tobin>>

@@ -137,7 +137,6 @@ namespace Crpg.UI.Exploration
                     var detail = option.CanGo ? TravelService.Duration(option.Minutes) + " on foot" : option.Reason;
                     var line = UiKit.Label(detail, option.CanGo ? "travel-time" : "travel-reason");
                     row.Add(line);
-                    button.tooltip = detail;
                     panel.Add(row);
                 }
 

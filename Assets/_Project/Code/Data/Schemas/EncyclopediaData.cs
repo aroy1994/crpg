@@ -33,6 +33,13 @@ namespace Crpg.Data
         /// <summary>Drafted by Claude Code from the world docs, for the owner's review.</summary>
         public bool Draft { get; set; }
 
+        /// <summary>
+        /// QB-13: this page was merged into another page (its page ID, e.g. "ency.faction.hollow-banners"). Its text and
+        /// sections join that page under their own flags, its keywords link there, and its own ID still opens that page,
+        /// so links and old saves keep working. The ID itself is never deleted or reused.
+        /// </summary>
+        public string AliasOf { get; set; }
+
         public static readonly string[] Categories =
         {
             "Rules", "Places", "People", "Factions", "Saints and Faith", "History", "Creatures", "Customs and Daily Life", "Magic and the Law", "The Mark",
@@ -48,6 +55,11 @@ namespace Crpg.Data
             if (System.Array.IndexOf(Categories, Category) < 0)
             {
                 yield return $"unknown encyclopedia category \"{Category}\"";
+            }
+
+            if (!string.IsNullOrEmpty(AliasOf) && (!AliasOf.StartsWith("ency.", System.StringComparison.Ordinal) || AliasOf == Id))
+            {
+                yield return $"aliasOf must name another encyclopedia page (ency.*), not \"{AliasOf}\"";
             }
 
             foreach (var section in Sections)

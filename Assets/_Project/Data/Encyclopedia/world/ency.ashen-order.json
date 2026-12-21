@@ -5,7 +5,7 @@
   "name": "The Ashen Order",
   "description": "GG-E: a world Encyclopedia page drafted from docs/world (draft, for review).",
   "category": "Magic and the Law",
-  "text": "St. Hilde's witch-hunters, founded at Stonehaven about 700 AC, in grey bordered with red. They may question, search and hold anyone anywhere, but only a bishop's court may try a case. They distrust arcane scholars, the grey-eyed and anyone who comes out of a hole in the ground with a cold hand.",
+  "text": "Founded at Stonehaven about 700 AC, they wear grey bordered with red. They may question, search and hold anyone anywhere, but only a bishop's court may try a case. They distrust arcane scholars, the grey-eyed and anyone who comes out of a hole in the ground with a cold hand.",
   "keywords": [
     "Ashen Order",
     "Ashen",
@@ -14,5 +14,6 @@
   ],
   "unlock": "",
   "sections": [],
-  "draft": true
+  "draft": true,
+  "aliasOf": "ency.faction.order-of-the-pyre"
 }

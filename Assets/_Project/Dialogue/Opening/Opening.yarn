@@ -22,7 +22,7 @@ Inside your coat is Lady Thorne's order under green wax and three thorns, for Fo
 <<elseif pc_background() == "background.minor-noble">>
     She sent you because your family's name still opens doors, and she needed this one opened tonight.
 <<elseif pc_background() == "background.merchant">>
-    She sent you because you were riding up anyway with a cart of lamp oil, and you owe her a favor.
+    She sent you because you were riding up anyway with a cart of lamp oil, and you owe her a favour.
 <<elseif pc_background() == "background.scholar">>
     She sent you because you'd asked to see the carvings. Better a careful eye than a pickaxe, she said.
 <<elseif pc_background() == "background.hunter">>

@@ -80,8 +80,8 @@ namespace Crpg.Editor
             _job = job;
             _finishing = false;
             ExitCode = QualityBar.ExitOk;
-            _log = new QualityBarLog(Path.Combine(job.outDir, $"qb-{job.task}-{job.kind}-{job.phase}.log"));
-            _log.Line($"{job.kind}: task {job.task}, {job.phase}; times {string.Join(",", job.times ?? new string[0])}; {SystemInfo.graphicsDeviceName} ({SystemInfo.graphicsDeviceType}); batch mode {Application.isBatchMode}");
+            _log = new QualityBarLog(Path.Combine(job.outDir, $"qb-{job.task}-{job.SetTag}{job.kind}-{job.phase}.log"));
+            _log.Line($"{job.kind}: task {job.task}, set {job.set ?? "slice"}, {job.phase}; times {string.Join(",", job.times ?? new string[0])}; {SystemInfo.graphicsDeviceName} ({SystemInfo.graphicsDeviceType}); batch mode {Application.isBatchMode}");
             try
             {
                 QualityBarGame.SetUp(job, _log);

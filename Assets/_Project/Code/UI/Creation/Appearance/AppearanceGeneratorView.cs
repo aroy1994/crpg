@@ -353,7 +353,8 @@ namespace Crpg.UI.Creation.Appearance
             {
                 var hex = swatch.Color;
                 var button = UiKit.Swatch(hex, string.Equals(current(), hex, StringComparison.OrdinalIgnoreCase), () => choose(hex));
-                button.tooltip = swatch.Name;
+                var name = swatch.Name;
+                UiKit.Tip(button, () => name); // QB-13: tooltip only shows in the Editor
                 row.Add(button);
             }
 

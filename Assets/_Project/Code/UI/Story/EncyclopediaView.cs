@@ -71,7 +71,7 @@ namespace Crpg.UI.Story
 
             if (_category == RecentlyFound)
             {
-                return party.Lore.RecentlyFound.Select(id => Encyclopedia.Find(party, id)).Where(p => p != null).Take(60).ToList();
+                return party.Lore.RecentlyFound.Select(id => Encyclopedia.Find(party, id)).Where(p => p != null).GroupBy(p => p.Id).Select(g => g.First()).Take(60).ToList(); // a merged page's alias and its target show once
             }
 
             return Encyclopedia.Open(party).Where(p => p.Category == _category).OrderBy(p => p.Title, System.StringComparer.OrdinalIgnoreCase).ToList();

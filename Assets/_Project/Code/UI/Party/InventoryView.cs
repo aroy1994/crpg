@@ -67,7 +67,7 @@ namespace Crpg.UI.Party
         {
             var column = UiKit.Box("slot-column");
             var equipment = member.Inventory.Equipment;
-            column.Add(Slot(member, EquipSlot.Armor, "Armor", equipment.Armor));
+            column.Add(Slot(member, EquipSlot.Armor, "Armour", equipment.Armor));
             column.Add(Slot(member, EquipSlot.MainHand, "Main hand", equipment.MainHand));
             var offHand = Slot(member, EquipSlot.OffHand, equipment.OffHandBlocked ? "(both hands)" : "Off hand / shield", equipment.OffHand);
             offHand.EnableInClassList("slot--blocked", equipment.OffHandBlocked);
@@ -332,7 +332,7 @@ namespace Crpg.UI.Party
                     lines.Add($"{weapon.Category} weapon · {weapon.Damage} {weapon.DamageType} · {weapon.Hands} hand{(weapon.Hands > 1 ? "s" : string.Empty)}" + (weapon.RangeFeet.HasValue ? $" · range {weapon.RangeFeet} ft" : string.Empty));
                     break;
                 case ArmorData armor:
-                    lines.Add($"{armor.Category} armor · AC +{armor.AcBonus}" + (armor.DexCap.HasValue ? $" · Dex cap +{armor.DexCap}" : string.Empty) + (armor.CheckPenalty != 0 ? $" · check {armor.CheckPenalty}" : string.Empty) + (armor.SpeedPenalty != 0 ? $" · Speed {armor.SpeedPenalty} ft" : string.Empty) + (armor.Strength.HasValue ? $" · Str +{armor.Strength}" : string.Empty));
+                    lines.Add($"{armor.Category} armour · AC +{armor.AcBonus}" + (armor.DexCap.HasValue ? $" · Dex cap +{armor.DexCap}" : string.Empty) + (armor.CheckPenalty != 0 ? $" · check {armor.CheckPenalty}" : string.Empty) + (armor.SpeedPenalty != 0 ? $" · Speed {armor.SpeedPenalty} ft" : string.Empty) + (armor.Strength.HasValue ? $" · Str +{armor.Strength}" : string.Empty));
                     break;
                 case ShieldData shield:
                     lines.Add($"Shield · AC +{shield.AcBonus} when raised · Hardness {shield.Hardness} · HP {shield.HitPoints} (BT {shield.BreakThreshold})");

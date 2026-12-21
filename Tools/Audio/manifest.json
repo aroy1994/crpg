@@ -9234,6 +9234,916 @@
      ]
     }
    ]
+  },
+  {
+   "out": "cc0/sfx/creature-construct_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_001.ogg",
+     "peak": -2,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_03.ogg",
+     "peak": -10,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ],
+     "at": 0.06
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.15
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-construct_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_003.ogg",
+     "peak": -2,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_04.ogg",
+     "peak": -11,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ],
+     "at": 0.05
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.15
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-construct_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+     "peak": -2,
+     "steps": [
+      [
+       "speed",
+       0.75
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/metal_falling_02.ogg",
+     "peak": -12,
+     "trim": [
+      0,
+      0.6
+     ],
+     "steps": [
+      [
+       "speed",
+       0.9
+      ]
+     ],
+     "at": 0.04
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.2
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-stone_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-themightyglider-breaking-rock/rock_break_0.ogg",
+     "peak": -4,
+     "trim": [
+      0,
+      0.5
+     ],
+     "steps": [
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "lowpass",
+       5000
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-themightyglider-moving-boulder/move_boulder_0.ogg",
+     "peak": -6,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ],
+     "at": 0.08
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.2
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-stone_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+     "peak": -8,
+     "steps": [
+      [
+       "speed",
+       0.6
+      ],
+      [
+       "lowpass",
+       3000
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-themightyglider-moving-boulder/move_boulder_0.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ]
+     ],
+     "at": 0.03
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.2
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-stone_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-themightyglider-moving-boulder/move_boulder_0.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-themightyglider-breaking-rock/rock_break_0.ogg",
+     "peak": -10,
+     "trim": [
+      0,
+      0.4
+     ],
+     "steps": [
+      [
+       "speed",
+       0.7
+      ],
+      [
+       "lowpass",
+       4000
+      ]
+     ],
+     "at": 0.25
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.2
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-bones_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_07.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       1.35
+      ],
+      [
+       "highpass",
+       250
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_falling_04.ogg",
+     "peak": -9,
+     "steps": [
+      [
+       "highpass",
+       400
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "from": 0.07,
+      "over": 0.42,
+      "seed": 131,
+      "speed": [
+       1.6,
+       2.3
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.12
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-bones_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_09.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       1.35
+      ],
+      [
+       "highpass",
+       250
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_falling_02.ogg",
+     "peak": -9,
+     "steps": [
+      [
+       "highpass",
+       400
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "from": 0.07,
+      "over": 0.42,
+      "seed": 132,
+      "speed": [
+       1.6,
+       2.3
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.12
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-bones_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_03.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       1.35
+      ],
+      [
+       "highpass",
+       250
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_falling_03.ogg",
+     "peak": -9,
+     "steps": [
+      [
+       "highpass",
+       400
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "from": 0.07,
+      "over": 0.42,
+      "seed": 133,
+      "speed": [
+       1.6,
+       2.3
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    }
+   ],
+   "steps": [
+    [
+     "fade_out",
+     0.12
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wisp_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-themightyglider-catching-fire/flame_0.ogg",
+     "peak": -3
+    },
+    {
+     "src": "x:oga-antumdeluge-fire-crackling/fire-1_0.ogg",
+     "peak": -12,
+     "trim": [
+      0.4,
+      1.0
+     ],
+     "steps": [
+      [
+       "highpass",
+       600
+      ],
+      [
+       "fade_in",
+       0.05
+      ],
+      [
+       "fade_out",
+       0.3
+      ]
+     ],
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wisp_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-themightyglider-catching-fire/flame_0.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       1.25
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-antumdeluge-fire-crackling/fire-1_0.ogg",
+     "peak": -12,
+     "trim": [
+      1.5,
+      2.1
+     ],
+     "steps": [
+      [
+       "highpass",
+       600
+      ],
+      [
+       "fade_in",
+       0.05
+      ],
+      [
+       "fade_out",
+       0.3
+      ]
+     ],
+     "at": 0.08
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wisp_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-themightyglider-catching-fire/flame_0.ogg",
+     "peak": -3,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-antumdeluge-fire-crackling/fire-1_0.ogg",
+     "peak": -12,
+     "trim": [
+      2.5,
+      3.2
+     ],
+     "steps": [
+      [
+       "highpass",
+       600
+      ],
+      [
+       "fade_in",
+       0.05
+      ],
+      [
+       "fade_out",
+       0.35
+      ]
+     ],
+     "at": 0.12
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-plant_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-qubodup-20-rustles-dry-leaves/rustle/rustle02.flac",
+     "peak": -3,
+     "trim": [
+      0,
+      0.7
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "fade_out",
+       0.2
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_cracking_04.ogg",
+     "peak": -6,
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-plant_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-qubodup-20-rustles-dry-leaves/rustle/rustle09.flac",
+     "peak": -3,
+     "trim": [
+      0,
+      0.7
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "fade_out",
+       0.2
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_cracking_02.ogg",
+     "peak": -6,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-plant_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-qubodup-20-rustles-dry-leaves/rustle/rustle05.flac",
+     "peak": -3,
+     "trim": [
+      0,
+      0.7
+     ],
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "fade_out",
+       0.2
+      ]
+     ]
+    },
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_cracking_03.ogg",
+     "peak": -6,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wood_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_08.ogg",
+     "peak": -3
+    },
+    {
+     "src": "x:oga-artisticdude-swishes-sound-pack/swishes/swish-7.wav",
+     "peak": -9,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ],
+      [
+       "highpass",
+       500
+      ]
+     ],
+     "at": 0.12
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wood_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_04.ogg",
+     "peak": -3
+    },
+    {
+     "src": "x:oga-artisticdude-swishes-sound-pack/swishes/swish-9.wav",
+     "peak": -9,
+     "steps": [
+      [
+       "speed",
+       0.75
+      ],
+      [
+       "highpass",
+       500
+      ]
+     ],
+     "at": 0.12
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/creature-wood_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-rubberduck-100-cc0-metal-and-wood-sfx/wood_hit_05.ogg",
+     "peak": -3
+    },
+    {
+     "src": "x:oga-artisticdude-swishes-sound-pack/swishes/swish-3.wav",
+     "peak": -9,
+     "steps": [
+      [
+       "speed",
+       0.65
+      ],
+      [
+       "highpass",
+       500
+      ]
+     ],
+     "at": 0.12
+    }
+   ]
+  },
+  {
+   "out": "cc0/sfx/story-bell_01.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactBell_heavy_001.ogg",
+     "peak": -6,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "lowpass",
+       3500
+      ],
+      [
+       "reverb",
+       {
+        "decay": 3.0,
+        "mix": 0.4,
+        "tone": 3000,
+        "seed": 141,
+        "tail": 2.5
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactBell_heavy_001.ogg",
+     "peak": -8,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "lowpass",
+       3500
+      ],
+      [
+       "reverb",
+       {
+        "decay": 3.0,
+        "mix": 0.4,
+        "tone": 3000,
+        "seed": 141,
+        "tail": 2.5
+       }
+      ]
+     ],
+     "at": 2.6
+    }
+   ],
+   "lufs": -22,
+   "steps": [
+    [
+     "fade_out",
+     2.0
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/story-riders_01.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-ezduzziteh-horse-trotting/Trot.ogg",
+     "peak": -6,
+     "trim": [
+      0,
+      6
+     ],
+     "steps": [
+      [
+       "lowpass",
+       1800
+      ],
+      [
+       "fade_in",
+       2.0
+      ],
+      [
+       "fade_out",
+       2.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -24
+  },
+  {
+   "out": "cc0/sfx/story-rumble_01.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-cinameng-rumble-fx/rumble.wav",
+     "peak": -6,
+     "trim": [
+      3,
+      8
+     ],
+     "steps": [
+      [
+       "lowpass",
+       600
+      ],
+      [
+       "fade_in",
+       0.6
+      ],
+      [
+       "fade_out",
+       2.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "cc0/sfx/story-crows_01.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-zeroisnotnull-crow-caw/crow_caw.wav",
+     "peak": -6,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "from": 0.0,
+      "over": 3.2,
+      "seed": 151,
+      "speed": [
+       0.85,
+       1.1
+      ],
+      "gain": [
+       -10,
+       0
+      ]
+     }
+    }
+   ],
+   "lufs": -22,
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 1.2,
+      "mix": 0.2,
+      "tone": 4000,
+      "seed": 152,
+      "tail": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "out": "cc0/sfx/story-swell_01.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-qubodup-4-atmospheric-ghostly-loops/atmosmoody/atmoseerie01.mp3.flac",
+     "peak": -8,
+     "trim": [
+      2,
+      10
+     ],
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ],
+      [
+       "fade_in",
+       3.0
+      ],
+      [
+       "fade_out",
+       3.0
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "cc0/sfx/story-swell_02.ogg",
+   "kind": "effect",
+   "channels": 2,
+   "bitrate": 96000,
+   "layers": [
+    {
+     "src": "x:oga-qubodup-4-atmospheric-ghostly-loops/atmosmoody/atmoseerie03.mp3.flac",
+     "peak": -8,
+     "trim": [
+      2,
+      10
+     ],
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ],
+      [
+       "fade_in",
+       3.0
+      ],
+      [
+       "fade_out",
+       3.0
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
   }
  ]
 }

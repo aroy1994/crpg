@@ -216,7 +216,7 @@ namespace Crpg.Rules.Creatures
                 : ProficiencyModifier(definition.ProficiencyKey);
             if (ArmorCheckPenaltyApplies(definition))
             {
-                yield return new Modifier($"armor check penalty ({Armor.Name})", Armor.CheckPenalty, ModifierType.Untyped);
+                yield return new Modifier($"armour check penalty ({Armor.Name})", Armor.CheckPenalty, ModifierType.Untyped);
             }
         }
 

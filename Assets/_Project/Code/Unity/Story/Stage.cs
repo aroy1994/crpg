@@ -253,8 +253,29 @@ namespace Crpg.Unity.Story
             }
         }
 
-        /// <summary>PT-1: plays a generated story sound (see <see cref="Crpg.Game.Audio.SoundSynth"/>): blast, rockfall, cold-rush, cold-release.</summary>
-        public static void Sound(string name) => Crpg.Unity.Audio.SynthSounds.Play(name);
+        /// <summary>
+        /// PT-1: plays a story sound once, flat. Blast, rockfall, cold-rush and cold-release are generated (see
+        /// <see cref="Crpg.Game.Audio.SoundSynth"/>). QB-13: any other name is a recorded cue: the short name of a
+        /// story cue (bell is audio.sfx.story-bell) or a whole cue id (see <see cref="Crpg.Game.Audio.StorySounds"/>).
+        /// </summary>
+        public static void Sound(string name)
+        {
+            var cueId = Crpg.Game.Audio.StorySounds.CueFor(name);
+            if (cueId == null)
+            {
+                Crpg.Unity.Audio.SynthSounds.Play(name);
+                return;
+            }
+
+            if (!Application.isPlaying)
+            {
+                return;
+            }
+
+            // The same list the generated sounds use, so a test can see what the story asked for.
+            Crpg.Unity.Audio.SynthSounds.Asked.Add(name);
+            Crpg.Unity.Audio.AudioDirector.Play(cueId);
+        }
 
         /// <summary>PT-1: the party is knocked off its feet (the blast): each figure falls backwards.</summary>
         public static void PartyFall() => PartyDown(true, false);

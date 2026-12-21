@@ -103,6 +103,42 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 17ff75ae67be30f99d5ec52efe5d13f9, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/coins_06.ogg
     clip: {fileID: 8300000, guid: a4932f1519dba0d43d2077d714e98e7a, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_01.ogg
+    clip: {fileID: 8300000, guid: a5fcc97454670fb42945b383ebdfda5a, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_02.ogg
+    clip: {fileID: 8300000, guid: 0bbbfa0b5b16e784a856ab8bb169fd31, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-bones_03.ogg
+    clip: {fileID: 8300000, guid: ce031cfa58e443645857d472923b1b45, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_01.ogg
+    clip: {fileID: 8300000, guid: 2f68390812e20ff488d937abc8318e9e, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_02.ogg
+    clip: {fileID: 8300000, guid: 3af32eea2912bea4fa20f92ccac14d3b, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-construct_03.ogg
+    clip: {fileID: 8300000, guid: a49bfd239167cf34eb0743e6f45d0411, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_01.ogg
+    clip: {fileID: 8300000, guid: 6629e7186486fea4180518a1bf904c48, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_02.ogg
+    clip: {fileID: 8300000, guid: 0b92d89ce5db7894f94e9c500c791e26, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-plant_03.ogg
+    clip: {fileID: 8300000, guid: d8bfb918ac7b7744faf11db5cbed01c5, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_01.ogg
+    clip: {fileID: 8300000, guid: 1127151d0e43b114889111a65b1c3f64, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_02.ogg
+    clip: {fileID: 8300000, guid: 0b2b54049fab601439f27c1e8f74a9b4, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-stone_03.ogg
+    clip: {fileID: 8300000, guid: 81bf78bba62eb414abb2cb962f61bca9, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_01.ogg
+    clip: {fileID: 8300000, guid: 5d35328873d36fb4b9b96b7e71eaa506, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_02.ogg
+    clip: {fileID: 8300000, guid: d13a0194b9f8d504fbac554e3f891c84, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wisp_03.ogg
+    clip: {fileID: 8300000, guid: f5cd088dfb62a20419eb030ad5504424, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_01.ogg
+    clip: {fileID: 8300000, guid: 92ab40654bfb50949a6c7631c5ca0dae, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_02.ogg
+    clip: {fileID: 8300000, guid: 02de615be46270049bb18055e4d7f230, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/creature-wood_03.ogg
+    clip: {fileID: 8300000, guid: 6cbfd61605e973744990ed0c0b2742bb, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/door-close_01.ogg
     clip: {fileID: 8300000, guid: 84cf9f01e8d24994b3c1ab80dbe30cbf, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/door-close_02.ogg
@@ -271,6 +307,18 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: d7a316d4f94b456c1f92046d94d94146, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/sit_03.ogg
     clip: {fileID: 8300000, guid: 7008385251130f9e260d7d69f7e94c1c, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-bell_01.ogg
+    clip: {fileID: 8300000, guid: da1887ea851c9d44c83441e4f22749f6, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-crows_01.ogg
+    clip: {fileID: 8300000, guid: 25f7a24853b4f714496c253a0f7b55cb, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-riders_01.ogg
+    clip: {fileID: 8300000, guid: 9b8da4e0ccb4431418fef3e3d8bd5db3, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-rumble_01.ogg
+    clip: {fileID: 8300000, guid: 2792ba9fd2e08344587e00a88184c5dd, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-swell_01.ogg
+    clip: {fileID: 8300000, guid: 13bf271a41855d6429155c111544c8e8, type: 3}
+  - path: Assets/_Project/Audio/Processed/cc0/sfx/story-swell_02.ogg
+    clip: {fileID: 8300000, guid: 0583e0949ece4a64eb038c1007f2a68a, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/weapon-draw_02.ogg
     clip: {fileID: 8300000, guid: fe1a0d7098f749b4f5b6c332748d99d2, type: 3}
   - path: Assets/_Project/Audio/Processed/cc0/sfx/weapon-draw_03.ogg
