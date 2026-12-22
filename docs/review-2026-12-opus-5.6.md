@@ -1,7 +1,5 @@
 # Review of the whole game, December 2026 (Opus 5.6)
 
-> **Draft.** Still missing: the simulation of the later story fights, and a last read-through. The PlayMode results and the second check of the seven newest serious findings are in.
-
 Reviewed: `main` at 87b90ca0, in a release build made for this review (`Builds/review-opus56`). Review only: nothing in the game was changed.
 
 ## Verdict
@@ -14,7 +12,7 @@ Reviewed: `main` at 87b90ca0, in a release build made for this review (`Builds/r
 
 ### What matters most
 
-1. **Three ways to lose a playthrough** (AS-1, CR-1, CB-3). The worst: the game autosaves while the ward stone choice is on screen. Load that save and the choice never comes back. I reproduced it in the build.
+1. **Three ways to break a playthrough** (AS-1, CR-1, CB-3). The worst: the game autosaves while the ward stone choice is on screen. Load that save and the choice never comes back. I reproduced it in the build.
 2. **Fights don't pay their XP** (CB-1). At best the hero alone is paid. If anyone opened a bundle of arrows or used a potion or scroll, nobody is, while the screen says "Each party member earns 80 XP". By the Deep Works I had a level 2 hero, three level 1 companions, and the game itself warning "This area is dangerous for your level."
 3. **"Paused" doesn't pause a fight** (CB-12). My hero went from 12 HP to 3 behind the pause menu.
 4. **The first dungeon is unfair in ways the player can't see** (P57, P66). Most lamps don't count as light, half of all attacks miss without the hit chance saying so, and two heroes can meet fights sized for four. The same fight went from a 12-round defeat to a 3-round win once I found a checkbox at the bottom of the character sheet.
@@ -27,7 +25,7 @@ Reviewed: `main` at 87b90ca0, in a release build made for this review (`Builds/r
 
 | Complaint | Now | Evidence |
 |---|---|---|
-| Tough early rats | **Fixed in the opening, back in the mine** | I lost 4 HP over the two opening fights as a sorcerer. In simulation every class tested wins both in a row 97 to 100% of the time. But the rats and crawler in the Upper Workings wiped out my party of two (P57, P66) |
+| Tough early rats | **Fixed in the opening, not yet in the mine** | I lost 4 HP over the two opening fights as a sorcerer. In simulation every class tested wins both in a row 97 to 100% of the time. But the vermin nest in the Upper Workings wiped out my party of two, mainly because of the dark (P57). In light it's fair |
 | "How did my hero get here?" | **Fixed in the opening** | The chapel scene explains the rescue and the three days |
 | Jarring scene drops | **Half fixed** | Doors, ladders and roads are staged now. The finale still jumps from noon on the green to a candlelit chapel in one line (SW-1), people still pop in and out in talks, and Sir Garrick is introduced while he isn't there (SW-9) |
 | Finding the way around | **Half fixed** | Exits, the map list and the journal directions are good. The arrow disappears at the first open choice (UA-2), points across town when you're indoors (P36), a main lead can be hidden behind a door's click area (P45), and at night the marker sends you to someone who is asleep elsewhere (P87) |
@@ -37,8 +35,8 @@ Reviewed: `main` at 87b90ca0, in a release build made for this review (`Builds/r
 | | Blocker | Major | Minor | Polish | Total |
 |---|---|---|---|---|---|
 | Before 0.1.11 | 4 | 44 | 83 | 10 | 141 |
-| Batch 17 or later | 0 | 3 | 56 | 26 | 85 |
-| **All** | 4 | 47 | 139 | 36 | **226** |
+| Batch 17 or later | 0 | 3 | 57 | 26 | 86 |
+| **All** | 4 | 47 | 140 | 36 | **227** |
 
 ## Is it fun?
 
@@ -84,7 +82,7 @@ I know this kind of game well and I had the code to hand. A new player will be s
 ### Reward and curiosity
 
 - **Loot:** the cutthroats' potion, scroll and note felt earned. After that I had 19 crowns and nothing I was saving up for.
-- **Levelling:** the choices are good and well explained. The moment is flat: no sound or picture that I noticed, only one of four heroes levels, and the Confirm button was [hidden under the log](screenshots/review-opus56-play-levelup-confirm-hidden.jpg) (P99).
+- **Levelling:** the choices are good and well explained. The moment is flat: nothing on screen celebrates it (I can't hear sound), only one of four heroes levels, and the Confirm button was [hidden under the log](screenshots/review-opus56-play-levelup-confirm-hidden.jpg) (P99).
 - **Companions:** the strongest reason to keep playing. They argue, joke and notice things.
 - **Choices with visible results:** better than I expected. After I robbed the poor box, townspeople said "Watch that lot", and by the fire Tobs said [he'd seen my hands](screenshots/review-opus56-play-tobs-noticed-theft.jpg). Smaller consequences like that are rare in much bigger games.
 - **Reasons to explore:** a shrine that blesses you, an arm-wrestling table, dice, a readable log. Good, but sparse for the size of the map.
@@ -128,7 +126,7 @@ Play these without reading further about them, and write down what you felt befo
 | AS-1 | blocker | An autosave made at the **ward stone**, in the **first dream** or at the **council** leaves the main quest with no next step once loaded. At the stone the journal ticks all four objectives and nothing is left to do. Only an older save helps. There is no pause menu in conversations, so closing the window there is natural | `Code/Unity/Story/StoryTrigger.cs:83` marks the scene done before it plays; `Dialogue/Mine/M6.yarn:329`, `Dialogue/Town/M4.yarn:183-229`, `Dialogue/Town/M7.yarn:539`. 0 of 150 random playthroughs from those saves recovered. Steps: reach the choice, close the window, Continue. [No choice](screenshots/review-opus56-ward-stone-no-choice.jpg), [journal](screenshots/review-opus56-ward-stone-journal-done.jpg) | Live (stone), Engine (all) | yes | S to repair on load, M proper |
 | CR-1 | blocker | An **Inventor, Commander or Thaumaturge** who raises their own class skill at level 3 loses the level, and saves made after that won't load. Continue then offers a broken save | `Code/Game/Characters/LevelUpPlan.cs:83-94,152-160` checks old ranks; `Code/Game/Party/PartyMember.cs` changes the build before it can fail; `Code/UI/Party/LevelUpView.cs:68-78` | Engine | yes | S |
 | CB-3 | blocker | **A torch in the hand while it rains** breaks a fight as it starts: heroes can't move or target, only end their turn. Uncommon: needs rain, a torch and an outdoor fight | `Code/Unity/Combat/CombatController.cs:408-462,1628-1648`; `Code/Unity/Exploration/ExplorationController.cs:761-791` | Traced + Engine | yes | S |
-| CB-1 | blocker | **Fights don't pay their XP.** Only the first hero is paid. If anyone opened a bundle of ammunition or used a potion or scroll, nobody is. The banner says "Each party member earns". Companions fall a level behind on the main route, and the next area warns that you are too weak for it | `CombatController.cs:1377-1384`: paying one hero rebuilds the party (`:278-296`), so the rest aren't found. Used items cause the same rebuild first (`:1180`, `PartyMember.cs:35`). Live: hero 395, 455, 535 while Wren stayed at 220. Then an 80 XP fight in which Tobs shot arrows paid 0 to all four. [Banner](screenshots/review-opus56-play-victory-80xp.jpg), [hero's sheet after it, still 185](screenshots/review-opus56-play-hero-still-185.jpg), [one level-up of four](screenshots/review-opus56-play-levelup-one-of-four.jpg), [earlier case](screenshots/review-opus56-xp-not-awarded.jpg). The tests check the main character only | Live | yes | S |
+| CB-1 | blocker | **Fights don't pay their XP.** Only the first hero is paid. If anyone opened a bundle of ammunition or used a potion or scroll, nobody is. The banner says "Each party member earns". Companions fall a level behind on the main route, and the next area warns that you are too weak for it. In simulation the gap cuts a sorcerer's party from 68% to 32% in the banner hideout | `CombatController.cs:1377-1384`: paying one hero rebuilds the party (`:278-296`), so the rest aren't found. Used items cause the same rebuild first (`:1180`, `PartyMember.cs:35`). Live: hero 395, 455, 535 while Wren stayed at 220. Then an 80 XP fight in which Tobs shot arrows paid 0 to all four. [Banner](screenshots/review-opus56-play-victory-80xp.jpg), [hero's sheet after it, still 185](screenshots/review-opus56-play-hero-still-185.jpg), [one level-up of four](screenshots/review-opus56-play-levelup-one-of-four.jpg), [earlier case](screenshots/review-opus56-xp-not-awarded.jpg). The tests check the main character only | Live | yes | S |
 
 ### Major: progress, saves and fights
 
@@ -137,7 +135,7 @@ Play these without reading further about them, and write down what you felt befo
 | CB-2 | major | Potions, arrows and shield damage used by later heroes come back after the fight. Same cause as CB-1 | `CombatController.cs:1178-1181` | Engine | yes | S |
 | CB-12 | major | **"Paused" doesn't pause.** Enemies keep acting, and a fight can start behind the menu, map or a talk | `CombatController.cs:1119,1269`; nothing sets a pause. Steps: end your turn, press Esc, wait. 12 HP became 3 in 8 seconds. [After](screenshots/review-opus56-paused-fight-went-on.jpg) | Live | yes | S |
 | P57 | major | **Darkness halves your hits and the game doesn't show it.** Most lamps in the mine are only for looks: they light the picture, not the rules. Outside a few dim patches every attack needs a second roll that misses half the time, so "70% to hit" was really 35%. Dwarves see in the dark and skip it. The hint says "cast Light", but casting it only writes a line in the log. What works is holding a torch, or a checkbox at the bottom of the character sheet that starts switched off | `Code/Editor/GreyboxBuilder.Lighting.cs:154-168`: 10 of 13 Upper Workings lamps and 4 of 8 in the Deep Works give no rules light; `CombatController.cs:832-833` leaves the roll out; `Data/Spells/spell.light.json`; `PartyMember.cs:52-56`. Same fight: [defeat after 12 rounds without light](screenshots/review-opus56-play-defeat-no-light.jpg), [a win in 3 with it](screenshots/review-opus56-play-victory-with-light.jpg). [The hidden roll](screenshots/review-opus56-play-darkness-hidden-roll.jpg), [the checkbox](screenshots/review-opus56-play-light-checkbox.jpg) | Live | yes | M |
-| P66 | major | **The first dungeon's fights don't shrink for a small party.** Both are fixed at a size for four. The vermin nest comes before you can have more than Wren, and is a *severe* fight for two. The saboteurs are *extreme* for two, moderate for three. Tobs can be found before them, down the south tunnel, but nothing says he matters; I missed him. Wren is optional too, so a hero can arrive alone | 60 and 80 XP of creatures against the Archives' encounter budgets; `levelType: fixed` in `Data/Encounters/encounter.mine-vermin-nest.json` and `encounter.mine-saboteurs.json`; `Dialogue/Mine/M3.yarn:121` | Live | yes | S-M |
+| P66 | major | **The first dungeon's fights don't shrink for a small party.** Both are fixed at a size for four. The vermin nest comes before you can have more than Wren, and counts as *severe* for two, though in good light two heroes win it more than 90% of the time. The saboteurs are *extreme* for two: they won 51 to 87% of simulated fights by class, against 81 to 93% with Tobs along. Tobs can be found before them, down the south tunnel, but nothing says he matters; I missed him. Wren is optional too, so a hero can arrive alone, and a lone sorcerer or cleric then wins the nest about 4% of the time | [Simulation](#fight-simulation); 60 and 80 XP of creatures against the Archives' encounter budgets; `levelType: fixed` in `Data/Encounters/encounter.mine-vermin-nest.json` and `encounter.mine-saboteurs.json`; `Dialogue/Mine/M3.yarn:121` | Live | yes | S-M |
 | P102 | major | **Companions join with no XP and never catch up.** Vance arrived 935 XP behind my hero. Any later or DLC companion would be further behind | `Code/Game/Party/PartyState.cs:229-253`. [Vance after his first day](screenshots/review-opus56-play-vance-250xp.jpg) | Live | yes | S |
 | P58 | major | **A fallen friend is hard to heal.** Clicking the body on the ground or the portrait doesn't work; only the empty air where they stood does. The click area stays upright when the figure falls | `Code/Unity/Combat/CombatantView.cs:243-245`; `CombatHudView.cs:335-342` | Live | yes | S-M |
 | AS-2 | major | The autosave on arriving somewhere skips the scene that was about to play: **Continue can lose the opening talk, the sealed order and the first quest**, or the chapel waking and its 40 XP | Same cause as AS-1; `Code/Unity/Session/SaveService.cs:398`. Seen in two saves from the earlier hands-on test | Engine | yes | with AS-1 |
@@ -363,9 +361,10 @@ Play these without reading further about them, and write down what you felt befo
 | P43 | minor | Long walks through empty, repeated scrub with no path | The Upper Workings corridors too, walked four times for one chapter. Manor to camp, about 2.5 minutes. [Picture](screenshots/review-opus56-empty-scrub.jpg) | Live | - | M |
 | P44 | minor | Wren speaks before she is on screen, then appears behind the hero | Hiring her at the camp | Live | - | S |
 | P19 | minor | The climb out of the mine is told in text while the hero stands in the pit | End of the opening | Live | - | M |
+| SIM-1 | minor | **The two last fights may be too hard at level 3.** A full party won 24 to 54% of simulated fights. The simulated heroes never heal or use hero points, so real players will do better. Play these by hand before changing any number, and only after CB-1 is fixed | `encounter.breach-vigil-final`, `encounter.breach-touched-horror`. [Simulation](#fight-simulation) | Suspected | - | S |
 | P79 | minor | The Upper Workings send you through the same long, empty corridors about four times. A shortcut from each finished wing would help | Upper Workings | Live | - | M |
 | P56 | minor | Clicking a far container says "Move closer" instead of walking there | Chests | Live | - | S |
-| P103 | minor | Winning a fight and gaining a level have no flourish: a small box, and the sheet reopening | I had no sound, so I judged the picture only | Live | - | M |
+| P103 | minor | Winning a fight and gaining a level have no flourish: a small box, and the sheet reopening | Judged from the picture; I can't hear sound | Live | - | M |
 | P73 | minor | People stand in the open while the text traps them: four miners "behind the rockfall", one with a broken leg on their feet, Tobs "pinned" beside two slabs | Upper Workings | Live | - | M |
 | P98 | polish | Asking Tobs to teach you gets one line and nothing else | `Dialogue/Companions/C2_Tobs.yarn` | Live | - | S |
 | P110 | polish | Solid colour blocks behind the turn-order portraits look like placeholders; Bless shows nothing while it lasts; a slime stood halfway through a crate | Deep Works | Live | - | S-M |
@@ -522,13 +521,35 @@ Afterwards I compared 453 files that already had uncommitted edits with checksum
 - The EditMode run saved over your `options.json` at 18:46 (T-1). The settings in it look normal, but I had no earlier copy to compare. Please check your volume, graphics and key settings once.
 - Test runs and release launches wrote Unity's own files there: a test results file and analytics files (UA-19). Your saves weren't touched.
 
+### Fight simulation
+
+150 fights per class and row, through the game's own combat engine at Normal difficulty, with quick-start heroes (fighter, rogue, sorcerer, cleric) and the real companions. Read it as a comparison between fights, not as real win rates. Everyone fights in full light, positions are simple, and heroes never heal, use hero points or retreat. A few fights that reached a stalemate count as not won.
+
+| Fight | Party | Wins, by class | Someone goes down |
+|---|---|---|---|
+| Vermin nest | Hero and Wren | 91 to 99% | 6 to 50% |
+| Vermin nest | Hero alone | fighter 95%, rogue 47%, casters 3 to 4% | 5 to 97% |
+| Saboteurs | Hero and Wren | 51 to 87% | 29 to 79% |
+| Saboteurs | With Tobs | 81 to 93% | 34 to 69% |
+| Flooded gallery | Four | 100% | 1 to 21% |
+| Banner patrol | Four | 99 to 100% | 4 to 35% |
+| Banner hideout | Four, all level 2 | 65 to 91% | 50 to 89% |
+| Banner hideout | Four, **companions still level 1 (CB-1)** | **32 to 75%** | 69 to 97% |
+| Burnt Mill | Four, all level 2 | 79 to 95% | 41 to 85% |
+| Burnt Mill | Four, **companions still level 1 (CB-1)** | **46 to 83%** | 65 to 93% |
+| Breach, touched | Four | 95 to 99% | 27 to 66% |
+| Breach, vigil (last fights) | Four | 24 to 44% | 93 to 99% |
+| Breach, touched horror (last fights) | Four | 35 to 54% | 96 to 99% |
+
+So the difficulty jumps sharply at the end of the story, and a fighter has an easier game throughout than a sorcerer or cleric. Fix the XP before touching any fight's numbers.
+
 ## What I couldn't check
 
 - **Sound:** nobody listened. Everything about sound is measured or read.
 - **Not played by hand:** any class but sorcerer, Rook, the laundry and counting-house leads, the Deep Works after its first fight, the Burnt Mill, side quests, the Night Before, the council and the ending. I reached the Breach through a prepared save. Those parts were reviewed in script and code only, and the counts of "Traced" findings reflect that.
 - **CB-3** (torch in the rain) wasn't tried in the running game.
 - **Animation, water movement and flicker:** the scores come from stills.
-- **Balance after the opening fights:** the simulation of the later story fights is still running (draft).
+- **Real difficulty after the first Deep Works fight:** simulated only, by heroes who fight simply.
 - **Levels 4 to 20** beyond automatic levelling.
 - **32 of 38 creatures** are renamed or original, so there was nothing to compare them with.
 - **Ultrawide, 4K and other PCs:** one laptop only, mostly at 1080p or in a window.
